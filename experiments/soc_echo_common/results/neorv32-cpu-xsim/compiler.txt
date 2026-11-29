@@ -1,0 +1,8 @@
+riscv64-unknown-elf-gcc () 16.1.0
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+   text	   data	    bss	    dec	    hex	filename
+    500	      0	   2048	   2548	    9f4	/out/neorv32.elf
+    508	      0	   2048	   2556	    9fc	/out/pulpissimo.elf

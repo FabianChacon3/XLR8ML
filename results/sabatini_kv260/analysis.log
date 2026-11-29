@@ -1,0 +1,99 @@
+
+=== Timing grid ===
+groups: 270, total mismatching elements: 0
+CPU-4 bound, campaign-to-campaign spread of the median: max 1.05x at N=262144, K=1; median spread 1.00x (submitted version: up to 13.6x)
+P1: end-to-end vs best CPU-4 in 30 configurations -> accelerator faster in 0, 95% CIs overlapping in 0
+P4: end-to-end vs best CPU-4 in 30 configurations -> accelerator faster in 0, 95% CIs overlapping in 0
+
+Consistency with the submitted values at N=2^20 (per-element cost, deviation from the paper):
+  CPU1      K=1: 13.44 ns (+7.2%)  K=4: 17.44 ns (+5.0%)  K=16: 42.18 ns (-0.2%)  K=64: 141.10 ns (+0.5%)  K=256: 502.25 ns (+0.1%)
+  P1        K=1: 60.00 ns (+0.0%)  K=4: 90.00 ns (+0.0%)  K=16: 210.00 ns (+0.0%)  K=64: 690.01 ns (-0.0%)  K=256: 2610.02 ns (-0.0%)
+  P4        K=1: 1032.29 ns (-0.1%)  K=4: 1036.82 ns (-1.0%)  K=16: 1075.18 ns (-0.4%)  K=64: 1191.43 ns (-0.1%)  K=256: 1673.15 ns (-0.2%)
+  CPU4best  K=1: 3.41 ns (+2.1%)  K=4: 4.41 ns (-58.0%)  K=16: 10.75 ns (-50.5%)  K=64: 35.47 ns (-0.2%)  K=256: 128.15 ns (-34.0%)
+
+Model fits  T = T0 + ceil(N/P)(K + c_P)/f_PL  (all N, K; multi-lane: T0 of the single-lane design):
+  P1: P=1 f=100 MHz  c_P=5.00  T0=1.55 us  max error 0.04%   | free fit: 1.00 cycles/iteration, c=5.00, T0=1.55 us
+  P4: P=4 f=100 MHz  c_P=412.50  T0=1.55 us  max error 0.93%   | free fit: 1.00 cycles/iteration, c=412.20, T0=-14.76 us
+  processor: alpha1_ns=12.43, beta1_ns=1.92, beta4_ns_Kge16=0.49
+  P_min vs CPU-1 at 100 MHz = 5.21
+  P_min vs CPU-1 at 200 MHz = 2.61
+  P_min vs CPU-4 at 100 MHz = 20.52
+  P_min vs CPU-4 at 200 MHz = 10.26
+
+End-to-end terms (pooled over designs and K): s2d: 13.55 us + 0.07 us/KiB, s2c: 15.56 us + 0.07 us/KiB; cfg median 2.02 us
+  fixed cost per invocation ~ 31.14 us
+  K=1: fixed cost exceeds the whole best CPU-4 execution for N up to 4096
+  K=4: fixed cost exceeds the whole best CPU-4 execution for N up to 4096
+  K=16: fixed cost exceeds the whole best CPU-4 execution for N up to 1024
+  K=64: fixed cost exceeds the whole best CPU-4 execution for N up to none
+  K=256: fixed cost exceeds the whole best CPU-4 execution for N up to none
+  P1: time outside the kernel at K=1: N=1024: 31.18%, N=4096: 11.12%, N=16384: 4.02%, N=65536: 1.97%, N=262144: 1.47%, N=1048576: 1.37%
+  P4: time outside the kernel at K=1: N=1024: 2.77%, N=4096: 0.78%, N=16384: 0.26%, N=65536: 0.13%, N=262144: 0.10%, N=1048576: 0.08%
+
+P4 / P1 kernel-time ratio per K (min-max over N):
+  K=1: 16.69 - 17.20
+  K=4: 11.29 - 11.52
+  K=16: 5.06 - 5.12
+  K=64: 1.72 - 1.73
+  K=256: 0.64 - 0.64
+
+P1 at N=2^20, kernel time: slower than CPU-1 by 4.46, 5.16, 4.98, 4.89, 5.20; slower than best CPU-4 by 17.60, 20.39, 19.54, 19.45, 20.37
+
+P4 at N=2^20, kernel time: slower than CPU-1 by 76.80, 59.43, 25.49, 8.44, 3.33; slower than best CPU-4 by 302.85, 234.93, 100.06, 33.59, 13.06
+
+Best accelerator end to end vs best CPU-4: 13.06 - 21.66 times slower
+
+=== Temperatures and power over all phases (min - max) ===
+
+=== Values quoted in the text (tables/text_values.txt) ===
+  Sec. 4.2  CPU-1 cost per element at N=2^20, K=1 / K=256: 13.44 / 502.25 ns
+  Sec. 4.2  CPU-1 cost ratio K=256 / K=64 (N=2^20): 3.56
+  Sec. 4.2  speedup of the best CPU-4 over CPU-1 at N=2^20: 3.92-3.98
+  Sec. 4.2  configurations with the best CPU-4 within 10% of ideal four-core scaling: 25 of 30
+  Sec. 4.2  N=1024, K=1: best CPU-4 / CPU-1: 5.95 / 13.23 us
+  Sec. 4.2  largest difference between the medians of the bound CPU-4 campaigns: 5.35 %
+  Sec. 4.2  unbound / best bound CPU-4 median (all cells): 0.99-1.02
+  Sec. 4.2  CV of the bound CPU-4 runs at N=2^20: min-max (median): 0.96-34.11 (7.08) %
+  Sec. 4.2  CV of the CPU-1 runs at N=2^20 (median): 0.36 %
+  Sec. 4.2  alpha_1 / beta_1 (all K): 12.43 / 1.92 ns
+  Sec. 4.2  largest deviation of the linear CPU-1 model: 15.23 %
+  Sec. 4.2  beta_1 (K>=16) / beta_1(K>=16)/4: 1.91 / 0.48 ns
+  Sec. 4.2  beta_4 (K>=16) and its deviation from beta_1(K>=16)/4: 0.49 ns, 2.24%
+  Sec. 4.3  P1 cycles per element at N=2^20 for K=1..256: 6.00, 9.00, 21.00, 69.00, 261.00
+  Sec. 4.3  P1 free fit: overhead cycles, cycles per iteration, T0: 5.00, 1.00, 1.55 us
+  Sec. 4.3  P1 fit (T0 and c free): c_1, T0, max error: 5.00, 1.55 us, 0.04%
+  Sec. 4.3  P1: largest error of T = N(K+5)/f (no T0): 2.50 %
+  Sec. 4.3  P1: largest CV of the kernel runs (all N / N>=2^16): 0.16 / <0.01 %
+  Sec. 4.3  P1 at N=2^20: cost at K=1 and bytes moved per second: 60.00 ns, 133.33 MB/s
+  Sec. 4.3  P1 at N=2^20 (kernel): slowdown vs CPU-1 / vs best CPU-4: 4.46-5.20 / 17.60-20.39
+  Sec. 4.4  P_min,1 / P_min,4 at f_PL: 5.21 / 20.52
+  Sec. 4.4  P_min,1 / P_min,4 at 2 f_PL: 2.61 / 10.26
+  Sec. 4.4  P_min,4 / P_min,1: 3.94
+  Sec. 4.4  P_min,4 with the first-campaign slope (0.75 ns): 13.33
+  Sec. 4.4  P=16, 128-bit, f_PL: cost above CPU-4: 10.01-27.45 %
+  Sec. 4.4  P=16, 128-bit, 2 f_PL: speedup over CPU-4: 1.57-1.82
+  Sec. 4.5  P4 free fit: cycles per iteration: 1.00
+  Sec. 4.5  P4 slope at N=2^20 / 1/(P f): 2.51 / 2.50 ns per iteration
+  Sec. 4.5  P4: c_4, max error, largest CV: 412.50, 0.93%, 0.33%
+  Sec. 4.5  c_4 / c_1 and c_4 / 8 accesses: 82.49; 51.56 cycles = 0.52 us
+  Sec. 4.5  P4 cost at N=2^20, K=1 (measured / predicted with c=5): 1,032.29 / 15.00 ns
+  Sec. 4.5  break-even intensity P4 = P1 (model): 130.83
+  Sec. 4.5  P4 slope vs 1/(P f): deviation; measured / predicted cost at K=1; c_4 per element: 0.46%; 68.82; 103.13 cycles
+  Sec. 4.5  P4/P1 kernel time over N at K=1 (and P1/P4): 16.69-17.20 (0.06-0.06)
+  Sec. 4.5  P4/P1 kernel time over N at K=4 (and P1/P4): 11.29-11.52 (0.09-0.09)
+  Sec. 4.5  P4/P1 kernel time over N at K=16 (and P1/P4): 5.06-5.12 (0.20-0.20)
+  Sec. 4.5  P4/P1 kernel time over N at K=64 (and P1/P4): 1.72-1.73 (0.58-0.58)
+  Sec. 4.5  P4/P1 kernel time over N at K=256 (and P1/P4): 0.64-0.64 (1.56-1.57)
+  Sec. 4.5  P4 at N=2^20 (kernel): slowdown vs CPU-1 / vs best CPU-4 (K=1 ... K=256): 76.80-3.33 / 302.85-13.06
+  Sec. 4.6  T_cfg (median): 2.02 us
+  Sec. 4.6  T_s2d: fixed + slope: 13.55 us + 0.07 us/KiB
+  Sec. 4.6  T_s2c: fixed + slope: 15.56 us + 0.07 us/KiB
+  Sec. 4.6  fixed cost per invocation / size-dependent cost per element: 31.14 us / 0.84 ns
+  Sec. 4.6  P1: time outside the kernel at K=1, N=1024 / N=2^20: 31.18 / 1.37 %
+  Sec. 4.6  P4: time outside the kernel at K=1, N=1024 / N=2^20: 2.77 / 0.08 %
+  Sec. 4.7  better accelerator end to end vs best CPU-4 (slowdown): 13.06-21.66
+  Sec. 5.1  iterations per second: one core / four cores: 5.21 / 2.05 x10^8 / x10^9
+  Sec. 5.4  P1 kernel times vs first campaign: largest difference (all N / N>=2^16): 0.18 / <0.01 %
+
+Tables: data/revision_2026-11-09\tables
+Figure data: data/revision_2026-11-09\figdata  (python3 make_figures.py data/revision_2026-11-09)

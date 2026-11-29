@@ -1,0 +1,11 @@
+bytes_per_direction,method,write_cycles,read_cycles,total_cycles,empty_cycles,write_status_polls,read_status_polls,mismatches
+4,cpu,60,73,133,29,0,0,0
+4,dma,264,312,576,32,1,1,0
+32,cpu,235,255,490,29,0,0,0
+32,dma,462,450,912,32,4,3,0
+64,cpu,435,463,898,29,0,0,0
+64,dma,614,646,1260,32,6,6,0
+256,cpu,1635,1711,3346,29,0,0,0
+256,dma,1734,1718,3452,32,22,22,0
+1024,cpu,6435,6703,13138,29,0,0,0
+1024,dma,6214,6006,12220,32,86,86,0

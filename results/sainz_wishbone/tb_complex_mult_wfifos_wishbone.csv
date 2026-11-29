@@ -1,0 +1,6 @@
+7,150000000 fs,INFO,tb_complex_mult_wfifos_wishbone.vhd,99,tb_complex_mult_wfifos_wishbone,Init test
+8,6334865000000 fs,INFO,tb_complex_mult_wfifos_wishbone.vhd,118,tb_complex_mult_wfifos_wishbone,Data 1/4 latency is 16 cycles
+9,6335065000000 fs,INFO,tb_complex_mult_wfifos_wishbone.vhd,118,tb_complex_mult_wfifos_wishbone,Data 2/4 latency is 14 cycles
+10,6335265000000 fs,INFO,tb_complex_mult_wfifos_wishbone.vhd,118,tb_complex_mult_wfifos_wishbone,Data 3/4 latency is 14 cycles
+11,6335465000000 fs,INFO,tb_complex_mult_wfifos_wishbone.vhd,118,tb_complex_mult_wfifos_wishbone,Data 4/4 latency is 14 cycles
+12,6335495000000 fs,INFO,tb_complex_mult_wfifos_wishbone.vhd,105,tb_complex_mult_wfifos_wishbone,Test done

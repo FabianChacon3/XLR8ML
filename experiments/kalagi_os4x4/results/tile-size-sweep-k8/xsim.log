@@ -1,0 +1,247 @@
+#-----------------------------------------------------------
+# Vivado v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Sun Nov 29 15:34:40 2026
+# Process ID         : 4784
+# Current directory  : C:/Users/Fabia/AppData/Local/Temp/xsz-daeb010e/xsim-work
+# Command line       : vivado.exe -mode batch -nojournal -log C:\Users\Fabia\AppData\Local\Temp\xsz-daeb010e\evidence\xsim.log -source C:\Users\Fabia\AppData\Local\Temp\xsz-daeb010e\simulate-sizes.tcl -tclargs C:\Users\Fabia\AppData\Local\Temp\xsz-daeb010e\evidence
+# Log file           : C:/Users/Fabia/AppData/Local/Temp/xsz-daeb010e/evidence/xsim.log
+# Journal file       : 
+# Running On         : FabianCh
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen AI 7 350 w/ Radeon 860M              
+# CPU Frequency      : 1996 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16233 MB
+# Swap memory        : 25817 MB
+# Total Virtual      : 42051 MB
+# Available Virtual  : 11636 MB
+#-----------------------------------------------------------
+source {C:\Users\Fabia\AppData\Local\Temp\xsz-daeb010e\simulate-sizes.tcl}
+# if {$argc != 1} { error "Usage: simulate-sizes.tcl <output-directory>" }
+# set source_dir [file dirname [file normalize [info script]]]
+# set output_dir [file normalize [lindex $argv 0]]
+# create_project tile_sizes [file join $output_dir xsim] -part xc7a100tcsg324-1
+# set sim [get_filesets sim_1]
+# foreach name {systolic4x4_os.sv tb_systolic.sv tb_tile_sweep.sv} {
+#     add_files -norecurse -fileset $sim [file join $source_dir $name]
+# }
+# set_property top tb_tile_sweep $sim
+# set_property xsim.simulate.runtime 10us $sim
+# update_compile_order -fileset sim_1
+# launch_simulation -simset sim_1 -mode behavioral
+Command: launch_simulation  -simset sim_1 -mode behavioral
+INFO: [Vivado 12-12493] Simulation top is 'tb_tile_sweep'
+WARNING: [Vivado 12-13340] Unable to auto find GCC executables from simulator install path! (path not set)
+INFO: [Vivado 12-5682] Launching behavioral simulation in 'C:/Users/Fabia/AppData/Local/Temp/xsz-daeb010e/evidence/xsim/tile_sizes.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from 'C:/Xilinx/Vivado/2024.2/tps/boost_1_72_0'
+INFO: [SIM-utils-54] Inspecting design source files for 'tb_tile_sweep' in fileset 'sim_1'...
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in 'C:/Users/Fabia/AppData/Local/Temp/xsz-daeb010e/evidence/xsim/tile_sizes.sim/sim_1/behav/xsim'
+"xvlog --incr --relax -L uvm -prj tb_tile_sweep_vlog.prj"
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Fabia/AppData/Local/Temp/xsz-daeb010e/systolic4x4_os.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module systolic4x4_os
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Fabia/AppData/Local/Temp/xsz-daeb010e/tb_systolic.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tb_systolic
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Fabia/AppData/Local/Temp/xsz-daeb010e/tb_tile_sweep.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tb_tile_sweep
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/xsz-daeb010e/evidence/xsim/tile_sizes.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [USF-XSim-69] 'compile' step finished in '4' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in 'C:/Users/Fabia/AppData/Local/Temp/xsz-daeb010e/evidence/xsim/tile_sizes.sim/sim_1/behav/xsim'
+"xelab --incr --debug typical --relax --mt 2 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_tile_sweep_behav xil_defaultlib.tb_tile_sweep xil_defaultlib.glbl -log elaborate.log"
+Vivado Simulator v2024.2.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/Vivado/2024.2/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_tile_sweep_behav xil_defaultlib.tb_tile_sweep xil_defaultlib.glbl -log elaborate.log 
+Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xsz-daeb010e/systolic4x4_os.sv" Line 2. Module systolic4x4_os_default doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xsz-daeb010e/systolic4x4_os.sv" Line 2. Module systolic4x4_os(K=8) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xsz-daeb010e/systolic4x4_os.sv" Line 2. Module systolic4x4_os(K=8,COLS=8) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xsz-daeb010e/systolic4x4_os.sv" Line 2. Module systolic4x4_os(K=8,ROWS=8) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xsz-daeb010e/systolic4x4_os.sv" Line 2. Module systolic4x4_os(K=8,ROWS=8,COLS=8) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xsz-daeb010e/systolic4x4_os.sv" Line 2. Module systolic4x4_os_default doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xsz-daeb010e/systolic4x4_os.sv" Line 2. Module systolic4x4_os(K=8) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xsz-daeb010e/systolic4x4_os.sv" Line 2. Module systolic4x4_os(K=8,COLS=8) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xsz-daeb010e/systolic4x4_os.sv" Line 2. Module systolic4x4_os(K=8,ROWS=8) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xsz-daeb010e/systolic4x4_os.sv" Line 2. Module systolic4x4_os(K=8,ROWS=8,COLS=8) doesn't have a timescale but at least one module in design has a timescale.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module xil_defaultlib.systolic4x4_os_default
+Compiling module xil_defaultlib.tb_systolic(FINISH_SIM=1'b0)
+Compiling module xil_defaultlib.systolic4x4_os(K=8)
+Compiling module xil_defaultlib.tb_systolic(K=8,FINISH_SIM=1'b0)
+Compiling module xil_defaultlib.systolic4x4_os(K=8,COLS=8)
+Compiling module xil_defaultlib.tb_systolic(K=8,COLS=8,FINISH_SI...
+Compiling module xil_defaultlib.systolic4x4_os(K=8,ROWS=8)
+Compiling module xil_defaultlib.tb_systolic(K=8,ROWS=8,FINISH_SI...
+Compiling module xil_defaultlib.systolic4x4_os(K=8,ROWS=8,COLS=8...
+Compiling module xil_defaultlib.tb_systolic(K=8,ROWS=8,COLS=8,FI...
+Compiling module xil_defaultlib.tb_tile_sweep
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot tb_tile_sweep_behav
+run_program: Time (s): cpu = 00:00:00 ; elapsed = 00:00:23 . Memory (MB): peak = 318.398 ; gain = 0.000
+INFO: [USF-XSim-69] 'elaborate' step finished in '23' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in 'C:/Users/Fabia/AppData/Local/Temp/xsz-daeb010e/evidence/xsim/tile_sizes.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "tb_tile_sweep_behav -key {Behavioral:sim_1:Functional:tb_tile_sweep} -tclbatch {tb_tile_sweep.tcl} -log {simulate.log}"
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 ps
+source tb_tile_sweep.tcl
+## set curr_wave [current_wave_config]
+## if { [string length $curr_wave] == 0 } {
+##   if { [llength [get_objects]] > 0} {
+##     add_wave /
+##     set_property needs_save false [current_wave_config]
+##   } else {
+##      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+##   }
+## }
+## run 10us
+RESULT,4,identity_signed,11,64,16,0
+TILE_SIZE,4,4,4,identity_signed,11,64,16,0
+RESULT,8,identity_signed,15,128,16,0
+TILE_SIZE,4,4,8,identity_signed,15,128,16,0
+RESULT,8,identity_signed,19,256,32,0
+TILE_SIZE,4,8,8,identity_signed,19,256,32,0
+RESULT,8,identity_signed,19,256,32,0
+TILE_SIZE,8,4,8,identity_signed,19,256,32,0
+RESULT,8,identity_signed,23,512,64,0
+TILE_SIZE,8,8,8,identity_signed,23,512,64,0
+RESULT,4,all_minus128,11,64,16,0
+TILE_SIZE,4,4,4,all_minus128,11,64,16,0
+RESULT,8,all_minus128,15,128,16,0
+TILE_SIZE,4,4,8,all_minus128,15,128,16,0
+RESULT,4,mixed_extremes,11,64,16,0
+TILE_SIZE,4,4,4,mixed_extremes,11,64,16,0
+RESULT,8,all_minus128,19,256,32,0
+TILE_SIZE,4,8,8,all_minus128,19,256,32,0
+RESULT,8,all_minus128,19,256,32,0
+TILE_SIZE,8,4,8,all_minus128,19,256,32,0
+RESULT,8,all_minus128,23,512,64,0
+TILE_SIZE,8,8,8,all_minus128,23,512,64,0
+RESULT,8,mixed_extremes,15,128,16,0
+TILE_SIZE,4,4,8,mixed_extremes,15,128,16,0
+RESULT,4,zero_after_nonzero,11,64,16,0
+TILE_SIZE,4,4,4,zero_after_nonzero,11,64,16,0
+RESULT,8,mixed_extremes,19,256,32,0
+TILE_SIZE,4,8,8,mixed_extremes,19,256,32,0
+RESULT,8,mixed_extremes,19,256,32,0
+TILE_SIZE,8,4,8,mixed_extremes,19,256,32,0
+RESULT,4,pseudorandom_1,11,64,16,0
+TILE_SIZE,4,4,4,pseudorandom_1,11,64,16,0
+RESULT,8,zero_after_nonzero,15,128,16,0
+TILE_SIZE,4,4,8,zero_after_nonzero,15,128,16,0
+RESULT,8,mixed_extremes,23,512,64,0
+TILE_SIZE,8,8,8,mixed_extremes,23,512,64,0
+RESULT,4,pseudorandom_2,11,64,16,0
+TILE_SIZE,4,4,4,pseudorandom_2,11,64,16,0
+RESULT,8,zero_after_nonzero,19,256,32,0
+TILE_SIZE,4,8,8,zero_after_nonzero,19,256,32,0
+RESULT,8,zero_after_nonzero,19,256,32,0
+TILE_SIZE,8,4,8,zero_after_nonzero,19,256,32,0
+RESULT,8,pseudorandom_1,15,128,16,0
+TILE_SIZE,4,4,8,pseudorandom_1,15,128,16,0
+RESULT,4,pseudorandom_3,11,64,16,0
+TILE_SIZE,4,4,4,pseudorandom_3,11,64,16,0
+RESULT,8,zero_after_nonzero,23,512,64,0
+TILE_SIZE,8,8,8,zero_after_nonzero,23,512,64,0
+RESULT,8,pseudorandom_2,15,128,16,0
+TILE_SIZE,4,4,8,pseudorandom_2,15,128,16,0
+RESULT,4,pseudorandom_4,11,64,16,0
+TILE_SIZE,4,4,4,pseudorandom_4,11,64,16,0
+RESULT,8,pseudorandom_1,19,256,32,0
+TILE_SIZE,4,8,8,pseudorandom_1,19,256,32,0
+RESULT,8,pseudorandom_1,19,256,32,0
+TILE_SIZE,8,4,8,pseudorandom_1,19,256,32,0
+RESULT,4,pseudorandom_5,11,64,16,0
+TILE_SIZE,4,4,4,pseudorandom_5,11,64,16,0
+RESULT,8,pseudorandom_3,15,128,16,0
+TILE_SIZE,4,4,8,pseudorandom_3,15,128,16,0
+RESULT,8,pseudorandom_1,23,512,64,0
+TILE_SIZE,8,8,8,pseudorandom_1,23,512,64,0
+RESULT,8,pseudorandom_2,19,256,32,0
+TILE_SIZE,4,8,8,pseudorandom_2,19,256,32,0
+RESULT,8,pseudorandom_2,19,256,32,0
+TILE_SIZE,8,4,8,pseudorandom_2,19,256,32,0
+RESULT,4,pseudorandom_6,11,64,16,0
+TILE_SIZE,4,4,4,pseudorandom_6,11,64,16,0
+RESULT,8,pseudorandom_4,15,128,16,0
+TILE_SIZE,4,4,8,pseudorandom_4,15,128,16,0
+RESULT,4,pseudorandom_7,11,64,16,0
+TILE_SIZE,4,4,4,pseudorandom_7,11,64,16,0
+RESULT,8,pseudorandom_3,19,256,32,0
+TILE_SIZE,4,8,8,pseudorandom_3,19,256,32,0
+RESULT,8,pseudorandom_3,19,256,32,0
+TILE_SIZE,8,4,8,pseudorandom_3,19,256,32,0
+RESULT,8,pseudorandom_2,23,512,64,0
+TILE_SIZE,8,8,8,pseudorandom_2,23,512,64,0
+RESULT,8,pseudorandom_5,15,128,16,0
+TILE_SIZE,4,4,8,pseudorandom_5,15,128,16,0
+RESULT,4,pseudorandom_8,11,64,16,0
+TILE_SIZE,4,4,4,pseudorandom_8,11,64,16,0
+PASS K=4 (12 tiles, 192 outputs)
+RESULT,8,pseudorandom_4,19,256,32,0
+TILE_SIZE,4,8,8,pseudorandom_4,19,256,32,0
+RESULT,8,pseudorandom_4,19,256,32,0
+TILE_SIZE,8,4,8,pseudorandom_4,19,256,32,0
+RESULT,8,pseudorandom_6,15,128,16,0
+TILE_SIZE,4,4,8,pseudorandom_6,15,128,16,0
+RESULT,8,pseudorandom_3,23,512,64,0
+TILE_SIZE,8,8,8,pseudorandom_3,23,512,64,0
+RESULT,8,pseudorandom_7,15,128,16,0
+TILE_SIZE,4,4,8,pseudorandom_7,15,128,16,0
+RESULT,8,pseudorandom_5,19,256,32,0
+TILE_SIZE,4,8,8,pseudorandom_5,19,256,32,0
+RESULT,8,pseudorandom_5,19,256,32,0
+TILE_SIZE,8,4,8,pseudorandom_5,19,256,32,0
+RESULT,8,pseudorandom_4,23,512,64,0
+TILE_SIZE,8,8,8,pseudorandom_4,23,512,64,0
+RESULT,8,pseudorandom_8,15,128,16,0
+TILE_SIZE,4,4,8,pseudorandom_8,15,128,16,0
+PASS K=8 (12 tiles, 192 outputs)
+RESULT,8,pseudorandom_6,19,256,32,0
+TILE_SIZE,4,8,8,pseudorandom_6,19,256,32,0
+RESULT,8,pseudorandom_6,19,256,32,0
+TILE_SIZE,8,4,8,pseudorandom_6,19,256,32,0
+RESULT,8,pseudorandom_5,23,512,64,0
+TILE_SIZE,8,8,8,pseudorandom_5,23,512,64,0
+RESULT,8,pseudorandom_7,19,256,32,0
+TILE_SIZE,4,8,8,pseudorandom_7,19,256,32,0
+RESULT,8,pseudorandom_7,19,256,32,0
+TILE_SIZE,8,4,8,pseudorandom_7,19,256,32,0
+RESULT,8,pseudorandom_6,23,512,64,0
+TILE_SIZE,8,8,8,pseudorandom_6,23,512,64,0
+RESULT,8,pseudorandom_8,19,256,32,0
+TILE_SIZE,4,8,8,pseudorandom_8,19,256,32,0
+RESULT,8,pseudorandom_8,19,256,32,0
+TILE_SIZE,8,4,8,pseudorandom_8,19,256,32,0
+PASS K=8 (12 tiles, 384 outputs)
+PASS K=8 (12 tiles, 384 outputs)
+RESULT,8,pseudorandom_7,23,512,64,0
+TILE_SIZE,8,8,8,pseudorandom_7,23,512,64,0
+RESULT,8,pseudorandom_8,23,512,64,0
+TILE_SIZE,8,8,8,pseudorandom_8,23,512,64,0
+PASS K=8 (12 tiles, 768 outputs)
+TILE_SWEEP_PASS
+$finish called at time : 3026 ns : File "C:/Users/Fabia/AppData/Local/Temp/xsz-daeb010e/tb_tile_sweep.sv" Line 19
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'tb_tile_sweep_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for 10us
+launch_simulation: Time (s): cpu = 00:00:00 ; elapsed = 00:00:32 . Memory (MB): peak = 333.879 ; gain = 19.770
+# close_sim
+INFO: [Simtcl 6-16] Simulation closed
+# close_project
+INFO: [Common 17-206] Exiting Vivado at Sun Nov 29 15:35:27 2026...

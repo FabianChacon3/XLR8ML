@@ -1,0 +1,2 @@
+blocks,positions,tiles,outputs_checked,mismatches,sw_cycles,axi_total_cycles,array_cycles,axi_write_service_cycles,axi_read_service_cycles,axi_writes,axi_reads,input_payload_bytes,output_payload_bytes,empty_cycles,speedup_sw_over_axi,fnv1a32,weight_reuse_blocks,active_pixels_per_block,weight_refills,weight_payload_bytes,activation_payload_bytes,activation_active_bytes,useful_macs,array_macs,refill_block_cycles,reused_block_cycles,status_polls,bytes_with_control
+1,1,4,16,0,3994,5430,60,88,24,44,24,160,64,29,0.735543,84a99749,1,1,1,128,32,8,128,512,5430,0,8,272

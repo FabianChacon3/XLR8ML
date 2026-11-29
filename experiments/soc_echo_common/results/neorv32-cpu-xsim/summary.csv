@@ -1,0 +1,6 @@
+platform,bytes_per_direction,runs,empty_cycles_median,write_cycles_median,read_cycles_median,roundtrip_cycles_median,roundtrip_ns_median
+neorv32,4,3,3,50,49,99,990
+neorv32,32,3,3,225,217,442,4420
+neorv32,64,3,3,425,409,834,8340
+neorv32,256,3,3,1625,1561,3186,31860
+neorv32,1024,3,3,6425,6169,12594,125940

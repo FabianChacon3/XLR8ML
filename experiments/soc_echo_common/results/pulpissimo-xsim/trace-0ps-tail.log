@@ -1,0 +1,35 @@
+INFO: /pulp_tb/dut/i_pulpissimo/soc_domain_i/pulp_soc_i/i_soc_interconnect_wrap/i_soc_interconnect/i_axi_xbar/i_xbar/gen_slv_port_demux[1].i_axi_aw_decode/Always83_2782
+INFO: C:/Users/Fabia/AppData/Local/Temp/xlr8ml-pulpissimo-03f8c29c/pulpissimo/.bender/git/checkouts/common_cells-3c0286135638a867/src/addr_decode.sv:83
+0 ps "C:/Users/Fabia/AppData/Local/Temp/xlr8ml-pulpissimo-03f8c29c/pulpissimo/.bender/git/checkouts/common_cells-3c0286135638a867/src/addr_decode.sv":83
+INFO: /pulp_tb/dut/i_pulpissimo/soc_domain_i/pulp_soc_i/i_soc_interconnect_wrap/i_soc_interconnect/i_axi_xbar/i_xbar/gen_slv_port_demux[1].i_axi_ar_decode/Always83_2782
+INFO: C:/Users/Fabia/AppData/Local/Temp/xlr8ml-pulpissimo-03f8c29c/pulpissimo/.bender/git/checkouts/common_cells-3c0286135638a867/src/addr_decode.sv:83
+0 ps "C:/Users/Fabia/AppData/Local/Temp/xlr8ml-pulpissimo-03f8c29c/pulpissimo/.bender/git/checkouts/common_cells-3c0286135638a867/src/addr_decode.sv":83
+INFO: /pulp_tb/dut/i_pulpissimo/soc_domain_i/pulp_soc_i/i_soc_interconnect_wrap/i_soc_interconnect/i_axi_xbar/i_xbar/gen_slv_port_demux[1].i_axi_demux/Always173_2785
+INFO: C:/Users/Fabia/AppData/Local/Temp/xsc-c4559b68/xsim_axi_demux.sv:173
+0 ps "C:/Users/Fabia/AppData/Local/Temp/xsc-c4559b68/xsim_axi_demux.sv":173
+INFO: /pulp_tb/dut/i_pulpissimo/soc_domain_i/pulp_soc_i/i_soc_interconnect_wrap/i_soc_interconnect/i_axi_xbar/i_xbar/gen_slv_port_demux[1].i_axi_demux/Always225_2786
+INFO: C:/Users/Fabia/AppData/Local/Temp/xsc-c4559b68/xsim_axi_demux.sv:225
+0 ps "C:/Users/Fabia/AppData/Local/Temp/xsc-c4559b68/xsim_axi_demux.sv":225
+INFO: /pulp_tb/dut/i_pulpissimo/soc_domain_i/pulp_soc_i/i_soc_interconnect_wrap/i_soc_interconnect/i_axi_xbar/i_xbar/gen_slv_port_demux[1].i_axi_demux/Always358_2807
+INFO: C:/Users/Fabia/AppData/Local/Temp/xsc-c4559b68/xsim_axi_demux.sv:358
+0 ps "C:/Users/Fabia/AppData/Local/Temp/xsc-c4559b68/xsim_axi_demux.sv":358
+INFO: /pulp_tb/dut/i_pulpissimo/soc_domain_i/pulp_soc_i/i_soc_interconnect_wrap/i_soc_interconnect/i_axi_xbar/i_xbar/gen_slv_port_demux[1].i_axi_demux/Always404_2808
+INFO: C:/Users/Fabia/AppData/Local/Temp/xsc-c4559b68/xsim_axi_demux.sv:404
+0 ps "C:/Users/Fabia/AppData/Local/Temp/xsc-c4559b68/xsim_axi_demux.sv":404
+INFO: /pulp_tb/dut/i_pulpissimo/soc_domain_i/pulp_soc_i/i_soc_interconnect_wrap/i_soc_interconnect/i_axi_xbar/i_xbar/gen_slv_port_demux[1].i_axi_demux/Always480_2824
+INFO: C:/Users/Fabia/AppData/Local/Temp/xsc-c4559b68/xsim_axi_demux.sv:480
+0 ps "C:/Users/Fabia/AppData/Local/Temp/xsc-c4559b68/xsim_axi_demux.sv":480
+INFO: /pulp_tb/dut/i_pulpissimo/soc_domain_i/pulp_soc_i/i_soc_interconnect_wrap/i_soc_interconnect/i_axi_xbar/i_xbar/gen_slv_port_demux[1].i_axi_demux/gen_demux.gen_aw_id_counter.i_aw_id_counter/Always617_2787
+INFO: C:/Users/Fabia/AppData/Local/Temp/xsc-c4559b68/xsim_axi_demux.sv:617
+0 ps "C:/Users/Fabia/AppData/Local/Temp/xsc-c4559b68/xsim_axi_demux.sv":617
+INFO: /pulp_tb/dut/i_pulpissimo/soc_domain_i/pulp_soc_i/i_soc_interconnect_wrap/i_soc_interconnect/i_axi_xbar/i_xbar/gen_slv_port_demux[1].i_axi_demux/gen_demux.gen_aw_id_counter.i_aw_id_counter/Always673_2790
+INFO: C:/Users/Fabia/AppData/Local/Temp/xsc-c4559b68/xsim_axi_demux.sv:673
+run: Time (s): cpu = 00:00:27 ; elapsed = 00:01:20 . Memory (MB): peak = 237.500 ; gain = 0.000
+ERROR: unexpected exception when evaluating tcl command
+    while executing
+"current_time"
+    invoked from within
+"puts [current_time]"
+    (file "trace-delta.tcl" line 2)
+xsim: Time (s): cpu = 00:00:27 ; elapsed = 00:01:21 . Memory (MB): peak = 237.500 ; gain = 66.281
+xsim% INFO: [Common 17-206] Exiting xsim at Sun Nov 29 13:50:06 2026...

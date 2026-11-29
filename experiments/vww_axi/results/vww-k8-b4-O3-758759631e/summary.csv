@@ -1,0 +1,2 @@
+blocks,positions,tiles,outputs_checked,mismatches,sw_cycles,axi_total_cycles,array_cycles,axi_write_service_cycles,axi_read_service_cycles,axi_writes,axi_reads,input_payload_bytes,output_payload_bytes,empty_cycles,speedup_sw_over_axi,fnv1a32
+4,16,16,256,0,61443,40947,240,352,272,176,272,640,1024,128,1.500549,54cf5027

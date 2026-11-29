@@ -1,0 +1,61 @@
+[
+  {
+    "file": "figdata/cost_N2e20.csv",
+    "data_rows": 20,
+    "match": true,
+    "method": "exact match for all parsed CSV cells"
+  },
+  {
+    "file": "figdata/map.csv",
+    "data_rows": 30,
+    "match": true,
+    "method": "exact match for all parsed CSV cells"
+  },
+  {
+    "file": "figdata/params.json",
+    "match": true,
+    "method": "identical text with universal newlines"
+  },
+  {
+    "file": "tables/best_cpu4.csv",
+    "data_rows": 30,
+    "match": true,
+    "method": "exact match for all parsed CSV cells"
+  },
+  {
+    "file": "tables/grid_stats.csv",
+    "data_rows": 270,
+    "match": true,
+    "method": "exact match for all parsed CSV cells"
+  },
+  {
+    "file": "tables/tab_e2e.tex",
+    "match": true,
+    "method": "identical text with universal newlines"
+  },
+  {
+    "file": "tables/tab_kernel_P1.tex",
+    "match": true,
+    "method": "identical text with universal newlines"
+  },
+  {
+    "file": "tables/tab_kernel_P4.tex",
+    "match": true,
+    "method": "identical text with universal newlines"
+  },
+  {
+    "file": "tables/tab_predict.tex",
+    "match": true,
+    "method": "identical text with universal newlines"
+  },
+  {
+    "file": "tables/tab_vscpu_P1.tex",
+    "match": true,
+    "method": "identical text with universal newlines"
+  },
+  {
+    "file": "tables/tab_vscpu_P4.tex",
+    "match": true,
+    "method": "identical text with universal newlines"
+  }
+]

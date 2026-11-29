@@ -1,0 +1,220 @@
+#-----------------------------------------------------------
+# Vivado v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Sun Nov 29 14:56:21 2026
+# Process ID         : 43388
+# Current directory  : C:/Users/Fabia/AppData/Local/Temp/xdot-49c00a6d/synth
+# Command line       : vivado.exe -mode batch -nojournal -log synth.log -source C:\Users\Fabia\AppData\Local\Temp\xdot-49c00a6d\experiments\vww_axi\rtl\synth-dot4.tcl -tclargs C:\Users\Fabia\AppData\Local\Temp\xdot-49c00a6d\experiments\vww_axi\rtl\neorv32_cpu_alu_cfu.vhd C:\Users\Fabia\AppData\Local\Temp\xdot-49c00a6d\synth\utilization.rpt
+# Log file           : C:/Users/Fabia/AppData/Local/Temp/xdot-49c00a6d/synth/synth.log
+# Journal file       : 
+# Running On         : FabianCh
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen AI 7 350 w/ Radeon 860M              
+# CPU Frequency      : 1996 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16233 MB
+# Swap memory        : 25817 MB
+# Total Virtual      : 42051 MB
+# Available Virtual  : 9408 MB
+#-----------------------------------------------------------
+source {C:\Users\Fabia\AppData\Local\Temp\xdot-49c00a6d\experiments\vww_axi\rtl\synth-dot4.tcl}
+# if {$argc != 2} {
+#     error "Usage: vivado -mode batch -source synth-dot4.tcl -tclargs <cfu.vhd> <utilization.rpt>"
+# }
+# lassign $argv cfu report
+# set_param general.maxThreads 4
+# read_vhdl -vhdl2008 [file normalize $cfu]
+# synth_design -mode out_of_context -top neorv32_cpu_alu_cfu -part xc7a100tcsg324-1
+Command: synth_design -mode out_of_context -top neorv32_cpu_alu_cfu -part xc7a100tcsg324-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 47412
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 792.418 ; gain = 476.133
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'neorv32_cpu_alu_cfu' [C:/Users/Fabia/AppData/Local/Temp/xdot-49c00a6d/experiments/vww_axi/rtl/neorv32_cpu_alu_cfu.vhd:19]
+INFO: [Synth 8-256] done synthesizing module 'neorv32_cpu_alu_cfu' (0#1) [C:/Users/Fabia/AppData/Local/Temp/xdot-49c00a6d/experiments/vww_axi/rtl/neorv32_cpu_alu_cfu.vhd:19]
+WARNING: [Synth 8-7129] Port inst_i[24] in module neorv32_cpu_alu_cfu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[23] in module neorv32_cpu_alu_cfu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[22] in module neorv32_cpu_alu_cfu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[21] in module neorv32_cpu_alu_cfu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[20] in module neorv32_cpu_alu_cfu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[19] in module neorv32_cpu_alu_cfu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[18] in module neorv32_cpu_alu_cfu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[17] in module neorv32_cpu_alu_cfu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[16] in module neorv32_cpu_alu_cfu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[15] in module neorv32_cpu_alu_cfu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[11] in module neorv32_cpu_alu_cfu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[10] in module neorv32_cpu_alu_cfu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[9] in module neorv32_cpu_alu_cfu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[8] in module neorv32_cpu_alu_cfu is either unconnected or has no load
+WARNING: [Synth 8-7129] Port inst_i[7] in module neorv32_cpu_alu_cfu is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:12 ; elapsed = 00:00:15 . Memory (MB): peak = 900.457 ; gain = 584.172
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:13 ; elapsed = 00:00:16 . Memory (MB): peak = 900.457 ; gain = 584.172
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a100tcsg324-1
+---------------------------------------------------------------------------------
+INFO: [Device 21-403] Loading part xc7a100tcsg324-1
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:14 ; elapsed = 00:00:16 . Memory (MB): peak = 900.457 ; gain = 584.172
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:14 ; elapsed = 00:00:17 . Memory (MB): peak = 900.457 ; gain = 584.172
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   18 Bit       Adders := 1     
+	   2 Input   17 Bit       Adders := 2     
++---Registers : 
+	               16 Bit    Registers := 4     
+	                1 Bit    Registers := 1     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 240 (col length:80)
+BRAMs: 270 (col length: RAMB18 80 RAMB36 40)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:21 ; elapsed = 00:00:46 . Memory (MB): peak = 1089.641 ; gain = 773.355
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:21 ; elapsed = 00:00:46 . Memory (MB): peak = 1096.410 ; gain = 780.125
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:21 ; elapsed = 00:00:47 . Memory (MB): peak = 1096.410 ; gain = 780.125
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:28 ; elapsed = 00:00:54 . Memory (MB): peak = 1297.023 ; gain = 980.738
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:28 ; elapsed = 00:00:54 . Memory (MB): peak = 1297.023 ; gain = 980.738
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:28 ; elapsed = 00:00:54 . Memory (MB): peak = 1297.023 ; gain = 980.738
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:28 ; elapsed = 00:00:54 . Memory (MB): peak = 1297.023 ; gain = 980.738
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:28 ; elapsed = 00:00:54 . Memory (MB): peak = 1297.023 ; gain = 980.738
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:28 ; elapsed = 00:00:54 . Memory (MB): peak = 1297.023 ; gain = 980.738
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |CARRY4 |    63|
+|2     |LUT1   |     3|
+|3     |LUT2   |   145|
+|4     |LUT3   |    25|
+|5     |LUT4   |   100|
+|6     |LUT5   |    24|
+|7     |LUT6   |   107|
+|8     |FDCE   |    65|
++------+-------+------+
+
+Report Instance Areas: 
++------+---------+-------+------+
+|      |Instance |Module |Cells |
++------+---------+-------+------+
+|1     |top      |       |   532|
++------+---------+-------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:28 ; elapsed = 00:00:55 . Memory (MB): peak = 1297.023 ; gain = 980.738
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 16 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:28 ; elapsed = 00:00:55 . Memory (MB): peak = 1297.023 ; gain = 980.738
+Synthesis Optimization Complete : Time (s): cpu = 00:00:28 ; elapsed = 00:00:55 . Memory (MB): peak = 1297.023 ; gain = 980.738
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.011 . Memory (MB): peak = 1312.098 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 63 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1423.664 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: 70d1cb4d
+INFO: [Common 17-83] Releasing license: Synthesis
+14 Infos, 16 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:32 ; elapsed = 00:01:02 . Memory (MB): peak = 1423.664 ; gain = 1109.406
+# report_utilization -file [file normalize $report]
+INFO: [Common 17-206] Exiting Vivado at Sun Nov 29 14:57:34 2026...

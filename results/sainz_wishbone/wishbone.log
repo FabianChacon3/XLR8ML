@@ -1,0 +1,72 @@
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/neorv32_top.vhd:341:5:@0ms:(assertion note): [NEORV32] The NEORV32 RISC-V Processor (version 0x01090907), github.com/stnolting/neorv32
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/neorv32_top.vhd:347:5:@0ms:(assertion note): [NEORV32] Processor Configuration: IMEM DMEM XBUS GPIO MTIME UART0 SYSINFO 
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/neorv32_cpu.vhd:125:3:@0ms:(assertion note): [NEORV32] CPU ISA: rv32imc_zicsr_zicntr_zifencei
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/neorv32_cpu.vhd:146:3:@0ms:(assertion note): [NEORV32] CPU tuning options: 
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/neorv32_cpu.vhd:153:3:@0ms:(assertion warning): [NEORV32] Assuming this is a simulation.
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/neorv32_imem.default.vhd:49:3:@0ms:(assertion note): [NEORV32] Implementing DEFAULT processor-internal IMEM as pre-initialized ROM.
+       150000000 fs - tb_complex_multp_wfifos_wishbone -    INFO - Init test (tb_complex_multp_wfifos_wishbone.vhd:100)
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:57:15:@499615ns:(report note): uart0.tx: (13)
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:57:15:@1072575ns:(report note): uart0.tx: (10)
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@1645535ns:(report note): uart0.tx:  
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@2218495ns:(report note): uart0.tx: W
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@2791455ns:(report note): uart0.tx: -
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@3364415ns:(report note): uart0.tx: l
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@3937375ns:(report note): uart0.tx: a
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@4510335ns:(report note): uart0.tx: t
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@5083295ns:(report note): uart0.tx:  
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:57:15:@5656255ns:(report note): uart0.tx: (13)
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:57:15:@6229215ns:(report note): uart0.tx: (10)
+   6334865000000 fs - tb_complex_multp_wfifos_wishbone -    INFO - Data 1/4 latency is 16 cycles (tb_complex_multp_wfifos_wishbone.vhd:119)
+   6335065000000 fs - tb_complex_multp_wfifos_wishbone -    INFO - Data 2/4 latency is 14 cycles (tb_complex_multp_wfifos_wishbone.vhd:119)
+   6335265000000 fs - tb_complex_multp_wfifos_wishbone -    INFO - Data 3/4 latency is 14 cycles (tb_complex_multp_wfifos_wishbone.vhd:119)
+   6335465000000 fs - tb_complex_multp_wfifos_wishbone -    INFO - Data 4/4 latency is 14 cycles (tb_complex_multp_wfifos_wishbone.vhd:119)
+   6335495000000 fs - tb_complex_multp_wfifos_wishbone -    INFO - Test done (tb_complex_multp_wfifos_wishbone.vhd:106)
+simulation stopped @6335495ns with status 0
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/neorv32_top.vhd:341:5:@0ms:(assertion note): [NEORV32] The NEORV32 RISC-V Processor (version 0x01090907), github.com/stnolting/neorv32
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/neorv32_top.vhd:347:5:@0ms:(assertion note): [NEORV32] Processor Configuration: IMEM DMEM XBUS GPIO MTIME UART0 SYSINFO 
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/neorv32_cpu.vhd:125:3:@0ms:(assertion note): [NEORV32] CPU ISA: rv32imc_zicsr_zicntr_zifencei
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/neorv32_cpu.vhd:146:3:@0ms:(assertion note): [NEORV32] CPU tuning options: 
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/neorv32_cpu.vhd:153:3:@0ms:(assertion warning): [NEORV32] Assuming this is a simulation.
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/neorv32_imem.default.vhd:49:3:@0ms:(assertion note): [NEORV32] Implementing DEFAULT processor-internal IMEM as pre-initialized ROM.
+       150000000 fs - tb_complex_mult_wfifos_wishbone -    INFO - Init test (tb_complex_mult_wfifos_wishbone.vhd:99)
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:57:15:@499615ns:(report note): uart0.tx: (13)
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:57:15:@1072575ns:(report note): uart0.tx: (10)
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@1645535ns:(report note): uart0.tx:  
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@2218495ns:(report note): uart0.tx: W
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@2791455ns:(report note): uart0.tx: -
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@3364415ns:(report note): uart0.tx: l
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@3937375ns:(report note): uart0.tx: a
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@4510335ns:(report note): uart0.tx: t
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@5083295ns:(report note): uart0.tx:  
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:57:15:@5656255ns:(report note): uart0.tx: (13)
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:57:15:@6229215ns:(report note): uart0.tx: (10)
+   6334865000000 fs - tb_complex_mult_wfifos_wishbone -    INFO - Data 1/4 latency is 16 cycles (tb_complex_mult_wfifos_wishbone.vhd:118)
+   6335065000000 fs - tb_complex_mult_wfifos_wishbone -    INFO - Data 2/4 latency is 14 cycles (tb_complex_mult_wfifos_wishbone.vhd:118)
+   6335265000000 fs - tb_complex_mult_wfifos_wishbone -    INFO - Data 3/4 latency is 14 cycles (tb_complex_mult_wfifos_wishbone.vhd:118)
+   6335465000000 fs - tb_complex_mult_wfifos_wishbone -    INFO - Data 4/4 latency is 14 cycles (tb_complex_mult_wfifos_wishbone.vhd:118)
+   6335495000000 fs - tb_complex_mult_wfifos_wishbone -    INFO - Test done (tb_complex_mult_wfifos_wishbone.vhd:105)
+simulation stopped @6335495ns with status 0
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/neorv32_top.vhd:341:5:@0ms:(assertion note): [NEORV32] The NEORV32 RISC-V Processor (version 0x01090907), github.com/stnolting/neorv32
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/neorv32_top.vhd:347:5:@0ms:(assertion note): [NEORV32] Processor Configuration: IMEM DMEM XBUS GPIO MTIME UART0 SYSINFO 
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/neorv32_cpu.vhd:125:3:@0ms:(assertion note): [NEORV32] CPU ISA: rv32imc_zicsr_zicntr_zifencei
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/neorv32_cpu.vhd:146:3:@0ms:(assertion note): [NEORV32] CPU tuning options: 
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/neorv32_cpu.vhd:153:3:@0ms:(assertion warning): [NEORV32] Assuming this is a simulation.
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/neorv32_imem.default.vhd:49:3:@0ms:(assertion note): [NEORV32] Implementing DEFAULT processor-internal IMEM as pre-initialized ROM.
+       150000000 fs - tb_complex_multp_wishbone -    INFO - Init test (tb_complex_multp_wishbone.vhd:99)
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:57:15:@499615ns:(report note): uart0.tx: (13)
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:57:15:@1072575ns:(report note): uart0.tx: (10)
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@1645535ns:(report note): uart0.tx:  
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@2218495ns:(report note): uart0.tx: W
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@2791455ns:(report note): uart0.tx: -
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@3364415ns:(report note): uart0.tx: l
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@3937375ns:(report note): uart0.tx: a
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@4510335ns:(report note): uart0.tx: t
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@5083295ns:(report note): uart0.tx:  
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:57:15:@5656255ns:(report note): uart0.tx: (13)
+/work/sim/EMEM/complex-lat/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:57:15:@6229215ns:(report note): uart0.tx: (10)
+   6334865000000 fs - tb_complex_multp_wishbone -    INFO - Data 1/4 latency is 16 cycles (tb_complex_multp_wishbone.vhd:118)
+   6335065000000 fs - tb_complex_multp_wishbone -    INFO - Data 2/4 latency is 14 cycles (tb_complex_multp_wishbone.vhd:118)
+   6335265000000 fs - tb_complex_multp_wishbone -    INFO - Data 3/4 latency is 14 cycles (tb_complex_multp_wishbone.vhd:118)
+   6335465000000 fs - tb_complex_multp_wishbone -    INFO - Data 4/4 latency is 14 cycles (tb_complex_multp_wishbone.vhd:118)
+   6335495000000 fs - tb_complex_multp_wishbone -    INFO - Test done (tb_complex_multp_wishbone.vhd:105)
+simulation stopped @6335495ns with status 0

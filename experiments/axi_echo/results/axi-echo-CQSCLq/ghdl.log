@@ -1,0 +1,129 @@
+make: Entering directory '/tmp/tmp.yjCPMCJ2bs/firmware'
+/tmp/tmp.yjCPMCJ2bs/neorv32/sw/lib/source/neorv32_uart.c: In function 'neorv32_uart_setup':
+/tmp/tmp.yjCPMCJ2bs/neorv32/sw/lib/source/neorv32_uart.c:88:2: warning: #warning UART0_SIM_MODE (primary UART) enabled! Sending all UART0.TX data to text.io simulation output instead of real UART0 transmitter. Use this for simulation only! [-Wcpp]
+   88 | #warning UART0_SIM_MODE (primary UART) enabled! \
+      |  ^~~~~~~
+Memory utilization:
+   text	   data	    bss	    dec	    hex	filename
+   6536	      0	   2304	   8840	   2288	main.elf
+Compiling image generator...
+Generating neorv32_imem_image.vhd
+Executable (VHD): 6536 bytes
+Installing application image to /tmp/tmp.yjCPMCJ2bs/neorv32/rtl/core/neorv32_imem_image.vhd
+Simulating processor using default testbench...
+analyze ../rtl/core/neorv32_package.vhd
+analyze ../sim/jtag_dmi_pkg.vhd
+analyze ../sim/psram_model.vhd
+analyze ../rtl/core/neorv32_prim.vhd
+analyze ../sim/sim_uart_rx.vhd
+analyze ../rtl/system_integration/xbus2axi4_bridge.vhd
+analyze ../sim/xlr8ml_axi_echo.vhd
+analyze ../sim/neorv32_tb.vhd
+analyze ../rtl/core/neorv32_sys.vhd
+analyze ../rtl/core/neorv32_cpu_decompressor.vhd
+analyze ../rtl/core/neorv32_cpu_frontend.vhd
+analyze ../rtl/core/neorv32_cpu_control.vhd
+analyze ../rtl/core/neorv32_cpu_hwtrig.vhd
+analyze ../rtl/core/neorv32_cpu_counters.vhd
+analyze ../rtl/core/neorv32_cpu_alu_shifter.vhd
+analyze ../rtl/core/neorv32_cpu_alu_muldiv.vhd
+analyze ../rtl/core/neorv32_cpu_alu_bitmanip.vhd
+analyze ../rtl/core/neorv32_cpu_alu_fpu.vhd
+analyze ../rtl/core/neorv32_cpu_alu_cond.vhd
+analyze ../rtl/core/neorv32_cpu_alu_crypto.vhd
+analyze ../rtl/core/neorv32_cpu_alu.vhd
+analyze ../rtl/core/neorv32_cpu_lsu.vhd
+analyze ../rtl/core/neorv32_cpu_pmp.vhd
+analyze ../rtl/core/neorv32_cpu_trace.vhd
+analyze ../rtl/core/neorv32_cpu.vhd
+analyze ../rtl/core/neorv32_cache.vhd
+analyze ../rtl/core/neorv32_bus.vhd
+analyze ../rtl/core/neorv32_core_complex.vhd
+analyze ../rtl/core/neorv32_dma.vhd
+analyze ../rtl/core/neorv32_smc.vhd
+analyze ../rtl/core/neorv32_xbus.vhd
+analyze ../rtl/core/neorv32_sdi.vhd
+analyze ../rtl/core/neorv32_gpio.vhd
+analyze ../rtl/core/neorv32_wdt.vhd
+analyze ../rtl/core/neorv32_clint.vhd
+analyze ../rtl/core/neorv32_uart.vhd
+analyze ../rtl/core/neorv32_spi.vhd
+analyze ../rtl/core/neorv32_twi.vhd
+analyze ../rtl/core/neorv32_twd.vhd
+analyze ../rtl/core/neorv32_pwm.vhd
+analyze ../rtl/core/neorv32_trng.vhd
+analyze ../rtl/core/neorv32_neoled.vhd
+analyze ../rtl/core/neorv32_gptmr.vhd
+analyze ../rtl/core/neorv32_onewire.vhd
+analyze ../rtl/core/neorv32_slink.vhd
+analyze ../rtl/core/neorv32_tracebuf.vhd
+analyze ../rtl/core/neorv32_sysinfo.vhd
+analyze ../rtl/core/neorv32_debug_dtm.vhd
+analyze ../rtl/core/neorv32_debug_auth.vhd
+analyze ../rtl/core/neorv32_debug_dm.vhd
+analyze ../rtl/core/neorv32_top.vhd
+analyze ../rtl/core/neorv32_cpu_alu_cfu.vhd
+analyze ../rtl/core/neorv32_cpu_regfile.vhd
+analyze ../rtl/core/neorv32_cache_ram.vhd
+analyze ../rtl/core/neorv32_imem_image.vhd
+analyze ../rtl/core/neorv32_imem.vhd
+analyze ../rtl/core/neorv32_dmem.vhd
+analyze ../rtl/core/neorv32_bootrom_image.vhd
+analyze ../rtl/core/neorv32_bootrom.vhd
+analyze ../rtl/core/neorv32_cfs.vhd
+elaborate neorv32_tb
+GHDL simulation run parameters: -gJTAG_TESTS_EN=false -gTRACE_SIMLOG_EN=false -gDUAL_CORE_EN=false -gRISCV_ISA_C=false -gRISCV_ISA_Zcb=false -gRISCV_ISA_Zcmop=false -gICACHE_EN=false -gDCACHE_EN=false -gCPU_RF_ARCH_SEL=1 -gCLOCK_FREQUENCY=100000000 -gIMEM_SIZE=16384 -gDMEM_SIZE=8192 --stop-time=20ms
+../rtl/core/neorv32_cpu.vhd:159:5:@0ms:(assertion note): [NEORV32] CPU ISA: rv32iabmux_zaamo_zalrsc_zba_zbb_zbc_zbkb_zbkc_zbkx_zbs_zfinx_zibi_zicntr_zicond_zicsr_zifencei_zihpm_zimop_zkn_zknd_zkne_zknh_zks_zksed_zksh_zkt_zmmul_smcntrpmf_smpmp_xcfu
+../rtl/core/neorv32_cpu.vhd:208:5:@0ms:(assertion note): [NEORV32] CPU tuning options: fast_mul fast_mul_regs=1 fast_shift rf_arch=sram_async 
+../rtl/core/neorv32_trng.vhd:318:3:@0ms:(assertion note): [neoTRNG] The neoTRNG (v3.4) - A Tiny and Platform-Independent True Random Number Generator, github.com/stnolting/neoTRNG
+../rtl/core/neorv32_trng.vhd:328:3:@0ms:(assertion warning): [neoTRNG] Simulation-mode enabled (NO TRUE/PHYSICAL RANDOM)!
+../rtl/core/neorv32_top.vhd:403:5:@0ms:(assertion note): [NEORV32] The NEORV32 RISC-V Processor (v01.13.07.03), github.com/stnolting/neorv32
+../rtl/core/neorv32_top.vhd:412:5:@0ms:(assertion note): [NEORV32] Processor Configuration: CPU (single-core) IMEM-ROM DMEM SMC XBUS CLINT GPIO UART0 UART1 SPI SDI TWI TWD PWM WDT TRNG CFS NEOLED GPTMR ONEWIRE DMA SLINK SYSINFO TRACEBUF 
+../rtl/core/neorv32_top.vhd:449:5:@0ms:(assertion warning): [NEORV32] Assuming this is a simulation.
+../rtl/core/neorv32_top.vhd:461:5:@0ms:(assertion note): [NEORV32] BOOT_MODE_SELECT 2 - booting IMEM image
+RESULT,4,0,55,55,29,0
+RESULT,4,1,55,55,29,0
+RESULT,4,2,55,55,29,0
+RESULT,4,3,55,55,29,0
+RESULT,4,4,55,55,29,0
+RESULT,4,5,55,55,29,0
+RESULT,4,6,55,55,29,0
+RESULT,16,0,130,133,29,0
+RESULT,16,1,130,133,29,0
+RESULT,16,2,130,133,29,0
+RESULT,16,3,130,133,29,0
+RESULT,16,4,130,133,29,0
+RESULT,16,5,130,133,29,0
+RESULT,16,6,130,133,29,0
+RESULT,32,0,230,237,29,0
+RESULT,32,1,230,237,29,0
+RESULT,32,2,230,237,29,0
+RESULT,32,3,230,237,29,0
+RESULT,32,4,230,237,29,0
+RESULT,32,5,230,237,29,0
+RESULT,32,6,230,237,29,0
+RESULT,64,0,430,445,29,0
+RESULT,64,1,430,445,29,0
+RESULT,64,2,430,445,29,0
+RESULT,64,3,430,445,29,0
+RESULT,64,4,430,445,29,0
+RESULT,64,5,430,445,29,0
+RESULT,64,6,430,445,29,0
+RESULT,256,0,1630,1693,29,0
+RESULT,256,1,1630,1693,29,0
+RESULT,256,2,1630,1693,29,0
+RESULT,256,3,1630,1693,29,0
+RESULT,256,4,1630,1693,29,0
+RESULT,256,5,1630,1693,29,0
+RESULT,256,6,1630,1693,29,0
+RESULT,1024,0,6430,6685,29,0
+RESULT,1024,1,6430,6685,29,0
+RESULT,1024,2,6430,6685,29,0
+RESULT,1024,3,6430,6685,29,0
+RESULT,1024,4,6430,6685,29,0
+RESULT,1024,5,6430,6685,29,0
+RESULT,1024,6,6430,6685,29,0
+END_AXI_ECHO
+../sim/neorv32_tb.vhd:634:5:@6335755ns:(report note): AXI_COUNTS,2443,2443
+simulation finished @6335755ns
+make: Leaving directory '/tmp/tmp.yjCPMCJ2bs/firmware'

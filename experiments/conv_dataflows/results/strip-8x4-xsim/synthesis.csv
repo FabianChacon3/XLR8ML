@@ -1,0 +1,4 @@
+flow,lanes,output_channels,input_channels,filter,lut,ff,dsp,bram36
+os,8,4,8,3,3865,5269,32,0
+ws,8,4,8,3,2122,6290,32,0
+rs,8,4,8,3,2697,6299,32,0

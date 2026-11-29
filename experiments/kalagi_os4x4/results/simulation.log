@@ -1,0 +1,30 @@
+Icarus Verilog version 14.0 (devel) (s20260301-477-gd1982fc7-dirty)
+docker_image=sha256:b87b3f1af9ba72d9486466ea777cf4248e96e20d9dba76d67259bc185db3859c
+RESULT,4,identity_signed,11,64,16,0
+RESULT,4,all_minus128,11,64,16,0
+RESULT,4,mixed_extremes,11,64,16,0
+RESULT,4,zero_after_nonzero,11,64,16,0
+RESULT,4,pseudorandom_1,11,64,16,0
+RESULT,4,pseudorandom_2,11,64,16,0
+RESULT,4,pseudorandom_3,11,64,16,0
+RESULT,4,pseudorandom_4,11,64,16,0
+RESULT,4,pseudorandom_5,11,64,16,0
+RESULT,4,pseudorandom_6,11,64,16,0
+RESULT,4,pseudorandom_7,11,64,16,0
+RESULT,4,pseudorandom_8,11,64,16,0
+PASS K=4 (12 tiles, 192 outputs)
+/project/tb_systolic.sv:141: $finish called at 1586000 (1ps)
+RESULT,8,identity_signed,15,128,16,0
+RESULT,8,all_minus128,15,128,16,0
+RESULT,8,mixed_extremes,15,128,16,0
+RESULT,8,zero_after_nonzero,15,128,16,0
+RESULT,8,pseudorandom_1,15,128,16,0
+RESULT,8,pseudorandom_2,15,128,16,0
+RESULT,8,pseudorandom_3,15,128,16,0
+RESULT,8,pseudorandom_4,15,128,16,0
+RESULT,8,pseudorandom_5,15,128,16,0
+RESULT,8,pseudorandom_6,15,128,16,0
+RESULT,8,pseudorandom_7,15,128,16,0
+RESULT,8,pseudorandom_8,15,128,16,0
+PASS K=8 (12 tiles, 192 outputs)
+/project/tb_systolic.sv:141: $finish called at 2066000 (1ps)

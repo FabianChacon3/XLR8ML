@@ -1,0 +1,39 @@
+#-----------------------------------------------------------
+# xsim v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Sun Nov 29 14:00:38 2026
+# Process ID         : 36320
+# Current directory  : C:/Users/Fabia/AppData/Local/Temp/xce-db7cf385/project/pulp_common.sim/sim_1/behav/xsim
+# Command line       : xsim.exe -log simulate.log -mode tcl -source {xsim.dir/pulp_tb_behav/xsim_script.tcl}
+# Log file           : C:/Users/Fabia/AppData/Local/Temp/xce-db7cf385/project/pulp_common.sim/sim_1/behav/xsim/simulate.log
+# Journal file       : C:/Users/Fabia/AppData/Local/Temp/xce-db7cf385/project/pulp_common.sim/sim_1/behav/xsim\xsim.jou
+# Running On         : FabianCh
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen AI 7 350 w/ Radeon 860M              
+# CPU Frequency      : 1996 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16233 MB
+# Swap memory        : 25817 MB
+# Total Virtual      : 42051 MB
+# Available Virtual  : 5367 MB
+#-----------------------------------------------------------
+source xsim.dir/pulp_tb_behav/xsim_script.tcl
+# xsim {pulp_tb_behav} -autoloadwcfg -tclbatch {pulp_tb.tcl} -key {Behavioral:sim_1:Functional:pulp_tb}
+Time resolution is 1 ps
+source pulp_tb.tcl
+## set curr_wave [current_wave_config]
+## if { [string length $curr_wave] == 0 } {
+##   if { [llength [get_objects]] > 0} {
+##     add_wave /
+##     set_property needs_save false [current_wave_config]
+##   } else {
+##      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+##   }
+## }
+## run 5ms
+[CORE] Core settings: PULP_SECURE =           1, N_PMP_ENTRIES =          16, N_PMP_CFG           4
+WARNING: 0ns : none of the conditions were true for unique case from File:C:/Users/Fabia/AppData/Local/Temp/xlr8ml-pulpissimo-03f8c29c/pulpissimo/.bender/git/checkouts/cv32e40p-feff31857d11b092/rtl/riscv_pmp.sv:677

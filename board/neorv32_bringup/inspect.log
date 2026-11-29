@@ -1,0 +1,127 @@
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sat Nov 28 07:38:11 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source {C:\Users\Fabia\AppData\Local\Temp\xlr8ml-vivado-inspect-e7493a5aaa0e4155877b0d847a8ceaf7\inspect.tcl}
+# set project_path {D:/TG_test/rtl/system_integration/neorv32_vivado_ip_work/neorv32_TG/neorv32_TG.xpr}
+# open_project -read_only $project_path
+Scanning sources...
+Finished scanning sources
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'd:/TG_test/rtl/system_integration/neorv32_vivado_ip_work/packaged_ip'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/Vivado/2024.2/data/ip'.
+WARNING: [BD 41-1663] The design 'neorv32.bd' cannot be modified due to following reason(s):
+* Project is read-only. Please run 'save_project_as' before making any change to the bd-design. 
+
+WARNING: [BD 41-1661] One or more IPs have been locked in the design 'neorv32.bd'. Please run report_ip_status for more details and recommendations on how to fix this issue.
+List of locked IPs:
+neorv32_neorv32_vivado_ip_0_0
+neorv32_xlconstant_0_0
+
+INFO: [Project 1-5579] Found utility IPs instantiated in one or more block designs which have equivalent inline hdl with improved performance and reduced diskspace. It is recommended to migrate these utility IPs to inline hdl using the command upgrade_project -migrate_to_inline_hdl. The utility IPs may be deprecated in future releases. More information on inline hdl is available in UG994.
+# puts "CHECK_PROJECT=[get_property NAME [current_project]]"
+CHECK_PROJECT=neorv32_TG
+# puts "CHECK_PART=[get_property PART [current_project]]"
+CHECK_PART=xc7a100tcsg324-1
+# puts "CHECK_BOARD=[get_property BOARD_PART [current_project]]"
+CHECK_BOARD=digilentinc.com:nexys4_ddr:part0:1.1
+# puts "CHECK_TOP=[get_property TOP [get_filesets sources_1]]"
+CHECK_TOP=neorv32_wrapper
+# foreach run_name {synth_1 impl_1} {
+#     set run [get_runs -quiet $run_name]
+#     if {[llength $run]} {
+#         puts "CHECK_RUN=$run_name [get_property STATUS $run] progress=[get_property PROGRESS $run]"
+#     }
+# }
+CHECK_RUN=synth_1 synth_design Complete! progress=100%
+CHECK_RUN=impl_1 route_design Complete! progress=100%
+# set design_path [get_files -quiet */neorv32.bd]
+# if {[llength $design_path] == 1} {
+#     if {[catch {open_bd_design $design_path} bd_error]} {
+#         puts "CHECK_BD_ERROR=$bd_error"
+#     } else {
+#         puts "CHECK_BD_CELLS=[get_bd_cells -quiet]"
+#         puts "CHECK_BD_PORTS=[get_bd_ports -quiet]"
+#         set core [get_bd_cells -quiet neorv32_vivado_ip_0]
+#         if {[llength $core]} {
+#             puts "CHECK_CORE_VLNV=[get_property VLNV $core]"
+#             puts "CHECK_CORE_INTERFACES=[get_bd_intf_pins -quiet -of_objects $core]"
+#             foreach property [list_property $core] {
+#                 if {[regexp {^CONFIG\..*(XBUS|CLOCK_FREQUENCY|BOOT_MODE|IMEM_SIZE|DMEM_SIZE|Zicntr|CFS|UART0)} $property]} {
+#                     puts "CHECK_CORE_CONFIG=$property [get_property $property $core]"
+#                 }
+#             }
+#         }
+#     }
+# }
+Reading block design file <D:/TG_test/rtl/system_integration/neorv32_vivado_ip_work/neorv32_TG/neorv32_TG.srcs/sources_1/bd/neorv32/neorv32.bd>...
+Adding component instance block -- NEORV32:user:neorv32_vivado_ip:1.0 - neorv32_vivado_ip_0
+Adding component instance block -- xilinx.com:ip:xlconstant:1.1 - xlconstant_0
+Successfully read diagram <neorv32> from block design file <D:/TG_test/rtl/system_integration/neorv32_vivado_ip_work/neorv32_TG/neorv32_TG.srcs/sources_1/bd/neorv32/neorv32.bd>
+CHECK_BD_CELLS=/neorv32_vivado_ip_0 /xlconstant_0
+CHECK_BD_PORTS=/clk_0 /resetn_0 /uart0_rxd_i_0 /uart0_txd_o_0
+CHECK_CORE_VLNV=NEORV32:user:neorv32_vivado_ip:1.0
+CHECK_CORE_INTERFACES=
+CHECK_CORE_CONFIG=CONFIG.BOOT_MODE_SELECT 2
+CHECK_CORE_CONFIG=CONFIG.CLOCK_FREQUENCY 100000000
+CHECK_CORE_CONFIG=CONFIG.DMEM_SIZE 8192
+CHECK_CORE_CONFIG=CONFIG.IMEM_SIZE 16384
+CHECK_CORE_CONFIG=CONFIG.IO_CFS_EN false
+CHECK_CORE_CONFIG=CONFIG.IO_UART0_EN true
+CHECK_CORE_CONFIG=CONFIG.IO_UART0_RX_FIFO 4
+CHECK_CORE_CONFIG=CONFIG.IO_UART0_TX_FIFO 4
+CHECK_CORE_CONFIG=CONFIG.RISCV_ISA_Zicntr true
+CHECK_CORE_CONFIG=CONFIG.XBUS_EN false
+CHECK_CORE_CONFIG=CONFIG.XBUS_TIMEOUT 2048
+# close_project
+# if {[catch {
+#     open_hw_manager
+#     connect_hw_server -url localhost:3121
+#     set targets [get_hw_targets -quiet]
+#     puts "CHECK_JTAG_TARGET_COUNT=[llength $targets]"
+#     if {[llength $targets] == 1} {
+#         open_hw_target [lindex $targets 0]
+#         set devices [get_hw_devices -quiet]
+#         foreach dev $devices {
+#             puts "CHECK_JTAG_PART=[get_property PART $dev]"
+#         }
+#         close_hw_target
+#     }
+# } hw_error]} {
+#     puts "CHECK_JTAG_ERROR=$hw_error"
+# }
+INFO: [Labtools 27-2285] Connecting to hw_server url TCP:localhost:3121
+INFO: [Labtools 27-2222] Launching hw_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+****** Xilinx hw_server v2024.2
+  **** Build date : Oct 29 2024 at 10:25:41
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+
+
+
+INFO: [Labtools 27-3415] Connecting to cs_server url TCP:localhost:0
+INFO: [Labtools 27-3417] Launching cs_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+
+******** Xilinx cs_server v2024.2.0
+  ****** Build date   : Oct 30 2024-13:19:07
+    **** Build number : 2024.2.1730312347
+      ** Copyright 2017-2022 Xilinx, Inc. All Rights Reserved.
+      ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+
+
+CHECK_JTAG_TARGET_COUNT=0
+# if {[llength [get_hw_servers -quiet]] > 0} { disconnect_hw_server }
+# catch {close_hw_manager}
+# puts "CHECK_COMPLETED=1"
+CHECK_COMPLETED=1
+INFO: [Common 17-206] Exiting Vivado at Sat Nov 28 07:38:33 2026...

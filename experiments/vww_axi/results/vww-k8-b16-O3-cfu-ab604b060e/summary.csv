@@ -1,0 +1,2 @@
+blocks,positions,tiles,outputs_checked,mismatches,sw_cycles,axi_total_cycles,array_cycles,axi_write_service_cycles,axi_read_service_cycles,axi_writes,axi_reads,input_payload_bytes,output_payload_bytes,empty_cycles,speedup_sw_over_axi,fnv1a32,cfu_kernel_cycles,cfu_setup_cycles,cfu_total_cycles,cfu_min_block_cycles,cfu_max_block_cycles,cfu_selftest_vectors,cfu_fnv1a32,speedup_sw_over_cfu,speedup_axi_over_cfu
+16,64,64,1024,0,245931,164319,960,1408,1088,704,1088,2560,4096,464,1.496668,1060897a,174075,333,174408,10864,10902,8,1060897a,1.410090,0.942153

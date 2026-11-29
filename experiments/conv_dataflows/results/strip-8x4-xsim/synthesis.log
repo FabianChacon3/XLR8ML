@@ -1,0 +1,1587 @@
+#-----------------------------------------------------------
+# Vivado v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Sun Nov 29 15:53:31 2026
+# Process ID         : 42348
+# Current directory  : C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/synth-verification
+# Command line       : vivado.exe -mode batch -nojournal -log C:\Users\Fabia\AppData\Local\Temp\xdf-73c23e3b\verified\synthesis.log -source C:\Users\Fabia\AppData\Local\Temp\xdf-73c23e3b\synthesize.tcl -tclargs C:\Users\Fabia\AppData\Local\Temp\xdf-73c23e3b\verified
+# Log file           : C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/verified/synthesis.log
+# Journal file       : 
+# Running On         : FabianCh
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen AI 7 350 w/ Radeon 860M              
+# CPU Frequency      : 1996 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16233 MB
+# Swap memory        : 25817 MB
+# Total Virtual      : 42051 MB
+# Available Virtual  : 9953 MB
+#-----------------------------------------------------------
+source {C:\Users\Fabia\AppData\Local\Temp\xdf-73c23e3b\synthesize.tcl}
+# if {$argc < 1 || $argc > 2} { error "Usage: synthesize.tcl <output-directory> ?flow?" }
+# set experiment [file dirname [file normalize [info script]]]
+# set out [file normalize [lindex $argv 0]]
+# set flows {0 1 2}
+# if {$argc == 2} {
+#     set flow [lindex $argv 1]
+#     if {$flow ni $flows} { error "Flow must be 0, 1 or 2." }
+#     set flows [list $flow]
+# }
+# set_param general.maxThreads 4
+# foreach flow $flows {
+#     set mode [lindex {os ws rs} $flow]
+#     create_project -in_memory "strip_$mode" -part xc7a100tcsg324-1
+#     read_verilog -sv [file join $experiment conv_dataflow_tile.sv]
+#     synth_design -mode out_of_context -top conv_dataflow_tile \
+#         -generic [list FLOW=$flow LANES=8 OUTPUT_CHANNELS=4 INPUT_CHANNELS=8 FILTER=3]
+#     report_utilization -file [file join $out "utilization-$mode.rpt"]
+#     close_project
+# }
+Command: synth_design -mode out_of_context -top conv_dataflow_tile -generic {FLOW=0 LANES=8 OUTPUT_CHANNELS=4 INPUT_CHANNELS=8 FILTER=3}
+Starting synth_design
+Using part: xc7a100tcsg324-1
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 22960
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 794.344 ; gain = 477.730
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'conv_dataflow_tile' [C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv:3]
+	Parameter FLOW bound to: 0 - type: integer 
+	Parameter LANES bound to: 8 - type: integer 
+	Parameter OUTPUT_CHANNELS bound to: 4 - type: integer 
+	Parameter INPUT_CHANNELS bound to: 8 - type: integer 
+	Parameter FILTER bound to: 3 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'conv_dataflow_tile' (0#1) [C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv:3]
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 915.383 ; gain = 598.770
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 915.383 ; gain = 598.770
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a100tcsg324-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 915.383 ; gain = 598.770
+---------------------------------------------------------------------------------
+INFO: [Device 21-403] Loading part xc7a100tcsg324-1
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:14 ; elapsed = 00:00:13 . Memory (MB): peak = 942.734 ; gain = 626.121
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   3 Input   10 Bit       Adders := 6     
+	   2 Input    3 Bit       Adders := 1     
+	   2 Input    2 Bit       Adders := 2     
++---Registers : 
+	             1920 Bit    Registers := 1     
+	               32 Bit    Registers := 64    
+	                4 Bit    Registers := 9     
+	                3 Bit    Registers := 2     
+	                2 Bit    Registers := 2     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input    1 Bit        Muxes := 8     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 240 (col length:80)
+BRAMs: 270 (col length: RAMB18 80 RAMB36 40)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+DSP Report: Generating DSP output_stationary.output_pixel[0].output_channel[0].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[0].output_channel[0].sum_reg is absorbed into DSP output_stationary.output_pixel[0].output_channel[0].sum_reg.
+DSP Report: operator output_stationary.output_pixel[0].output_channel[0].sum0 is absorbed into DSP output_stationary.output_pixel[0].output_channel[0].sum_reg.
+DSP Report: operator output_stationary.output_pixel[0].output_channel[0].product is absorbed into DSP output_stationary.output_pixel[0].output_channel[0].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[0].output_channel[1].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[0].output_channel[1].sum_reg is absorbed into DSP output_stationary.output_pixel[0].output_channel[1].sum_reg.
+DSP Report: operator output_stationary.output_pixel[0].output_channel[1].sum0 is absorbed into DSP output_stationary.output_pixel[0].output_channel[1].sum_reg.
+DSP Report: operator output_stationary.output_pixel[0].output_channel[1].product is absorbed into DSP output_stationary.output_pixel[0].output_channel[1].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[0].output_channel[2].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[0].output_channel[2].sum_reg is absorbed into DSP output_stationary.output_pixel[0].output_channel[2].sum_reg.
+DSP Report: operator output_stationary.output_pixel[0].output_channel[2].sum0 is absorbed into DSP output_stationary.output_pixel[0].output_channel[2].sum_reg.
+DSP Report: operator output_stationary.output_pixel[0].output_channel[2].product is absorbed into DSP output_stationary.output_pixel[0].output_channel[2].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[0].output_channel[3].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[0].output_channel[3].sum_reg is absorbed into DSP output_stationary.output_pixel[0].output_channel[3].sum_reg.
+DSP Report: operator output_stationary.output_pixel[0].output_channel[3].sum0 is absorbed into DSP output_stationary.output_pixel[0].output_channel[3].sum_reg.
+DSP Report: operator output_stationary.output_pixel[0].output_channel[3].product is absorbed into DSP output_stationary.output_pixel[0].output_channel[3].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[1].output_channel[0].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[1].output_channel[0].sum_reg is absorbed into DSP output_stationary.output_pixel[1].output_channel[0].sum_reg.
+DSP Report: operator output_stationary.output_pixel[1].output_channel[0].sum0 is absorbed into DSP output_stationary.output_pixel[1].output_channel[0].sum_reg.
+DSP Report: operator output_stationary.output_pixel[1].output_channel[0].product is absorbed into DSP output_stationary.output_pixel[1].output_channel[0].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[1].output_channel[1].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[1].output_channel[1].sum_reg is absorbed into DSP output_stationary.output_pixel[1].output_channel[1].sum_reg.
+DSP Report: operator output_stationary.output_pixel[1].output_channel[1].sum0 is absorbed into DSP output_stationary.output_pixel[1].output_channel[1].sum_reg.
+DSP Report: operator output_stationary.output_pixel[1].output_channel[1].product is absorbed into DSP output_stationary.output_pixel[1].output_channel[1].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[1].output_channel[2].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[1].output_channel[2].sum_reg is absorbed into DSP output_stationary.output_pixel[1].output_channel[2].sum_reg.
+DSP Report: operator output_stationary.output_pixel[1].output_channel[2].sum0 is absorbed into DSP output_stationary.output_pixel[1].output_channel[2].sum_reg.
+DSP Report: operator output_stationary.output_pixel[1].output_channel[2].product is absorbed into DSP output_stationary.output_pixel[1].output_channel[2].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[1].output_channel[3].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[1].output_channel[3].sum_reg is absorbed into DSP output_stationary.output_pixel[1].output_channel[3].sum_reg.
+DSP Report: operator output_stationary.output_pixel[1].output_channel[3].sum0 is absorbed into DSP output_stationary.output_pixel[1].output_channel[3].sum_reg.
+DSP Report: operator output_stationary.output_pixel[1].output_channel[3].product is absorbed into DSP output_stationary.output_pixel[1].output_channel[3].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[2].output_channel[0].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[2].output_channel[0].sum_reg is absorbed into DSP output_stationary.output_pixel[2].output_channel[0].sum_reg.
+DSP Report: operator output_stationary.output_pixel[2].output_channel[0].sum0 is absorbed into DSP output_stationary.output_pixel[2].output_channel[0].sum_reg.
+DSP Report: operator output_stationary.output_pixel[2].output_channel[0].product is absorbed into DSP output_stationary.output_pixel[2].output_channel[0].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[2].output_channel[1].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[2].output_channel[1].sum_reg is absorbed into DSP output_stationary.output_pixel[2].output_channel[1].sum_reg.
+DSP Report: operator output_stationary.output_pixel[2].output_channel[1].sum0 is absorbed into DSP output_stationary.output_pixel[2].output_channel[1].sum_reg.
+DSP Report: operator output_stationary.output_pixel[2].output_channel[1].product is absorbed into DSP output_stationary.output_pixel[2].output_channel[1].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[2].output_channel[2].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[2].output_channel[2].sum_reg is absorbed into DSP output_stationary.output_pixel[2].output_channel[2].sum_reg.
+DSP Report: operator output_stationary.output_pixel[2].output_channel[2].sum0 is absorbed into DSP output_stationary.output_pixel[2].output_channel[2].sum_reg.
+DSP Report: operator output_stationary.output_pixel[2].output_channel[2].product is absorbed into DSP output_stationary.output_pixel[2].output_channel[2].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[2].output_channel[3].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[2].output_channel[3].sum_reg is absorbed into DSP output_stationary.output_pixel[2].output_channel[3].sum_reg.
+DSP Report: operator output_stationary.output_pixel[2].output_channel[3].sum0 is absorbed into DSP output_stationary.output_pixel[2].output_channel[3].sum_reg.
+DSP Report: operator output_stationary.output_pixel[2].output_channel[3].product is absorbed into DSP output_stationary.output_pixel[2].output_channel[3].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[3].output_channel[0].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[3].output_channel[0].sum_reg is absorbed into DSP output_stationary.output_pixel[3].output_channel[0].sum_reg.
+DSP Report: operator output_stationary.output_pixel[3].output_channel[0].sum0 is absorbed into DSP output_stationary.output_pixel[3].output_channel[0].sum_reg.
+DSP Report: operator output_stationary.output_pixel[3].output_channel[0].product is absorbed into DSP output_stationary.output_pixel[3].output_channel[0].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[3].output_channel[1].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[3].output_channel[1].sum_reg is absorbed into DSP output_stationary.output_pixel[3].output_channel[1].sum_reg.
+DSP Report: operator output_stationary.output_pixel[3].output_channel[1].sum0 is absorbed into DSP output_stationary.output_pixel[3].output_channel[1].sum_reg.
+DSP Report: operator output_stationary.output_pixel[3].output_channel[1].product is absorbed into DSP output_stationary.output_pixel[3].output_channel[1].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[3].output_channel[2].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[3].output_channel[2].sum_reg is absorbed into DSP output_stationary.output_pixel[3].output_channel[2].sum_reg.
+DSP Report: operator output_stationary.output_pixel[3].output_channel[2].sum0 is absorbed into DSP output_stationary.output_pixel[3].output_channel[2].sum_reg.
+DSP Report: operator output_stationary.output_pixel[3].output_channel[2].product is absorbed into DSP output_stationary.output_pixel[3].output_channel[2].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[3].output_channel[3].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[3].output_channel[3].sum_reg is absorbed into DSP output_stationary.output_pixel[3].output_channel[3].sum_reg.
+DSP Report: operator output_stationary.output_pixel[3].output_channel[3].sum0 is absorbed into DSP output_stationary.output_pixel[3].output_channel[3].sum_reg.
+DSP Report: operator output_stationary.output_pixel[3].output_channel[3].product is absorbed into DSP output_stationary.output_pixel[3].output_channel[3].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[4].output_channel[0].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[4].output_channel[0].sum_reg is absorbed into DSP output_stationary.output_pixel[4].output_channel[0].sum_reg.
+DSP Report: operator output_stationary.output_pixel[4].output_channel[0].sum0 is absorbed into DSP output_stationary.output_pixel[4].output_channel[0].sum_reg.
+DSP Report: operator output_stationary.output_pixel[4].output_channel[0].product is absorbed into DSP output_stationary.output_pixel[4].output_channel[0].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[4].output_channel[1].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[4].output_channel[1].sum_reg is absorbed into DSP output_stationary.output_pixel[4].output_channel[1].sum_reg.
+DSP Report: operator output_stationary.output_pixel[4].output_channel[1].sum0 is absorbed into DSP output_stationary.output_pixel[4].output_channel[1].sum_reg.
+DSP Report: operator output_stationary.output_pixel[4].output_channel[1].product is absorbed into DSP output_stationary.output_pixel[4].output_channel[1].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[4].output_channel[2].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[4].output_channel[2].sum_reg is absorbed into DSP output_stationary.output_pixel[4].output_channel[2].sum_reg.
+DSP Report: operator output_stationary.output_pixel[4].output_channel[2].sum0 is absorbed into DSP output_stationary.output_pixel[4].output_channel[2].sum_reg.
+DSP Report: operator output_stationary.output_pixel[4].output_channel[2].product is absorbed into DSP output_stationary.output_pixel[4].output_channel[2].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[4].output_channel[3].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[4].output_channel[3].sum_reg is absorbed into DSP output_stationary.output_pixel[4].output_channel[3].sum_reg.
+DSP Report: operator output_stationary.output_pixel[4].output_channel[3].sum0 is absorbed into DSP output_stationary.output_pixel[4].output_channel[3].sum_reg.
+DSP Report: operator output_stationary.output_pixel[4].output_channel[3].product is absorbed into DSP output_stationary.output_pixel[4].output_channel[3].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[5].output_channel[0].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[5].output_channel[0].sum_reg is absorbed into DSP output_stationary.output_pixel[5].output_channel[0].sum_reg.
+DSP Report: operator output_stationary.output_pixel[5].output_channel[0].sum0 is absorbed into DSP output_stationary.output_pixel[5].output_channel[0].sum_reg.
+DSP Report: operator output_stationary.output_pixel[5].output_channel[0].product is absorbed into DSP output_stationary.output_pixel[5].output_channel[0].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[5].output_channel[1].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[5].output_channel[1].sum_reg is absorbed into DSP output_stationary.output_pixel[5].output_channel[1].sum_reg.
+DSP Report: operator output_stationary.output_pixel[5].output_channel[1].sum0 is absorbed into DSP output_stationary.output_pixel[5].output_channel[1].sum_reg.
+DSP Report: operator output_stationary.output_pixel[5].output_channel[1].product is absorbed into DSP output_stationary.output_pixel[5].output_channel[1].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[5].output_channel[2].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[5].output_channel[2].sum_reg is absorbed into DSP output_stationary.output_pixel[5].output_channel[2].sum_reg.
+DSP Report: operator output_stationary.output_pixel[5].output_channel[2].sum0 is absorbed into DSP output_stationary.output_pixel[5].output_channel[2].sum_reg.
+DSP Report: operator output_stationary.output_pixel[5].output_channel[2].product is absorbed into DSP output_stationary.output_pixel[5].output_channel[2].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[5].output_channel[3].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[5].output_channel[3].sum_reg is absorbed into DSP output_stationary.output_pixel[5].output_channel[3].sum_reg.
+DSP Report: operator output_stationary.output_pixel[5].output_channel[3].sum0 is absorbed into DSP output_stationary.output_pixel[5].output_channel[3].sum_reg.
+DSP Report: operator output_stationary.output_pixel[5].output_channel[3].product is absorbed into DSP output_stationary.output_pixel[5].output_channel[3].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[6].output_channel[0].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[6].output_channel[0].sum_reg is absorbed into DSP output_stationary.output_pixel[6].output_channel[0].sum_reg.
+DSP Report: operator output_stationary.output_pixel[6].output_channel[0].sum0 is absorbed into DSP output_stationary.output_pixel[6].output_channel[0].sum_reg.
+DSP Report: operator output_stationary.output_pixel[6].output_channel[0].product is absorbed into DSP output_stationary.output_pixel[6].output_channel[0].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[6].output_channel[1].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[6].output_channel[1].sum_reg is absorbed into DSP output_stationary.output_pixel[6].output_channel[1].sum_reg.
+DSP Report: operator output_stationary.output_pixel[6].output_channel[1].sum0 is absorbed into DSP output_stationary.output_pixel[6].output_channel[1].sum_reg.
+DSP Report: operator output_stationary.output_pixel[6].output_channel[1].product is absorbed into DSP output_stationary.output_pixel[6].output_channel[1].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[6].output_channel[2].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[6].output_channel[2].sum_reg is absorbed into DSP output_stationary.output_pixel[6].output_channel[2].sum_reg.
+DSP Report: operator output_stationary.output_pixel[6].output_channel[2].sum0 is absorbed into DSP output_stationary.output_pixel[6].output_channel[2].sum_reg.
+DSP Report: operator output_stationary.output_pixel[6].output_channel[2].product is absorbed into DSP output_stationary.output_pixel[6].output_channel[2].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[6].output_channel[3].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[6].output_channel[3].sum_reg is absorbed into DSP output_stationary.output_pixel[6].output_channel[3].sum_reg.
+DSP Report: operator output_stationary.output_pixel[6].output_channel[3].sum0 is absorbed into DSP output_stationary.output_pixel[6].output_channel[3].sum_reg.
+DSP Report: operator output_stationary.output_pixel[6].output_channel[3].product is absorbed into DSP output_stationary.output_pixel[6].output_channel[3].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[7].output_channel[0].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[7].output_channel[0].sum_reg is absorbed into DSP output_stationary.output_pixel[7].output_channel[0].sum_reg.
+DSP Report: operator output_stationary.output_pixel[7].output_channel[0].sum0 is absorbed into DSP output_stationary.output_pixel[7].output_channel[0].sum_reg.
+DSP Report: operator output_stationary.output_pixel[7].output_channel[0].product is absorbed into DSP output_stationary.output_pixel[7].output_channel[0].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[7].output_channel[1].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[7].output_channel[1].sum_reg is absorbed into DSP output_stationary.output_pixel[7].output_channel[1].sum_reg.
+DSP Report: operator output_stationary.output_pixel[7].output_channel[1].sum0 is absorbed into DSP output_stationary.output_pixel[7].output_channel[1].sum_reg.
+DSP Report: operator output_stationary.output_pixel[7].output_channel[1].product is absorbed into DSP output_stationary.output_pixel[7].output_channel[1].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[7].output_channel[2].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[7].output_channel[2].sum_reg is absorbed into DSP output_stationary.output_pixel[7].output_channel[2].sum_reg.
+DSP Report: operator output_stationary.output_pixel[7].output_channel[2].sum0 is absorbed into DSP output_stationary.output_pixel[7].output_channel[2].sum_reg.
+DSP Report: operator output_stationary.output_pixel[7].output_channel[2].product is absorbed into DSP output_stationary.output_pixel[7].output_channel[2].sum_reg.
+DSP Report: Generating DSP output_stationary.output_pixel[7].output_channel[3].sum_reg, operation Mode is: (P+A*B)'.
+DSP Report: register output_stationary.output_pixel[7].output_channel[3].sum_reg is absorbed into DSP output_stationary.output_pixel[7].output_channel[3].sum_reg.
+DSP Report: operator output_stationary.output_pixel[7].output_channel[3].sum0 is absorbed into DSP output_stationary.output_pixel[7].output_channel[3].sum_reg.
+DSP Report: operator output_stationary.output_pixel[7].output_channel[3].product is absorbed into DSP output_stationary.output_pixel[7].output_channel[3].sum_reg.
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB5 has port P[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB5 has port P[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB5 has port P[0] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB5 has port O51[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB5 has port O51[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB5 has port O51[0] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB5 has port O53[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB5 has port O53[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB5 has port O53[0] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB5 has port O54[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB5 has port O54[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB5 has port O54[0] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB5 has port O55[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB5 has port O55[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB5 has port O55[0] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB5 has port O57[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB5 has port O57[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB5 has port O57[0] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB5 has port O59[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB5 has port O59[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB5 has port O59[0] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB5 has port O61[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB5 has port O61[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB5 has port O61[0] driven by constant 0
+INFO: [Synth 8-3886] merging instance 'input_sample_return4[-1111111110]' (FDRE) to 'output_stationary.row_reg[1]'
+INFO: [Synth 8-3886] merging instance 'filter_sample_return4[-1111111111]' (FDRE) to 'output_stationary.col_reg[0]'
+INFO: [Synth 8-3886] merging instance 'filter_sample_return4[-1111111110]' (FDRE) to 'output_stationary.col_reg[1]'
+INFO: [Synth 8-3886] merging instance 'input_sample1_return1[-1111111111]' (FDRE) to 'output_stationary.channel_reg[0]'
+INFO: [Synth 8-3886] merging instance 'input_sample1_return1[-1111111110]' (FDRE) to 'output_stationary.channel_reg[1]'
+INFO: [Synth 8-3886] merging instance 'input_sample1_return1[-1111111109]' (FDRE) to 'output_stationary.channel_reg[2]'
+INFO: [Synth 8-3886] merging instance 'input_sample_return4[-1111111111]' (FDRE) to 'output_stationary.row_reg[0]'
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:22 ; elapsed = 00:00:52 . Memory (MB): peak = 1118.781 ; gain = 802.168
+---------------------------------------------------------------------------------
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[0].output_channel[0].sum_reg_0 : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[0].output_channel[1].sum_reg_2 : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[0].output_channel[2].sum_reg_3 : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[0].output_channel[3].sum_reg_4 : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[1].output_channel[0].sum_reg_5 : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[1].output_channel[1].sum_reg_6 : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[1].output_channel[2].sum_reg_7 : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[1].output_channel[3].sum_reg_8 : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[2].output_channel[0].sum_reg_9 : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[2].output_channel[1].sum_reg_a : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[2].output_channel[2].sum_reg_b : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[2].output_channel[3].sum_reg_c : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[3].output_channel[0].sum_reg_d : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[3].output_channel[1].sum_reg_e : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[3].output_channel[2].sum_reg_f : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[3].output_channel[3].sum_reg_10 : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[4].output_channel[0].sum_reg_11 : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[4].output_channel[1].sum_reg_12 : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[4].output_channel[2].sum_reg_13 : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[4].output_channel[3].sum_reg_14 : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[5].output_channel[0].sum_reg_15 : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[5].output_channel[1].sum_reg_16 : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[5].output_channel[2].sum_reg_17 : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[5].output_channel[3].sum_reg_18 : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[6].output_channel[0].sum_reg_19 : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[6].output_channel[1].sum_reg_1a : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[6].output_channel[2].sum_reg_1b : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[6].output_channel[3].sum_reg_1c : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[7].output_channel[0].sum_reg_1d : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[7].output_channel[1].sum_reg_1e : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[7].output_channel[2].sum_reg_1f : 0 0 : 598 598 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB5 output_stationary.output_pixel[7].output_channel[3].sum_reg_20 : 0 0 : 598 598 : Used 1 time 100
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name        | DSP Mapping | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:22 ; elapsed = 00:00:52 . Memory (MB): peak = 1139.594 ; gain = 822.980
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:24 ; elapsed = 00:00:54 . Memory (MB): peak = 1139.594 ; gain = 822.980
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:28 ; elapsed = 00:00:59 . Memory (MB): peak = 1311.590 ; gain = 994.977
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:28 ; elapsed = 00:00:59 . Memory (MB): peak = 1311.590 ; gain = 994.977
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:29 ; elapsed = 00:00:59 . Memory (MB): peak = 1311.590 ; gain = 994.977
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:29 ; elapsed = 00:00:59 . Memory (MB): peak = 1311.590 ; gain = 994.977
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:29 ; elapsed = 00:01:00 . Memory (MB): peak = 1311.590 ; gain = 994.977
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:29 ; elapsed = 00:01:00 . Memory (MB): peak = 1311.590 ; gain = 994.977
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name        | DSP Mapping | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|conv_dataflow_tile | (P+A*B)'    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 1    | 
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+--------+------+
+|      |Cell    |Count |
++------+--------+------+
+|1     |CARRY4  |     1|
+|2     |DSP48E1 |    32|
+|3     |LUT1    |     2|
+|4     |LUT2    |    22|
+|5     |LUT3    |    10|
+|6     |LUT4    |    55|
+|7     |LUT5    |   635|
+|8     |LUT6    |  3165|
+|9     |MUXF7   |  1416|
+|10    |MUXF8   |   432|
+|11    |FDRE    |  5269|
++------+--------+------+
+
+Report Instance Areas: 
++------+---------+-------+------+
+|      |Instance |Module |Cells |
++------+---------+-------+------+
+|1     |top      |       | 11039|
++------+---------+-------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:29 ; elapsed = 00:01:00 . Memory (MB): peak = 1311.590 ; gain = 994.977
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 25 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:29 ; elapsed = 00:01:00 . Memory (MB): peak = 1311.590 ; gain = 994.977
+Synthesis Optimization Complete : Time (s): cpu = 00:00:29 ; elapsed = 00:01:00 . Memory (MB): peak = 1311.590 ; gain = 994.977
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.088 . Memory (MB): peak = 1329.527 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 1881 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+WARNING: [Netlist 29-101] Netlist 'conv_dataflow_tile' is not ideal for floorplanning, since the cellview 'conv_dataflow_tile' contains a large number of primitives.  Please consider enabling hierarchy in synthesis if you want to do floorplanning.
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1454.711 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: cd04749b
+INFO: [Common 17-83] Releasing license: Synthesis
+21 Infos, 26 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:31 ; elapsed = 00:01:04 . Memory (MB): peak = 1454.711 ; gain = 1142.332
+Command: synth_design -mode out_of_context -top conv_dataflow_tile -generic {FLOW=1 LANES=8 OUTPUT_CHANNELS=4 INPUT_CHANNELS=8 FILTER=3}
+Starting synth_design
+Using part: xc7a100tcsg324-1
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 1454.711 ; gain = 0.000
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'conv_dataflow_tile' [C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv:3]
+	Parameter FLOW bound to: 1 - type: integer 
+	Parameter LANES bound to: 8 - type: integer 
+	Parameter OUTPUT_CHANNELS bound to: 4 - type: integer 
+	Parameter INPUT_CHANNELS bound to: 8 - type: integer 
+	Parameter FILTER bound to: 3 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'conv_dataflow_tile' (0#1) [C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv:3]
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1580.859 ; gain = 126.148
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1580.859 ; gain = 126.148
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a100tcsg324-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1580.859 ; gain = 126.148
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'channel_parallel.state_reg' in module 'conv_dataflow_tile'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    LOAD |                              001 |                               00
+                     RUN |                              010 |                               01
+                 PUBLISH |                              100 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'channel_parallel.state_reg' using encoding 'one-hot' in module 'conv_dataflow_tile'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 1583.371 ; gain = 128.660
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input    4 Bit       Adders := 1     
+	   2 Input    3 Bit       Adders := 1     
+	   2 Input    2 Bit       Adders := 2     
+	   2 Input    1 Bit       Adders := 1     
++---Registers : 
+	             1920 Bit    Registers := 1     
+	               32 Bit    Registers := 64    
+	               18 Bit    Registers := 1     
+	                8 Bit    Registers := 32    
+	                4 Bit    Registers := 1     
+	                3 Bit    Registers := 1     
+	                2 Bit    Registers := 2     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	   2 Input    8 Bit        Muxes := 32    
+	   2 Input    4 Bit        Muxes := 1     
+	   3 Input    3 Bit        Muxes := 1     
+	   2 Input    3 Bit        Muxes := 4     
+	   2 Input    2 Bit        Muxes := 2     
+	   2 Input    1 Bit        Muxes := 12    
+	   3 Input    1 Bit        Muxes := 4     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 240 (col length:80)
+BRAMs: 270 (col length: RAMB18 80 RAMB36 40)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB0 has port O1[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB0 has port O1[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB0 has port O1[0] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB0 has port O2[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB0 has port O2[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB0 has port O2[0] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB0 has port O3[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB0 has port O3[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB0 has port O3[0] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB0 has port O4[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB0 has port O4[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB0 has port O4[0] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB0 has port O5[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB0 has port O5[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB0 has port O5[0] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB0 has port O6[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB0 has port O6[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB0 has port O6[0] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB0 has port O7[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB0 has port O7[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB0 has port O7[0] driven by constant 0
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\channel_parallel.activation_lanes[3].channel )
+DSP Report: Generating DSP channel_parallel.output_channel[0].products[4].populated.product, operation Mode is: A*B2.
+DSP Report: register channel_parallel.output_channel[0].products[4].populated.retain_one.held_reg is absorbed into DSP channel_parallel.output_channel[0].products[4].populated.product.
+DSP Report: operator channel_parallel.output_channel[0].products[4].populated.product is absorbed into DSP channel_parallel.output_channel[0].products[4].populated.product.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B2.
+DSP Report: register channel_parallel.output_channel[0].products[0].populated.retain_one.held_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[0].products[0].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B2.
+DSP Report: register channel_parallel.output_channel[0].products[6].populated.retain_one.held_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[0].products[6].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B2.
+DSP Report: register channel_parallel.output_channel[0].products[7].populated.retain_one.held_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[0].products[7].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B2.
+DSP Report: register channel_parallel.output_channel[0].products[2].populated.retain_one.held_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[0].products[2].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B2.
+DSP Report: register channel_parallel.output_channel[0].products[5].populated.retain_one.held_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[0].products[5].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B2.
+DSP Report: register channel_parallel.output_channel[0].products[3].populated.retain_one.held_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[0].products[3].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B2.
+DSP Report: register channel_parallel.output_channel[0].products[1].populated.retain_one.held_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[0].products[1].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP channel_parallel.output_channel[1].products[4].populated.product, operation Mode is: A*B2.
+DSP Report: register channel_parallel.output_channel[1].products[4].populated.retain_one.held_reg is absorbed into DSP channel_parallel.output_channel[1].products[4].populated.product.
+DSP Report: operator channel_parallel.output_channel[1].products[4].populated.product is absorbed into DSP channel_parallel.output_channel[1].products[4].populated.product.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B2.
+DSP Report: register channel_parallel.output_channel[1].products[0].populated.retain_one.held_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[1].products[0].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B2.
+DSP Report: register channel_parallel.output_channel[1].products[6].populated.retain_one.held_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[1].products[6].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B2.
+DSP Report: register channel_parallel.output_channel[1].products[7].populated.retain_one.held_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[1].products[7].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B2.
+DSP Report: register channel_parallel.output_channel[1].products[2].populated.retain_one.held_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[1].products[2].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B2.
+DSP Report: register channel_parallel.output_channel[1].products[5].populated.retain_one.held_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[1].products[5].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B2.
+DSP Report: register channel_parallel.output_channel[1].products[3].populated.retain_one.held_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[1].products[3].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B2.
+DSP Report: register channel_parallel.output_channel[1].products[1].populated.retain_one.held_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[1].products[1].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP channel_parallel.output_channel[2].products[4].populated.product, operation Mode is: A*B2.
+DSP Report: register channel_parallel.output_channel[2].products[4].populated.retain_one.held_reg is absorbed into DSP channel_parallel.output_channel[2].products[4].populated.product.
+DSP Report: operator channel_parallel.output_channel[2].products[4].populated.product is absorbed into DSP channel_parallel.output_channel[2].products[4].populated.product.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B2.
+DSP Report: register channel_parallel.output_channel[2].products[0].populated.retain_one.held_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[2].products[0].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B2.
+DSP Report: register channel_parallel.output_channel[2].products[6].populated.retain_one.held_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[2].products[6].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B2.
+DSP Report: register channel_parallel.output_channel[2].products[7].populated.retain_one.held_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[2].products[7].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B2.
+DSP Report: register channel_parallel.output_channel[2].products[2].populated.retain_one.held_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[2].products[2].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B2.
+DSP Report: register channel_parallel.output_channel[2].products[5].populated.retain_one.held_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[2].products[5].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B2.
+DSP Report: register channel_parallel.output_channel[2].products[3].populated.retain_one.held_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[2].products[3].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B2.
+DSP Report: register channel_parallel.output_channel[2].products[1].populated.retain_one.held_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[2].products[1].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP channel_parallel.output_channel[3].products[4].populated.product, operation Mode is: A*B2.
+DSP Report: register channel_parallel.output_channel[3].products[4].populated.retain_one.held_reg is absorbed into DSP channel_parallel.output_channel[3].products[4].populated.product.
+DSP Report: operator channel_parallel.output_channel[3].products[4].populated.product is absorbed into DSP channel_parallel.output_channel[3].products[4].populated.product.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B2.
+DSP Report: register channel_parallel.output_channel[3].products[0].populated.retain_one.held_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[3].products[0].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B2.
+DSP Report: register channel_parallel.output_channel[3].products[6].populated.retain_one.held_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[3].products[6].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B2.
+DSP Report: register channel_parallel.output_channel[3].products[7].populated.retain_one.held_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[3].products[7].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B2.
+DSP Report: register channel_parallel.output_channel[3].products[2].populated.retain_one.held_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[3].products[2].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B2.
+DSP Report: register channel_parallel.output_channel[3].products[5].populated.retain_one.held_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[3].products[5].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B2.
+DSP Report: register channel_parallel.output_channel[3].products[3].populated.retain_one.held_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[3].products[3].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B2.
+DSP Report: register channel_parallel.output_channel[3].products[1].populated.retain_one.held_reg is absorbed into DSP p_0_out.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[3].products[1].populated.product is absorbed into DSP p_0_out.
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB1 has port O10[5] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB1 has port O10[4] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB1 has port O10[3] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB1 has port O10[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB1 has port O10[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB1 has port O10[0] driven by constant 0
+INFO: [Synth 8-3886] merging instance 'channel_parallel.activation_lanes[0].channel' (FDRE) to 'channel_parallel.channel_group_reg[0]'
+INFO: [Synth 8-3886] merging instance 'channel_parallel.pixel_reg[0]' (FDRE) to 'C[0]'
+INFO: [Synth 8-3886] merging instance 'channel_parallel.pixel_reg[2]' (FDRE) to 'C[2]'
+INFO: [Synth 8-3886] merging instance 'channel_parallel.pixel_reg[1]' (FDRE) to 'C[1]'
+INFO: [Synth 8-3886] merging instance 'channel_parallel.col_reg[0]' (FDRE) to 'B[0]'
+INFO: [Synth 8-3886] merging instance 'channel_parallel.col_reg[1]' (FDRE) to 'B[1]'
+INFO: [Synth 8-3886] merging instance 'channel_parallel.row_reg[0]' (FDRE) to 'B[0]__0'
+INFO: [Synth 8-3886] merging instance 'channel_parallel.row_reg[1]' (FDRE) to 'B[1]__0'
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:15 ; elapsed = 00:00:36 . Memory (MB): peak = 1583.371 ; gain = 128.660
+---------------------------------------------------------------------------------
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[0].products[4].populated.product_0 : 0 0 : 462 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[0].products[4].populated.product_0 : 0 1 : 559 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[0].products[4].populated.product_0 : 0 2 : 575 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[0].products[4].populated.product_0 : 0 3 : 575 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[0].products[4].populated.product_0 : 0 4 : 575 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[0].products[4].populated.product_0 : 0 5 : 575 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[0].products[4].populated.product_0 : 0 6 : 575 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[0].products[4].populated.product_0 : 0 7 : 575 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[1].products[4].populated.product_4 : 0 0 : 462 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[1].products[4].populated.product_4 : 0 1 : 559 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[1].products[4].populated.product_4 : 0 2 : 575 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[1].products[4].populated.product_4 : 0 3 : 575 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[1].products[4].populated.product_4 : 0 4 : 575 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[1].products[4].populated.product_4 : 0 5 : 575 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[1].products[4].populated.product_4 : 0 6 : 575 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[1].products[4].populated.product_4 : 0 7 : 575 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[2].products[4].populated.product_5 : 0 0 : 462 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[2].products[4].populated.product_5 : 0 1 : 559 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[2].products[4].populated.product_5 : 0 2 : 575 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[2].products[4].populated.product_5 : 0 3 : 575 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[2].products[4].populated.product_5 : 0 4 : 575 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[2].products[4].populated.product_5 : 0 5 : 575 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[2].products[4].populated.product_5 : 0 6 : 575 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[2].products[4].populated.product_5 : 0 7 : 575 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[3].products[4].populated.product_6 : 0 0 : 462 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[3].products[4].populated.product_6 : 0 1 : 559 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[3].products[4].populated.product_6 : 0 2 : 575 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[3].products[4].populated.product_6 : 0 3 : 575 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[3].products[4].populated.product_6 : 0 4 : 575 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[3].products[4].populated.product_6 : 0 5 : 575 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[3].products[4].populated.product_6 : 0 6 : 575 4471 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB1 channel_parallel.output_channel[3].products[4].populated.product_6 : 0 7 : 575 4471 : Used 1 time 100
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name        | DSP Mapping | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|conv_dataflow_tile | A*B2        | 8      | 8      | -      | -      | 16     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B2   | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B2   | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B2   | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B2   | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B2   | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B2   | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B2   | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | A*B2        | 8      | 8      | -      | -      | 16     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B2   | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B2   | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B2   | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B2   | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B2   | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B2   | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B2   | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | A*B2        | 8      | 8      | -      | -      | 16     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B2   | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B2   | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B2   | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B2   | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B2   | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B2   | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B2   | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | A*B2        | 8      | 8      | -      | -      | 16     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B2   | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B2   | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B2   | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B2   | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B2   | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B2   | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B2   | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:15 ; elapsed = 00:00:36 . Memory (MB): peak = 1587.750 ; gain = 133.039
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:16 ; elapsed = 00:00:37 . Memory (MB): peak = 1587.750 ; gain = 133.039
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:18 ; elapsed = 00:00:41 . Memory (MB): peak = 1587.938 ; gain = 133.227
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:18 ; elapsed = 00:00:41 . Memory (MB): peak = 1587.938 ; gain = 133.227
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:18 ; elapsed = 00:00:42 . Memory (MB): peak = 1587.938 ; gain = 133.227
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:18 ; elapsed = 00:00:42 . Memory (MB): peak = 1587.938 ; gain = 133.227
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:18 ; elapsed = 00:00:42 . Memory (MB): peak = 1587.938 ; gain = 133.227
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:18 ; elapsed = 00:00:42 . Memory (MB): peak = 1587.938 ; gain = 133.227
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name        | DSP Mapping | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|conv_dataflow_tile | A*B'        | 30     | 18     | -      | -      | 0      | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B'   | 30     | 18     | -      | -      | 0      | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B'   | 30     | 18     | -      | -      | 0      | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B'   | 30     | 18     | -      | -      | 0      | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B'   | 30     | 18     | -      | -      | 0      | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B'   | 30     | 18     | -      | -      | 0      | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B'   | 30     | 18     | -      | -      | 0      | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B'   | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | A*B'        | 30     | 18     | -      | -      | 0      | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B'   | 30     | 18     | -      | -      | 0      | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B'   | 30     | 18     | -      | -      | 0      | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B'   | 30     | 18     | -      | -      | 0      | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B'   | 30     | 18     | -      | -      | 0      | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B'   | 30     | 18     | -      | -      | 0      | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B'   | 30     | 18     | -      | -      | 0      | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B'   | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | A*B'        | 30     | 18     | -      | -      | 0      | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B'   | 30     | 18     | -      | -      | 0      | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B'   | 30     | 18     | -      | -      | 0      | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B'   | 30     | 18     | -      | -      | 0      | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B'   | 30     | 18     | -      | -      | 0      | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B'   | 30     | 18     | -      | -      | 0      | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B'   | 30     | 18     | -      | -      | 0      | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B'   | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | A*B'        | 30     | 18     | -      | -      | 0      | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B'   | 30     | 18     | -      | -      | 0      | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B'   | 30     | 18     | -      | -      | 0      | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B'   | 30     | 18     | -      | -      | 0      | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B'   | 30     | 18     | -      | -      | 0      | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B'   | 30     | 18     | -      | -      | 0      | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B'   | 30     | 18     | -      | -      | 0      | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B'   | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 0    | 
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+--------+------+
+|      |Cell    |Count |
++------+--------+------+
+|1     |CARRY4  |    48|
+|2     |DSP48E1 |    32|
+|3     |LUT2    |    21|
+|4     |LUT3    |    18|
+|5     |LUT4    |   158|
+|6     |LUT5    |  1091|
+|7     |LUT6    |   838|
+|8     |MUXF7   |    64|
+|9     |FDRE    |  6289|
+|10    |FDSE    |     1|
++------+--------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:18 ; elapsed = 00:00:42 . Memory (MB): peak = 1587.938 ; gain = 133.227
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 27 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:18 ; elapsed = 00:00:43 . Memory (MB): peak = 1587.938 ; gain = 133.227
+Synthesis Optimization Complete : Time (s): cpu = 00:00:18 ; elapsed = 00:00:43 . Memory (MB): peak = 1587.938 ; gain = 133.227
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.071 . Memory (MB): peak = 1587.938 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 144 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+WARNING: [Netlist 29-101] Netlist 'conv_dataflow_tile' is not ideal for floorplanning, since the cellview 'conv_dataflow_tile' contains a large number of primitives.  Please consider enabling hierarchy in synthesis if you want to do floorplanning.
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1605.113 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: 5747eb35
+INFO: [Common 17-83] Releasing license: Synthesis
+22 Infos, 28 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:21 ; elapsed = 00:00:46 . Memory (MB): peak = 1605.113 ; gain = 150.402
+Command: synth_design -mode out_of_context -top conv_dataflow_tile -generic {FLOW=2 LANES=8 OUTPUT_CHANNELS=4 INPUT_CHANNELS=8 FILTER=3}
+Starting synth_design
+Using part: xc7a100tcsg324-1
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 1605.113 ; gain = 0.000
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'conv_dataflow_tile' [C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv:3]
+	Parameter FLOW bound to: 2 - type: integer 
+	Parameter LANES bound to: 8 - type: integer 
+	Parameter OUTPUT_CHANNELS bound to: 4 - type: integer 
+	Parameter INPUT_CHANNELS bound to: 8 - type: integer 
+	Parameter FILTER bound to: 3 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'conv_dataflow_tile' (0#1) [C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv:3]
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1605.113 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1605.113 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a100tcsg324-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1605.113 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 1687.895 ; gain = 82.781
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input    5 Bit       Adders := 1     
+	   2 Input    4 Bit       Adders := 2     
+	   2 Input    3 Bit       Adders := 1     
+	   2 Input    2 Bit       Adders := 2     
+	   2 Input    1 Bit       Adders := 1     
++---Registers : 
+	             1920 Bit    Registers := 1     
+	               32 Bit    Registers := 64    
+	                4 Bit    Registers := 1     
+	                3 Bit    Registers := 2     
+	                2 Bit    Registers := 2     
+	                1 Bit    Registers := 3     
++---RAMs : 
+	               80 Bit	(10 X 8 bit)          RAMs := 8     
+	               24 Bit	(3 X 8 bit)          RAMs := 32    
++---Muxes : 
+	   2 Input    4 Bit        Muxes := 2     
+	   2 Input    3 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 2     
+	   4 Input    2 Bit        Muxes := 2     
+	   4 Input    1 Bit        Muxes := 7     
+	   2 Input    1 Bit        Muxes := 12    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 240 (col length:80)
+BRAMs: 270 (col length: RAMB18 80 RAMB36 40)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB13 has port O111[4] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB13 has port O111[3] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB13 has port O111[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB13 has port O111[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB13 has port O111[0] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB13 has port O120[4] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB13 has port O120[3] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB13 has port O120[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB13 has port O120[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB13 has port O120[0] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O123[4] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O123[3] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O123[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O123[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O123[0] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O127[4] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O127[3] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O127[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O127[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O127[0] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O129[4] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O129[3] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O129[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O129[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O129[0] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O132[4] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O132[3] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O132[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O132[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O132[0] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O135[4] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O135[3] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O135[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O135[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O135[0] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O141[4] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O141[3] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O141[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O141[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB14 has port O141[0] driven by constant 0
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\channel_parallel.activation_lanes[0].channel )
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB16 has port P[5] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB16 has port P[4] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB16 has port P[3] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB16 has port P[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB16 has port P[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB16 has port P[0] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB16 has port O165[4] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB16 has port O165[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB16 has port O165[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB16 has port O165[0] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB16 has port O179[4] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB16 has port O179[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB16 has port O179[1] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB16 has port O179[0] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB16 has port O182[5] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB16 has port O182[4] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB16 has port O182[3] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB16 has port O182[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB16 has port O182[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB16 has port O182[0] driven by constant 0
+INFO: [Common 17-14] Message 'Synth 8-3917' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Synth 8-3886] merging instance 'channel_parallel.row_reg[0]' (FDRE) to 'A[0]'
+INFO: [Synth 8-3886] merging instance 'channel_parallel.row_reg[1]' (FDRE) to 'A[1]'
+INFO: [Synth 8-3886] merging instance 'channel_parallel.channel_group_reg[0]' (FDRE) to 'channel_parallel.activation_lanes[1].channel'
+DSP Report: Generating DSP p_0_out, operation Mode is: C+A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[3].products[3].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[3].products[1].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: C+A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[2].products[3].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[2].products[1].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP channel_parallel.output_channel[0].products[4].populated.product, operation Mode is: A*B.
+DSP Report: operator channel_parallel.output_channel[0].products[4].populated.product is absorbed into DSP channel_parallel.output_channel[0].products[4].populated.product.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[0].products[0].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[0].products[6].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[0].products[7].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[0].products[2].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[0].products[5].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[0].products[3].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[0].products[1].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: C+A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[1].products[1].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP channel_parallel.output_channel[2].products[4].populated.product, operation Mode is: A*B.
+DSP Report: operator channel_parallel.output_channel[2].products[4].populated.product is absorbed into DSP channel_parallel.output_channel[2].products[4].populated.product.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[2].products[0].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[2].products[6].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[2].products[7].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[2].products[2].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[2].products[5].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP channel_parallel.output_channel[1].products[4].populated.product, operation Mode is: A*B.
+DSP Report: operator channel_parallel.output_channel[1].products[4].populated.product is absorbed into DSP channel_parallel.output_channel[1].products[4].populated.product.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[1].products[0].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[1].products[6].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[1].products[7].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[1].products[2].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[1].products[5].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[1].products[3].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP channel_parallel.output_channel[3].products[4].populated.product, operation Mode is: A*B.
+DSP Report: operator channel_parallel.output_channel[3].products[4].populated.product is absorbed into DSP channel_parallel.output_channel[3].products[4].populated.product.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[3].products[0].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[3].products[6].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[3].products[7].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[3].products[2].populated.product is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: PCIN+A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: operator channel_parallel.output_channel[3].products[5].populated.product is absorbed into DSP p_0_out.
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port P[4] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port P[3] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port P[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port P[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port P[0] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O371[4] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O371[3] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O371[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O371[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O371[0] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O372[4] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O372[3] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O372[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O372[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O372[0] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O374[4] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O374[3] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O374[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O374[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O374[0] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O376[4] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O376[3] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O376[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O376[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O376[0] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O377[4] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O377[3] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O377[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O377[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O377[0] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O380[4] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O380[3] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O380[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O380[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O380[0] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O382[4] driven by constant 1
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O382[3] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O382[2] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O382[1] driven by constant 0
+WARNING: [Synth 8-3917] design conv_dataflow_tile__GB29 has port O382[0] driven by constant 0
+INFO: [Common 17-14] Message 'Synth 8-3917' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:39 ; elapsed = 00:00:57 . Memory (MB): peak = 1687.895 ; gain = 82.781
+---------------------------------------------------------------------------------
+ Sort Area is conv_dataflow_tile__GB25 channel_parallel.output_channel[0].products[4].populated.product_4 : 0 0 : 454 4407 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB25 channel_parallel.output_channel[0].products[4].populated.product_4 : 0 1 : 551 4407 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB25 channel_parallel.output_channel[0].products[4].populated.product_4 : 0 2 : 567 4407 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB25 channel_parallel.output_channel[0].products[4].populated.product_4 : 0 3 : 567 4407 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB25 channel_parallel.output_channel[0].products[4].populated.product_4 : 0 4 : 567 4407 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB25 channel_parallel.output_channel[0].products[4].populated.product_4 : 0 5 : 567 4407 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB25 channel_parallel.output_channel[0].products[4].populated.product_4 : 0 6 : 567 4407 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB25 channel_parallel.output_channel[0].products[4].populated.product_4 : 0 7 : 567 4407 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB27 channel_parallel.output_channel[1].products[4].populated.product_4 : 0 0 : 454 3840 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB27 channel_parallel.output_channel[1].products[4].populated.product_4 : 0 1 : 551 3840 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB27 channel_parallel.output_channel[1].products[4].populated.product_4 : 0 2 : 567 3840 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB27 channel_parallel.output_channel[1].products[4].populated.product_4 : 0 3 : 567 3840 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB27 channel_parallel.output_channel[1].products[4].populated.product_4 : 0 4 : 567 3840 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB27 channel_parallel.output_channel[1].products[4].populated.product_4 : 0 5 : 567 3840 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB27 channel_parallel.output_channel[1].products[4].populated.product_4 : 0 6 : 567 3840 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB27 channel_parallel.output_channel[2].products[4].populated.product_0 : 0 0 : 454 3273 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB27 channel_parallel.output_channel[2].products[4].populated.product_0 : 0 1 : 551 3273 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB27 channel_parallel.output_channel[2].products[4].populated.product_0 : 0 2 : 567 3273 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB27 channel_parallel.output_channel[2].products[4].populated.product_0 : 0 3 : 567 3273 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB27 channel_parallel.output_channel[2].products[4].populated.product_0 : 0 4 : 567 3273 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB27 channel_parallel.output_channel[2].products[4].populated.product_0 : 0 5 : 567 3273 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB27 channel_parallel.output_channel[3].products[4].populated.product_5 : 0 0 : 454 3273 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB27 channel_parallel.output_channel[3].products[4].populated.product_5 : 0 1 : 551 3273 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB27 channel_parallel.output_channel[3].products[4].populated.product_5 : 0 2 : 567 3273 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB27 channel_parallel.output_channel[3].products[4].populated.product_5 : 0 3 : 567 3273 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB27 channel_parallel.output_channel[3].products[4].populated.product_5 : 0 4 : 567 3273 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB27 channel_parallel.output_channel[3].products[4].populated.product_5 : 0 5 : 567 3273 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB25 p_0_out_0 : 0 0 : 567 1134 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB25 p_0_out_0 : 0 1 : 567 1134 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB25 p_0_out_3 : 0 0 : 567 1134 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB25 p_0_out_3 : 0 1 : 567 1134 : Used 1 time 100
+ Sort Area is conv_dataflow_tile__GB25 p_0_out_7 : 0 0 : 567 567 : Used 1 time 100
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++-------------------------+--------------------------------------------------------------------------+-----------+----------------------+-------------+
+|Module Name              | RTL Object                                                               | Inference | Size (Depth x Width) | Primitives  | 
++-------------------------+--------------------------------------------------------------------------+-----------+----------------------+-------------+
+|conv_dataflow_tile       | channel_parallel.output_channel[1].products[1].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile       | channel_parallel.output_channel[1].products[3].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile       | channel_parallel.output_channel[1].products[2].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile       | channel_parallel.output_channel[1].products[6].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile       | channel_parallel.output_channel[1].products[5].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile       | channel_parallel.output_channel[1].products[7].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile       | channel_parallel.output_channel[1].products[4].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB14 | channel_parallel.output_channel[1].products[0].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB16 | channel_parallel.activation_lanes[3].retain.held_reg                     | Implied   | 16 x 8               | RAM32M x 2  | 
+|conv_dataflow_tile__GB16 | channel_parallel.activation_lanes[5].retain.held_reg                     | Implied   | 16 x 8               | RAM32M x 2  | 
+|conv_dataflow_tile__GB16 | channel_parallel.activation_lanes[2].retain.held_reg                     | Implied   | 16 x 8               | RAM32M x 2  | 
+|conv_dataflow_tile__GB16 | channel_parallel.activation_lanes[7].retain.held_reg                     | Implied   | 16 x 8               | RAM32M x 2  | 
+|conv_dataflow_tile__GB16 | channel_parallel.activation_lanes[6].retain.held_reg                     | Implied   | 16 x 8               | RAM32M x 2  | 
+|conv_dataflow_tile__GB16 | channel_parallel.activation_lanes[4].retain.held_reg                     | Implied   | 16 x 8               | RAM32M x 2  | 
+|conv_dataflow_tile__GB25 | channel_parallel.output_channel[3].products[3].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB25 | channel_parallel.output_channel[2].products[3].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB25 | channel_parallel.output_channel[0].products[0].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[0].products[6].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[0].products[1].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[2].products[5].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[2].products[2].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[2].products[7].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[2].products[6].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.activation_lanes[0].retain.held_reg                     | Implied   | 16 x 8               | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[2].products[0].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[2].products[4].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[2].products[1].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[0].products[4].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.activation_lanes[1].retain.held_reg                     | Implied   | 16 x 8               | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[0].products[5].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[0].products[7].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[3].products[1].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[0].products[2].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[3].products[5].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[3].products[2].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[3].products[7].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[3].products[6].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[3].products[0].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[3].products[4].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[0].products[3].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
++-------------------------+--------------------------------------------------------------------------+-----------+----------------------+-------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name        | DSP Mapping | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|conv_dataflow_tile | C+A*B       | 8      | 8      | 32     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | C+A*B       | 8      | 8      | 32     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | A*B         | 8      | 8      | -      | -      | 16     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | C+A*B       | 8      | 8      | 32     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | A*B         | 8      | 8      | -      | -      | 16     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | A*B         | 8      | 8      | -      | -      | 16     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | A*B         | 8      | 8      | -      | -      | 16     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 8      | 8      | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:40 ; elapsed = 00:00:58 . Memory (MB): peak = 1687.895 ; gain = 82.781
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Final Mapping Report
++-------------------------+--------------------------------------------------------------------------+-----------+----------------------+-------------+
+|Module Name              | RTL Object                                                               | Inference | Size (Depth x Width) | Primitives  | 
++-------------------------+--------------------------------------------------------------------------+-----------+----------------------+-------------+
+|conv_dataflow_tile       | channel_parallel.output_channel[1].products[1].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile       | channel_parallel.output_channel[1].products[3].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile       | channel_parallel.output_channel[1].products[2].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile       | channel_parallel.output_channel[1].products[6].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile       | channel_parallel.output_channel[1].products[5].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile       | channel_parallel.output_channel[1].products[7].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile       | channel_parallel.output_channel[1].products[4].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB14 | channel_parallel.output_channel[1].products[0].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB16 | channel_parallel.activation_lanes[3].retain.held_reg                     | Implied   | 16 x 8               | RAM32M x 2  | 
+|conv_dataflow_tile__GB16 | channel_parallel.activation_lanes[5].retain.held_reg                     | Implied   | 16 x 8               | RAM32M x 2  | 
+|conv_dataflow_tile__GB16 | channel_parallel.activation_lanes[2].retain.held_reg                     | Implied   | 16 x 8               | RAM32M x 2  | 
+|conv_dataflow_tile__GB16 | channel_parallel.activation_lanes[7].retain.held_reg                     | Implied   | 16 x 8               | RAM32M x 2  | 
+|conv_dataflow_tile__GB16 | channel_parallel.activation_lanes[6].retain.held_reg                     | Implied   | 16 x 8               | RAM32M x 2  | 
+|conv_dataflow_tile__GB16 | channel_parallel.activation_lanes[4].retain.held_reg                     | Implied   | 16 x 8               | RAM32M x 2  | 
+|conv_dataflow_tile__GB25 | channel_parallel.output_channel[3].products[3].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB25 | channel_parallel.output_channel[2].products[3].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB25 | channel_parallel.output_channel[0].products[0].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[0].products[6].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[0].products[1].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[2].products[5].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[2].products[2].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[2].products[7].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[2].products[6].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.activation_lanes[0].retain.held_reg                     | Implied   | 16 x 8               | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[2].products[0].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[2].products[4].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[2].products[1].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[0].products[4].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.activation_lanes[1].retain.held_reg                     | Implied   | 16 x 8               | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[0].products[5].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[0].products[7].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[3].products[1].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[0].products[2].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[3].products[5].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[3].products[2].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[3].products[7].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[3].products[6].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[3].products[0].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[3].products[4].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
+|conv_dataflow_tile__GB27 | channel_parallel.output_channel[0].products[3].populated.retain.held_reg | Implied   | 4 x 8                | RAM32M x 2  | 
++-------------------------+--------------------------------------------------------------------------+-----------+----------------------+-------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:41 ; elapsed = 00:00:59 . Memory (MB): peak = 1687.895 ; gain = 82.781
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:43 ; elapsed = 00:01:02 . Memory (MB): peak = 1687.895 ; gain = 82.781
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:43 ; elapsed = 00:01:02 . Memory (MB): peak = 1687.895 ; gain = 82.781
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:43 ; elapsed = 00:01:02 . Memory (MB): peak = 1687.895 ; gain = 82.781
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:43 ; elapsed = 00:01:02 . Memory (MB): peak = 1687.895 ; gain = 82.781
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:43 ; elapsed = 00:01:02 . Memory (MB): peak = 1687.895 ; gain = 82.781
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:44 ; elapsed = 00:01:02 . Memory (MB): peak = 1687.895 ; gain = 82.781
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name        | DSP Mapping | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|conv_dataflow_tile | C+A*B       | 30     | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | C+A*B       | 30     | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | A*B         | 30     | 18     | -      | -      | 16     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | C+A*B       | 30     | 18     | 48     | -      | 32     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | A*B         | 30     | 18     | -      | -      | 16     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | A*B         | 30     | 18     | -      | -      | 16     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | A*B         | 30     | 18     | -      | -      | 16     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|conv_dataflow_tile | PCIN+A*B    | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
++-------------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+--------+------+
+|      |Cell    |Count |
++------+--------+------+
+|1     |CARRY4  |    48|
+|2     |DSP48E1 |    32|
+|3     |LUT1    |     7|
+|4     |LUT2    |    26|
+|5     |LUT3    |    71|
+|6     |LUT4    |   254|
+|7     |LUT5    |   357|
+|8     |LUT6    |  1843|
+|9     |MUXF7   |   504|
+|10    |RAM32M  |    54|
+|11    |FDRE    |  6299|
++------+--------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:44 ; elapsed = 00:01:02 . Memory (MB): peak = 1687.895 ; gain = 82.781
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 141 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:44 ; elapsed = 00:01:03 . Memory (MB): peak = 1687.895 ; gain = 82.781
+Synthesis Optimization Complete : Time (s): cpu = 00:00:44 ; elapsed = 00:01:03 . Memory (MB): peak = 1687.895 ; gain = 82.781
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.081 . Memory (MB): peak = 1687.895 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 638 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+WARNING: [Netlist 29-101] Netlist 'conv_dataflow_tile' is not ideal for floorplanning, since the cellview 'conv_dataflow_tile' contains a large number of primitives.  Please consider enabling hierarchy in synthesis if you want to do floorplanning.
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1687.895 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 54 instances were transformed.
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 54 instances
+
+Synth Design complete | Checksum: e6698b59
+INFO: [Common 17-83] Releasing license: Synthesis
+17 Infos, 102 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:46 ; elapsed = 00:01:07 . Memory (MB): peak = 1687.895 ; gain = 82.781
+INFO: [Common 17-206] Exiting Vivado at Sun Nov 29 15:56:33 2026...

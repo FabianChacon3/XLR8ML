@@ -1,0 +1,215 @@
+"""Generate quantization constants and an independent VWW pointwise-conv reference."""
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "vww_tile"))
+from extract_vww_tile import extract_layer
+
+
+MASK32 = (1 << 32) - 1
+FNV1A_OFFSET = 2166136261
+FNV1A_PRIME = 16777619
+PIXELS_PER_BLOCK = 4
+
+
+def quantize_multiplier(scale):
+    fraction, shift = math.frexp(scale)
+    multiplier = math.floor(fraction * (1 << 31) + 0.5)
+    if multiplier == 1 << 31:
+        multiplier //= 2
+        shift += 1
+    if not (0 < multiplier < 1 << 31 and -31 <= shift < 0):
+        raise ValueError("El multiplicador esperado tiene desplazamiento negativo.")
+    return multiplier, shift
+
+
+def output_quantization(layer):
+    quant = layer["quantization"]
+    input_scale, = quant["activation"]["scale"]
+    output_scale, = quant["output"]["scale"]
+    input_zero, = quant["activation"]["zero_point"]
+    output_zero, = quant["output"]["zero_point"]
+    weight_scales = quant["weights"]["scale"]
+    if quant["weights"]["dimension"] != 0 or len(weight_scales) != 16:
+        raise ValueError("Se esperaba una escala por canal de salida.")
+    if not all(math.isfinite(s) and s > 0 for s in [input_scale, output_scale, *weight_scales]):
+        raise ValueError("Escalas de cuantización inválidas.")
+    if layer["options"]["fused_activation"] != 1:
+        raise ValueError("Se esperaba ReLU fusionada.")
+    channels = [
+        quantize_multiplier(input_scale * scale / output_scale)
+        for scale in weight_scales
+    ]
+    return {
+        "input_zero_point": input_zero,
+        "output_zero_point": output_zero,
+        "activation_min": max(-128, output_zero),
+        "activation_max": 127,
+        "multiplier": [m for m, _ in channels],
+        "shift": [s for _, s in channels],
+    }
+
+
+def input_pixel(pixel, input_zero):
+    if pixel == 0:
+        return [input_zero] * 8
+    values = []
+    for channel in range(8):
+        state = ((pixel * 8 + channel) * 1664525 + 1013904223) & MASK32
+        state ^= state >> 16
+        state = (state * 0x7FEB352D) & MASK32
+        state ^= state >> 15
+        values.append((state >> 24) - 128)
+    return values
+
+
+def requantize(acc, multiplier, shift):
+    # For this operator, positive Q31 multipliers and bounded INT32 accumulators
+    # eliminate the saturating INT32_MIN*INT32_MIN case. The first step rounds
+    # ties toward +infinity, and the power-of-two division rounds ties away from 0.
+    high = (acc * multiplier + (1 << 30)) >> 31
+    bits = -shift
+    magnitude = (abs(high) + (1 << (bits - 1))) >> bits
+    return magnitude if high >= 0 else -magnitude
+
+
+def layer_reference(layer, params):
+    pixel_count = math.prod(layer["input_shape"][:3])
+    input_bytes = bytearray()
+    output_bytes = bytearray()
+    hashes = []
+    fnv = FNV1A_OFFSET
+    activation_min = params["activation_min"]
+    activation_max = params["activation_max"]
+    activations_clipped_low = 0
+    activations_clipped_high = 0
+    for pixel in range(pixel_count):
+        inputs = input_pixel(pixel, params["input_zero_point"])
+        input_bytes.extend(value & 255 for value in inputs)
+        for weights, bias, multiplier, shift in zip(
+            layer["weights"], layer["bias"], params["multiplier"], params["shift"]
+        ):
+            acc = bias + sum(
+                (a - params["input_zero_point"]) * w for a, w in zip(inputs, weights)
+            )
+            y = requantize(acc, multiplier, shift) + params["output_zero_point"]
+            activations_clipped_low += y < activation_min
+            activations_clipped_high += y > activation_max
+            y = max(activation_min, min(activation_max, y)) & 255
+            output_bytes.append(y)
+            fnv = ((fnv ^ y) * FNV1A_PRIME) & MASK32
+        if (pixel + 1) % PIXELS_PER_BLOCK == 0:
+            hashes.append(f"{fnv:08x}")
+    return input_bytes, output_bytes, hashes, activations_clipped_low, activations_clipped_high
+
+
+def occupied_block_hashes(outputs, active_pixels):
+    # Tile workloads consume the first active rows of each original input block.
+    output_channels = 16
+    stride = PIXELS_PER_BLOCK * output_channels
+    fnv = FNV1A_OFFSET
+    hashes = []
+    for offset in range(0, len(outputs), stride):
+        for value in outputs[offset:offset + active_pixels * output_channels]:
+            fnv = ((fnv ^ value) * FNV1A_PRIME) & MASK32
+        hashes.append(f"{fnv:08x}")
+    return hashes
+
+
+def write_header(path, layer, params):
+    array = ",\n".join("    {" + ", ".join(map(str, row)) + "}" for row in layer["weights"])
+    lists = {
+        "bias": ", ".join(map(str, layer["bias"])),
+        "multiplier": ", ".join(map(str, params["multiplier"])),
+        "shift": ", ".join(map(str, params["shift"])),
+    }
+    content = f"""/* Generated by extract_vww_layer.py from MLCommons VWW operator 2. */
+#ifndef XLR8ML_VWW_LAYER_H
+#define XLR8ML_VWW_LAYER_H
+
+#include <stdint.h>
+
+#define VWW_INPUT_ZERO_POINT ({params["input_zero_point"]})
+#define VWW_OUTPUT_ZERO_POINT ({params["output_zero_point"]})
+#define VWW_ACT_MIN ({params["activation_min"]})
+#define VWW_ACT_MAX ({params["activation_max"]})
+
+static const int8_t vww_weights[16][8] = {{
+{array}
+}};
+
+static const int32_t vww_bias[16] = {{ {lists["bias"]} }};
+static const int32_t vww_multiplier[16] = {{ {lists["multiplier"]} }};
+static const int8_t vww_shift[16] = {{ {lists["shift"]} }};
+
+static inline void vww_input_block(uint32_t block, int8_t *input) {{
+    for (uint32_t row = 0; row < 4; ++row) {{
+        const uint32_t pixel = block * 4U + row;
+        for (uint32_t channel = 0; channel < 8; ++channel) {{
+            uint32_t state = (pixel * 8U + channel) * UINT32_C(1664525) + UINT32_C(1013904223);
+            state ^= state >> 16;
+            state *= UINT32_C(0x7feb352d);
+            state ^= state >> 15;
+            input[row * 8U + channel] = pixel == 0U
+                ? VWW_INPUT_ZERO_POINT : (int8_t)((int32_t)(state >> 24) - 128);
+        }}
+    }}
+}}
+
+#endif
+"""
+    path.write_text(content, encoding="utf-8", newline="\n")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Extrae una capa 1x1 de VWW INT8 y su referencia.")
+    parser.add_argument("model", type=Path)
+    parser.add_argument("output_dir", type=Path)
+    args = parser.parse_args()
+
+    layer = extract_layer(args.model)
+    params = output_quantization(layer)
+    inputs, outputs, hashes, clipped_low, clipped_high = layer_reference(layer, params)
+    manifest = {
+        "model_git_blob": layer["model_git_blob"],
+        "model_sha256": layer["model_sha256"],
+        "operator_index": layer["operator_index"],
+        "input_tensor_ids": layer["input_tensor_ids"],
+        "output_tensor_id": layer["output_tensor_id"],
+        "input_shape": layer["input_shape"],
+        "weight_shape": layer["weight_shape"],
+        "output_shape": layer["output_shape"],
+        "options": layer["options"],
+        "quantization": layer["quantization"],
+        "reference": {
+            "kind": "TFLite INT8 per-channel double rounding",
+            "synthetic_activations": True,
+            "pixels_per_block": PIXELS_PER_BLOCK,
+            "outputs": len(outputs),
+            "input_sha256": hashlib.sha256(inputs).hexdigest(),
+            "output_sha256": hashlib.sha256(outputs).hexdigest(),
+            "first_pixel_int8": [x if x < 128 else x - 256 for x in outputs[:16]],
+            "activations_clipped_low": clipped_low,
+            "activations_clipped_high": clipped_high,
+            **params,
+        },
+        "fnv1a32_by_block": hashes,
+        "fnv1a32_by_occupancy": {
+            str(active): occupied_block_hashes(outputs, active)
+            for active in range(1, PIXELS_PER_BLOCK)
+        },
+    }
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    write_header(args.output_dir / "vww_layer.h", layer, params)
+    (args.output_dir / "reference.json").write_text(
+        json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
+    print(f"{len(outputs)} salidas INT8 de referencia · FNV-1a final {hashes[-1]}")
+
+
+if __name__ == "__main__":
+    main()

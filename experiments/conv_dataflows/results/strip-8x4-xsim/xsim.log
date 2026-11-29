@@ -1,0 +1,251 @@
+#-----------------------------------------------------------
+# Vivado v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Sun Nov 29 15:53:28 2026
+# Process ID         : 40308
+# Current directory  : C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/rtl-verification
+# Command line       : vivado.exe -mode batch -nojournal -log C:\Users\Fabia\AppData\Local\Temp\xdf-73c23e3b\verified\xsim.log -source C:\Users\Fabia\AppData\Local\Temp\xdf-73c23e3b\simulate.tcl -tclargs C:\Users\Fabia\AppData\Local\Temp\xdf-73c23e3b\verified
+# Log file           : C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/verified/xsim.log
+# Journal file       : 
+# Running On         : FabianCh
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen AI 7 350 w/ Radeon 860M              
+# CPU Frequency      : 1996 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16233 MB
+# Swap memory        : 25817 MB
+# Total Virtual      : 42051 MB
+# Available Virtual  : 4712 MB
+#-----------------------------------------------------------
+source {C:\Users\Fabia\AppData\Local\Temp\xdf-73c23e3b\simulate.tcl}
+# if {$argc != 1} { error "Usage: simulate.tcl <output-directory>" }
+# set experiment [file dirname [file normalize [info script]]]
+# set out [file normalize [lindex $argv 0]]
+# create_project dataflows [file join $out xsim] -part xc7a100tcsg324-1
+# set sim [get_filesets sim_1]
+# foreach source {conv_dataflow_tile.sv tb_conv_dataflows.sv} {
+#     add_files -norecurse -fileset $sim [file join $experiment $source]
+# }
+# set_property top tb_conv_dataflows $sim
+# set_property xsim.simulate.runtime 30us $sim
+# update_compile_order -fileset sim_1
+# launch_simulation -simset sim_1 -mode behavioral
+Command: launch_simulation  -simset sim_1 -mode behavioral
+INFO: [Vivado 12-12493] Simulation top is 'tb_conv_dataflows'
+WARNING: [Vivado 12-13340] Unable to auto find GCC executables from simulator install path! (path not set)
+INFO: [Vivado 12-5682] Launching behavioral simulation in 'C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/verified/xsim/dataflows.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from 'C:/Xilinx/Vivado/2024.2/tps/boost_1_72_0'
+INFO: [SIM-utils-54] Inspecting design source files for 'tb_conv_dataflows' in fileset 'sim_1'...
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in 'C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/verified/xsim/dataflows.sim/sim_1/behav/xsim'
+"xvlog --incr --relax -L uvm -prj tb_conv_dataflows_vlog.prj"
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module conv_dataflow_tile
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/tb_conv_dataflows.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module dataflow_strip_case
+INFO: [VRFC 10-311] analyzing module tb_conv_dataflows
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/verified/xsim/dataflows.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [USF-XSim-69] 'compile' step finished in '2' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in 'C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/verified/xsim/dataflows.sim/sim_1/behav/xsim'
+"xelab --incr --debug typical --relax --mt 2 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_conv_dataflows_behav xil_defaultlib.tb_conv_dataflows xil_defaultlib.glbl -log elaborate.log"
+Vivado Simulator v2024.2.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/Vivado/2024.2/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_conv_dataflows_behav xil_defaultlib.tb_conv_dataflows xil_defaultlib.glbl -log elaborate.log 
+Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile(LANES=4,FILTER=1) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile(LANES=4) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile(FILTER=1) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile_default doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile(LANES=4,OUTPUT_CHANNELS=3,INPUT_CHANNELS=5) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile(FLOW=1,LANES=4,FILTER=1) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile(FLOW=1,LANES=4) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile(FLOW=1,FILTER=1) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile(FLOW=1) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile(FLOW=1,LANES=4,OUTPUT_CHANNELS=3,INPUT_CHANNELS=5) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile(FLOW=2,LANES=4,FILTER=1) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile(FLOW=2,LANES=4) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile(FLOW=2,FILTER=1) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile(FLOW=2) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile(FLOW=2,LANES=4,OUTPUT_CHANNELS=3,INPUT_CHANNELS=5) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile(LANES=4,FILTER=1) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile(LANES=4) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile(FILTER=1) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile_default doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile(LANES=4,OUTPUT_CHANNELS=3,INPUT_CHANNELS=5) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile(FLOW=1,LANES=4,FILTER=1) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile(FLOW=1,LANES=4) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile(FLOW=1,FILTER=1) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile(FLOW=1) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile(FLOW=1,LANES=4,OUTPUT_CHANNELS=3,INPUT_CHANNELS=5) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile(FLOW=2,LANES=4,FILTER=1) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile(FLOW=2,LANES=4) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile(FLOW=2,FILTER=1) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile(FLOW=2) doesn't have a timescale but at least one module in design has a timescale.
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/conv_dataflow_tile.sv" Line 3. Module conv_dataflow_tile(FLOW=2,LANES=4,OUTPUT_CHANNELS=3,INPUT_CHANNELS=5) doesn't have a timescale but at least one module in design has a timescale.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module xil_defaultlib.conv_dataflow_tile(LANES=4,FILTE...
+Compiling module xil_defaultlib.dataflow_strip_case(LANES=4,FILT...
+Compiling module xil_defaultlib.conv_dataflow_tile(LANES=4)
+Compiling module xil_defaultlib.dataflow_strip_case(LANES=4)
+Compiling module xil_defaultlib.conv_dataflow_tile(FILTER=1)
+Compiling module xil_defaultlib.dataflow_strip_case(FILTER=1)
+Compiling module xil_defaultlib.conv_dataflow_tile_default
+Compiling module xil_defaultlib.dataflow_strip_case_default
+Compiling module xil_defaultlib.conv_dataflow_tile(LANES=4,OUTPU...
+Compiling module xil_defaultlib.dataflow_strip_case(LANES=4,OUTP...
+Compiling module xil_defaultlib.conv_dataflow_tile(FLOW=1,LANES=...
+Compiling module xil_defaultlib.dataflow_strip_case(FLOW=1,LANES...
+Compiling module xil_defaultlib.conv_dataflow_tile(FLOW=1,LANES=...
+Compiling module xil_defaultlib.dataflow_strip_case(FLOW=1,LANES...
+Compiling module xil_defaultlib.conv_dataflow_tile(FLOW=1,FILTER...
+Compiling module xil_defaultlib.dataflow_strip_case(FLOW=1,FILTE...
+Compiling module xil_defaultlib.conv_dataflow_tile(FLOW=1)
+Compiling module xil_defaultlib.dataflow_strip_case(FLOW=1)
+Compiling module xil_defaultlib.conv_dataflow_tile(FLOW=1,LANES=...
+Compiling module xil_defaultlib.dataflow_strip_case(FLOW=1,LANES...
+Compiling module xil_defaultlib.conv_dataflow_tile(FLOW=2,LANES=...
+Compiling module xil_defaultlib.dataflow_strip_case(FLOW=2,LANES...
+Compiling module xil_defaultlib.conv_dataflow_tile(FLOW=2,LANES=...
+Compiling module xil_defaultlib.dataflow_strip_case(FLOW=2,LANES...
+Compiling module xil_defaultlib.conv_dataflow_tile(FLOW=2,FILTER...
+Compiling module xil_defaultlib.dataflow_strip_case(FLOW=2,FILTE...
+Compiling module xil_defaultlib.conv_dataflow_tile(FLOW=2)
+Compiling module xil_defaultlib.dataflow_strip_case(FLOW=2)
+Compiling module xil_defaultlib.conv_dataflow_tile(FLOW=2,LANES=...
+Compiling module xil_defaultlib.dataflow_strip_case(FLOW=2,LANES...
+Compiling module xil_defaultlib.tb_conv_dataflows
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot tb_conv_dataflows_behav
+run_program: Time (s): cpu = 00:00:00 ; elapsed = 00:00:26 . Memory (MB): peak = 317.992 ; gain = 0.000
+INFO: [USF-XSim-69] 'elaborate' step finished in '26' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in 'C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/verified/xsim/dataflows.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "tb_conv_dataflows_behav -key {Behavioral:sim_1:Functional:tb_conv_dataflows} -tclbatch {tb_conv_dataflows.tcl} -log {simulate.log}"
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 ps
+source tb_conv_dataflows.tcl
+## set curr_wave [current_wave_config]
+## if { [string length $curr_wave] == 0 } {
+##   if { [llength [get_objects]] > 0} {
+##     add_wave /
+##     set_property needs_save false [current_wave_config]
+##   } else {
+##      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+##   }
+## }
+## run 30us
+FLOW_CASE,0,4,4,8,1,0,9,16
+FLOW_CASE,0,8,4,8,1,0,9,32
+FLOW_CASE,1,8,4,8,1,0,10,32
+FLOW_CASE,1,4,4,8,1,0,11,16
+FLOW_CASE,2,4,4,8,1,0,17,16
+FLOW_CASE,2,8,4,8,1,0,17,32
+FLOW_CASE,0,4,4,8,1,1,9,16
+FLOW_CASE,0,8,4,8,1,1,9,32
+FLOW_CASE,1,8,4,8,1,1,10,32
+FLOW_CASE,1,4,4,8,1,1,11,16
+FLOW_CASE,0,4,4,8,1,2,9,16
+FLOW_CASE,0,8,4,8,1,2,9,32
+FLOW_CASE,1,8,4,8,1,2,10,32
+FLOW_CASE,2,4,4,8,1,1,17,16
+FLOW_CASE,2,8,4,8,1,1,17,32
+FLOW_CASE,1,4,4,8,1,2,11,16
+FLOW_CASE,0,4,4,8,1,3,9,16
+FLOW_CASE,0,8,4,8,1,3,9,32
+FLOW_CASE,0,4,3,5,3,0,46,12
+FLOW_CASE,1,8,4,8,1,3,10,32
+FLOW_CASE,1,4,4,8,1,3,11,16
+FLOW_CASE,0,4,4,8,1,4,9,16
+FLOW_CASE,0,8,4,8,1,4,9,32
+FLOW_CASE,2,4,4,8,1,2,17,16
+FLOW_CASE,2,8,4,8,1,2,17,32
+FLOW_CASE,1,8,4,8,1,4,10,32
+FLOW_CASE,1,4,4,8,1,4,11,16
+FLOW_CASE,0,4,4,8,1,5,9,16
+FLOW_CASE,0,8,4,8,1,5,9,32
+FLOW_CASE,1,8,4,8,1,5,10,32
+FLOW_CASE,0,4,4,8,3,0,73,16
+FLOW_CASE,0,8,4,8,3,0,73,32
+FLOW_CASE,2,4,4,8,1,3,17,16
+FLOW_CASE,2,8,4,8,1,3,17,32
+FLOW_CASE,1,4,4,8,1,5,11,16
+FLOW_CASE,1,8,4,8,3,0,82,32
+FLOW_CASE,1,4,4,8,3,0,91,16
+FLOW_CASE,1,4,3,5,3,0,91,12
+FLOW_CASE,2,4,4,8,1,4,17,16
+FLOW_CASE,2,8,4,8,1,4,17,32
+FLOW_CASE,0,4,3,5,3,1,46,12
+FLOW_CASE,2,8,4,8,3,0,103,32
+FLOW_CASE,2,4,4,8,3,0,109,16
+FLOW_CASE,2,4,3,5,3,0,109,12
+FLOW_CASE,2,4,4,8,1,5,17,16
+FLOW_CASE,2,8,4,8,1,5,17,32
+FLOW_CASE,0,4,3,5,3,2,46,12
+FLOW_CASE,0,4,4,8,3,1,73,16
+FLOW_CASE,0,8,4,8,3,1,73,32
+FLOW_CASE,1,8,4,8,3,1,82,32
+FLOW_CASE,1,4,4,8,3,1,91,16
+FLOW_CASE,1,4,3,5,3,1,91,12
+FLOW_CASE,0,4,3,5,3,3,46,12
+FLOW_CASE,2,8,4,8,3,1,103,32
+FLOW_CASE,2,4,4,8,3,1,109,16
+FLOW_CASE,2,4,3,5,3,1,109,12
+FLOW_CASE,0,4,4,8,3,2,73,16
+FLOW_CASE,0,8,4,8,3,2,73,32
+FLOW_CASE,0,4,3,5,3,4,46,12
+FLOW_CASE,1,8,4,8,3,2,82,32
+FLOW_CASE,1,4,4,8,3,2,91,16
+FLOW_CASE,1,4,3,5,3,2,91,12
+FLOW_CASE,0,4,3,5,3,5,46,12
+FLOW_CASE,0,4,4,8,3,3,73,16
+FLOW_CASE,0,8,4,8,3,3,73,32
+FLOW_CASE,2,8,4,8,3,2,103,32
+FLOW_CASE,2,4,4,8,3,2,109,16
+FLOW_CASE,2,4,3,5,3,2,109,12
+FLOW_CASE,1,8,4,8,3,3,82,32
+FLOW_CASE,1,4,4,8,3,3,91,16
+FLOW_CASE,1,4,3,5,3,3,91,12
+FLOW_CASE,0,4,4,8,3,4,73,16
+FLOW_CASE,0,8,4,8,3,4,73,32
+FLOW_CASE,1,8,4,8,3,4,82,32
+FLOW_CASE,2,8,4,8,3,3,103,32
+FLOW_CASE,2,4,4,8,3,3,109,16
+FLOW_CASE,2,4,3,5,3,3,109,12
+FLOW_CASE,0,4,4,8,3,5,73,16
+FLOW_CASE,0,8,4,8,3,5,73,32
+FLOW_CASE,1,4,4,8,3,4,91,16
+FLOW_CASE,1,4,3,5,3,4,91,12
+FLOW_CASE,1,8,4,8,3,5,82,32
+FLOW_CASE,2,8,4,8,3,4,103,32
+FLOW_CASE,2,4,4,8,3,4,109,16
+FLOW_CASE,2,4,3,5,3,4,109,12
+FLOW_CASE,1,4,4,8,3,5,91,16
+FLOW_CASE,1,4,3,5,3,5,91,12
+FLOW_CASE,2,8,4,8,3,5,103,32
+FLOW_CASE,2,4,4,8,3,5,109,16
+FLOW_CASE,2,4,3,5,3,5,109,12
+FLOW_SWEEP_PASS
+$finish called at time : 6686 ns : File "C:/Users/Fabia/AppData/Local/Temp/xdf-73c23e3b/tb_conv_dataflows.sv" Line 141
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'tb_conv_dataflows_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for 30us
+launch_simulation: Time (s): cpu = 00:00:01 ; elapsed = 00:00:32 . Memory (MB): peak = 333.793 ; gain = 21.184
+# close_sim
+INFO: [Simtcl 6-16] Simulation closed
+# close_project
+INFO: [Common 17-206] Exiting Vivado at Sun Nov 29 15:54:09 2026...

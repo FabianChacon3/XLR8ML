@@ -1,0 +1,100 @@
+--- a/xlr8ml_axi_gemm_target.vhd
++++ b/xlr8ml_axi_gemm_target.vhd
+@@ -51,6 +51,7 @@
+   constant c_offset_c : natural := 16 * K_DEPTH;
+   constant operand_bytes_c : natural := 4 * K_DEPTH;
+   constant result_bytes_c : natural := 64;
++  constant resident_b_c : boolean := K_DEPTH = 8;
+ 
+   component systolic4x4_os is
+     generic (K : integer := 4);
+@@ -64,6 +65,9 @@
+ 
+   signal core_reset, core_start, core_busy, core_done : std_logic;
+   signal tile_a, tile_b : std_logic_vector(8*operand_bytes_c-1 downto 0);
++  type weight_banks_t is array (0 to 3) of std_logic_vector(8*operand_bytes_c-1 downto 0);
++  signal weight_banks : weight_banks_t;
++  signal selected_b : natural range 0 to 3;
+   signal tile_c : std_logic_vector(511 downto 0);
+   signal operation_active, done_sticky, counting : std_logic;
+   signal running_cycles, core_cycles : unsigned(31 downto 0);
+@@ -94,10 +98,27 @@
+   begin
+     return to_integer(unsigned(address(7 downto 0)));
+   end function;
++  function decode_weight_bank(offset : natural) return integer is
++  begin
++    if offset >= b_offset_c and offset < b_offset_c + operand_bytes_c then
++      return 0;
++    end if;
++    if resident_b_c then
++      case offset is
++        when 16#60# to 16#7f# => return 1;
++        when 16#c0# to 16#df# => return 2;
++        when 16#e0# to 16#ff# => return 3;
++        when others => null;
++      end case;
++    end if;
++    return -1;
++  end function;
+ begin
+   assert K_DEPTH = 4 or K_DEPTH = 8
+     report "The AXI register map supports K_DEPTH=4 or K_DEPTH=8."
+     severity failure;
++
++  tile_b <= weight_banks(selected_b);
+ 
+   array_inst : systolic4x4_os
+     generic map (K => K_DEPTH)
+@@ -120,6 +141,7 @@
+     variable access_response : std_logic_vector(1 downto 0);
+     variable offset : natural range 0 to 255;
+     variable word_lsb, byte_lsb : natural;
++    variable weight_bank : integer range -1 to 3;
+   begin
+     if resetn = '0' then
+       address_pending  <= '0';
+@@ -141,7 +163,8 @@
+       running_cycles   <= (others => '0');
+       core_cycles      <= (others => '0');
+       tile_a           <= (others => '0');
+-      tile_b           <= (others => '0');
++      weight_banks     <= (others => (others => '0'));
++      selected_b       <= 0;
+     elsif rising_edge(clk) then
+       -- The array samples its synchronous reset on the first clock edge.
+       core_reset <= '0';
+@@ -212,10 +235,15 @@
+         access_response := stored_awresp;
+         if access_response = okay_c then
+           offset := byte_offset(stored_addr);
++          weight_bank := decode_weight_bank(offset);
+           if stored_wlast /= '1' or operation_active = '1' or core_reset = '1' then
+             access_response := slverr_c;
+           elsif offset = start_offset_c then
+             if stored_strobe(0) = '1' and stored_data(0) = '1' then
++              if resident_b_c then
++                -- The array samples the selected bank with core_start on the next edge.
++                selected_b <= to_integer(unsigned(stored_data(2 downto 1)));
++              end if;
+               core_start <= '1';
+               operation_active <= '1';
+               done_sticky <= '0';
+@@ -230,12 +258,14 @@
+                 tile_a(byte_lsb + 7 downto byte_lsb) <= stored_data(lane * 8 + 7 downto lane * 8);
+               end if;
+             end loop;
+-          elsif offset >= b_offset_c and offset < b_offset_c + operand_bytes_c then
+-            word_lsb := (offset - b_offset_c) * 8;
++          elsif weight_bank >= 0 then
++            -- All B banks are aligned to the operand size in bytes.
++            word_lsb := (offset mod operand_bytes_c) * 8;
+             for lane in 0 to 3 loop
+               if stored_strobe(lane) = '1' then
+                 byte_lsb := word_lsb + 8 * lane;
+-                tile_b(byte_lsb + 7 downto byte_lsb) <= stored_data(lane * 8 + 7 downto lane * 8);
++                weight_banks(weight_bank)(byte_lsb + 7 downto byte_lsb) <=
++                  stored_data(lane * 8 + 7 downto lane * 8);
+               end if;
+             end loop;
+           else

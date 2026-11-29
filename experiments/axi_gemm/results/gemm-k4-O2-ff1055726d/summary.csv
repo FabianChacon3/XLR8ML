@@ -1,0 +1,2 @@
+cases,outputs_checked,mismatches,median_sw_cycles,min_sw_cycles,max_sw_cycles,median_axi_total_cycles,min_axi_total_cycles,max_axi_total_cycles,median_core_cycles,median_empty_cycles,axi_writes,axi_reads,speedup_sw_over_axi
+9,144,0,2159,2159,2159,675,675,675,11,32,81,162,3.198519

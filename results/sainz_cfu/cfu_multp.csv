@@ -1,0 +1,6 @@
+7,150000000 fs,INFO,tb_complex_mults_cfu.vhd,127,tb_complex_mults_cfu,Init test
+8,6908035000000 fs,INFO,tb_complex_mults_cfu.vhd,146,tb_complex_mults_cfu,Data 1/4 latency is 8 cycles
+9,6908175000000 fs,INFO,tb_complex_mults_cfu.vhd,146,tb_complex_mults_cfu,Data 2/4 latency is 8 cycles
+10,6908315000000 fs,INFO,tb_complex_mults_cfu.vhd,146,tb_complex_mults_cfu,Data 3/4 latency is 8 cycles
+11,6908455000000 fs,INFO,tb_complex_mults_cfu.vhd,146,tb_complex_mults_cfu,Data 4/4 latency is 8 cycles
+12,6908485000000 fs,INFO,tb_complex_mults_cfu.vhd,133,tb_complex_mults_cfu,Test done

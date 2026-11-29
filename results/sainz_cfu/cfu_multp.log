@@ -1,0 +1,25 @@
+/tmp/tmp.vzGpeLnBAI/sim/CFU/vunit_out/preprocessed/neorv32/neorv32_top.vhd:341:5:@0ms:(assertion note): [NEORV32] The NEORV32 RISC-V Processor (version 0x01090907), github.com/stnolting/neorv32
+/tmp/tmp.vzGpeLnBAI/sim/CFU/vunit_out/preprocessed/neorv32/neorv32_top.vhd:347:5:@0ms:(assertion note): [NEORV32] Processor Configuration: IMEM DMEM GPIO MTIME UART0 SYSINFO 
+/tmp/tmp.vzGpeLnBAI/sim/CFU/vunit_out/preprocessed/neorv32/neorv32_cpu.vhd:125:3:@0ms:(assertion note): [NEORV32] CPU ISA: rv32imc_zicsr_zicntr_zifencei_zxcfu
+/tmp/tmp.vzGpeLnBAI/sim/CFU/vunit_out/preprocessed/neorv32/neorv32_cpu.vhd:146:3:@0ms:(assertion note): [NEORV32] CPU tuning options: 
+/tmp/tmp.vzGpeLnBAI/sim/CFU/vunit_out/preprocessed/neorv32/neorv32_cpu.vhd:153:3:@0ms:(assertion warning): [NEORV32] Assuming this is a simulation.
+/tmp/tmp.vzGpeLnBAI/sim/CFU/vunit_out/preprocessed/neorv32/neorv32_imem.default.vhd:49:3:@0ms:(assertion note): [NEORV32] Implementing DEFAULT processor-internal IMEM as pre-initialized ROM.
+       150000000 fs - tb_complex_mults_cfu -    INFO - Init test (tb_complex_mults_cfu.vhd:127)
+/tmp/tmp.vzGpeLnBAI/sim/CFU/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:57:15:@499935ns:(report note): uart0.tx: (13)
+/tmp/tmp.vzGpeLnBAI/sim/CFU/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:57:15:@1072895ns:(report note): uart0.tx: (10)
+/tmp/tmp.vzGpeLnBAI/sim/CFU/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@1645855ns:(report note): uart0.tx:  
+/tmp/tmp.vzGpeLnBAI/sim/CFU/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@2218815ns:(report note): uart0.tx: C
+/tmp/tmp.vzGpeLnBAI/sim/CFU/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@2791775ns:(report note): uart0.tx: F
+/tmp/tmp.vzGpeLnBAI/sim/CFU/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@3364735ns:(report note): uart0.tx: U
+/tmp/tmp.vzGpeLnBAI/sim/CFU/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@3937695ns:(report note): uart0.tx: -
+/tmp/tmp.vzGpeLnBAI/sim/CFU/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@4510655ns:(report note): uart0.tx: m
+/tmp/tmp.vzGpeLnBAI/sim/CFU/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@5083615ns:(report note): uart0.tx: p
+/tmp/tmp.vzGpeLnBAI/sim/CFU/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:59:15:@5656575ns:(report note): uart0.tx:  
+/tmp/tmp.vzGpeLnBAI/sim/CFU/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:57:15:@6229535ns:(report note): uart0.tx: (13)
+/tmp/tmp.vzGpeLnBAI/sim/CFU/vunit_out/preprocessed/neorv32/uart_rx.simple.vhd:57:15:@6802495ns:(report note): uart0.tx: (10)
+   6908035000000 fs - tb_complex_mults_cfu -    INFO - Data 1/4 latency is 8 cycles (tb_complex_mults_cfu.vhd:146)
+   6908175000000 fs - tb_complex_mults_cfu -    INFO - Data 2/4 latency is 8 cycles (tb_complex_mults_cfu.vhd:146)
+   6908315000000 fs - tb_complex_mults_cfu -    INFO - Data 3/4 latency is 8 cycles (tb_complex_mults_cfu.vhd:146)
+   6908455000000 fs - tb_complex_mults_cfu -    INFO - Data 4/4 latency is 8 cycles (tb_complex_mults_cfu.vhd:146)
+   6908485000000 fs - tb_complex_mults_cfu -    INFO - Test done (tb_complex_mults_cfu.vhd:133)
+simulation stopped @6908485ns with status 0

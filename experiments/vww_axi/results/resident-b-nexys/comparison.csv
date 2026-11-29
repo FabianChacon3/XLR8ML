@@ -1,0 +1,4 @@
+variant,lut,ff,bram_tiles,dsp,wns_ns,whs_ns
+stock,4199,3170,7,16,0.909,0.020
+resident,8312,3986,7,16,0.754,0.025
+difference,4113,816,0,0,-0.155,0.005

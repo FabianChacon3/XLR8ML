@@ -1,0 +1,11 @@
+{
+  "model_sha256": "597a384c8c2c8a1276f04702f25013b7838f2f814f1ca7c174d295b73e3d6b7b",
+  "operator_index": 2,
+  "litert_version": "2.4.1",
+  "resolver": "BUILTIN_REF",
+  "outputs_checked": 36864,
+  "mismatches": 0,
+  "official_output_sha256": "f344f01fc06a04efd962a3af29afd2b87efc28df747943bcc08c3b8a97fc8a7f",
+  "python_output_sha256": "f344f01fc06a04efd962a3af29afd2b87efc28df747943bcc08c3b8a97fc8a7f",
+  "python_fnv1a32_final": "8487faf0"
+}

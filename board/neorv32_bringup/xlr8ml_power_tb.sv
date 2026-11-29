@@ -1,0 +1,44 @@
+// Observes the first uncached VWW AXI burst of software work in the routed netlist.
+`timescale 1ns/1ps
+module xlr8ml_power_tb;
+    reg clk = 0;
+    reg resetn = 0;
+    wire uart_tx;
+    reg window_start = 0;
+    reg window_end = 0;
+    integer writes = 0;
+    integer reads = 0;
+
+    always #5 clk = ~clk;
+    initial #200 resetn = 1;
+
+    xlr8ml_nexys_top dut (
+        .clk_0(clk), .resetn_0(resetn), .uart0_rxd_i_0(1'b1), .uart0_txd_o_0(uart_tx)
+    );
+
+    always @(posedge dut.m_awvalid) begin
+        if (resetn && !window_start) begin
+            if (dut.m_awaddr[7:0] !== 8'h10)
+                $fatal(1, "First operation should load A at offset 0x10.");
+            window_start = 1;
+        end
+    end
+
+    always @(posedge dut.gemm_bvalid) begin
+        if (window_start && !window_end)
+            writes = writes + 1;
+    end
+
+    always @(posedge dut.gemm_rvalid) begin
+        if (window_start && !window_end) begin
+            reads = reads + 1;
+            // Four tiles, each expected to make one status read and 16 C reads.
+            if (reads == 68) begin
+                if (writes != 44)
+                    $fatal(1, "Unexpected write count at final accumulation read: %0d", writes);
+                window_end = 1;
+            end
+        end
+    end
+endmodule
+
