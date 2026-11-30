@@ -8,32 +8,23 @@ El flujo actual compila firmware RISC-V con IIC-OSIC-TOOLS en Docker y ejecuta e
 
 ### Preparar el entorno en otro PC
 
-En Windows x86-64, instala Git y Docker Desktop con el motor de contenedores Linux. Para simular la integración también necesitas Python 3.10 o posterior en `PATH` y Vivado 2024.2 con soporte para Artix-7. Las dos comprobaciones funcionan sin conectar la Nexys. [Docker Desktop para Windows](https://docs.docker.com/desktop/setup/install/windows-install/) · [Instalación de Vivado 2024.2](https://docs.amd.com/r/2024.2-English/ug973-vivado-release-notes-install-license/Download-and-Installation)
-
-Clona el repositorio desde PowerShell y conserva los finales de línea de los scripts que se ejecutan en Linux.
+En Windows x86-64, instala Git y Docker Desktop con el motor de contenedores Linux. Desde PowerShell clona el repositorio y construye la imagen local.
 
 ```powershell
 git clone -c core.autocrlf=false https://github.com/FabianChacon3/XLR8ML.git
 cd XLR8ML
-
-# Comprueba el compilador RISC-V y la referencia en C de la convolución 1D.
 .\tools\setup-env.ps1
-
-# Compila el firmware en Docker y simula NEORV32 y el acelerador por AXI en Windows.
-.\tools\setup-env.ps1 -Check XSim
 ```
 
-El primer comando del script descarga la imagen fijada si hace falta. Reserva unos 17 GB para la imagen descomprimida, más el espacio de Vivado. El chequeo en Docker compara 32.768 salidas. El chequeo con XSim añade nueve casos de multiplicación de matrices de 4×4 con 144 salidas exactas y guarda la evidencia en `experiments/axi_gemm/results/`. Si Vivado está en otra carpeta, pasa la ruta a `vivado.bat` con `-Vivado`.
-
-Para repetir otros experimentos, utiliza el mismo valor de `-Image` en sus lanzadores. Con esa referencia Docker puede descargar la misma versión en otro equipo.
+El comando prepara `xlr8ml-dev:local` y termina. El [Dockerfile](Dockerfile) sirve por sí solo para construir la imagen con `docker build -t xlr8ml-dev:local .`. Incluye GCC de RISC-V con soporte RV32, GCC nativo, GNU Make, Python 3, GHDL e Icarus Verilog. Una instalación desde cero descarga alrededor de 550 MB en x86-64 y la imagen ocupa 2,55 GB en la instalación verificada. Puedes abrir una terminal con esas herramientas y montar la carpeta donde tengas tu código.
 
 ```powershell
-$image = 'hpretl/iic-osic-tools@sha256:b87b3f1af9ba72d9486466ea777cf4248e96e20d9dba76d67259bc185db3859c'
-$vivado = 'C:/Xilinx/Vivado/2024.2/bin/vivado.bat'
-.\experiments\axi_gemm\run.ps1 -Image $image -Vivado $vivado -Optimization O3
+docker run --rm -it --mount "type=bind,source=$($PWD.Path),target=/workspace" xlr8ml-dev:local
 ```
 
-Para seguir con las mediciones del proyecto, consulta los procedimientos de [flujos de datos](experiments/conv_dataflows/README.md), [transferencias por DMA](experiments/axi_dma_probe/README.md) y [Visual Wake Words](experiments/vww_axi/README.md).
+Si luego quieres comprobar las herramientas, pasa `-Check Docker`. Para probar la integración con `-Check XSim`, instala también Python 3.10 o posterior en `PATH` y Vivado 2024.2 con soporte para Artix-7 en Windows. Si Vivado está en otra carpeta, pasa su ruta con `-Vivado`. Las comprobaciones funcionan sin conectar la Nexys. [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/) · [Vivado 2024.2](https://docs.amd.com/r/2024.2-English/ug973-vivado-release-notes-install-license/Download-and-Installation)
+
+Para ejecutar los lanzadores existentes con el entorno de desarrollo, usa `-Image xlr8ml-dev:local`. La imagen contiene GCC 15.2.0. Para reproducir las cifras históricas de ciclos, usa la imagen IIC-OSIC-TOOLS con GCC 16.1.0 que se registra en los informes, porque la versión del compilador puede cambiar el firmware generado. [Flujo original y mediciones](experiments/axi_gemm/GUIA_FLUJO.md)
 
 ### Resultados comprobados
 

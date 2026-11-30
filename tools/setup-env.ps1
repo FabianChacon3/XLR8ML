@@ -1,14 +1,13 @@
 param(
-    [ValidateSet('Docker', 'XSim')] [string]$Check = 'Docker',
+    [ValidateSet('None', 'Docker', 'XSim')] [string]$Check = 'None',
     [string]$Vivado = 'C:/Xilinx/Vivado/2024.2/bin/vivado.bat',
     [string]$ProjectRoot = (Join-Path $PSScriptRoot '..')
 )
 
 $ErrorActionPreference = 'Stop'
-$image = 'hpretl/iic-osic-tools@sha256:b87b3f1af9ba72d9486466ea777cf4248e96e20d9dba76d67259bc185db3859c'
-$platform = 'linux/amd64'
+$image = 'xlr8ml-dev:local'
 $project = (Resolve-Path -LiteralPath $ProjectRoot).Path
-if (-not (Test-Path -LiteralPath (Join-Path $project 'tools/check-host.sh') -PathType Leaf)) {
+if (-not (Test-Path -LiteralPath (Join-Path $project 'Dockerfile') -PathType Leaf)) {
     throw 'ProjectRoot must point to the root of XLR8ML.'
 }
 
@@ -29,22 +28,13 @@ if (-not (Get-Command docker -ErrorAction SilentlyContinue)) { throw 'Install an
 $engine = & docker info --format '{{.OSType}}'
 if ($LASTEXITCODE -ne 0 -or $engine -ne 'linux') { throw 'Start Docker Desktop in Linux containers mode.' }
 
-# Missing images are expected on a new workstation.
-$previousPreference = $ErrorActionPreference
-try {
-    $ErrorActionPreference = 'Continue'
-    $architecture = & docker image inspect --format '{{.Os}}/{{.Architecture}}' $image 2>$null
-    $available = ($LASTEXITCODE -eq 0) -and ($architecture -contains $platform)
-} finally {
-    $ErrorActionPreference = $previousPreference
-}
-if (-not $available) {
-    & docker pull --platform $platform $image
-    if ($LASTEXITCODE -ne 0) { throw 'Could not fetch the pinned IIC-OSIC-TOOLS image.' }
-}
+& docker build --tag $image $project
+if ($LASTEXITCODE -ne 0) { throw 'Could not build the XLR8ML development image.' }
+Write-Output "Image ready: $image"
+if ($Check -eq 'None') { return }
 
 $smokeArgs = @(
-    'run', '--rm', '--pull=never', '--network', 'none', '--platform', $platform,
+    'run', '--rm', '--pull=never', '--network', 'none',
     '--mount', "type=bind,source=$project,target=/project,readonly",
     '--entrypoint', '/bin/bash', $image, '-lc',
     'set -e; riscv64-unknown-elf-gcc --version; bash /project/tools/check-host.sh'
