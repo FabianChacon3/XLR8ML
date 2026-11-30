@@ -6,6 +6,35 @@ La tesis estudia en qué tamaños y patrones de reutilización conviene delegar 
 
 El flujo actual compila firmware RISC-V con IIC-OSIC-TOOLS en Docker y ejecuta el RTL mixto en Vivado XSim 2024.2 sobre Windows. NEORV32 es el ecosistema de trabajo provisional. La ruta AXI del banco original usa `Xcfu` desactivada. El ensayo comparativo de VWW activa `Xcfu` e incluye una ruta de producto punto por instrucción. La CPU usa registros mapeados en memoria a través de XBUS y el puente AXI4 para invocar el arreglo. UART reporta resultados fuera de las ventanas de medición. [Flujo de compilación, simulación y medición](experiments/axi_gemm/GUIA_FLUJO.md) · [Comparación para el §6.3 del Plan TG](../TG_Lectures/00_Proyecto_y_Guias/03_Comparacion_NEORV32_PULPissimo.md)
 
+### Preparar el entorno en otro PC
+
+En Windows x86-64, instala Git y Docker Desktop con el motor de contenedores Linux. Para simular la integración también necesitas Python 3.10 o posterior en `PATH` y Vivado 2024.2 con soporte para Artix-7. Las dos comprobaciones funcionan sin conectar la Nexys. [Docker Desktop para Windows](https://docs.docker.com/desktop/setup/install/windows-install/) · [Instalación de Vivado 2024.2](https://docs.amd.com/r/2024.2-English/ug973-vivado-release-notes-install-license/Download-and-Installation)
+
+Clona el repositorio desde PowerShell y conserva los finales de línea de los scripts que se ejecutan en Linux.
+
+```powershell
+git clone -c core.autocrlf=false https://github.com/FabianChacon3/XLR8ML.git
+cd XLR8ML
+
+# Comprueba el compilador RISC-V y la referencia en C de la convolución 1D.
+.\tools\setup-env.ps1
+
+# Compila el firmware en Docker y simula NEORV32 y el acelerador por AXI en Windows.
+.\tools\setup-env.ps1 -Check XSim
+```
+
+El primer comando del script descarga la imagen fijada si hace falta. Reserva unos 17 GB para la imagen descomprimida, más el espacio de Vivado. El chequeo en Docker compara 32.768 salidas. El chequeo con XSim añade nueve casos de multiplicación de matrices de 4×4 con 144 salidas exactas y guarda la evidencia en `experiments/axi_gemm/results/`. Si Vivado está en otra carpeta, pasa la ruta a `vivado.bat` con `-Vivado`.
+
+Para repetir otros experimentos, utiliza el mismo valor de `-Image` en sus lanzadores. Con esa referencia Docker puede descargar la misma versión en otro equipo.
+
+```powershell
+$image = 'hpretl/iic-osic-tools@sha256:b87b3f1af9ba72d9486466ea777cf4248e96e20d9dba76d67259bc185db3859c'
+$vivado = 'C:/Xilinx/Vivado/2024.2/bin/vivado.bat'
+.\experiments\axi_gemm\run.ps1 -Image $image -Vivado $vivado -Optimization O3
+```
+
+Para seguir con las mediciones del proyecto, consulta los procedimientos de [flujos de datos](experiments/conv_dataflows/README.md), [transferencias por DMA](experiments/axi_dma_probe/README.md) y [Visual Wake Words](experiments/vww_axi/README.md).
+
 ### Resultados comprobados
 
 | Ensayo | Resultado |
