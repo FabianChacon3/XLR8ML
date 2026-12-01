@@ -26,6 +26,9 @@ if [[ ${XLR8ML_VWW_BLOCKS:-0} != 0 ]]; then
                     "VWW_ACTIVE_PIXELS=${XLR8ML_VWW_ACTIVE_PIXELS:-4}")
     fi
 fi
+if [[ ${DF_PACKED_INT8:-0} == 1 ]]; then
+    make_args+=("DF_PACKED_INT8=1")
+fi
 if [[ ${XLR8ML_DF_TRANSPORT:-0} == 1 ]]; then
     make_args+=("DF_DMA=1")
     if [[ ${XLR8ML_DF_GROUPED:-0} == 1 ]]; then
@@ -60,6 +63,10 @@ cp "$work/firmware/main.elf" "$work/firmware/main.asm" \
             printf 'vww_packed_int8=1\n'
         fi
         sha256sum /experiment/firmware/vww_layer.h /experiment/reference.json
+    fi
+    if [[ ${DF_PACKED_INT8:-0} == 1 ]]; then
+        printf 'df_packed_int8=1\n'
+        sha256sum /experiment/firmware/vww_conv3x3_quant.h
     fi
     if [[ ${XLR8ML_DF_TRANSPORT:-0} == 1 ]]; then
         printf 'df_dma=1\ndf_grouped=%s\ndf_sweep=%s\n' "${XLR8ML_DF_GROUPED:-0}" "${XLR8ML_DF_SWEEP:-0}"

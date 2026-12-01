@@ -1,0 +1,10 @@
+{
+  "groups": [
+    0,
+    1
+  ],
+  "packed_int8": true,
+  "outputs_per_route": 18432,
+  "mismatches_per_route": 0,
+  "litert_output_sha256": "a5d0abc74b129fe40136490a01c71e6511daeee193a8b9f8b5355fca93adea26"
+}

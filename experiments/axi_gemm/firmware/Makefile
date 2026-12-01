@@ -56,5 +56,8 @@ endif
 ifdef DF_VWW_FULL_GROUP
 USER_FLAGS += -DDF_VWW_FULL_GROUP=$(DF_VWW_FULL_GROUP)
 endif
+ifeq ($(DF_PACKED_INT8),1)
+USER_FLAGS += -DDF_PACKED_INT8
+endif
 
 include $(NEORV32_HOME)/sw/common/common.mk

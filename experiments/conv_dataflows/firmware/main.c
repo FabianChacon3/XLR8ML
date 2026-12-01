@@ -127,9 +127,43 @@ enum {
 };
 struct full_stats {
     uint32_t prepare, load, wait, read, requant, polls, raw_errors, output_errors;
+#ifdef DF_PACKED_INT8
+    uint32_t pack, address_loop, axi_handshake;
+#endif
 };
 static int8_t expected_int8[RESULT_COUNT];
 static int8_t output_int8[RESULT_COUNT];
+#ifdef DF_PACKED_INT8
+static uint32_t packed_input[WINDOW_BYTES / sizeof(uint32_t)];
+static uint32_t copy_sink[WINDOW_BYTES / sizeof(uint32_t)];
+
+static void pack_input_words(const int8_t *source, uint32_t bytes) {
+    for (uint32_t i = 0; i < bytes; i += 4) {
+        packed_input[i / 4] = (uint32_t)(uint8_t)source[i] |
+                              ((uint32_t)(uint8_t)source[i + 1] << 8) |
+                              ((uint32_t)(uint8_t)source[i + 2] << 16) |
+                              ((uint32_t)(uint8_t)source[i + 3] << 24);
+    }
+}
+
+static __attribute__((noinline, noclone)) void copy_calibrated(
+    volatile uint32_t *destination, const uint32_t *source, uint32_t words) {
+    for (uint32_t i = 0; i < words; ++i) {
+        destination[i] = source[i];
+    }
+}
+
+static void configure_requantizer(volatile uint32_t *regs) {
+    for (uint32_t channel = 0; channel < OUTPUTS; ++channel) {
+        regs[0x400 / 4 + channel] = (uint32_t)vww_conv3x3_bias[FILTER_GROUP][channel];
+        regs[0x440 / 4 + channel] = (uint32_t)vww_conv3x3_multipliers[FILTER_GROUP][channel];
+        regs[0x480 / 4 + channel] = (uint32_t)(-(int32_t)vww_conv3x3_shifts[FILTER_GROUP][channel]);
+    }
+    regs[0x4c0 / 4] = (uint32_t)(uint8_t)VWW_CONV3X3_OUTPUT_ZERO |
+                      ((uint32_t)(uint8_t)VWW_CONV3X3_OUTPUT_ZERO << 8) |
+                      (UINT32_C(127) << 16);
+}
+#endif
 
 static void prepare_strip(uint32_t y, uint32_t x) {
     int8_t *destination = activations;
@@ -194,8 +228,22 @@ static int run_full_tile(volatile uint32_t *regs, uint32_t expanded, struct full
     if (expanded)
         make_windows();
     const uint32_t prepared = cycle();
+#ifdef DF_PACKED_INT8
+    pack_input_words(data, bytes);
+    const uint32_t packed = cycle();
+    // Calibrate the same word-copy loop in DMEM. This includes source loads,
+    // destination stores, index generation and loop control, but no AXI wait.
+    copy_calibrated(copy_sink, packed_input, bytes / sizeof(uint32_t));
+    const uint32_t addressed = cycle();
+    copy_calibrated((volatile uint32_t *)(regs + A_WORD), packed_input,
+                    bytes / sizeof(uint32_t));
+    const uint32_t loaded = cycle();
+    const uint32_t mmio = loaded - addressed;
+    const uint32_t address_loop = addressed - packed;
+#else
     write_packed(regs + A_WORD, data, bytes);
     const uint32_t loaded = cycle();
+#endif
     regs[0] = 1U | (expanded << 1);
     uint32_t polls = 0;
     uint32_t status;
@@ -206,36 +254,63 @@ static int run_full_tile(volatile uint32_t *regs, uint32_t expanded, struct full
     const uint32_t ready = cycle();
     if ((status & 1U) == 0U)
         return 1;
+#ifdef DF_PACKED_INT8
+    for (uint32_t pixel = 0; pixel < PIXELS; ++pixel) {
+        const uint32_t word = regs[WINDOW_C_WORD + pixel];
+        for (uint32_t channel = 0; channel < OUTPUTS; ++channel)
+            output_int8[pixel * OUTPUTS + channel] = (int8_t)(word >> (8 * channel));
+    }
+    const uint32_t received = cycle();
+    const uint32_t end = received;
+#else
     for (uint32_t i = 0; i < RESULT_COUNT; ++i)
         result[i] = (int32_t)regs[WINDOW_C_WORD + i];
     const uint32_t received = cycle();
     requantize_full_tile(result, output_int8);
     const uint32_t end = cycle();
+#endif
 
     stats->prepare += prepared - begin;
+#ifdef DF_PACKED_INT8
+    stats->pack += packed - prepared;
+    stats->address_loop += address_loop;
+    stats->axi_handshake += mmio - address_loop;
+    stats->load += packed - prepared + mmio;
+#else
     stats->load += loaded - prepared;
+#endif
     stats->wait += ready - loaded;
     stats->read += received - ready;
     stats->requant += end - received;
     stats->polls += polls;
     for (uint32_t i = 0; i < RESULT_COUNT; ++i) {
+#ifndef DF_PACKED_INT8
         stats->raw_errors += result[i] != reference[i];
+#endif
         stats->output_errors += output_int8[i] != expected_int8[i];
     }
     return 0;
 }
 
-static void print_full_tile(uint32_t tile) {
+static void print_full_tile(uint32_t tile, uint32_t layout) {
     char line[RESULT_COUNT * 2 + 2];
     static const char hex[] = "0123456789abcdef";
     for (uint32_t i = 0; i < RESULT_COUNT; ++i) {
+#ifdef DF_PACKED_INT8
+        const uint8_t value = (uint8_t)output_int8[i];
+#else
         const uint8_t value = (uint8_t)expected_int8[i];
+#endif
         line[2 * i] = hex[value >> 4];
         line[2 * i + 1] = hex[value & 15U];
     }
     line[RESULT_COUNT * 2] = '\n';
     line[RESULT_COUNT * 2 + 1] = '\0';
+#ifdef DF_PACKED_INT8
+    neorv32_uart0_printf("DF_FULL_OUT_PACKED,%u,%u,", layout, tile);
+#else
     neorv32_uart0_printf("DF_FULL_OUT,%u,", tile);
+#endif
     neorv32_uart0_puts(line);
 }
 
@@ -244,12 +319,20 @@ int main(void) {
     const int8_t *filter = vww_filters[FILTER_GROUP];
     struct full_stats stats[2] = {{0}};
     uint32_t input_cycles = 0, c_compute = 0, c_requant = 0, tiles = 0;
+#ifdef DF_PACKED_INT8
+    uint32_t config_cycles = 0;
+#endif
     neorv32_rte_setup();
     neorv32_uart0_setup(19200, 0);
     neorv32_cpu_csr_clr(CSR_MCOUNTINHIBIT, 1U << CSR_MCOUNTINHIBIT_CY);
     const uint32_t begin_weights = cycle();
     write_packed(regs + WINDOW_B_WORD, filter, WEIGHT_BYTES);
     const uint32_t weight_cycles = cycle() - begin_weights;
+#ifdef DF_PACKED_INT8
+    const uint32_t begin_config = cycle();
+    configure_requantizer(regs);
+    config_cycles = cycle() - begin_config;
+#endif
     for (uint32_t y = 0; y < OUTPUT_SIDE; ++y) {
         for (uint32_t x = 0; x < OUTPUT_SIDE; x += PIXELS) {
             const uint32_t begin = cycle();
@@ -269,17 +352,30 @@ int main(void) {
                     neorv32_gpio_port_set(UINT32_C(0x80000000));
                     return 1;
                 }
+#ifdef DF_PACKED_INT8
+                print_full_tile(tiles, expanded);
+#endif
             }
-            print_full_tile(tiles++);
+#ifndef DF_PACKED_INT8
+            print_full_tile(tiles, 0);
+#endif
+            ++tiles;
         }
     }
     neorv32_uart0_printf("DF_FULL_SW,%u,%u,%u,%u,%u,%u\n",
                          (uint32_t)FILTER_GROUP, tiles, input_cycles, weight_cycles, c_compute, c_requant);
+#ifdef DF_PACKED_INT8
+    neorv32_uart0_printf("DF_FULL_PACKED,%u,%u,%u\n", (uint32_t)FILTER_GROUP, config_cycles, 4 * 13);
+#endif
     for (uint32_t layout = 0; layout < 2; ++layout) {
         const struct full_stats *m = &stats[layout];
         neorv32_uart0_printf("DF_FULL_AXI,%u,%u,%u,%u,%u,%u,%u,%u,%u\n",
                              layout, m->prepare, m->load, m->wait, m->read, m->requant, m->polls,
                              m->raw_errors, m->output_errors);
+#ifdef DF_PACKED_INT8
+        neorv32_uart0_printf("DF_FULL_LOAD,%u,%u,%u,%u\n",
+                             layout, m->pack, m->address_loop, m->axi_handshake);
+#endif
     }
     neorv32_uart0_puts("DF_FULL_DONE\n");
     neorv32_gpio_port_set(UINT32_C(0x80000000));

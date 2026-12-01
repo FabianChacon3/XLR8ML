@@ -8,6 +8,7 @@ param(
     [switch]$Hybrid,
     [switch]$WindowFeeder,
     [switch]$VwwConv3x3,
+    [switch]$PackedInt8,
     [ValidateRange(-1,1)] [int]$VwwFullGroup = -1
 )
 
@@ -20,6 +21,7 @@ if (($Grouped -or $Sweep) -and -not $Transport) { throw '-Grouped and -Sweep req
 if ($Grouped -and $Sweep) { throw 'Run -Grouped and -Sweep separately.' }
 if ($VwwFullGroup -ge 0) { $VwwConv3x3 = $true }
 if ($VwwConv3x3) { $WindowFeeder = $true }
+if ($PackedInt8 -and $VwwFullGroup -lt 0) { throw '-PackedInt8 requires -VwwFullGroup 0 or 1.' }
 if ($WindowFeeder -and $Transport) { throw '-WindowFeeder uses CPU copies in both routes.' }
 $project = (Resolve-Path -LiteralPath $ProjectRoot).Path
 $vendor = Join-Path $project 'vendor'
@@ -46,6 +48,7 @@ if ($Hybrid) { $dockerArgs += @('--env', 'XLR8ML_DF_HYBRID=1') }
 if ($WindowFeeder) { $dockerArgs += @('--env', 'DF_WINDOWS=1') }
 if ($VwwConv3x3) { $dockerArgs += @('--env', 'DF_VWW_WINDOWS=1') }
 if ($VwwFullGroup -ge 0) { $dockerArgs += @('--env', "DF_VWW_FULL_GROUP=$VwwFullGroup") }
+if ($PackedInt8) { $dockerArgs += @('--env', 'DF_PACKED_INT8=1') }
 $dockerArgs += @('--entrypoint', '/bin/bash', $Image, '-lc', 'bash /runner/build_firmware.sh')
 & docker @dockerArgs
 if ($LASTEXITCODE -ne 0) { throw 'Firmware compilation failed.' }
@@ -63,6 +66,7 @@ for ($flow = 0; $flow -lt $names.Count; $flow++) {
     if ($Transport) { $prepareArgs += '--transport' }
     if ($WindowFeeder) { $prepareArgs += '--window-feeder' }
     if ($VwwConv3x3) { $prepareArgs += '--vww' }
+    if ($PackedInt8) { $prepareArgs += '--packed-int8' }
     & python (Join-Path $PSScriptRoot 'prepare_axi.py') @prepareArgs
     if ($LASTEXITCODE -ne 0) { throw 'AXI setup failed.' }
 
@@ -96,8 +100,12 @@ if ($Transport -or $WindowFeeder) {
     $inputs = @{
         'conv_dataflow_tile.sv' = (Join-Path $PSScriptRoot 'conv_dataflow_tile.sv')
         'xlr8ml_axi_gemm.vhd (generated)' = (Join-Path $neo 'sim/xlr8ml_axi_gemm.vhd')
+        'xlr8ml_vww_requant.vhd' = (Join-Path $neo 'sim/xlr8ml_vww_requant.vhd')
         'neorv32_tb.vhd (generated)' = (Join-Path $neo 'sim/neorv32_tb.vhd')
         'run_xsim.tcl' = (Join-Path $runner 'run_xsim.tcl')
+    }
+    if ($PackedInt8) {
+        $inputs['xlr8ml_axi_conv_target.vhd (generated)'] = (Join-Path $neo 'sim/xlr8ml_axi_conv_target.vhd')
     }
     $hashes = foreach ($name in ($inputs.Keys | Sort-Object)) {
         $hash = Get-FileHash -Algorithm SHA256 -LiteralPath $inputs[$name]

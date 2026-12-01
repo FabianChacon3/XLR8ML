@@ -178,6 +178,52 @@ python .\summarize_vww_full.py <resultado-grupo-0> <resultado-grupo-1> --output 
 
 Añadir `--full-output .` al comando de `extract_vww_conv3x3.py` regenera también el tensor oficial de LiteRT y los parámetros de cuantización que usa el firmware.
 
+### Requantización INT8 dentro del periférico
+
+El modo `-PackedInt8`, válido con `-VwwFullGroup 0` o `1`, reutiliza el requantizador segmentado para los 32 acumulados de la tesela 8×4. Devuelve ocho palabras con cuatro salidas INT8 cada una en `0x300..0x31c`. Los cuatro canales se configuran en una página independiente: sesgo en `0x400`, multiplicadores en `0x440`, exponentes negados en `0x480` y punto cero/saturación en `0x4c0`. El arreglo conserva **28 ciclos** y el drenaje de requantización añade **44**, con `BUSY` activo hasta publicar el último byte. El modo INT32 y los targets GEMM anteriores conservan su contrato.
+
+Las dos corridas completas emiten las salidas físicas de ambos layouts, no los valores esperados de C. El validador cotejó **9.216 salidas por grupo y layout**, **18.432 por layout en total**, contra LiteRT sin ninguna diferencia. También comprobó los contadores AXI, `cpu_requant_cycles=0`, **18.432 B** de retorno útil y **44 ciclos por tesela** del requantizador. [Resumen packed](results/vww-conv3x3-full-packed-int8-xsim/vww-full-summary.csv) · [Validación](results/vww-conv3x3-full-packed-int8-xsim/vww-full-validation.json) · [Requantizador](tb_conv_requant.vhd)
+
+| Medición para toda la capa | C directo | AXI packed, ventanas en CPU | AXI packed, franjas compactas |
+| --- | ---: | ---: | ---: |
+| Generación de la entrada | 2.794.086 | 2.794.086 | 2.794.086 |
+| Carga de pesos | 0 | 3.000 | 3.000 |
+| Preparación de ventanas | 0 | 1.469.952 | 8.064 |
+| Empaquetado CPU | 0 | 1.714.176 | 1.238.976 |
+| Calibración del bucle de direccionamiento | 0 | 667.008 | 485.568 |
+| Handshakes AXI residuales | 0 | 127.296 | 92.736 |
+| **Carga de activaciones total** | **0** | **2.508.480** | **1.817.280** |
+| Cálculo en C | 6.530.688 | 0 | 0 |
+| Arranque y espera | 0 | 66.816 | 66.816 |
+| Lectura de resultados | 0 | 82.944 | 82.944 |
+| Requantización en CPU | 2.116.176 | 0 | 0 |
+| Requantización hardware, incluida en la espera | 0 | 25.344 | 25.344 |
+| **Ciclos con la entrada disponible** | **8.646.864** | **4.131.192** | **1.978.104** |
+| **Ciclos con la generación de la entrada** | **11.440.950** | **6.925.278** | **4.772.190** |
+| Retorno útil por AXI | 0 B | 18.432 B | 18.432 B |
+| Salidas INT8 exactas por layout | 18.432 | 18.432 | 18.432 |
+
+La carga de activaciones es la suma de empaquetado y copia MMIO; la calibración de direccionamiento y los handshakes residuales descomponen esa copia, no son fases adicionales. Frente a la ruta INT32 anterior, la franja compacta packed reduce **48,4 %** los ciclos con entrada disponible y **28,0 %** incluyendo la generación. Frente a C, la reducción es **77,1 %** con entrada disponible. El retorno útil baja **75 %**. El empaquetado representa ahora **68,2 %** de la carga compacta; por tanto, el perfil no justifica atribuir el coste restante solamente a XBUS ni presuponer una ganancia de DMA.
+
+Para cerrar 100 MHz, `WINDOW_FEEDER` registra el primer tap al aceptar la tesela y selecciona el siguiente mientras el actual entra al DSP. La publicación acumula el último tap y `complete` conserva la latencia original de 28 ciclos. Las regresiones verificaron 1.944 acumulados en el banco aislado, 256 en la prueba corta VWW y nuevamente las 18.432 salidas por layout en la capa completa. La primera ruta sin estos registros falló setup con WNS −2,836 ns; la versión final cerró sin errores de ruta. [Timing inicial fallido](../../board/neorv32_bringup/results/conv-packed-int8-dsp-25276c471e/timing-initial-failed.rpt)
+
+| Implementación | LUT | FF | DSP | Tiles BRAM | WNS / WHS (ns) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Periférico OOC, estimación de síntesis | 22.646 | 7.947 | 36 | 0 | +1,406 / +0,202 |
+| SoC enrutado a 100 MHz | 24.713 | 9.486 | 36 | 7 | +0,096 / +0,039 |
+
+[OOC: recursos](results/vww-conv3x3-packed-ooc/utilization-packed.rpt) · [OOC: timing](results/vww-conv3x3-packed-ooc/timing-packed-synth.rpt) · [SoC: recursos](../../board/neorv32_bringup/results/conv-packed-int8-dsp-25276c471e/utilization-routed.rpt) · [SoC: timing](../../board/neorv32_bringup/results/conv-packed-int8-dsp-25276c471e/timing-routed.rpt) · [Bitstream](../../board/neorv32_bringup/results/conv-packed-int8-dsp-25276c471e/xlr8ml-integrated.bit)
+
+Desde esta carpeta se repiten la validación y la síntesis OOC con los siguientes comandos. El P&R se reproduce con `../../board/neorv32_bringup/run-integrated.ps1 -Firmware Conv`. El bitstream contiene el grupo 0 y UART físico; no se hizo validación física en la Nexys.
+
+```powershell
+.\run-axi.ps1 -VwwFullGroup 0 -PackedInt8
+.\run-axi.ps1 -VwwFullGroup 1 -PackedInt8
+python .\summarize_vww_full.py <resultado-grupo-0> <resultado-grupo-1> --output <carpeta-del-resumen>
+& 'C:/Xilinx/Vivado/2024.2/bin/vivado.bat' -mode batch -nojournal `
+    -source .\synthesize-packed.tcl -tclargs <carpeta-ooc>
+```
+
 ## Utilización aislada
 
 Síntesis Vivado 2024.2 del bloque 8×4 y filtro 3×3 para el Artix-7 de la Nexys. La tabla incluye los registros de entrada y salida del bloque. Quedan por medir la ocupación del top con el SoC y la frecuencia tras colocar y enrutar.

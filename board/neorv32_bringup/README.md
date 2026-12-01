@@ -20,6 +20,7 @@ El lanzador compila en Docker la imagen de IMEM de 16 KiB. [build-integrated.tcl
 | --- | --- |
 | `0xf0000000–0xf00000ff` | Registro de control, A, B y acumulados para VWW y GEMM. En la compilación GEMM K=4, el rango implementado termina en `0xf000007f`. |
 | `0xf0000100–0xf00001c3` | Parámetros de requantización, habilitados por `-PackedInt8`. En ese modo, cuatro palabras en `0xf0000080–0xf000008f` devuelven los 16 resultados INT8 de la tesela. |
+| `0xf0000000–0xf00004c3`, modo `Conv` | Franja 3×3 8×4: activaciones en `+0x010`, pesos en `+0x100`, ocho palabras INT8 en `+0x300..+0x31c` y cuantización en `+0x400..+0x4c3`. |
 | `0xf0001000–0xf00013ff` | Memoria de eco de 1.024 bytes con habilitación de escritura por byte. El firmware de eco cambia la dirección base en su copia temporal. |
 
 Los dos agentes AXI derivan del [eco de referencia](../../experiments/axi_echo/README.md) y del [GEMM de referencia](../../experiments/axi_gemm/README.md). El SoC conserva un solo puente XBUS–AXI4. La ruta GEMM/VWW de placa usa el mapa base de esta réplica con el arreglo OS de 4×4. El eco se sintetizó como RAM distribuida. El reporte usa tiles físicos de BRAM de 36 Kib, con cada RAMB18 contado como medio tile.
@@ -29,6 +30,7 @@ Los dos agentes AXI derivan del [eco de referencia](../../experiments/axi_echo/R
 | VWW, 16 bloques, K=8, mapeo automático | 5.767 | 3.867 | 7 | 0 | −0,450 / +0,014 | [Timing](results/vww16-auto-f939e261f5/timing-routed.rpt) · [Recursos](results/vww16-auto-f939e261f5/utilization-routed.rpt) |
 | VWW, 16 bloques, K=8, DSP | 4.199 | 3.170 | 7 | 16 | +0,909 / +0,020 | [Timing](results/vww16-dsp-e99e6f8a42/timing-routed.rpt) · [Recursos](results/vww16-dsp-e99e6f8a42/utilization-routed.rpt) · [Bitstream](results/vww16-dsp-e99e6f8a42/xlr8ml-integrated.bit) |
 | VWW INT8 segmentado, 576 bloques, K=8, DSP | 4.954 | 4.991 | 7 | 20 | +0,848 / +0,024 | [Timing](results/vww576-packed-int8-dsp-479c7d12a9/timing-routed.rpt) · [Recursos](results/vww576-packed-int8-dsp-479c7d12a9/utilization-routed.rpt) · [Bitstream](results/vww576-packed-int8-dsp-479c7d12a9/xlr8ml-integrated.bit) |
+| Conv 3×3 8×4, packed INT8, DSP | 24.713 | 9.486 | 7 | 36 | +0,096 / +0,039 | [Timing](results/conv-packed-int8-dsp-25276c471e/timing-routed.rpt) · [Recursos](results/conv-packed-int8-dsp-25276c471e/utilization-routed.rpt) · [Bitstream](results/conv-packed-int8-dsp-25276c471e/xlr8ml-integrated.bit) |
 | GEMM, K=4, DSP | 2.768 | 2.638 | 7 | 16 | +1,156 / +0,019 | [Timing](results/gemm-dsp-d7c2037a7e/timing-routed.rpt) · [Recursos](results/gemm-dsp-d7c2037a7e/utilization-routed.rpt) · [Bitstream](results/gemm-dsp-d7c2037a7e/xlr8ml-integrated.bit) |
 | Eco, K=8, DSP | 4.197 | 3.170 | 5 | 16 | +0,835 / +0,012 | [Timing](results/echo-dsp-e0295f56e1/timing-routed.rpt) · [Recursos](results/echo-dsp-e0295f56e1/utilization-routed.rpt) · [Bitstream](results/echo-dsp-e0295f56e1/xlr8ml-integrated.bit) |
 
@@ -60,6 +62,12 @@ La reducción de latencia fue **78,2 %**. La ruta INT8 incluye 769 ciclos y 196 
 
 Los controles comprobaron 42 casos de eco en el top con `PACKED_INT8=true` y 144 acumulados exactos de GEMM en la configuración K=4. El bitstream con UART físico contiene el firmware de 576 bloques. Vivado cerró setup y hold a 100 MHz y generó el bitstream con cero errores DRC. El cotejo integrado en XSim cubrió 16 bloques. Las 36.864 salidas de la capa completa se verificaron en el banco de operador. [Eco](results/xsim-echo-packed-int8-2dbecbc058/simulation.log) · [GEMM](results/xsim-gemm-bd7a942436/simulation.log) · [Capa completa en el banco de operador](../../experiments/vww_axi/README.md#requantización-segmentada) · [Huellas de implementación](results/vww576-packed-int8-dsp-479c7d12a9/artifacts.sha256)
 
+### Convolución 3×3 8×4 con retorno INT8
+
+`-Firmware Conv` selecciona `CONV_PACKED=true` en el top e instancia [xlr8ml_axi_conv_target.vhd](xlr8ml_axi_conv_target.vhd), generado desde el periférico VWW validado; el target GEMM original no cambia. El bitstream contiene el grupo 0 de la primera capa VWW, compilado con GCC `-O3` y UART físico. La funcionalidad completa se verificó en el banco de operador para ambos grupos y layouts: **18.432 salidas INT8 exactas por layout**, sin requantización CPU en AXI y con 18.432 B de retorno. La primera implementación sin registros de operandos falló setup con WNS −2,836 ns. El pipeline final conserva 28 ciclos del arreglo y 44 de requantización, y cerró **WNS +0,096 ns / WHS +0,039 ns** a 100 MHz con ruta completa y cero errores de Bitgen. [Resultados funcionales y OOC](../../experiments/conv_dataflows/README.md#requantización-int8-dentro-del-periférico) · [Timing inicial](results/conv-packed-int8-dsp-25276c471e/timing-initial-failed.rpt) · [Timing final](results/conv-packed-int8-dsp-25276c471e/timing-routed.rpt) · [Ruta](results/conv-packed-int8-dsp-25276c471e/route-status.rpt) · [Huellas](results/conv-packed-int8-dsp-25276c471e/artifacts.sha256)
+
+La carpeta conserva el bitstream y los reportes, no un checkpoint Conv. Las regresiones del selector con `CONV_PACKED=false` comprobaron **144 acumulados GEMM exactos** y **1.024 salidas VWW INT8 exactas**, manteniendo los 82.097 ciclos de la referencia VWW anterior. [GEMM](results/xsim-gemm-75d358bf50/simulation.log) · [VWW packed](results/xsim-vww16-packed-int8-e2d2ca4d33/simulation.log)
+
 ## Estimación posimplementación de potencia
 
 La estimación usa el netlist funcional del checkpoint VWW con DSP y la misma IMEM de 16 bloques con UART físico. El SAIF registra **229,790 µs** del primer bloque, entre la primera dirección AXI de carga de A y la última respuesta de lectura de acumulados. El banco comprobó 44 respuestas de escritura y 68 de lectura. La ventana incluye la requantización intercalada con las lecturas. Termina antes de la requantización posterior a la última lectura y excluye el arranque, el kernel de referencia y UART. [Ventana XSim](results/power-vww-f7c64b5e57/xsim-window.log) · [Guía SAIF de Vivado](https://docs.amd.com/r/2024.2-English/ug900-vivado-logic-simulation/Generating-SAIF-Dumping)
@@ -80,6 +88,7 @@ Desde PowerShell en esta carpeta, con Docker Desktop, Python 3.10 o posterior y 
 .\run-integrated.ps1 -Firmware Echo -PackedInt8 -Simulate
 .\run-integrated.ps1 -Firmware Vww -Blocks 16 -PackedInt8 -Simulate
 .\run-integrated.ps1 -Firmware Vww -Blocks 576 -PackedInt8
+.\run-integrated.ps1 -Firmware Conv
 .\run-integrated.ps1 -Firmware Echo
 .\run-integrated.ps1 -Firmware Gemm
 .\run-integrated.ps1 -Firmware Vww -Blocks 16

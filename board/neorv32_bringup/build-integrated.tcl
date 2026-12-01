@@ -1,7 +1,9 @@
-if {$argc < 7 || $argc > 9} {
-    error "usage: build-integrated.tcl board_dir project_root vendored|packaged_ip depth simulation_runtime mapping firmware ?packed_int8? ?imem_image?"
+if {$argc < 7 || $argc > 10} {
+    error "usage: build-integrated.tcl board_dir project_root vendored|packaged_ip depth simulation_runtime mapping firmware ?packed_int8? ?imem_image? ?accelerator?"
 }
-lassign $argv board_dir project_root core_source depth simulation_runtime mapping firmware packed imem_image
+lassign $argv board_dir project_root core_source depth simulation_runtime mapping firmware packed imem_image accelerator
+if {$accelerator eq ""} { set accelerator gemm }
+if {$accelerator ni {gemm conv}} { error "Accelerator must be gemm or conv" }
 if {$depth ni {4 8}} { error "Reduction depth must be 4 or 8" }
 if {$packed eq ""} { set packed false }
 if {$packed ni {true false} || ($packed && $depth != 8)} {
@@ -30,7 +32,8 @@ if {$imem_image ne ""} {
     }
     set core_sources [concat $selected [list $imem_image]]
 }
-set generics [list K_DEPTH=$depth PACKED_INT8=$packed]
+set conv_packed [expr {$accelerator eq "conv" ? "true" : "false"}]
+set generics [list K_DEPTH=$depth PACKED_INT8=$packed CONV_PACKED=$conv_packed]
 
 create_project xlr8ml_integrated [file join [pwd] vivado] -part xc7a100tcsg324-1
 set_property target_language VHDL [current_project]
@@ -41,8 +44,10 @@ set_property library neorv32 [get_files $core_sources]
 add_files -norecurse [list \
     [file join $board_dir xlr8ml_axi_echo_target.vhd] \
     [file join $board_dir xlr8ml_axi_gemm_target.vhd] \
+    [file join $board_dir xlr8ml_axi_conv_target.vhd] \
     [file join $board_dir xlr8ml_nexys_top.vhd] \
     [file join $project_root experiments axi_gemm xlr8ml_vww_requant.vhd] \
+    [file join $project_root experiments conv_dataflows conv_dataflow_tile.sv] \
     [file join $project_root experiments kalagi_os4x4 systolic4x4_os.sv]]
 set_property file_type {VHDL 2008} [get_files -filter {FILE_TYPE == VHDL}]
 add_files -fileset constrs_1 -norecurse [file join $board_dir nexys.xdc]
@@ -87,6 +92,7 @@ set f [open timing-values.txt w]
 puts $f "period_ns=10.000"
 puts $f "k_depth=$depth"
 puts $f "packed_int8=$packed"
+puts $f "accelerator=$accelerator"
 puts $f "wns_ns=[get_property SLACK $setup_path]"
 puts $f "whs_ns=[get_property SLACK $hold_path]"
 close $f

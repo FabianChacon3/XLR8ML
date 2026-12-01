@@ -6,14 +6,17 @@ use ieee.numeric_std.all;
 -- of valid_i, counting the edge that accepts the input. Bounds and zero
 -- point belong to the tile configuration and stay stable until it drains.
 entity xlr8ml_vww_requant is
+  generic (
+    INDEX_WIDTH : positive := 4
+  );
   port (
     clk, resetn, valid_i : in std_logic;
-    index_i               : in unsigned(3 downto 0);
+    index_i               : in unsigned(INDEX_WIDTH-1 downto 0);
     raw_i, bias_i, multiplier_i : in signed(31 downto 0);
     exponent_i            : in signed(5 downto 0);
     zero_i, min_i, max_i   : in signed(7 downto 0);
     valid_o               : out std_logic;
-    index_o               : out unsigned(3 downto 0);
+    index_o               : out unsigned(INDEX_WIDTH-1 downto 0);
     value_o               : out signed(7 downto 0)
   );
 end entity;
@@ -22,7 +25,7 @@ architecture rtl of xlr8ml_vww_requant is
   constant last_stage_c : natural := 11;
   constant int32_min_c : signed(31 downto 0) := x"80000000";
   constant int32_max_c : signed(31 downto 0) := x"7fffffff";
-  type index_pipe_t is array (0 to last_stage_c) of unsigned(3 downto 0);
+  type index_pipe_t is array (0 to last_stage_c) of unsigned(INDEX_WIDTH-1 downto 0);
   type shift_pipe_t is array (1 to 7) of unsigned(4 downto 0);
   signal valid_s : std_logic_vector(0 to last_stage_c);
   signal index_s : index_pipe_t;

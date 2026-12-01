@@ -6,7 +6,8 @@ library neorv32;
 entity xlr8ml_nexys_top is
   generic (
     K_DEPTH     : positive := 8;
-    PACKED_INT8 : boolean := false
+    PACKED_INT8 : boolean := false;
+    CONV_PACKED : boolean := false
   );
   port (
     clk_0         : in  std_logic;
@@ -130,8 +131,9 @@ begin
   -- Buffer the destination on each address handshake. W can precede AW in
   -- AXI, so hold WREADY low until its matching address identifies the target.
   -- This link carries only single-beat uncached words and allows one outstanding
-  -- transfer per direction. The GEMM target also decodes the packed parameter
-  -- page at 0xF0000100. Out-of-map addresses are rejected by the targets.
+  -- transfer per direction. The GEMM target decodes its packed parameter page
+  -- at 0xF0000100; the convolution target uses 0xF0000400. Invalid addresses
+  -- are rejected by the targets.
   aw_echo <= echo_selected(m_awaddr);
   ar_echo <= echo_selected(m_araddr);
   echo_awvalid <= m_awvalid and aw_echo and not write_pending;
@@ -210,9 +212,11 @@ begin
       write_count_o => open, read_count_o => open
     );
 
-  gemm : entity work.xlr8ml_axi_gemm_target
-    generic map (K_DEPTH => K_DEPTH, PACKED_INT8 => PACKED_INT8)
-    port map (
+  gemm_target : if not CONV_PACKED generate
+  begin
+    gemm : entity work.xlr8ml_axi_gemm_target
+      generic map (K_DEPTH => K_DEPTH, PACKED_INT8 => PACKED_INT8)
+      port map (
       clk => clk_0, resetn => resetn,
       awaddr   => m_awaddr,
       awlen    => m_awlen,
@@ -241,5 +245,41 @@ begin
       write_service_cycles_o => open, read_service_cycles_o => open,
       requant_cycles_o => open
     );
+  end generate;
+
+  conv_target : if CONV_PACKED generate
+  begin
+    conv : entity work.xlr8ml_axi_conv_target
+      generic map (K_DEPTH => 8, PACKED_INT8 => true)
+      port map (
+        clk => clk_0, resetn => resetn,
+        awaddr   => m_awaddr,
+        awlen    => m_awlen,
+        awsize   => m_awsize,
+        awvalid  => gemm_awvalid,
+        awready  => gemm_awready,
+        wdata    => m_wdata,
+        wstrb    => m_wstrb,
+        wlast    => m_wlast,
+        wvalid   => gemm_wvalid,
+        wready   => gemm_wready,
+        araddr   => m_araddr,
+        arlen    => m_arlen,
+        arsize   => m_arsize,
+        arvalid  => gemm_arvalid,
+        arready  => gemm_arready,
+        rdata    => gemm_rdata,
+        rresp    => gemm_rresp,
+        rvalid   => gemm_rvalid,
+        rready   => gemm_rready,
+        bresp    => gemm_bresp,
+        bvalid   => gemm_bvalid,
+        bready   => gemm_bready,
+        write_count_o => open, read_count_o => open,
+        tile_count_o => open, compute_cycles_o => open,
+        write_service_cycles_o => open, read_service_cycles_o => open,
+        requant_cycles_o => open
+      );
+  end generate;
 end architecture;
 

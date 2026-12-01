@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('Vww','Echo','Gemm')] [string]$Firmware = 'Vww',
+    [ValidateSet('Vww','Echo','Gemm','Conv')] [string]$Firmware = 'Vww',
     [ValidateSet('O2','O3')] [string]$Optimization = 'O3',
     [ValidateRange(1,576)] [int]$Blocks = 16,
     [ValidateSet('Auto','Dsp')] [string]$Mapping = 'Dsp',
@@ -21,9 +21,11 @@ if ($PSBoundParameters.ContainsKey('OriginalProject')) {
     $coreSource = (Resolve-Path -LiteralPath $legacy).Path
 }
 $mode = $Firmware.ToLowerInvariant()
+$accelerator = if ($mode -eq 'conv') { 'conv' } else { 'gemm' }
 $depth = if ($mode -eq 'gemm') { 4 } else { 8 }
-$packed = if ($PackedInt8) { 'true' } else { 'false' }
-if ($PackedInt8 -and $mode -eq 'gemm') { throw '-PackedInt8 requires the K=8 VWW or Echo build.' }
+$packed = if ($PackedInt8 -or $mode -eq 'conv') { 'true' } else { 'false' }
+if ($PackedInt8 -and $mode -eq 'gemm') { throw '-PackedInt8 requires the K=8 VWW, Echo or Conv build.' }
+if ($Simulate -and $mode -eq 'conv') { throw 'Use conv_dataflows/run-axi.ps1 for the full Conv XSim validation.' }
 $simUart = if ($Simulate) { 1 } else { 0 }
 $runtime = '0'
 if ($Simulate) {
@@ -43,7 +45,7 @@ if ($coreSource -ne 'vendored') {
     $inputs += Get-ChildItem -LiteralPath (Join-Path $coreSource 'src/neorv32') -File -Filter '*.vhd'
 }
 $inputs += Get-ChildItem -LiteralPath $PSScriptRoot -File | Where-Object { $_.Extension -in '.ps1','.tcl','.sh','.vhd','.xdc','.py','.sv' }
-$inputs += Get-Item -LiteralPath (Join-Path $project 'experiments/kalagi_os4x4/systolic4x4_os.sv'), (Join-Path $project 'experiments/axi_gemm/xlr8ml_vww_requant.vhd')
+$inputs += Get-Item -LiteralPath (Join-Path $project 'experiments/kalagi_os4x4/systolic4x4_os.sv'), (Join-Path $project 'experiments/axi_gemm/xlr8ml_vww_requant.vhd'), (Join-Path $project 'experiments/conv_dataflows/conv_dataflow_tile.sv')
 $inputs | Get-FileHash | ForEach-Object { '{0}  {1}' -f $_.Hash.ToLowerInvariant(), $_.Path.Replace($scratch + '\','') } |
     Set-Content -Encoding ASCII -LiteralPath (Join-Path $scratch 'inputs.sha256')
 
@@ -53,7 +55,7 @@ $dockerArgs = @(
     '--mount', "type=bind,source=$PSScriptRoot,target=/board,readonly",
     '--mount', "type=bind,source=$firmwareOut,target=/out",
     '--entrypoint', '/bin/bash',
-    $Image, '-lc', 'exec bash "$@"', 'board', '/board/build-board-firmware.sh', $mode, $Optimization, "$Blocks", $Image, "$simUart", "$([int]$PackedInt8.IsPresent)"
+    $Image, '-lc', 'exec bash "$@"', 'board', '/board/build-board-firmware.sh', $mode, $Optimization, "$Blocks", $Image, "$simUart", "$([int]($packed -eq 'true'))"
 )
 Write-Output "Build directory $scratch"
 & docker @dockerArgs
@@ -65,7 +67,7 @@ Get-FileHash -LiteralPath $imem |
 
 Push-Location -LiteralPath $scratch
 try {
-    & $Vivado -mode batch -nojournal -log vivado-integration.log -source (Join-Path $PSScriptRoot 'build-integrated.tcl') -tclargs $PSScriptRoot $project $coreSource $depth $runtime $Mapping.ToLowerInvariant() $mode $packed $imem
+    & $Vivado -mode batch -nojournal -log vivado-integration.log -source (Join-Path $PSScriptRoot 'build-integrated.tcl') -tclargs $PSScriptRoot $project $coreSource $depth $runtime $Mapping.ToLowerInvariant() $mode $packed $imem $accelerator
     if ($LASTEXITCODE -ne 0) { throw "Vivado integration build failed in $scratch." }
     if ($Simulate) {
         $validation = @($mode, (Join-Path $scratch 'vivado-integration.log'), (Join-Path $project 'experiments/vww_axi/reference.json'), $Blocks)

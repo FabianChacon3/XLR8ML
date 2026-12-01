@@ -1,0 +1,6 @@
+period_ns=10.000
+k_depth=8
+packed_int8=true
+accelerator=conv
+wns_ns=-2.836
+whs_ns=0.035

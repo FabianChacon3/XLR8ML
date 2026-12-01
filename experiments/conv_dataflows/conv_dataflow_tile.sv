@@ -54,9 +54,11 @@ module conv_dataflow_tile #(
         if (FLOW == 0) begin : output_stationary
             reg [FILTER_BITS-1:0] row, col;
             reg [INPUT_BITS-1:0] channel;
-            reg publish;
+            reg publish, complete;
             wire signed [7:0] shared_activation [0:LANES-1];
             wire signed [7:0] shared_weight [0:OUTPUT_CHANNELS-1];
+            wire signed [7:0] mac_activation [0:LANES-1];
+            wire signed [7:0] mac_weight [0:OUTPUT_CHANNELS-1];
 
             for (genvar pixel = 0; pixel < LANES; pixel++) begin : activation_stream
                 if (WINDOW_FEEDER) begin : compare_layouts
@@ -64,19 +66,42 @@ module conv_dataflow_tile #(
                         (((pixel*FILTER + int'(row))*FILTER + int'(col))*INPUT_CHANNELS + int'(channel))*8 +: 8];
                     assign shared_activation[pixel] = expanded_tile ? window_sample :
                         input_sample(activation_tile, int'(row), pixel*STRIDE+int'(col), int'(channel));
+                    // Preload tap zero on acceptance. The counters then select the
+                    // next tap while the registered current tap enters the DSP.
+                    reg signed [7:0] operand;
+                    always @(posedge clk) begin
+                        if (accept)
+                            operand <= expanded_windows ?
+                                activations[(pixel*FILTER*FILTER*INPUT_CHANNELS)*8 +: 8] :
+                                input_sample(activations, 0, pixel*STRIDE, 0);
+                        else if (busy)
+                            operand <= shared_activation[pixel];
+                    end
+                    assign mac_activation[pixel] = operand;
                 end else begin : compact_only
                     assign shared_activation[pixel] = input_sample(activation_tile, int'(row), pixel*STRIDE+int'(col), int'(channel));
+                    assign mac_activation[pixel] = shared_activation[pixel];
                 end
             end
             for (genvar out_ch = 0; out_ch < OUTPUT_CHANNELS; out_ch++) begin : weight_stream
                 assign shared_weight[out_ch] = filter_sample(weight_tile, int'(row), int'(col), int'(channel), out_ch);
+                if (WINDOW_FEEDER) begin : registered_operand
+                    reg signed [7:0] operand;
+                    always @(posedge clk) begin
+                        if (accept) operand <= filter_sample(weights, 0, 0, 0, out_ch);
+                        else if (busy) operand <= shared_weight[out_ch];
+                    end
+                    assign mac_weight[out_ch] = operand;
+                end else begin : direct_operand
+                    assign mac_weight[out_ch] = shared_weight[out_ch];
+                end
             end
 
             for (genvar pixel = 0; pixel < LANES; pixel++) begin : output_pixel
                 for (genvar out_ch = 0; out_ch < OUTPUT_CHANNELS; out_ch++) begin : output_channel
                     reg signed [31:0] sum, result;
                     (* use_dsp = "yes" *) wire signed [15:0] product =
-                        shared_activation[pixel] * shared_weight[out_ch];
+                        mac_activation[pixel] * mac_weight[out_ch];
                     always @(posedge clk) begin
                         if (reset) begin
                             sum <= 0;
@@ -84,8 +109,14 @@ module conv_dataflow_tile #(
                         end else if (accept) begin
                             sum <= 0;
                         end else if (busy) begin
-                            if (publish) result <= sum;
-                            else sum <= sum + {{16{product[15]}}, product};
+                            // The window feeder preloads its first tap. Publish
+                            // accumulates its registered last tap; complete then
+                            // preserves the original 28-cycle VWW latency.
+                            if (WINDOW_FEEDER && complete) result <= sum;
+                            else if (publish) begin
+                                if (WINDOW_FEEDER) sum <= sum + {{16{product[15]}}, product};
+                                else result <= sum;
+                            end else sum <= sum + {{16{product[15]}}, product};
                         end
                     end
                     assign results[(pixel*OUTPUT_CHANNELS+out_ch)*32 +: 32] = result;
@@ -97,6 +128,7 @@ module conv_dataflow_tile #(
                     busy <= 0;
                     done <= 0;
                     publish <= 0;
+                    complete <= 0;
                     row <= 0;
                     col <= 0;
                     channel <= 0;
@@ -105,12 +137,19 @@ module conv_dataflow_tile #(
                     if (accept) begin
                         busy <= 1;
                         publish <= 0;
+                        complete <= 0;
                         row <= 0;
                         col <= 0;
-                        channel <= 0;
-                    end else if (busy && publish) begin
+                        if (WINDOW_FEEDER && INPUT_CHANNELS > 1) channel <= 1;
+                        else channel <= 0;
+                    end else if (busy && ((WINDOW_FEEDER && complete) || (!WINDOW_FEEDER && publish))) begin
                         busy <= 0;
                         done <= 1;
+                    end else if (busy && publish) begin
+                        if (WINDOW_FEEDER) begin
+                            publish <= 0;
+                            complete <= 1;
+                        end
                     end else if (busy) begin
                         if (channel != INPUT_CHANNELS-1) begin
                             channel <= channel + 1'b1;

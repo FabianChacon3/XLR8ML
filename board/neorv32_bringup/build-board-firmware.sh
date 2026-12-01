@@ -23,6 +23,10 @@ case "$mode" in
         ;;
     echo) source=/project/experiments/axi_echo/firmware ;;
     gemm) source=/project/experiments/axi_gemm/firmware ;;
+    conv)
+        source=/project/experiments/conv_dataflows/firmware
+        make_args+=("DF_WINDOWS=1" "DF_VWW_WINDOWS=1" "DF_VWW_FULL_GROUP=0" "DF_PACKED_INT8=1")
+        ;;
     *) printf 'Firmware desconocido: %s\n' "$mode" >&2; exit 2 ;;
 esac
 cp -r "$source" "$stage/firmware"
@@ -50,6 +54,10 @@ cp "$stage/firmware/main.elf" "$stage/firmware/main.asm" \
     if [[ $mode == vww ]]; then
         printf 'vww_blocks=%s\n' "$blocks"
         sha256sum "$stage/firmware/vww_layer.h" /project/experiments/vww_axi/reference.json
+    fi
+    if [[ $mode == conv ]]; then
+        printf 'df_packed_int8=1\ndf_vww_full_group=0\n'
+        sha256sum "$stage/firmware/vww_conv3x3_quant.h"
     fi
     riscv64-unknown-elf-gcc --version
     riscv64-unknown-elf-size /out/main.elf

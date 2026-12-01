@@ -1,0 +1,937 @@
+#-----------------------------------------------------------
+# Vivado v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Tue Dec  1 16:31:29 2026
+# Process ID         : 34012
+# Current directory  : C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os
+# Command line       : vivado.exe -mode batch -nojournal -log simulation.log -source C:\Users\Fabia\Desktop\XLR8ML_Impl\experiments\axi_gemm\run_xsim.tcl -tclargs C:\Users\Fabia\AppData\Local\Temp\conv-dataflows-axi-ab7ad1cc\os\neorv32 C:\Users\Fabia\Desktop\XLR8ML_Impl\experiments\conv_dataflows\conv_dataflow_tile.sv 250ms
+# Log file           : C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/simulation.log
+# Journal file       : 
+# Running On         : FabianCh
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen AI 7 350 w/ Radeon 860M              
+# CPU Frequency      : 1996 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16233 MB
+# Swap memory        : 27446 MB
+# Total Virtual      : 43680 MB
+# Available Virtual  : 9594 MB
+#-----------------------------------------------------------
+source {C:\Users\Fabia\Desktop\XLR8ML_Impl\experiments\axi_gemm\run_xsim.tcl}
+# if {$argc < 2 || $argc > 3} {
+#     error "Usage: vivado -mode batch -source run_xsim.tcl -tclargs <neorv32-tree> <systolic4x4_os.sv> ?runtime?"
+# }
+# set runtime [expr {$argc == 3 ? [lindex $argv 2] : "10ms"}]
+# set neo [file normalize [lindex $argv 0]]
+# set array_rtl [file normalize [lindex $argv 1]]
+# set bench [file join $neo sim neorv32_tb.vhd]
+# foreach input [list $bench $array_rtl] {
+#     if {![file isfile $input]} {
+#         error "Required XSim source is missing: $input"
+#     }
+# }
+# set work_dir [file join [pwd] xsim_gemm_[pid]]
+# create_project axi_gemm $work_dir -part xc7a100tcsg324-1
+# set_property target_language VHDL [current_project]
+# set_property simulator_language Mixed [current_project]
+# set vhdl_sources [concat \
+#     [glob -nocomplain -directory [file join $neo rtl core] *.vhd] \
+#     [glob -nocomplain -directory [file join $neo rtl system_integration] xbus2axi4_bridge.vhd] \
+#     [glob -nocomplain -directory [file join $neo sim] *.vhd]]
+# set simulation [get_filesets sim_1]
+# add_files -norecurse -fileset $simulation $vhdl_sources
+# add_files -norecurse -fileset $simulation [list $array_rtl]
+# set_property file_type {VHDL 2008} [get_files -of_objects $simulation -filter {FILE_TYPE == VHDL}]
+# set_property library neorv32 [get_files -of_objects $simulation]
+# set_property top neorv32_tb $simulation
+# set_property top_lib neorv32 $simulation
+# set_property xsim.simulate.runtime $runtime $simulation
+# if {$argc == 3} {
+#     set batch_script [file normalize [file join [pwd] vww_simulation.tcl]]
+#     set file_id [open $batch_script w]
+#     puts $file_id [list run $runtime]
+#     close $file_id
+#     set_property xsim.simulate.custom_tcl $batch_script $simulation
+# }
+# update_compile_order -fileset sim_1
+# launch_simulation -simset sim_1 -mode behavioral
+Command: launch_simulation  -simset sim_1 -mode behavioral
+INFO: [Vivado 12-12493] Simulation top is 'neorv32_tb'
+WARNING: [Vivado 12-13340] Unable to auto find GCC executables from simulator install path! (path not set)
+INFO: [Vivado 12-5682] Launching behavioral simulation in 'C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/xsim_gemm_34012/axi_gemm.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from 'C:/Xilinx/Vivado/2024.2/tps/boost_1_72_0'
+INFO: [SIM-utils-54] Inspecting design source files for 'neorv32_tb' in fileset 'sim_1'...
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in 'C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/xsim_gemm_34012/axi_gemm.sim/sim_1/behav/xsim'
+"xvlog --incr --relax -L uvm -prj neorv32_tb_vlog.prj"
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/conv_dataflows/conv_dataflow_tile.sv" into library neorv32
+INFO: [VRFC 10-311] analyzing module conv_dataflow_tile
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/xsim_gemm_34012/axi_gemm.sim/sim_1/behav/xsim/glbl.v" into library neorv32
+INFO: [VRFC 10-311] analyzing module glbl
+"xvhdl --incr --relax -prj neorv32_tb_vhdl.prj"
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/sim/jtag_dmi_pkg.vhd" into library neorv32
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_package.vhd" into library neorv32
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_bootrom_image.vhd" into library neorv32
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_bootrom.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bootrom'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_bus.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_switch'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_reg'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_gateway'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_io_switch'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_amo_rmw'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_amo_rvs'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_cache.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cache'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_prim.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_prim_fifo'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_prim_spram'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_prim_mul'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_prim_cnt'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_cache_ram.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cache_ram'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_cfs.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cfs'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_clint.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_clint'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_clint_mtimecmp'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_cpu_decompressor.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_decompressor'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_cpu_frontend.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_frontend'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_cpu_control.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_control'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_cpu_hwtrig.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_hwtrig'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_cpu_counters.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_counters'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_cpu_alu_shifter.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_shifter'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_cpu_alu_muldiv.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_muldiv'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_cpu_alu_bitmanip.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_bitmanip'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_cpu_alu_fpu.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_fpu'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_fpu_normalizer'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_fpu_f2i'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_cpu_alu_cond.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_cond'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_cpu_alu_crypto.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_crypto'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_cpu_alu.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_cpu_lsu.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_lsu'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_cpu_pmp.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_pmp'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_cpu_trace.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_trace'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_trace_simlog'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_cpu.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_core_complex.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_core_complex'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_cpu_alu_cfu.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_cfu'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_cpu_regfile.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_regfile'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_debug_auth.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_debug_auth'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_debug_dm.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_debug_dm'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_debug_dtm.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_debug_dtm'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_dma.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_dma'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_dmem.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_dmem'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_gpio.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_gpio'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_gptmr.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_gptmr'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_gptmr_slice'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_imem_image.vhd" into library neorv32
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_imem.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_imem'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_imem_rom'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_neoled.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_neoled'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_onewire.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_onewire'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_pwm.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_pwm'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_pwm_channel'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_sdi.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_sdi'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_slink.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_slink'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_smc.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_smc'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_smc_mac'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_smc_phy'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_spi.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_spi'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_sys.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_sys_reset'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_sys_clock'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_sysinfo.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_sysinfo'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/sim/psram_model.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'psram_model'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/sim/sim_uart_rx.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'sim_uart_rx'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/system_integration/xbus2axi4_bridge.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'xbus2axi4_bridge'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/sim/xlr8ml_vww_requant.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'xlr8ml_vww_requant'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/sim/xlr8ml_axi_gemm.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'xlr8ml_axi_gemm'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_xbus.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_xbus'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_wdt.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_wdt'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_uart.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_uart'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_twi.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_twi'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_twd.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_twd'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_trng.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_trng'
+INFO: [VRFC 10-3107] analyzing entity 'neoTRNG'
+INFO: [VRFC 10-3107] analyzing entity 'neoTRNG_cell'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_tracebuf.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_tracebuf'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_top.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_top'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/sim/neorv32_tb.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_tb'
+run_program: Time (s): cpu = 00:00:00 ; elapsed = 00:00:10 . Memory (MB): peak = 318.754 ; gain = 0.000
+INFO: [USF-XSim-69] 'compile' step finished in '10' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in 'C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/xsim_gemm_34012/axi_gemm.sim/sim_1/behav/xsim'
+"xelab --incr --debug typical --relax --mt 2 -L neorv32 -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot neorv32_tb_behav neorv32.neorv32_tb neorv32.glbl -log elaborate.log"
+Vivado Simulator v2024.2.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/Vivado/2024.2/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L neorv32 -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot neorv32_tb_behav neorv32.neorv32_tb neorv32.glbl -log elaborate.log 
+Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.math_real
+Compiling package ieee.numeric_std
+Compiling package neorv32.neorv32_package
+Compiling package neorv32.jtag_dmi_pkg
+Compiling package std.env
+Compiling package neorv32.neorv32_imem_image
+Compiling package vl.vl_types
+Compiling module neorv32.glbl
+Compiling architecture psram_model_sim of entity neorv32.psram_model [psram_model_default]
+Compiling architecture neorv32_sys_reset_rtl of entity neorv32.neorv32_sys_reset [neorv32_sys_reset_default]
+Compiling architecture neorv32_sys_clock_rtl of entity neorv32.neorv32_sys_clock [neorv32_sys_clock_default]
+Compiling architecture neorv32_prim_cnt_rtl of entity neorv32.neorv32_prim_cnt [\neorv32_prim_cnt(cwidth=64)\]
+Compiling architecture neorv32_cpu_counters_rtl of entity neorv32.neorv32_cpu_counters [\neorv32_cpu_counters(zicntr_en=...]
+Compiling architecture neorv32_cpu_pmp_rtl of entity neorv32.neorv32_cpu_pmp [\neorv32_cpu_pmp(num_regions=5,g...]
+Compiling architecture neorv32_prim_fifo_rtl of entity neorv32.neorv32_prim_fifo [\neorv32_prim_fifo(awidth=1,dwid...]
+Compiling architecture neorv32_cpu_frontend_rtl of entity neorv32.neorv32_cpu_frontend [\neorv32_cpu_frontend(hart_id=0,...]
+Compiling architecture neorv32_cpu_control_rtl of entity neorv32.neorv32_cpu_control [\neorv32_cpu_control(hart_id=0,v...]
+Compiling architecture neorv32_cpu_regfile_rtl of entity neorv32.neorv32_cpu_regfile [\neorv32_cpu_regfile(awidth=5,ar...]
+Compiling architecture neorv32_prim_mul_rtl of entity neorv32.neorv32_prim_mul [\neorv32_prim_mul(dwidth=32)\]
+Compiling architecture neorv32_cpu_alu_muldiv_rtl of entity neorv32.neorv32_cpu_alu_muldiv [\neorv32_cpu_alu_muldiv(fast_mul...]
+Compiling architecture neorv32_cpu_alu_bitmanip_rtl of entity neorv32.neorv32_cpu_alu_bitmanip [\neorv32_cpu_alu_bitmanip(fast_s...]
+Compiling architecture neorv32_cpu_alu_fpu_f2i_rtl of entity neorv32.neorv32_cpu_alu_fpu_f2i [neorv32_cpu_alu_fpu_f2i_default]
+Compiling architecture neorv32_prim_mul_rtl of entity neorv32.neorv32_prim_mul [\neorv32_prim_mul(dwidth=24)\]
+Compiling architecture neorv32_cpu_alu_fpu_normalizer_rtl of entity neorv32.neorv32_cpu_alu_fpu_normalizer [neorv32_cpu_alu_fpu_normalizer_d...]
+Compiling architecture neorv32_cpu_alu_fpu_rtl of entity neorv32.neorv32_cpu_alu_fpu [neorv32_cpu_alu_fpu_default]
+Compiling architecture neorv32_cpu_alu_cond_rtl of entity neorv32.neorv32_cpu_alu_cond [neorv32_cpu_alu_cond_default]
+Compiling architecture neorv32_cpu_alu_crypto_rtl of entity neorv32.neorv32_cpu_alu_crypto [\neorv32_cpu_alu_crypto(en_zknd=...]
+Compiling architecture neorv32_cpu_alu_shifter_rtl of entity neorv32.neorv32_cpu_alu_shifter [\neorv32_cpu_alu_shifter(fast_sh...]
+Compiling architecture neorv32_cpu_alu_rtl of entity neorv32.neorv32_cpu_alu [\neorv32_cpu_alu(riscv_isa_m=tru...]
+Compiling architecture neorv32_cpu_lsu_rtl of entity neorv32.neorv32_cpu_lsu [\neorv32_cpu_lsu(hart_id=0,amo_e...]
+Compiling architecture neorv32_cpu_rtl of entity neorv32.neorv32_cpu [\neorv32_cpu(debug_park_addr="11...]
+Compiling architecture neorv32_bus_switch_rtl of entity neorv32.neorv32_bus_switch [\neorv32_bus_switch(b_read_only=...]
+Compiling architecture neorv32_core_complex_rtl of entity neorv32.neorv32_core_complex [\neorv32_core_complex(debug_park...]
+Compiling architecture neorv32_bus_amo_rmw_rtl of entity neorv32.neorv32_bus_amo_rmw [neorv32_bus_amo_rmw_default]
+Compiling architecture neorv32_bus_amo_rvs_rtl of entity neorv32.neorv32_bus_amo_rvs [neorv32_bus_amo_rvs_default]
+Compiling architecture neorv32_imem_rom_rtl of entity neorv32.neorv32_imem_rom [\neorv32_imem_rom(awidth=14,outr...]
+Compiling architecture neorv32_imem_rtl of entity neorv32.neorv32_imem [\neorv32_imem(awidth=14,initrom=...]
+Compiling architecture neorv32_prim_spram_rtl of entity neorv32.neorv32_prim_spram [\neorv32_prim_spram(awidth=11,dw...]
+Compiling architecture neorv32_dmem_rtl of entity neorv32.neorv32_dmem [\neorv32_dmem(awidth=13,outreg=f...]
+Compiling architecture neorv32_prim_fifo_rtl of entity neorv32.neorv32_prim_fifo [\neorv32_prim_fifo(awidth=0,dwid...]
+Compiling architecture neorv32_smc_mac_rtl of entity neorv32.neorv32_smc_mac [neorv32_smc_mac_default]
+Compiling architecture neorv32_smc_phy_rtl of entity neorv32.neorv32_smc_phy [neorv32_smc_phy_default]
+Compiling architecture neorv32_smc_rtl of entity neorv32.neorv32_smc [\neorv32_smc(burst_en=false,burs...]
+Compiling architecture neorv32_bus_reg_rtl of entity neorv32.neorv32_bus_reg [neorv32_bus_reg_default]
+Compiling architecture neorv32_xbus_rtl of entity neorv32.neorv32_xbus [\neorv32_xbus(regstage_en=true)\]
+Compiling architecture neorv32_gpio_rtl of entity neorv32.neorv32_gpio [\neorv32_gpio(gpio_num=32,gpio_d...]
+Compiling architecture neorv32_clint_mtimecmp_rtl of entity neorv32.neorv32_clint_mtimecmp [neorv32_clint_mtimecmp_default]
+Compiling architecture neorv32_clint_rtl of entity neorv32.neorv32_clint [\neorv32_clint(num_harts=1)\]
+Compiling architecture neorv32_prim_fifo_rtl of entity neorv32.neorv32_prim_fifo [\neorv32_prim_fifo(awidth=2,dwid...]
+Compiling architecture neorv32_uart_rtl of entity neorv32.neorv32_uart [\neorv32_uart(uart_rx_fifo=4,uar...]
+Compiling architecture neorv32_bus_io_switch_rtl of entity neorv32.neorv32_bus_io_switch [\neorv32_bus_io_switch(dev_size=...]
+Compiling architecture neorv32_sysinfo_rtl of entity neorv32.neorv32_sysinfo [\neorv32_sysinfo(bus_tmo_int=16,...]
+Compiling architecture neorv32_bus_gateway_rtl of entity neorv32.neorv32_bus_gateway [\neorv32_bus_gateway(a_en=true,a...]
+Compiling architecture neorv32_top_rtl of entity neorv32.neorv32_top [\neorv32_top(clock_frequency=100...]
+Compiling architecture neorv32_prim_fifo_rtl of entity neorv32.neorv32_prim_fifo [\neorv32_prim_fifo(awidth=0,dwid...]
+Compiling architecture sim_uart_rx_rtl of entity neorv32.sim_uart_rx [\sim_uart_rx(name="tb.uart0_rx",...]
+Compiling architecture sim_uart_rx_rtl of entity neorv32.sim_uart_rx [\sim_uart_rx(name="tb.uart1_rx",...]
+Compiling architecture rtl of entity neorv32.xlr8ml_vww_requant [\xlr8ml_vww_requant(index_width=...]
+Compiling architecture neorv32_prim_fifo_rtl of entity neorv32.neorv32_prim_fifo [\neorv32_prim_fifo(awidth=0,dwid...]
+Compiling architecture xbus2axi4_bridge_rtl of entity neorv32.xbus2axi4_bridge [\xbus2axi4_bridge(burst_en=false...]
+Compiling module neorv32.conv_dataflow_tile(FLOW=0,LANES=...
+Compiling architecture model of entity neorv32.xlr8ml_axi_gemm [\xlr8ml_axi_gemm(k_depth=8,packe...]
+Compiling architecture neorv32_tb_rtl of entity neorv32.neorv32_tb
+Built simulation snapshot neorv32_tb_behav
+run_program: Time (s): cpu = 00:00:00 ; elapsed = 00:00:13 . Memory (MB): peak = 318.754 ; gain = 0.000
+INFO: [USF-XSim-69] 'elaborate' step finished in '13' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in 'C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/xsim_gemm_34012/axi_gemm.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "neorv32_tb_behav -key {Behavioral:sim_1:Functional:neorv32_tb} -tclbatch {C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/vww_simulation.tcl} -log {simulate.log}"
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 ps
+source C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/vww_simulation.tcl
+## run 250ms
+Note: [NEORV32] CPU tuning options: fast_mul fast_mul_regs=1 fast_shift rf_arch=sram_async 
+Time: 0 ps  Iteration: 0  Process: /neorv32_tb/neorv32_top_inst/\core_complex_gen(0)\/core_complex_inst/cpu_inst/hello_neorv32/line__208  File: C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_cpu.vhd
+Note: [NEORV32] CPU ISA: rv32iabmux_zaamo_zalrsc_zba_zbb_zbc_zbkb_zbkc_zbkx_zbs_zfinx_zibi_zicntr_zicond_zicsr_zifencei_zimop_zkn_zknd_zkne_zknh_zks_zksed_zksh_zkt_zmmul_smcntrpmf_smpmp
+Time: 0 ps  Iteration: 0  Process: /neorv32_tb/neorv32_top_inst/\core_complex_gen(0)\/core_complex_inst/cpu_inst/hello_neorv32/line__159  File: C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_cpu.vhd
+Note: [NEORV32] BOOT_MODE_SELECT 2 - booting IMEM image
+Time: 0 ps  Iteration: 0  Process: /neorv32_tb/neorv32_top_inst/config_checks/line__461  File: C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_top.vhd
+Warning: [NEORV32] Assuming this is a simulation.
+Time: 0 ps  Iteration: 0  Process: /neorv32_tb/neorv32_top_inst/config_checks/line__449  File: C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_top.vhd
+Note: [NEORV32] Processor Configuration: CPU (single-core) IMEM-ROM DMEM SMC XBUS CLINT GPIO UART0 SYSINFO 
+Time: 0 ps  Iteration: 0  Process: /neorv32_tb/neorv32_top_inst/config_checks/line__412  File: C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_top.vhd
+Note: [NEORV32] The NEORV32 RISC-V Processor (v01.13.07.03), github.com/stnolting/neorv32
+Time: 0 ps  Iteration: 0  Process: /neorv32_tb/neorv32_top_inst/config_checks/line__403  File: C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/rtl/core/neorv32_top.vhd
+DF_FULL_OUT_PACKED,0,0,93ccc8bcad80801c7f80fcd880a8ad99808080b380c98080808080d7808080aa
+Note: tb.uart1_rx: <0>
+Time: 469155 ns  Iteration: 0  Process: /neorv32_tb/sim_rx_uart1/sim_receiver  File: C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/sim/sim_uart_rx.vhd
+DF_FULL_OUT_PACKED,1,0,93ccc8bcad80801c7f80fcd880a8ad99808080b380c98080808080d7808080aa
+DF_FULL_OUT_PACKED,1,1,80dda680809080b629d68083808080c68b8880ebeaa7f19b80808080c1ae80f0
+DF_FULL_OUT_PACKED,0,1,80dda680809080b629d68083808080c68b8880ebeaa7f19b80808080c1ae80f0
+DF_FULL_OUT_PACKED,0,2,80809b08580f80d36226da8080a7808080b8828f808dac9780eaa38080808080
+DF_FULL_OUT_PACKED,1,2,80809b08580f80d36226da8080a7808080b8828f808dac9780eaa38080808080
+DF_FULL_OUT_PACKED,1,3,edced180fc2880b4809c9e8080e880e5e60ea38080d98080cecf8080809e8080
+DF_FULL_OUT_PACKED,0,3,edced180fc2880b4809c9e8080e880e5e60ea38080d98080cecf8080809e8080
+DF_FULL_OUT_PACKED,0,4,301aa680f6a09080a3c2ae03efb68097dc80b0a8afc480be7fd8ab8015b4f7c1
+DF_FULL_OUT_PACKED,1,4,301aa680f6a09080a3c2ae03efb68097dc80b0a8afc480be7fd8ab8015b4f7c1
+DF_FULL_OUT_PACKED,1,5,8080d3d680d08380c3e3d2fcf62dccb883808e80348080808080c48c80a08080
+DF_FULL_OUT_PACKED,0,5,8080d3d680d08380c3e3d2fcf62dccb883808e80348080808080c48c80a08080
+DF_FULL_OUT_PACKED,0,6,808080805fcab0a101a18006d40ab72ad0b6808e078180800bf1969605c78080
+DF_FULL_OUT_PACKED,1,6,808080805fcab0a101a18006d40ab72ad0b6808e078180800bf1969605c78080
+DF_FULL_OUT_PACKED,1,7,dc88e78cd8b580937ffde3808080b880b49b9c808080b080142a80a6e880a480
+DF_FULL_OUT_PACKED,0,7,dc88e78cd8b580937ffde3808080b880b49b9c808080b080142a80a6e880a480
+DF_FULL_OUT_PACKED,0,8,80af9fa220b0800d8080a265808080bcabb380ccad9a80a02180a780f3a58023
+DF_FULL_OUT_PACKED,1,8,80af9fa220b0800d8080a265808080bcabb380ccad9a80a02180a780f3a58023
+DF_FULL_OUT_PACKED,1,9,8084936d808080b3fed9cfc296c480ae9280b8c29780c60e80a680b385a8a991
+DF_FULL_OUT_PACKED,0,9,8084936d808080b3fed9cfc296c480ae9280b8c29780c60e80a680b385a8a991
+DF_FULL_OUT_PACKED,0,10,898f8095f29418b080b3a36f80bdabb0edb8808f51dad680b9e48080fd8095d2
+DF_FULL_OUT_PACKED,1,10,898f8095f29418b080b3a36f80bdabb0edb8808f51dad680b9e48080fd8095d2
+DF_FULL_OUT_PACKED,1,11,a38093d9e6809380d9ee83fca09480cc80cf8080cf80868080808080808b8080
+DF_FULL_OUT_PACKED,0,11,a38093d9e6809380d9ee83fca09480cc80cf8080cf80868080808080808b8080
+DF_FULL_OUT_PACKED,0,12,80bb808080b98f80baf780809e8df5fa8083c0ce80de80808086e6a880958ba2
+DF_FULL_OUT_PACKED,1,12,80bb808080b98f80baf780809e8df5fa8083c0ce80de80808086e6a880958ba2
+DF_FULL_OUT_PACKED,1,13,d180904e808d80800080de80a7b59680c580dda180808007808080c080809080
+DF_FULL_OUT_PACKED,0,13,d180904e808d80800080de80a7b59680c580dda180808007808080c080809080
+DF_FULL_OUT_PACKED,0,14,808d8fc4b8b680ac80ed809dcad380e70cca9b8018ce8080b78080ade88a0886
+DF_FULL_OUT_PACKED,1,14,808d8fc4b8b680ac80ed809dcad380e70cca9b8018ce8080b78080ade88a0886
+DF_FULL_OUT_PACKED,1,15,8080a13b80fd80c280b180ae80e49080a62b9c99a1d380ffad898080bc87c8e5
+DF_FULL_OUT_PACKED,0,15,8080a13b80fd80c280b180ae80e49080a62b9c99a1d380ffad898080bc87c8e5
+DF_FULL_OUT_PACKED,0,16,e1a1b8e9140d8080808080df8080808580d687808080ae80808580a091ca8080
+DF_FULL_OUT_PACKED,1,16,e1a1b8e9140d8080808080df8080808580d687808080ae80808580a091ca8080
+DF_FULL_OUT_PACKED,1,17,90be90808a80808010cf808480b5809a95e097b0c03a9f8018cae9aa808080cb
+DF_FULL_OUT_PACKED,0,17,90be90808a80808010cf808480b5809a95e097b0c03a9f8018cae9aa808080cb
+DF_FULL_OUT_PACKED,0,18,80fc80808080b280f692c708808b809afcc580addb1f80ae809380158d8080d2
+DF_FULL_OUT_PACKED,1,18,80fc80808080b280f692c708808b809afcc580addb1f80ae809380158d8080d2
+DF_FULL_OUT_PACKED,1,19,b9b0a114b0c48080cad68080a980809c7ff380a1caaf8080dc27808006e68080
+DF_FULL_OUT_PACKED,0,19,b9b0a114b0c48080cad68080a980809c7ff380a1caaf8080dc27808006e68080
+DF_FULL_OUT_PACKED,0,20,0380c7809980b51280ac8aa082bab4aedfa60599888480ad80b0fe21808080d1
+DF_FULL_OUT_PACKED,1,20,0380c7809980b51280ac8aa082bab4aedfa60599888480ad80b0fe21808080d1
+DF_FULL_OUT_PACKED,1,21,80a5994b80808088808080b38080908b808080d5a0e68014d90b80806d0abc80
+DF_FULL_OUT_PACKED,0,21,80a5994b80808088808080b38080908b808080d5a0e68014d90b80806d0abc80
+DF_FULL_OUT_PACKED,0,22,1cdc91877f3b8c808c3680b5808080d080a880b685a3809a8081d59b80c180d9
+DF_FULL_OUT_PACKED,1,22,1cdc91877f3b8c808c3680b5808080d080a880b685a3809a8081d59b80c180d9
+DF_FULL_OUT_PACKED,1,23,ebac80e68080883a80808080330d80803cf391efb1b8b3de038080afd3b98080
+DF_FULL_OUT_PACKED,0,23,ebac80e68080883a80808080330d80803cf391efb1b8b3de038080afd3b98080
+DF_FULL_OUT_PACKED,0,24,9d808067b7d28080761e8f8080199c808080a9b8bc808097b8f6802f808d80a3
+DF_FULL_OUT_PACKED,1,24,9d808067b7d28080761e8f8080199c808080a9b8bc808097b8f6802f808d80a3
+DF_FULL_OUT_PACKED,1,25,1aa7d5f07fb7803110df80c780c9c880e0e2e0e680aae8c9808080daffd0d580
+DF_FULL_OUT_PACKED,0,25,1aa7d5f07fb7803110df80c780c9c880e0e2e0e680aae8c9808080daffd0d580
+DF_FULL_OUT_PACKED,0,26,b8d68389091d8080808e809880a6abfa808d8080808080918080808180808cbe
+DF_FULL_OUT_PACKED,1,26,b8d68389091d8080808e809880a6abfa808d8080808080918080808180808cbe
+DF_FULL_OUT_PACKED,1,27,ed808056a380808982809c80c1b0cbde80cf80806ee9dd8098e491bed38880b4
+DF_FULL_OUT_PACKED,0,27,ed808056a380808982809c80c1b0cbde80cf80806ee9dd8098e491bed38880b4
+DF_FULL_OUT_PACKED,0,28,808084efb480f180a980c00780808080a7d48080dfb4bf8080cead8080f68080
+DF_FULL_OUT_PACKED,1,28,808084efb480f180a980c00780808080a7d48080dfb4bf8080cead8080f68080
+DF_FULL_OUT_PACKED,1,29,801580a6bfef979a808095d4809880a180d28280a5d28c8080998080808a8080
+DF_FULL_OUT_PACKED,0,29,801580a6bfef979a808095d4809880a180d28280a5d28c8080998080808a8080
+DF_FULL_OUT_PACKED,0,30,0de380938081b20caf8b80b790a6808090d380c28082802880ab8f80808a8080
+DF_FULL_OUT_PACKED,1,30,0de380938081b20caf8b80b790a6808090d380c28082802880ab8f80808a8080
+DF_FULL_OUT_PACKED,1,31,7fb880807cb8a31833f580bcc2d5ad8080ae8080809980e08080808080808aa4
+DF_FULL_OUT_PACKED,0,31,7fb880807cb8a31833f580bcc2d5ad8080ae8080809980e08080808080808aa4
+DF_FULL_OUT_PACKED,0,32,cf998080c1be9a8fabab80b0808580d2809480cda3ca82af8080809d8082b999
+DF_FULL_OUT_PACKED,1,32,cf998080c1be9a8fabab80b0808580d2809480cda3ca82af8080809d8082b999
+DF_FULL_OUT_PACKED,1,33,8009b2ad80c0808080808080bb8e802c692d9b80d6b3a79f80ac8080c2188080
+DF_FULL_OUT_PACKED,0,33,8009b2ad80c0808080808080bb8e802c692d9b80d6b3a79f80ac8080c2188080
+DF_FULL_OUT_PACKED,0,34,809a9880808082c99b80807fe685b7bd8d8080d3ec8080362280b7cd8080bf7f
+DF_FULL_OUT_PACKED,1,34,809a9880808082c99b80807fe685b7bd8d8080d3ec8080362280b7cd8080bf7f
+DF_FULL_OUT_PACKED,1,35,8080808047dea62b382480848080afa8809fd9d7808080d78092808cddcd8080
+DF_FULL_OUT_PACKED,0,35,8080808047dea62b382480848080afa8809fd9d7808080d78092808cddcd8080
+DF_FULL_OUT_PACKED,0,36,14c58380e74a96804c63808080baa08093b980808014838e8080ac808080ed80
+DF_FULL_OUT_PACKED,1,36,14c58380e74a96804c63808080baa08093b980808014838e8080ac808080ed80
+DF_FULL_OUT_PACKED,1,37,808080907fd1cbdce39580ee1bcdbb808de68fed80bd80bb1224b88013fd8005
+DF_FULL_OUT_PACKED,0,37,808080907fd1cbdce39580ee1bcdbb808de68fed80bd80bb1224b88013fd8005
+DF_FULL_OUT_PACKED,0,38,f3f3a0c12fe980844a36808080dd8080b4f0a8901cdf80a4235e9080ad8997bb
+DF_FULL_OUT_PACKED,1,38,f3f3a0c12fe980844a36808080dd8080b4f0a8901cdf80a4235e9080ad8997bb
+DF_FULL_OUT_PACKED,1,39,8080800da58020c080afb3c0bd239180e2c7b0e8808080ed938f80cdc780c280
+DF_FULL_OUT_PACKED,0,39,8080800da58020c080afb3c0bd239180e2c7b0e8808080ed938f80cdc780c280
+Note: VWW_SIM_TIME,20000000000 ps
+Time: 20 ms  Iteration: 0  Process: /neorv32_tb/vww_progress  File: C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/sim/neorv32_tb.vhd
+DF_FULL_OUT_PACKED,0,40,b5aa96249e9e80865ad6ab80f9f5848ab9b49a808095a58086c780b8eafd8080
+DF_FULL_OUT_PACKED,1,40,b5aa96249e9e80865ad6ab80f9f5848ab9b49a808095a58086c780b8eafd8080
+DF_FULL_OUT_PACKED,1,41,e2cd801a59809cb1c185e7998080c7f880808035eeb408d1ddc8808080808080
+DF_FULL_OUT_PACKED,0,41,e2cd801a59809cb1c185e7998080c7f880808035eeb408d1ddc8808080808080
+DF_FULL_OUT_PACKED,0,42,a8808b9080808d0b808080c68180bd80809dadbb808097338080a5cf83d380fb
+DF_FULL_OUT_PACKED,1,42,a8808b9080808d0b808080c68180bd80809dadbb808097338080a5cf83d380fb
+DF_FULL_OUT_PACKED,1,43,fa37809d1af880800ac4b5b77f80bea9808d80cf80809a8e7f80829f95acad80
+DF_FULL_OUT_PACKED,0,43,fa37809d1af880800ac4b5b77f80bea9808d80cf80809a8e7f80829f95acad80
+DF_FULL_OUT_PACKED,0,44,80808080b3e49b803698d0e63cec13cfe200808028ee8b9f6180bc80f680d380
+DF_FULL_OUT_PACKED,1,44,80808080b3e49b803698d0e63cec13cfe200808028ee8b9f6180bc80f680d380
+DF_FULL_OUT_PACKED,1,45,81b980d6d8868080808380f58095808a0dd8b5ee98c3b41c06c0c5bae4958010
+DF_FULL_OUT_PACKED,0,45,81b980d6d8868080808380f58095808a0dd8b5ee98c3b41c06c0c5bae4958010
+DF_FULL_OUT_PACKED,0,46,80c980bf808080808080808080808080858780cd91c19ac280af80a8809583b0
+DF_FULL_OUT_PACKED,1,46,80c980bf808080808080808080808080858780cd91c19ac280af80a8809583b0
+DF_FULL_OUT_PACKED,1,47,80968080f6a7408fc6cfc18014f48080cc4e80b132ad802c38d18080a3b58080
+DF_FULL_OUT_PACKED,0,47,80968080f6a7408fc6cfc18014f48080cc4e80b132ad802c38d18080a3b58080
+DF_FULL_OUT_PACKED,0,48,8094808080a8cd8080ea80c2b4c0a4b1c8bc8080808ccafc80ab800480809617
+DF_FULL_OUT_PACKED,1,48,8094808080a8cd8080ea80c2b4c0a4b1c8bc8080808ccafc80ab800480809617
+DF_FULL_OUT_PACKED,1,49,1bb69e8f13bb83807ffa8ec77fe0eef480d3808ea9cb80807fd2a380ce808080
+DF_FULL_OUT_PACKED,0,49,1bb69e8f13bb83807ffa8ec77fe0eef480d3808ea9cb80807fd2a380ce808080
+DF_FULL_OUT_PACKED,0,50,0ff2e880dadd951619ce8ff4cdb6a580c58080c380eaaa8080808080fb808000
+DF_FULL_OUT_PACKED,1,50,0ff2e880dadd951619ce8ff4cdb6a580c58080c380eaaa8080808080fb808000
+DF_FULL_OUT_PACKED,1,51,70d9ce80d09ca2d8808080a080809e80d4ddc2a427bc80b07ff980e9809f8080
+DF_FULL_OUT_PACKED,0,51,70d9ce80d09ca2d8808080a080809e80d4ddc2a427bc80b07ff980e9809f8080
+DF_FULL_OUT_PACKED,0,52,a6f8968080ca808d80e7a38080a780ebd3268080a50c8180eaf080f280e3818c
+DF_FULL_OUT_PACKED,1,52,a6f8968080ca808d80e7a38080a780ebd3268080a50c8180eaf080f280e3818c
+DF_FULL_OUT_PACKED,1,53,80dac185808080b1808080cfa480debcaee1b5c4d62680e380bc8080eeaf8080
+DF_FULL_OUT_PACKED,0,53,80dac185808080b1808080cfa480debcaee1b5c4d62680e380bc8080eeaf8080
+DF_FULL_OUT_PACKED,0,54,02a891bb80a280873d97abe62094e9f3e6a280d580b52880c38e80809bf212fe
+DF_FULL_OUT_PACKED,1,54,02a891bb80a280873d97abe62094e9f3e6a280d580b52880c38e80809bf212fe
+DF_FULL_OUT_PACKED,1,55,27809ab8d780a5063880f8fe1c80dcd380808023f4b68080a68292c7b7808880
+DF_FULL_OUT_PACKED,0,55,27809ab8d780a5063880f8fe1c80dcd380808023f4b68080a68292c7b7808880
+DF_FULL_OUT_PACKED,0,56,4ebca4e6d9a880bc88cd80898080803780808080fe9f9e8080808080ca9e89a5
+DF_FULL_OUT_PACKED,1,56,4ebca4e6d9a880bc88cd80898080803780808080fe9f9e8080808080ca9e89a5
+DF_FULL_OUT_PACKED,1,57,f528808063e68f80eba0ebbfc6f2848bd1d680dc10de80801ebc80c480808080
+DF_FULL_OUT_PACKED,0,57,f528808063e68f80eba0ebbfc6f2848bd1d680dc10de80801ebc80c480808080
+DF_FULL_OUT_PACKED,0,58,80cf80c88083aeb6128080fdb280bc0be3808f80dac4cfcb808090808098c19c
+DF_FULL_OUT_PACKED,1,58,80cf80c88083aeb6128080fdb280bc0be3808f80dac4cfcb808090808098c19c
+DF_FULL_OUT_PACKED,1,59,a199e8a21bcbd22c22aeb292f5b0a560808080808080800880b1808080c68080
+DF_FULL_OUT_PACKED,0,59,a199e8a21bcbd22c22aeb292f5b0a560808080808080800880b1808080c68080
+DF_FULL_OUT_PACKED,0,60,9ef5d5b789d980807fff95807f42eb929213c0fc808080c880808080f9a8ba85
+DF_FULL_OUT_PACKED,1,60,9ef5d5b789d980807fff95807f42eb929213c0fc808080c880808080f9a8ba85
+DF_FULL_OUT_PACKED,1,61,a08080faf7a6f180e1908d38c59880c180c380b8808eaf9e808a80af80ce80ed
+DF_FULL_OUT_PACKED,0,61,a08080faf7a6f180e1908d38c59880c180c380b8808eaf9e808a80af80ce80ed
+DF_FULL_OUT_PACKED,0,62,23e4988020a28080afa2a2cd9a808f96808080bdbcab98a3a5ea80807faf9eb9
+DF_FULL_OUT_PACKED,1,62,23e4988020a28080afa2a2cd9a808f96808080bdbcab98a3a5ea80807faf9eb9
+DF_FULL_OUT_PACKED,1,63,11d48080defd809680808a80939e8dc089809d9d8080808180c1808080808f80
+DF_FULL_OUT_PACKED,0,63,11d48080defd809680808a80939e8dc089809d9d8080808180c1808080808f80
+DF_FULL_OUT_PACKED,0,64,8080de80808087003d83c568f5bd023f8080803741eb85c6dee1cb8080c880cb
+DF_FULL_OUT_PACKED,1,64,8080de80808087003d83c568f5bd023f8080803741eb85c6dee1cb8080c880cb
+DF_FULL_OUT_PACKED,1,65,b6e1a102dbd5803c808080a7ec8080f47f1a8003bb1ad318a2ff80c780a18080
+DF_FULL_OUT_PACKED,0,65,b6e1a102dbd5803c808080a7ec8080f47f1a8003bb1ad318a2ff80c780a18080
+DF_FULL_OUT_PACKED,0,66,808080a7de27808099808080b280b4df9a80a70de7c180eb8080809f80808580
+DF_FULL_OUT_PACKED,1,66,808080a7de27808099808080b280b4df9a80a70de7c180eb8080809f80808580
+DF_FULL_OUT_PACKED,1,67,ada8a31255c480987f538980809680b6809c958a80808b0980b1808080838080
+DF_FULL_OUT_PACKED,0,67,ada8a31255c480987f538980809680b6809c958a80808b0980b1808080838080
+DF_FULL_OUT_PACKED,0,68,80d7f9998080bfd2809380809add8080d694dc808080e1b980ca8080e1e79b80
+DF_FULL_OUT_PACKED,1,68,80d7f9998080bfd2809380809add8080d694dc808080e1b980ca8080e1e79b80
+DF_FULL_OUT_PACKED,1,69,d28086802034ffb880c280800e95a0b5dbe7bda89bb88e8080e2fd8096d88080
+DF_FULL_OUT_PACKED,0,69,d28086802034ffb880c280800e95a0b5dbe7bda89bb88e8080e2fd8096d88080
+DF_FULL_OUT_PACKED,0,70,80c4808480b388cf808080a9808080b9808b80c480a3869d9380adbbd7a290b1
+DF_FULL_OUT_PACKED,1,70,80c4808480b388cf808080a9808080b9808b80c480a3869d9380adbbd7a290b1
+DF_FULL_OUT_PACKED,1,71,99b180dfd6ea8082809482da80bf9f807f9880b0ef8ebbe8808081c380fe8080
+DF_FULL_OUT_PACKED,0,71,99b180dfd6ea8082809482da80bf9f807f9880b0ef8ebbe8808081c380fe8080
+DF_FULL_OUT_PACKED,0,72,8090c71a8080a99de7add2017f0980c580808089241e89fbee098080809a8080
+DF_FULL_OUT_PACKED,1,72,8090c71a8080a99de7add2017f0980c580808089241e89fbee098080809a8080
+DF_FULL_OUT_PACKED,1,73,80cfa2cd518788edf1809b2380d980918097808080809a80808080808080a9e0
+DF_FULL_OUT_PACKED,0,73,80cfa2cd518788edf1809b2380d980918097808080809a80808080808080a9e0
+DF_FULL_OUT_PACKED,0,74,80a78080809d808080bb88c4888080808080800980808036d2afc4808080d756
+DF_FULL_OUT_PACKED,1,74,80a78080809d808080bb88c4888080808080800980808036d2afc4808080d756
+DF_FULL_OUT_PACKED,1,75,808080ec8080808d808080d05107a780808092c390808080b780eaa3c78280cc
+DF_FULL_OUT_PACKED,0,75,808080ec8080808d808080d05107a780808092c390808080b780eaa3c78280cc
+DF_FULL_OUT_PACKED,0,76,80808080ea808280dec9809986c4afa0d5f004b780ce8e8080d8b307bafd8080
+DF_FULL_OUT_PACKED,1,76,80808080ea808280dec9809986c4afa0d5f004b780ce8e8080d8b307bafd8080
+DF_FULL_OUT_PACKED,1,77,9217ca8080888080be9e808080808a80f30a8036bf9e8a809f8891808ca480ad
+DF_FULL_OUT_PACKED,0,77,9217ca8080888080be9e808080808a80f30a8036bf9e8a809f8891808ca480ad
+DF_FULL_OUT_PACKED,0,78,f3f4932e808084a68080faae1f80a64580a980e880a880ecd3958028998fb6a7
+DF_FULL_OUT_PACKED,1,78,f3f4932e808084a68080faae1f80a64580a980e880a880ecd3958028998fb6a7
+DF_FULL_OUT_PACKED,1,79,8080c4897ff9cca0eeb4bfbb808080d9d98da793ebc1c8808095a2ad80d28080
+DF_FULL_OUT_PACKED,0,79,8080c4897ff9cca0eeb4bfbb808080d9d98da793ebc1c8808095a2ad80d28080
+Note: VWW_SIM_TIME,40000000000 ps
+Time: 40 ms  Iteration: 0  Process: /neorv32_tb/vww_progress  File: C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/sim/neorv32_tb.vhd
+DF_FULL_OUT_PACKED,0,80,809180808080e180a1d4a98080d080807f7c888001d9d9ee808080e9808080bd
+DF_FULL_OUT_PACKED,1,80,809180808080e180a1d4a98080d080807f7c888001d9d9ee808080e9808080bd
+DF_FULL_OUT_PACKED,1,81,80a5899b80df8080801f808080bf80809624a580940980808080808033bbaee4
+DF_FULL_OUT_PACKED,0,81,80a5899b80df8080801f808080bf80809624a580940980808080808033bbaee4
+DF_FULL_OUT_PACKED,0,82,a5f5ac8097809b5d80999ef0808880ae80ad80ff298f80e602bf808080ac80c8
+DF_FULL_OUT_PACKED,1,82,a5f5ac8097809b5d80999ef0808880ae80ad80ff298f80e602bf808080ac80c8
+DF_FULL_OUT_PACKED,1,83,ac80c08a8080b3e280808780ea868080e09d808080c187a5809c80db80c78080
+DF_FULL_OUT_PACKED,0,83,ac80c08a8080b3e280808780ea868080e09d808080c187a5809c80db80c78080
+DF_FULL_OUT_PACKED,0,84,18e8a680c9d780809b98a582d8d68072b1808080e2c980809cf48080effea2c7
+DF_FULL_OUT_PACKED,1,84,18e8a680c9d780809b98a582d8d68072b1808080e2c980809cf48080effea2c7
+DF_FULL_OUT_PACKED,1,85,f2e0cb80cf809e07d18c80cccfd096ceecf280bc55bd0bb7adfb88808389bd42
+DF_FULL_OUT_PACKED,0,85,f2e0cb80cf809e07d18c80cccfd096ceecf280bc55bd0bb7adfb88808389bd42
+DF_FULL_OUT_PACKED,0,86,80d4a0c980a580868080801480808080ba808080a5abbb958004808080e180ad
+DF_FULL_OUT_PACKED,1,86,80d4a0c980a580868080801480808080ba808080a5abbb958004808080e180ad
+DF_FULL_OUT_PACKED,1,87,808085b9db808080b5e88080a48b9e808080290486808d80df80f48080a991b4
+DF_FULL_OUT_PACKED,0,87,808085b9db808080b5e88080a48b9e808080290486808d80df80f48080a991b4
+DF_FULL_OUT_PACKED,0,88,dad98085c4cf8086808080a4bdba808007f3dc8065f594af1da1fc80d3a0b880
+DF_FULL_OUT_PACKED,1,88,dad98085c4cf8086808080a4bdba808007f3dc8065f594af1da1fc80d3a0b880
+DF_FULL_OUT_PACKED,1,89,8080b69480c480809e90808b97d480808080c59d80bd9a80808080a0bc068080
+DF_FULL_OUT_PACKED,0,89,8080b69480c480809e90808b97d480808080c59d80bd9a80808080a0bc068080
+DF_FULL_OUT_PACKED,0,90,8080808f3f9d8080d12487950127b0bb8bbb808013fa968080ce80e380948080
+DF_FULL_OUT_PACKED,1,90,8080808f3f9d8080d12487950127b0bb8bbb808013fa968080ce80e380948080
+DF_FULL_OUT_PACKED,1,91,b280eeb6a49980b38080a98080808080958092ae808080fa80a899c7808080bd
+DF_FULL_OUT_PACKED,0,91,b280eeb6a49980b38080a98080808080958092ae808080fa80a899c7808080bd
+DF_FULL_OUT_PACKED,0,92,8080bfcd8080873a818d8080c12f99800a09cb80808680c380808080800f8080
+DF_FULL_OUT_PACKED,1,92,8080bfcd8080873a818d8080c12f99800a09cb80808680c380808080800f8080
+DF_FULL_OUT_PACKED,1,93,803d80808003e98084a89580a6cd8080d1b6c791809680402a8d80a8e5fdcc80
+DF_FULL_OUT_PACKED,0,93,803d80808003e98084a89580a6cd8080d1b6c791809680402a8d80a8e5fdcc80
+DF_FULL_OUT_PACKED,0,94,8080808686808080d18385c480dcbf869e80aa08b4bd80bfcb80f0e19d9a9938
+DF_FULL_OUT_PACKED,1,94,8080808686808080d18385c480dcbf869e80aa08b4bd80bfcb80f0e19d9a9938
+DF_FULL_OUT_PACKED,1,95,8080800b8080ba128080808c80948091aebba31b4d808095938fab8019f08080
+DF_FULL_OUT_PACKED,0,95,8080800b8080ba128080808c80948091aebba31b4d808095938fab8019f08080
+DF_FULL_OUT_PACKED,0,96,808880b518808210558088ff95809aaacf80cd87e2918eac80d6b880801c8080
+DF_FULL_OUT_PACKED,1,96,808880b518808210558088ff95809aaacf80cd87e2918eac80d6b880801c8080
+DF_FULL_OUT_PACKED,1,97,afe2b897a98080c57ffd0d9d7f298080459080809de0928006a980a580bb8080
+DF_FULL_OUT_PACKED,0,97,afe2b897a98080c57ffd0d9d7f298080459080809de0928006a980a580bb8080
+DF_FULL_OUT_PACKED,0,98,80ac808080d9b0a4bde8aa804621ad8504a087bacba880f121cf8080809b998a
+DF_FULL_OUT_PACKED,1,98,80ac808080d9b0a4bde8aa804621ad8504a087bacba880f121cf8080809b998a
+DF_FULL_OUT_PACKED,1,99,b680b38080808080b9f380e9ced780b2b0ab80b5d4b3ada98380808080808057
+DF_FULL_OUT_PACKED,0,99,b680b38080808080b9f380e9ced780b2b0ab80b5d4b3ada98380808080808057
+DF_FULL_OUT_PACKED,0,100,80808bb8a597cec7b0f6b8ed80e989a4029f8cbea1a7b080fef39816b18c809b
+DF_FULL_OUT_PACKED,1,100,80808bb8a597cec7b0f6b8ed80e989a4029f8cbea1a7b080fef39816b18c809b
+DF_FULL_OUT_PACKED,1,101,d51680bf80b68082d6f88080b8f8808083f19f80a7bd80808080a09a808080a8
+DF_FULL_OUT_PACKED,0,101,d51680bf80b68082d6f88080b8f8808083f19f80a7bd80808080a09a808080a8
+DF_FULL_OUT_PACKED,0,102,8001808080cdb080801280800a0580b718f8808036bd80801480c89ac5b38780
+DF_FULL_OUT_PACKED,1,102,8001808080cdb080801280800a0580b718f8808036bd80801480c89ac5b38780
+DF_FULL_OUT_PACKED,1,103,8080d8098082b0bf81c7901aa9a580db24cf808080c580808097bcaf80808080
+DF_FULL_OUT_PACKED,0,103,8080d8098082b0bf81c7901aa9a580db24cf808080c580808097bcaf80808080
+DF_FULL_OUT_PACKED,0,104,e6fcf180130698803bca97d45484b65e889480eda2e1c380602bb9bab9c680b3
+DF_FULL_OUT_PACKED,1,104,e6fcf180130698803bca97d45484b65e889480eda2e1c380602bb9bab9c680b3
+DF_FULL_OUT_PACKED,1,105,2be88080e3e08080d8de80c192c880a1f0a5a380a7808780c280d6836f26a9a7
+DF_FULL_OUT_PACKED,0,105,2be88080e3e08080d8de80c192c880a1f0a5a380a7808780c280d6836f26a9a7
+DF_FULL_OUT_PACKED,0,106,1f4b998e8b80bba0808080f18080a6e77f16b3b12df280a680a680bfd3108080
+DF_FULL_OUT_PACKED,1,106,1f4b998e8b80bba0808080f18080a6e77f16b3b12df280a680a680bfd3108080
+DF_FULL_OUT_PACKED,1,107,fa1b8280a000caacb8cb80ab80ea84808080adbf9a918001aeb38480a580808b
+DF_FULL_OUT_PACKED,0,107,fa1b8280a000caacb8cb80ab80ea84808080adbf9a918001aeb38480a580808b
+DF_FULL_OUT_PACKED,0,108,0180daa580899ee8809d8de97fdc8080ea28a7917f188080dfc38090e880861a
+DF_FULL_OUT_PACKED,1,108,0180daa580899ee8809d8de97fdc8080ea28a7917f188080dfc38090e880861a
+DF_FULL_OUT_PACKED,1,109,19ff8f808baa8020be8080a5d3128084af809a81809e808f8380abdabdaa80e6
+DF_FULL_OUT_PACKED,0,109,19ff8f808baa8020be8080a5d3128084af809a81809e808f8380abdabdaa80e6
+DF_FULL_OUT_PACKED,0,110,808c80cfdcd28fc9c9a480cc21bc8080faa792eda38080c8958080c48095b4fb
+DF_FULL_OUT_PACKED,1,110,808c80cfdcd28fc9c9a480cc21bc8080faa792eda38080c8958080c48095b4fb
+DF_FULL_OUT_PACKED,1,111,808180de8080808020e3f9803b1e95802efe808066bb8080bfbdb980809580dd
+DF_FULL_OUT_PACKED,0,111,808180de8080808020e3f9803b1e95802efe808066bb8080bfbdb980809580dd
+DF_FULL_OUT_PACKED,0,112,f9e98080ac93ac8ae78080808513a180e180809abc808080470a908030eec328
+DF_FULL_OUT_PACKED,1,112,f9e98080ac93ac8ae78080808513a180e180809abc808080470a908030eec328
+DF_FULL_OUT_PACKED,1,113,d58080d9be80bfb88080870afbf48080ab2b801dd3188089d5e599fee0eb8080
+DF_FULL_OUT_PACKED,0,113,d58080d9be80bfb88080870afbf48080ab2b801dd3188089d5e599fee0eb8080
+DF_FULL_OUT_PACKED,0,114,f29a80aee9809880808c80db0bf6b9b5b98f80c30e80b7b6f1c6ed8097c580b9
+DF_FULL_OUT_PACKED,1,114,f29a80aee9809880808c80db0bf6b9b5b98f80c30e80b7b6f1c6ed8097c580b9
+DF_FULL_OUT_PACKED,1,115,a3808c80a9b6d595014a8080755d898093c596ae80b4809bc445dca3e8d180b4
+DF_FULL_OUT_PACKED,0,115,a3808c80a9b6d595014a8080755d898093c596ae80b4809bc445dca3e8d180b4
+DF_FULL_OUT_PACKED,0,116,0cc080802aaa9cce3280270a8b8090bdff968480c8de8080e08f918980808080
+DF_FULL_OUT_PACKED,1,116,0cc080802aaa9cce3280270a8b8090bdff968480c8de8080e08f918980808080
+DF_FULL_OUT_PACKED,1,117,80a988814728debb43a6808c80808080808080e7b981b2c78080a5e195809f8e
+DF_FULL_OUT_PACKED,0,117,80a988814728debb43a6808c80808080808080e7b981b2c78080a5e195809f8e
+DF_FULL_OUT_PACKED,0,118,ab80a8d9e78fd4ae1c9092809580a9ab431dc794a49580b2cd99cd808ba6e853
+DF_FULL_OUT_PACKED,1,118,ab80a8d9e78fd4ae1c9092809580a9ab431dc794a49580b2cd99cd808ba6e853
+DF_FULL_OUT_PACKED,1,119,80d98080078c22c5808080ea3b958094b410d0c47f17faa89abe802880808080
+DF_FULL_OUT_PACKED,0,119,80d98080078c22c5808080ea3b958094b410d0c47f17faa89abe802880808080
+Note: VWW_SIM_TIME,60000000000 ps
+Time: 60 ms  Iteration: 0  Process: /neorv32_tb/vww_progress  File: C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/sim/neorv32_tb.vhd
+DF_FULL_OUT_PACKED,0,120,18aa0f800080ce8071a7d1dac88f80b5d32aad9980ac8080d89d808080808080
+DF_FULL_OUT_PACKED,1,120,18aa0f800080ce8071a7d1dac88f80b5d32aad9980ac8080d89d808080808080
+DF_FULL_OUT_PACKED,1,121,858080808080c7ddcc808085a280b2e58084808064be8082b2a6aecd01acb987
+DF_FULL_OUT_PACKED,0,121,858080808080c7ddcc808085a280b2e58084808064be8082b2a6aecd01acb987
+DF_FULL_OUT_PACKED,0,122,9280ae2958a180e921809a8e079c808054e1bc98f08cdbb3d7ecb98080d78593
+DF_FULL_OUT_PACKED,1,122,9280ae2958a180e921809a8e079c808054e1bc98f08cdbb3d7ecb98080d78593
+DF_FULL_OUT_PACKED,1,123,808080855b9580e3d78080808080adb68fbcf28a8efbcc8080a180c49e80bd01
+DF_FULL_OUT_PACKED,0,123,808080855b9580e3d78080808080adb68fbcf28a8efbcc8080a180c49e80bd01
+DF_FULL_OUT_PACKED,0,124,80bd80bc8080d6d5808b80cd07c880d91080b68080b780809bc3808080a48097
+DF_FULL_OUT_PACKED,1,124,80bd80bc8080d6d5808b80cd07c880d91080b68080b780809bc3808080a48097
+DF_FULL_OUT_PACKED,1,125,c2a78080a2b38980dbd1808072d7ca8009d6c597438080b51eb48b3280c88080
+DF_FULL_OUT_PACKED,0,125,c2a78080a2b38980dbd1808072d7ca8009d6c597438080b51eb48b3280c88080
+DF_FULL_OUT_PACKED,0,126,80e7808180de80aa0780d4ff80808080b5828c8080b6dde39fe280b6adf4809c
+DF_FULL_OUT_PACKED,1,126,80e7808180de80aa0780d4ff80808080b5828c8080b6dde39fe280b6adf4809c
+DF_FULL_OUT_PACKED,1,127,0480b08080808080e880dd80808080d6808080c1aa8080c02105808080b28080
+DF_FULL_OUT_PACKED,0,127,0480b08080808080e880dd80808080d6808080c1aa8080c02105808080b28080
+DF_FULL_OUT_PACKED,0,128,adcd808008d8a4beb7c690c87f03809e7fb7a300b480b81f8080b7c680aa8080
+DF_FULL_OUT_PACKED,1,128,adcd808008d8a4beb7c690c87f03809e7fb7a300b480b81f8080b7c680aa8080
+DF_FULL_OUT_PACKED,1,129,dcca8080c3a78e80918de384e1ddd0d9239080c427ec80e9808080d7d1ad9580
+DF_FULL_OUT_PACKED,0,129,dcca8080c3a78e80918de384e1ddd0d9239080c427ec80e9808080d7d1ad9580
+DF_FULL_OUT_PACKED,0,130,8ba5c3a0c5128080e825a9af8080a0a8ad85cbb949e28080cfbca688c40c9280
+DF_FULL_OUT_PACKED,1,130,8ba5c3a0c5128080e825a9af8080a0a8ad85cbb949e28080cfbca688c40c9280
+DF_FULL_OUT_PACKED,1,131,510780858e8080cbdc80a980cd80ae8080809f60f49da52bed93bc9080d18080
+DF_FULL_OUT_PACKED,0,131,510780858e8080cbdc80a980cd80ae8080809f60f49da52bed93bc9080d18080
+DF_FULL_OUT_PACKED,0,132,cab0bb8f80ae80d880b3ae170803809fad098080e4df118077b780dcaeb380c7
+DF_FULL_OUT_PACKED,1,132,cab0bb8f80ae80d880b3ae170803809fad098080e4df118077b780dcaeb380c7
+DF_FULL_OUT_PACKED,1,133,80a8808080809302808080808381bcf080aa8080dab8b880a48884868080d180
+DF_FULL_OUT_PACKED,0,133,80a8808080809302808080808381bcf080aa8080dab8b880a48884868080d180
+DF_FULL_OUT_PACKED,0,134,979b80ac7f129fa5108080f680808019b1bcf08097a7a9f68006e0928b9980e6
+DF_FULL_OUT_PACKED,1,134,979b80ac7f129fa5108080f680808019b1bcf08097a7a9f68006e0928b9980e6
+DF_FULL_OUT_PACKED,1,135,02ffa78098a99280102aa3809c8093c7cca685a6ab8aed8082e0808080808080
+DF_FULL_OUT_PACKED,0,135,02ffa78098a99280102aa3809c8093c7cca685a6ab8aed8082e0808080808080
+DF_FULL_OUT_PACKED,0,136,97d0b9449db9808a89c08080af9893d4c58095018080802ab2b3968036b09a80
+DF_FULL_OUT_PACKED,1,136,97d0b9449db9808a89c08080af9893d4c58095018080802ab2b3968036b09a80
+DF_FULL_OUT_PACKED,1,137,0fee8b84cef9ca80d89080f58080a59f8086e18083cb80afd92489bd60eb8080
+DF_FULL_OUT_PACKED,0,137,0fee8b84cef9ca80d89080f58080a59f8086e18083cb80afd92489bd60eb8080
+DF_FULL_OUT_PACKED,0,138,808bb58380b7808080808091bc94a28080808480e5bd8897e6b4ab80ccc71280
+DF_FULL_OUT_PACKED,1,138,808bb58380b7808080808091bc94a28080808480e5bd8897e6b4ab80ccc71280
+DF_FULL_OUT_PACKED,1,139,ae95bf8011edb1089ae9803f808080b580b99449808085b38080a0aff19093b2
+DF_FULL_OUT_PACKED,0,139,ae95bf8011edb1089ae9803f808080b580b99449808085b38080a0aff19093b2
+DF_FULL_OUT_PACKED,0,140,4bb0c28090808cae8080affb80d080fd92cb80d3808080fb898080806853bbca
+DF_FULL_OUT_PACKED,1,140,4bb0c28090808cae8080affb80d080fd92cb80d3808080fb898080806853bbca
+DF_FULL_OUT_PACKED,1,141,c2bf8093f58081f4b4ad8080a1b68019d08080bd80938080d88a800480b29cbe
+DF_FULL_OUT_PACKED,0,141,c2bf8093f58081f4b4ad8080a1b68019d08080bd80938080d88a800480b29cbe
+DF_FULL_OUT_PACKED,0,142,808c80809efbaf808038808080db80c907e9818000f98398858c80826c8c80ce
+DF_FULL_OUT_PACKED,1,142,808c80809efbaf808038808080db80c907e9818000f98398858c80826c8c80ce
+DF_FULL_OUT_PACKED,1,143,16d596c2a0809680c9aea0b880b180800de9cb8034f980808191808106809a80
+DF_FULL_OUT_PACKED,0,143,16d596c2a0809680c9aea0b880b180800de9cb8034f980808191808106809a80
+DF_FULL_OUT_PACKED,0,144,80af800f948080808097ab8aa2b8908055a5dff625b9809c8080d580d280830d
+DF_FULL_OUT_PACKED,1,144,80af800f948080808097ab8aa2b8908055a5dff625b9809c8080d580d280830d
+DF_FULL_OUT_PACKED,1,145,c58080e6e780a40158848580f1d18094f506d38e80fa800080bb80806daab2c6
+DF_FULL_OUT_PACKED,0,145,c58080e6e780a40158848580f1d18094f506d38e80fa800080bb80806daab2c6
+DF_FULL_OUT_PACKED,0,146,23c29fd3c580c9208080d8b982ab8080dbaf80802aeab880a08080808e80ed9c
+DF_FULL_OUT_PACKED,1,146,23c29fd3c580c9208080d8b982ab8080dbaf80802aeab880a08080808e80ed9c
+DF_FULL_OUT_PACKED,1,147,80808080e2c38499f788a722b8a38080b2b0105a808080809480a99080848080
+DF_FULL_OUT_PACKED,0,147,80808080e2c38499f788a722b8a38080b2b0105a808080809480a99080848080
+DF_FULL_OUT_PACKED,0,148,9db5f2808080a0a180808080809390c5081d8080150780a480b59e8c173d8080
+DF_FULL_OUT_PACKED,1,148,9db5f2808080a0a180808080809390c5081d8080150780a480b59e8c173d8080
+DF_FULL_OUT_PACKED,1,149,37eb9880809d80a79180808086ced980bb9eda807ffd8080808d80b280808080
+DF_FULL_OUT_PACKED,0,149,37eb9880809d80a79180808086ced980bb9eda807ffd8080808d80b280808080
+DF_FULL_OUT_PACKED,0,150,63348792ece5878080fb808095d889ca809ba5a580b88080fcc0bb887f839680
+DF_FULL_OUT_PACKED,1,150,63348792ece5878080fb808095d889ca809ba5a580b88080fcc0bb887f839680
+DF_FULL_OUT_PACKED,1,151,7fcbae801be59980808a9f801a18b991c1bfb885ae889002800980de8e97a280
+DF_FULL_OUT_PACKED,0,151,7fcbae801be59980808a9f801a18b991c1bfb885ae889002800980de8e97a280
+DF_FULL_OUT_PACKED,0,152,8080e4f2808db0ad80b2801d808080808080c4c98080fc80bddadb8080af8080
+DF_FULL_OUT_PACKED,1,152,8080e4f2808db0ad80b2801d808080808080c4c98080fc80bddadb8080af8080
+DF_FULL_OUT_PACKED,1,153,f1d9808b6df5809224b9a580ba84e4cc6fb380bb8091807580ce808025dae880
+DF_FULL_OUT_PACKED,0,153,f1d9808b6df5809224b9a580ba84e4cc6fb380bb8091807580ce808025dae880
+DF_FULL_OUT_PACKED,0,154,8080c731808080d48080808080dacb8000878580fd84d6bc80809b8080809c80
+DF_FULL_OUT_PACKED,1,154,8080c731808080d48080808080dacb8000878580fd84d6bc80809b8080809c80
+DF_FULL_OUT_PACKED,1,155,d3808080d5bf808eb0e89dab808085a8808080f92ffa80b2a14b9f8091948080
+DF_FULL_OUT_PACKED,0,155,d3808080d5bf808eb0e89dab808085a8808080f92ffa80b2a14b9f8091948080
+DF_FULL_OUT_PACKED,0,156,d494ff80808080b68080808080a6808080f4a58db0c58eaef5058396baa98080
+DF_FULL_OUT_PACKED,1,156,d494ff80808080b68080808080a6808080f4a58db0c58eaef5058396baa98080
+DF_FULL_OUT_PACKED,1,157,ae80a7c00a899d13e805808040c7a3d6f9808f802bb2867fc90f8e8080bfaaa2
+DF_FULL_OUT_PACKED,0,157,ae80a7c00a899d13e805808040c7a3d6f9808f802bb2867fc90f8e8080bfaaa2
+DF_FULL_OUT_PACKED,0,158,8090c3ce8eb7803adcb280b880948fa0fdfe838080caaa80d2a0808e0ef48080
+DF_FULL_OUT_PACKED,1,158,8090c3ce8eb7803adcb280b880948fa0fdfe838080caaa80d2a0808e0ef48080
+DF_FULL_OUT_PACKED,1,159,7fea9a804acc8080e357be8080b9dffc1bad8bd68080bbbf8080800a9d9c8008
+DF_FULL_OUT_PACKED,0,159,7fea9a804acc8080e357be8080b9dffc1bad8bd68080bbbf8080800a9d9c8008
+Note: VWW_SIM_TIME,80000000000 ps
+Time: 80 ms  Iteration: 0  Process: /neorv32_tb/vww_progress  File: C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/sim/neorv32_tb.vhd
+DF_FULL_OUT_PACKED,0,160,ab07a180bfc480c0e0aad28080b19ef280a19582edef80c2dc8790edf6808080
+DF_FULL_OUT_PACKED,1,160,ab07a180bfc480c0e0aad28080b19ef280a19582edef80c2dc8790edf6808080
+DF_FULL_OUT_PACKED,1,161,6fc69fb5bcdae780f98d8017dab180b480a78cd080809812b3c480800bd18080
+DF_FULL_OUT_PACKED,0,161,6fc69fb5bcdae780f98d8017dab180b480a78cd080809812b3c480800bd18080
+DF_FULL_OUT_PACKED,0,162,3ed8838085809f8e80e380c9e2dc808096be9d8006f9809e25aa894a8ca08080
+DF_FULL_OUT_PACKED,1,162,3ed8838085809f8e80e380c9e2dc808096be9d8006f9809e25aa894a8ca08080
+DF_FULL_OUT_PACKED,1,163,80bc8019b38a80eb0480dbe329de8c8dd9b4ade344d10a9b10809e8080bab2f2
+DF_FULL_OUT_PACKED,0,163,80bc8019b38a80eb0480dbe329de8c8dd9b4ade344d10a9b10809e8080bab2f2
+DF_FULL_OUT_PACKED,0,164,00dd809db224809c80aebcab80808080958099f8a48095808f94a9d48080a280
+DF_FULL_OUT_PACKED,1,164,00dd809db224809c80aebcab80808080958099f8a48095808f94a9d48080a280
+DF_FULL_OUT_PACKED,1,165,dcbe95bc24b0ce8087c3d8808080809c8080a7f6808080cf808580bdb89d8c97
+DF_FULL_OUT_PACKED,0,165,dcbe95bc24b0ce8087c3d8808080809c8080a7f6808080cf808580bdb89d8c97
+DF_FULL_OUT_PACKED,0,166,8080918080808b47808080807f2da880b3f5808080b0808f94f9938080ca809f
+DF_FULL_OUT_PACKED,1,166,8080918080808b47808080807f2da880b3f5808080b0808f94f9938080ca809f
+DF_FULL_OUT_PACKED,1,167,f894800288e4b7c40d7d9384736eba8035de8080b9c886d880808080808094d9
+DF_FULL_OUT_PACKED,0,167,f894800288e4b7c40d7d9384736eba8035de8080b9c886d880808080808094d9
+DF_FULL_OUT_PACKED,0,168,e6a0d801ca808080f80d80804244808084b2a3805ff5a0807f1fa78d8081ac1c
+DF_FULL_OUT_PACKED,1,168,e6a0d801ca808080f80d80804244808084b2a3805ff5a0807f1fa78d8081ac1c
+DF_FULL_OUT_PACKED,1,169,8080951c80809ab58080809d0c80969dadd4808040bc8094c6a280a980809e8e
+DF_FULL_OUT_PACKED,0,169,8080951c80809ab58080809d0c80969dadd4808040bc8094c6a280a980809e8e
+DF_FULL_OUT_PACKED,0,170,808080d48080a9b7808aa6c8809bcb9a80b2808080ddaef4fdd9dc8480cc80a8
+DF_FULL_OUT_PACKED,1,170,808080d48080a9b7808aa6c8809bcb9a80b2808080ddaef4fdd9dc8480cc80a8
+DF_FULL_OUT_PACKED,1,171,09c580c8808382848080afc080808080808eb780808b8080809c80081af58087
+DF_FULL_OUT_PACKED,0,171,09c580c8808382848080afc080808080808eb780808b8080809c80081af58087
+DF_FULL_OUT_PACKED,0,172,b6f0d4af98048080c9148080db8080c9808080fba7bc8b80e08087b4808080e5
+DF_FULL_OUT_PACKED,1,172,b6f0d4af98048080c9148080db8080c9808080fba7bc8b80e08087b4808080e5
+DF_FULL_OUT_PACKED,1,173,80e98080d2808de9ee8080ce58a999b47f0193e2d9f49b808080b78b80c49680
+DF_FULL_OUT_PACKED,0,173,80e98080d2808de9ee8080ce58a999b47f0193e2d9f49b808080b78b80c49680
+DF_FULL_OUT_PACKED,0,174,06f38082e1808980bd80bd80c906ac80bb2f80800aaa9c27f1218095af0d80a4
+DF_FULL_OUT_PACKED,1,174,06f38082e1808980bd80bd80c906ac80bb2f80800aaa9c27f1218095af0d80a4
+DF_FULL_OUT_PACKED,1,175,808080808095802a80e780b39c2b808080fead8080c780e29abb9ca880c18080
+DF_FULL_OUT_PACKED,0,175,808080808095802a80e780b39c2b808080fead8080c780e29abb9ca880c18080
+DF_FULL_OUT_PACKED,0,176,808295d3c9aeaa80cfe28080808980808080803380a68081808080ee08a2808e
+DF_FULL_OUT_PACKED,1,176,808295d3c9aeaa80cfe28080808980808080803380a68081808080ee08a2808e
+DF_FULL_OUT_PACKED,1,177,f993bbf989a38acaf3918480808080968080803dc38c809f80d68080ef03a898
+DF_FULL_OUT_PACKED,0,177,f993bbf989a38acaf3918480808080968080803dc38c809f80d68080ef03a898
+DF_FULL_OUT_PACKED,0,178,80818480808188cebe90f280a6c4e39580c18480a0b6ca80aac88080ee06f080
+DF_FULL_OUT_PACKED,1,178,80818480808188cebe90f280a6c4e39580c18480a0b6ca80aac88080ee06f080
+DF_FULL_OUT_PACKED,1,179,d509998e80b4a6c6808c8080ebaa80b458bea7b180ca8087b3a180a080a48080
+DF_FULL_OUT_PACKED,0,179,d509998e80b4a6c6808c8080ebaa80b458bea7b180ca8087b3a180a080a48080
+DF_FULL_OUT_PACKED,0,180,b4d694d8f0b08080b6809d9f8080800680de8080fe43808080a08080c1a88080
+DF_FULL_OUT_PACKED,1,180,b4d694d8f0b08080b6809d9f8080800680de8080fe43808080a08080c1a88080
+DF_FULL_OUT_PACKED,1,181,8097c08b85ae80804ae19087d1808093bc809398511ecb808f80808d899ea6a7
+DF_FULL_OUT_PACKED,0,181,8097c08b85ae80804ae19087d1808093bc809398511ecb808f80808d899ea6a7
+DF_FULL_OUT_PACKED,0,182,7c2499800dca8080480bab8080c7ca8080d7809121e2aa8e800bb68ffed180db
+DF_FULL_OUT_PACKED,1,182,7c2499800dca8080480bab8080c7ca8080d7809121e2aa8e800bb68ffed180db
+DF_FULL_OUT_PACKED,1,183,a180c7ebbfa6be02808080c58082918080eb8080808080809380bed8c886d6b8
+DF_FULL_OUT_PACKED,0,183,a180c7ebbfa6be02808080c58082918080eb8080808080809380bed8c886d6b8
+DF_FULL_OUT_PACKED,0,184,0ad18080f8d480d0cc8096c08095803fe2e98080f9e517808080800180b88080
+DF_FULL_OUT_PACKED,1,184,0ad18080f8d480d0cc8096c08095803fe2e98080f9e517808080800180b88080
+DF_FULL_OUT_PACKED,1,185,b6b8874180aca31d808080b780b59d8080b280858080ce801e8080c7b7ee8080
+DF_FULL_OUT_PACKED,0,185,b6b8874180aca31d808080b780b59d8080b280858080ce801e8080c7b7ee8080
+DF_FULL_OUT_PACKED,0,186,b3808080b99c80a474c2d28089cbb68080c9d2809d80868080f492802e3a07ab
+DF_FULL_OUT_PACKED,1,186,b3808080b99c80a474c2d28089cbb68080c9d2809d80868080f492802e3a07ab
+DF_FULL_OUT_PACKED,1,187,80a280017f0b8080d68c90ffb7a3b3ba8080b4a4fa80a5bbefc1808c84bd8080
+DF_FULL_OUT_PACKED,0,187,80a280017f0b8080d68c90ffb7a3b3ba8080b4a4fa80a5bbefc1808c84bd8080
+DF_FULL_OUT_PACKED,0,188,d0bc80808080a9808080d39f8080818092ba80975f80e280f48aaef27fcfb3c6
+DF_FULL_OUT_PACKED,1,188,d0bc80808080a9808080d39f8080818092ba80975f80e280f48aaef27fcfb3c6
+DF_FULL_OUT_PACKED,1,189,7515809d1680808038b3d0bdbf8080808080a5a18080808080d09180a3b28080
+DF_FULL_OUT_PACKED,0,189,7515809d1680808038b3d0bdbf8080808080a5a18080808080d09180a3b28080
+DF_FULL_OUT_PACKED,0,190,f3f080ba7fc9c9804f94dc8bab80801f21ca80f2c4808ea83addc2dc8080800e
+DF_FULL_OUT_PACKED,1,190,f3f080ba7fc9c9804f94dc8bab80801f21ca80f2c4808ea83addc2dc8080800e
+DF_FULL_OUT_PACKED,1,191,8080801380809201808080a69580f980d2ba809f28f4bb80e3c5808080808080
+DF_FULL_OUT_PACKED,0,191,8080801380809201808080a69580f980d2ba809f28f4bb80e3c5808080808080
+DF_FULL_OUT_PACKED,0,192,808091ff07e7b1a8e7c780a1808080cb2480897f808080ab8d808ebd92a88001
+DF_FULL_OUT_PACKED,1,192,808091ff07e7b1a8e7c780a1808080cb2480897f808080ab8d808ebd92a88001
+DF_FULL_OUT_PACKED,1,193,cf07808016aca4e47426975333d7828027ff808080808080c69a9abef6c9fc80
+DF_FULL_OUT_PACKED,0,193,cf07808016aca4e47426975333d7828027ff808080808080c69a9abef6c9fc80
+DF_FULL_OUT_PACKED,0,194,8080b38080ba8080fe2480899984f2d95ef989801b9b9aed14b291aa7f9c80ad
+DF_FULL_OUT_PACKED,1,194,8080b38080ba8080fe2480899984f2d95ef989801b9b9aed14b291aa7f9c80ad
+DF_FULL_OUT_PACKED,1,195,7f2bf29740428f9f731da197d4e99b808080a9803ba280a380a2808080808085
+DF_FULL_OUT_PACKED,0,195,7f2bf29740428f9f731da197d4e99b808080a9803ba280a380a2808080808085
+DF_FULL_OUT_PACKED,0,196,b085808004c70780cdb380800ae3d2a1ebc18080adec8080978092e980808097
+DF_FULL_OUT_PACKED,1,196,b085808004c70780cdb380800ae3d2a1ebc18080adec8080978092e980808097
+DF_FULL_OUT_PACKED,1,197,80ded58080da80859392808065e6b7bb35be92e08b80808041e1bd9980b08087
+DF_FULL_OUT_PACKED,0,197,80ded58080da80859392808065e6b7bb35be92e08b80808041e1bd9980b08087
+DF_FULL_OUT_PACKED,0,198,800b8080288080ca7fe08080dc4fd8805ee0800263058080dff28080a1c7bd80
+DF_FULL_OUT_PACKED,1,198,800b8080288080ca7fe08080dc4fd8805ee0800263058080dff28080a1c7bd80
+DF_FULL_OUT_PACKED,1,199,80e5c4808080a680c08080b41f8080e11780bfcc3cdc968080c2c6818080b689
+Note: VWW_SIM_TIME,100000000000 ps
+Time: 100 ms  Iteration: 0  Process: /neorv32_tb/vww_progress  File: C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/sim/neorv32_tb.vhd
+DF_FULL_OUT_PACKED,0,199,80e5c4808080a680c08080b41f8080e11780bfcc3cdc968080c2c6818080b689
+DF_FULL_OUT_PACKED,0,200,808f801b80808080969cd49d87bb80887fe8801805a6ac15f1b88080222b81af
+DF_FULL_OUT_PACKED,1,200,808f801b80808080969cd49d87bb80887fe8801805a6ac15f1b88080222b81af
+DF_FULL_OUT_PACKED,1,201,4a9398c063b2b8308080ae168080808992b68d9b80808029809e8080800e8080
+DF_FULL_OUT_PACKED,0,201,4a9398c063b2b8308080ae168080808992b68d9b80808029809e8080800e8080
+DF_FULL_OUT_PACKED,0,202,e5a0c480808b8e8080808080c5c980adec80808099a0b780808080d480948004
+DF_FULL_OUT_PACKED,1,202,e5a0c480808b8e8080808080c5c980adec80808099a0b780808080d480948004
+DF_FULL_OUT_PACKED,1,203,01b480bd80b980804dd5a49de61cea8ab2a780e00fe8a680ef80dec5bccb8080
+DF_FULL_OUT_PACKED,0,203,01b480bd80b980804dd5a49de61cea8ab2a780e00fe8a680ef80dec5bccb8080
+DF_FULL_OUT_PACKED,0,204,80808ac28080a9e980809680809e8080eaba80c35fd687868c80c6b08080fda5
+DF_FULL_OUT_PACKED,1,204,80808ac28080a9e980809680809e8080eaba80c35fd687868c80c6b08080fda5
+DF_FULL_OUT_PACKED,1,205,8080809a808080cb3200fe805ed5a580c0058080e3cd9cade780e4efbd8082c4
+DF_FULL_OUT_PACKED,0,205,8080809a808080cb3200fe805ed5a580c0058080e3cd9cade780e4efbd8082c4
+DF_FULL_OUT_PACKED,0,206,5ebca2d23bb1b78280b6b5a1c4a180c22e8baf8080fce6f6afb78080eaca80a1
+DF_FULL_OUT_PACKED,1,206,5ebca2d23bb1b78280b6b5a1c4a180c22e8baf8080fce6f6afb78080eaca80a1
+DF_FULL_OUT_PACKED,1,207,02add792808d80a2808989ac80808080c380e99d8095808018f4168062f38080
+DF_FULL_OUT_PACKED,0,207,02add792808d80a2808989ac80808080c380e99d8095808018f4168062f38080
+DF_FULL_OUT_PACKED,0,208,80899780808080c9e0ebbefe808082c08e8080806da3b48054f6d1a3a5d0a488
+DF_FULL_OUT_PACKED,1,208,80899780808080c9e0ebbefe808082c08e8080806da3b48054f6d1a3a5d0a488
+DF_FULL_OUT_PACKED,1,209,a2cc818080c580e25ea8c5828090a92daa8a802da08b867241b9808eab9080c6
+DF_FULL_OUT_PACKED,0,209,a2cc818080c580e25ea8c5828090a92daa8a802da08b867241b9808eab9080c6
+DF_FULL_OUT_PACKED,0,210,1babd881c29dee8080808080a689a08080808080809e808080a5bb2a9ced8a85
+DF_FULL_OUT_PACKED,1,210,1babd881c29dee8080808080a689a08080808080809e808080a5bb2a9ced8a85
+DF_FULL_OUT_PACKED,1,211,c3f79980808080ae808080548080b0a59f839f9c8080e2b2808080a090809bd4
+DF_FULL_OUT_PACKED,0,211,c3f79980808080ae808080548080b0a59f839f9c8080e2b2808080a090809bd4
+DF_FULL_OUT_PACKED,0,212,dc81b4bf808095b580a880c8b6808013c88084808080808480808c868580aaad
+DF_FULL_OUT_PACKED,1,212,dc81b4bf808095b580a880c8b6808013c88084808080808480808c868580aaad
+DF_FULL_OUT_PACKED,1,213,d080e2e18080818880b98e8080a08d112180c2b1e6c68090b4c8809275d18480
+DF_FULL_OUT_PACKED,0,213,d080e2e18080818880b98e8080a08d112180c2b1e6c68090b4c8809275d18480
+DF_FULL_OUT_PACKED,0,214,80a2aa8051bea3929e9ad26680c2808080bda71fbf9896b6db03808080b8f585
+DF_FULL_OUT_PACKED,1,214,80a2aa8051bea3929e9ad26680c2808080bda71fbf9896b6db03808080b8f585
+DF_FULL_OUT_PACKED,1,215,02bc80f4f2df8080a880ac80809280c98080a47ffbcfb29e974e80adf3db8080
+DF_FULL_OUT_PACKED,0,215,02bc80f4f2df8080a880ac80809280c98080a47ffbcfb29e974e80adf3db8080
+DF_FULL_OUT_PACKED,0,216,9ac180c3878080e9a2a280808597878080bd80ac2aa380808780f902ad8099e6
+DF_FULL_OUT_PACKED,1,216,9ac180c3878080e9a2a280808597878080bd80ac2aa380808780f902ad8099e6
+DF_FULL_OUT_PACKED,1,217,6e80d1ee8c94809e808094808087808080e48de480b99c80acb2808080a58098
+DF_FULL_OUT_PACKED,0,217,6e80d1ee8c94809e808094808087808080e48de480b99c80acb2808080a58098
+DF_FULL_OUT_PACKED,0,218,92809df9939debe296ca80d487128080f6269dbd80eba2808080a51b80808050
+DF_FULL_OUT_PACKED,1,218,92809df9939debe296ca80d487128080f6269dbd80eba2808080a51b80808050
+DF_FULL_OUT_PACKED,1,219,93c7809b8092dca2808080f880808a8d80808080b980d6805eb0aca17f80ccd6
+DF_FULL_OUT_PACKED,0,219,93c7809b8092dca2808080f880808a8d80808080b980d6805eb0aca17f80ccd6
+DF_FULL_OUT_PACKED,0,220,808098329cd2938081c980808080998012988002809680e9d5ba80aa80fc80c8
+DF_FULL_OUT_PACKED,1,220,808098329cd2938081c980808080998012988002809680e9d5ba80aa80fc80c8
+DF_FULL_OUT_PACKED,1,221,80c880809bcb808022e6ae8020c080b5d31980800c8080a3ccbf8fab9f808080
+DF_FULL_OUT_PACKED,0,221,80c880809bcb808022e6ae8020c080b5d31980800c8080a3ccbf8fab9f808080
+DF_FULL_OUT_PACKED,0,222,46be8080de92b5bac28093c9b480afce9ec180cc7f25b28000c0c9c9808080e0
+DF_FULL_OUT_PACKED,1,222,46be8080de92b5bac28093c9b480afce9ec180cc7f25b28000c0c9c9808080e0
+DF_FULL_OUT_PACKED,1,223,808480808080808080cbbf80303b80805db78b80f080906aae80808032f680e4
+DF_FULL_OUT_PACKED,0,223,808480808080808080cbbf80303b80805db78b80f080906aae80808032f680e4
+DF_FULL_OUT_PACKED,0,224,7f1983c524f0808032ee8080dcd980801729a3d1808a808080ec808081b28080
+DF_FULL_OUT_PACKED,1,224,7f1983c524f0808032ee8080dcd980801729a3d1808a808080ec808081b28080
+DF_FULL_OUT_PACKED,1,225,809880e580ab80c280a880a5808080d68380808029cd80ae0680d499feecc9d2
+DF_FULL_OUT_PACKED,0,225,809880e580ab80c280a880a5808080d68380808029cd80ae0680d499feecc9d2
+DF_FULL_OUT_PACKED,0,226,bddb87b98080808cb31a8bbb808080d69880cf868080b45fd0c3803b17098080
+DF_FULL_OUT_PACKED,1,226,bddb87b98080808cb31a8bbb808080d69880cf868080b45fd0c3803b17098080
+DF_FULL_OUT_PACKED,1,227,afa687a4a8a88080c180ccb4808090e88091c14b80808080db808f80808080e7
+DF_FULL_OUT_PACKED,0,227,afa687a4a8a88080c180ccb4808090e88091c14b80808080db808f80808080e7
+DF_FULL_OUT_PACKED,0,228,80808080d0de8080e7c38080eec0808096890a8ac4809d85908080d5801c8080
+DF_FULL_OUT_PACKED,1,228,80808080d0de8080e7c38080eec0808096890a8ac4809d85908080d5801c8080
+DF_FULL_OUT_PACKED,1,229,80a280878086808089bab380c586808085c8ab8019ec80cd1ba580d057f096a0
+DF_FULL_OUT_PACKED,0,229,80a280878086808089bab380c586808085c8ab8019ec80cd1ba580d057f096a0
+DF_FULL_OUT_PACKED,0,230,1dfae180bae2ce8a7f320da7b0fab3f1afb280d280d38198cbc78e80809680f0
+DF_FULL_OUT_PACKED,1,230,1dfae180bae2ce8a7f320da7b0fab3f1afb280d280d38198cbc78e80809680f0
+DF_FULL_OUT_PACKED,1,231,37138a8080bcb8808080bb8080948081809680800586f58080d7ba804ba780d9
+DF_FULL_OUT_PACKED,0,231,37138a8080bcb8808080bb8080948081809680800586f58080d7ba804ba780d9
+DF_FULL_OUT_PACKED,0,232,37ab8080b4f5cd8080808036afcb80ce01498088809ca611f30483a774e8a4d1
+DF_FULL_OUT_PACKED,1,232,37ab8080b4f5cd8080808036afcb80ce01498088809ca611f30483a774e8a4d1
+DF_FULL_OUT_PACKED,1,233,bed580807025fb804818de8099af80a6b280d2aa80b280808080c080a4808080
+DF_FULL_OUT_PACKED,0,233,bed580807025fb804818de8099af80a6b280d2aa80b280808080c080a4808080
+DF_FULL_OUT_PACKED,0,234,808080f08080809f9bee80803039a7806e1ee782589980919e8015c280858080
+DF_FULL_OUT_PACKED,1,234,808080f08080809f9bee80803039a7806e1ee782589980919e8015c280858080
+DF_FULL_OUT_PACKED,1,235,a5e18080a49f8e8080b08080d5358c8080a680bb5e4ab7941c1f80d58b80b480
+DF_FULL_OUT_PACKED,0,235,a5e18080a49f8e8080b08080d5358c8080a680bb5e4ab7941c1f80d58b80b480
+DF_FULL_OUT_PACKED,0,236,808080e2808080b8f580c180be9780068080d6e680bc968080b580a180989df3
+DF_FULL_OUT_PACKED,1,236,808080e2808080b8f580c180be9780068080d6e680bc968080b580a180989df3
+DF_FULL_OUT_PACKED,1,237,d1af9d80b4858080808080a796ac84eb80ec80ae8080a4f38080a7c19db88017
+DF_FULL_OUT_PACKED,0,237,d1af9d80b4858080808080a796ac84eb80ec80ae8080a4f38080a7c19db88017
+DF_FULL_OUT_PACKED,0,238,108080dc1d84988561f819810c80afc6e2808089179ff54ac88480a980ab84f3
+DF_FULL_OUT_PACKED,1,238,108080dc1d84988561f819810c80afc6e2808089179ff54ac88480a980ab84f3
+DF_FULL_OUT_PACKED,1,239,d2ef9482808085808080802905bc804183808080808099f38080801980818080
+Note: VWW_SIM_TIME,120000000000 ps
+Time: 120 ms  Iteration: 0  Process: /neorv32_tb/vww_progress  File: C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/sim/neorv32_tb.vhd
+DF_FULL_OUT_PACKED,0,239,d2ef9482808085808080802905bc804183808080808099f38080801980818080
+DF_FULL_OUT_PACKED,0,240,2aecc99e809f80ec22b58fb562d1860ec780cc435a808022fe8080ce8080c696
+DF_FULL_OUT_PACKED,1,240,2aecc99e809f80ec22b58fb562d1860ec780cc435a808022fe8080ce8080c696
+DF_FULL_OUT_PACKED,1,241,97808f1480808acd80808080d680848080809fbad39280fb878080d680808080
+DF_FULL_OUT_PACKED,0,241,97808f1480808acd80808080d680848080809fbad39280fb878080d680808080
+DF_FULL_OUT_PACKED,0,242,808096f08c8080dc8080808080dc8783808d8080fee18f8080fa80803c13cf80
+DF_FULL_OUT_PACKED,1,242,808096f08c8080dc8080808080dc8783808d8080fee18f8080fa80803c13cf80
+DF_FULL_OUT_PACKED,1,243,8d9380fe80b68080cfd5808048e3fa2380809cf780cb80aa80c4a8c10ba08082
+DF_FULL_OUT_PACKED,0,243,8d9380fe80b68080cfd5808048e3fa2380809cf780cb80aa80c4a8c10ba08082
+DF_FULL_OUT_PACKED,0,244,fdde800b0fdc80807ff9b59944fb9fcec2b6808090c3ad80d98f80ce808c80b4
+DF_FULL_OUT_PACKED,1,244,fdde800b0fdc80807ff9b59944fb9fcec2b6808090c3ad80d98f80ce808c80b4
+DF_FULL_OUT_PACKED,1,245,0b0080bc8f118080b4f6ea80b2fc85809e36849fdceb978080cd80a0bee88080
+DF_FULL_OUT_PACKED,0,245,0b0080bc8f118080b4f6ea80b2fc85809e36849fdceb978080cd80a0bee88080
+DF_FULL_OUT_PACKED,0,246,9c8580b298ce80809bc28080debd958036f0a0800df097def91385c8b3278080
+DF_FULL_OUT_PACKED,1,246,9c8580b298ce80809bc28080debd958036f0a0800df097def91385c8b3278080
+DF_FULL_OUT_PACKED,1,247,80f880e980ce8080f382e2c8809bcc1cd027ca80b801c984d9a49fcface2c780
+DF_FULL_OUT_PACKED,0,247,80f880e980ce8080f382e2c8809bcc1cd027ca80b801c984d9a49fcface2c780
+DF_FULL_OUT_PACKED,0,248,3334a680e8f3b1b4808c808080ada5ea9b808fde11800ac38080a3912aa89480
+DF_FULL_OUT_PACKED,1,248,3334a680e8f3b1b4808c808080ada5ea9b808fde11800ac38080a3912aa89480
+DF_FULL_OUT_PACKED,1,249,0a8daa8076d68080482ec2867f048080c6c580b28780c8c5808080f9808097fe
+DF_FULL_OUT_PACKED,0,249,0a8daa8076d68080482ec2867f048080c6c580b28780c8c5808080f9808097fe
+DF_FULL_OUT_PACKED,0,250,b4b7a688948080a44180d8ca8080dd338086808044a2a7800803fd0bc1d3bf80
+DF_FULL_OUT_PACKED,1,250,b4b7a688948080a44180d8ca8080dd338086808044a2a7800803fd0bc1d3bf80
+DF_FULL_OUT_PACKED,1,251,5aa5f311a6938080abd6bfb2809b80d480808080b4e58dfcd8da80968bc38080
+DF_FULL_OUT_PACKED,0,251,5aa5f311a6938080abd6bfb2809b80d480808080b4e58dfcd8da80968bc38080
+DF_FULL_OUT_PACKED,0,252,c614c294eff18a8080e7e5808080b58bbe80bfb31cc39182808080c1808080b8
+DF_FULL_OUT_PACKED,1,252,c614c294eff18a8080e7e5808080b58bbe80bfb31cc39182808080c1808080b8
+DF_FULL_OUT_PACKED,1,253,80af80808080800280809c0d8bb18000a38080c99ba5b480808080e13bce0780
+DF_FULL_OUT_PACKED,0,253,80af80808080800280809c0d8bb18000a38080c99ba5b480808080e13bce0780
+DF_FULL_OUT_PACKED,0,254,12af80df14db0918c7d7bd800e09cca202e4a580d48080808080d49925a380fe
+DF_FULL_OUT_PACKED,1,254,12af80df14db0918c7d7bd800e09cca202e4a580d48080808080d49925a380fe
+DF_FULL_OUT_PACKED,1,255,540d8ea724dd80b2dc99be980bc2809480a997808092979fbf9f808080b78187
+DF_FULL_OUT_PACKED,0,255,540d8ea724dd80b2dc99be980bc2809480a997808092979fbf9f808080b78187
+DF_FULL_OUT_PACKED,0,256,858080e9c6b3a9fc6ecae780a3c2a2fe078980ba34bbad0905c8abd9360680d9
+DF_FULL_OUT_PACKED,1,256,858080e9c6b3a9fc6ecae780a3c2a2fe078980ba34bbad0905c8abd9360680d9
+DF_FULL_OUT_PACKED,1,257,6ef0fbb0808080808080801d8fc98091808085b6808080c5808080c5b59e8080
+DF_FULL_OUT_PACKED,0,257,6ef0fbb0808080808080801d8fc98091808085b6808080c5808080c5b59e8080
+DF_FULL_OUT_PACKED,0,258,9f808080ac9580801ffa8080fed380c0cb839380808098e880b98ec580838088
+DF_FULL_OUT_PACKED,1,258,9f808080ac9580801ffa8080fed380c0cb839380808098e880b98ec580838088
+DF_FULL_OUT_PACKED,1,259,0226e8b925f3a68080cb800615d1a9884db3bfb580860f02808080378080d0f2
+DF_FULL_OUT_PACKED,0,259,0226e8b925f3a68080cb800615d1a9884db3bfb580860f02808080378080d0f2
+DF_FULL_OUT_PACKED,0,260,e5bc8091f0e181052d0a9c80cdd180c4b4808eedd780a100c5ebc080b9898099
+DF_FULL_OUT_PACKED,1,260,e5bc8091f0e181052d0a9c80cdd180c4b4808eedd780a100c5ebc080b9898099
+DF_FULL_OUT_PACKED,1,261,aad1eeecada9803ced89d6bebec8a2148080cad991dc80808cc5c29498948080
+DF_FULL_OUT_PACKED,0,261,aad1eeecada9803ced89d6bebec8a2148080cad991dc80808cc5c29498948080
+DF_FULL_OUT_PACKED,0,262,80808ebd8ca380c48c808082b6b1808019a69780808080809c80cadd33eae22b
+DF_FULL_OUT_PACKED,1,262,80808ebd8ca380c48c808082b6b1808019a69780808080809c80cadd33eae22b
+DF_FULL_OUT_PACKED,1,263,9aa98da38099808080809cb81380ae1ac4c8ae0280f5cb20802e80b380808080
+DF_FULL_OUT_PACKED,0,263,9aa98da38099808080809cb81380ae1ac4c8ae0280f5cb20802e80b380808080
+DF_FULL_OUT_PACKED,0,264,e8fcb3dab78080e28080de808080ba2180808080808f8980ebc59a8080348284
+DF_FULL_OUT_PACKED,1,264,e8fcb3dab78080e28080de808080ba2180808080808f8980ebc59a8080348284
+DF_FULL_OUT_PACKED,1,265,82ea80d21880b4e880b28009f33e808afb05a7a687d189d8c3229d8f80a29bff
+DF_FULL_OUT_PACKED,0,265,82ea80d21880b4e880b28009f33e808afb05a7a687d189d8c3229d8f80a29bff
+DF_FULL_OUT_PACKED,0,266,80808080809d80fe9ac281f203bf80c0809a9e80808097e48089caa38080bde9
+DF_FULL_OUT_PACKED,1,266,80808080809d80fe9ac281f203bf80c0809a9e80808097e48089caa38080bde9
+DF_FULL_OUT_PACKED,1,267,87809c8080bd80f21d80a48093e58080801f8086ccad8080dcf6a58880e88080
+DF_FULL_OUT_PACKED,0,267,87809c8080bd80f21d80a48093e58080801f8086ccad8080dcf6a58880e88080
+DF_FULL_OUT_PACKED,0,268,80808080a380e2b080d18f9680c6f30080c3b58080e680d0bbe08b808a8ea680
+DF_FULL_OUT_PACKED,1,268,80808080a380e2b080d18f9680c6f30080c3b58080e680d0bbe08b808a8ea680
+DF_FULL_OUT_PACKED,1,269,088b80a5949b80b8eee58080c53080c780dc808080a0807d80a080c0ce808080
+DF_FULL_OUT_PACKED,0,269,088b80a5949b80b8eee58080c53080c780dc808080a0807d80a080c0ce808080
+DF_FULL_OUT_PACKED,0,270,fe8080c522c4c09de9ebb7d580bc80be91cb8898ab088080b7b1808080808342
+DF_FULL_OUT_PACKED,1,270,fe8080c522c4c09de9ebb7d580bc80be91cb8898ab088080b7b1808080808342
+DF_FULL_OUT_PACKED,1,271,80808080a0988080808aa980808092c69ba280fb7f0098fcf295a90380809187
+DF_FULL_OUT_PACKED,0,271,80808080a0988080808aa980808092c69ba280fb7f0098fcf295a90380809187
+DF_FULL_OUT_PACKED,0,272,808090b180c5aa808ecc80428fd29d838080dd88808080c280a5809f80848313
+DF_FULL_OUT_PACKED,1,272,808090b180c5aa808ecc80428fd29d838080dd88808080c280a5809f80848313
+DF_FULL_OUT_PACKED,1,273,80808185808080e9808ab480808080a380b48d80808fa3801598b5b6c480ce80
+DF_FULL_OUT_PACKED,0,273,80808185808080e9808ab480808080a380b48d80808fa3801598b5b6c480ce80
+DF_FULL_OUT_PACKED,0,274,80a98080808580808080acc4a3afb0a897be808080f980808480808080808088
+DF_FULL_OUT_PACKED,1,274,80a98080808580808080acc4a3afb0a897be808080f980808480808080808088
+DF_FULL_OUT_PACKED,1,275,808085b8808084ff808894cd808880d3b98090986413d480dce3b980b5d28080
+DF_FULL_OUT_PACKED,0,275,808085b8808084ff808894cd808880d3b98090986413d480dce3b980b5d28080
+DF_FULL_OUT_PACKED,0,276,5649afa98aba80d9808080e1808081a28080cc03809280b0dfe680eaa280a2b6
+DF_FULL_OUT_PACKED,1,276,5649afa98aba80d9808080e1808081a28080cc03809280b0dfe680eaa280a2b6
+DF_FULL_OUT_PACKED,1,277,808c80808480b9809d80d90435ac9b175d8086cb5dde010f808091de80b3c480
+DF_FULL_OUT_PACKED,0,277,808c80808480b9809d80d90435ac9b175d8086cb5dde010f808091de80b3c480
+DF_FULL_OUT_PACKED,0,278,808080e1808b80e12ed498808080aae8808080a08005808094a18080f6aae080
+DF_FULL_OUT_PACKED,1,278,808080e1808b80e12ed498808080aae8808080a08005808094a18080f6aae080
+DF_FULL_OUT_PACKED,1,279,8080808094808051808080ad100400807be0bbea8580b008a48080827fae80cc
+Note: VWW_SIM_TIME,140000000000 ps
+Time: 140 ms  Iteration: 0  Process: /neorv32_tb/vww_progress  File: C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/sim/neorv32_tb.vhd
+DF_FULL_OUT_PACKED,0,279,8080808094808051808080ad100400807be0bbea8580b008a48080827fae80cc
+DF_FULL_OUT_PACKED,0,280,f2808e9380df8080808e803a8080abcf8080aea480bac4b8a380b2f7f7808980
+DF_FULL_OUT_PACKED,1,280,f2808e9380df8080808e803a8080abcf8080aea480bac4b8a380b2f7f7808980
+DF_FULL_OUT_PACKED,1,281,a49bda92800e9180805d8080cee98bdc80dc80b580988080b5ba8080f0bf8080
+DF_FULL_OUT_PACKED,0,281,a49bda92800e9180805d8080cee98bdc80dc80b580988080b5ba8080f0bf8080
+DF_FULL_OUT_PACKED,0,282,cc8080858880808580a0808047b780a3f48d80c828ff80ae5aa7808065d480c0
+DF_FULL_OUT_PACKED,1,282,cc8080858880808580a0808047b780a3f48d80c828ff80ae5aa7808065d480c0
+DF_FULL_OUT_PACKED,1,283,1cee8080e1c680b25bfa8080d5bb80c717b280a87fd880c2808180b799808099
+DF_FULL_OUT_PACKED,0,283,1cee8080e1c680b25bfa8080d5bb80c717b280a87fd880c2808180b799808099
+DF_FULL_OUT_PACKED,0,284,809080b2808a80a5a6af808080b98080d2fd808080df808080cf808a80808080
+DF_FULL_OUT_PACKED,1,284,809080b2808a80a5a6af808080b98080d2fd808080df808080cf808a80808080
+DF_FULL_OUT_PACKED,1,285,80808080a8a980b5809780809e8080bb43b480809880801c3a9b8080ccb183a1
+DF_FULL_OUT_PACKED,0,285,80808080a8a980b5809780809e8080bb43b480809880801c3a9b8080ccb183a1
+DF_FULL_OUT_PACKED,0,286,ffb6808068ae808550d38080a98580ca808080d280aa8080802d808003f3808a
+DF_FULL_OUT_PACKED,1,286,ffb6808068ae808550d38080a98580ca808080d280aa8080802d808003f3808a
+DF_FULL_OUT_PACKED,1,287,8080808084a180df8080800a13cf808039c180808080808080898080b4808080
+DF_FULL_OUT_PACKED,0,287,8080808084a180df8080800a13cf808039c180808080808080898080b4808080
+DF_FULL_SW,0,288,1397043,1500,3263328,1047423
+DF_FULL_PACKED,0,182,52
+DF_FULL_AXI,0,4032,908640,33408,41472,0,1152,0,0
+DF_FULL_LOAD,0,619488,242784,46368
+DF_FULL_AXI,1,734976,1254240,33408,41472,0,1152,0,0
+DF_FULL_LOAD,1,857088,333504,63648
+DF_FULL_DONE
+Note: AXI_GEMM_COUNTS,27400,6912
+Time: 144668105 ns  Iteration: 0  Process: /neorv32_tb/finish_gemm  File: C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/sim/neorv32_tb.vhd
+Note: AXI_VWW_TIMING,576,16128,54800,6912
+Time: 144668105 ns  Iteration: 0  Process: /neorv32_tb/finish_gemm  File: C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/sim/neorv32_tb.vhd
+Note: AXI_VWW_REQUANT,25344
+Time: 144668105 ns  Iteration: 0  Process: /neorv32_tb/finish_gemm  File: C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/sim/neorv32_tb.vhd
+$finish called at time : 144668105 ns : File "C:/Users/Fabia/AppData/Local/Temp/conv-dataflows-axi-ab7ad1cc/os/neorv32/sim/neorv32_tb.vhd" Line 652
+run: Time (s): cpu = 00:00:04 ; elapsed = 00:31:25 . Memory (MB): peak = 334.449 ; gain = 0.000
+xsim: Time (s): cpu = 00:00:05 ; elapsed = 00:31:27 . Memory (MB): peak = 334.449 ; gain = 15.695
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'neorv32_tb_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for 250ms
+launch_simulation: Time (s): cpu = 00:00:05 ; elapsed = 00:31:53 . Memory (MB): peak = 334.449 ; gain = 22.430
+# close_sim
+INFO: xsimkernel Simulation Memory Usage: 33696 KB (Peak: 33696 KB), Simulation CPU Usage: 1756171 ms
+INFO: [Simtcl 6-16] Simulation closed
+# close_project
+INFO: [Common 17-206] Exiting Vivado at Tue Dec  1 17:03:38 2026...
