@@ -4,6 +4,9 @@
 #include <neorv32.h>
 
 #include "vww_layer.h"
+#ifdef VWW_HYBRID
+#include "dma_poll.h"
+#endif
 
 #ifndef VWW_BLOCKS
 #define VWW_BLOCKS 576
@@ -27,6 +30,16 @@ enum {
     UART_BAUD = 19200,
 };
 
+#ifdef VWW_PACKED_INT8
+enum {
+    QUANT_BIAS_FIRST_WORD = 0x100 / 4,
+    QUANT_MULTIPLIER_FIRST_WORD = 0x140 / 4,
+    QUANT_SHIFT_FIRST_WORD = 0x180 / 4,
+    QUANT_GLOBAL_WORD = 0x1c0 / 4,
+    QUANT_CONFIG_WORDS = 3 * OUTPUT_CHANNELS + 1,
+};
+#endif
+
 #define AXI_GEMM_BASE UINT32_C(0xf0000000)
 #define FNV_OFFSET UINT32_C(2166136261)
 #define FNV_PRIME UINT32_C(16777619)
@@ -46,8 +59,10 @@ _Static_assert(VWW_WEIGHT_REUSE >= 1 && VWW_WEIGHT_REUSE <= 576,
 _Static_assert(VWW_ACTIVE_PIXELS >= 1 && VWW_ACTIVE_PIXELS <= PIXELS_PER_BLOCK,
                "The active rows of a tile select up to four pixels.");
 // Read the configuration once, so GCC keeps the same measured loops across settings.
+#ifndef VWW_HYBRID
 static const volatile uint32_t configured_weight_reuse = VWW_WEIGHT_REUSE;
 static const volatile uint32_t configured_active_pixels = VWW_ACTIVE_PIXELS;
+#endif
 static const uint8_t weight_bank_first[TILES_PER_BLOCK] = {
     B_FIRST_WORD, 0x60 / 4, 0xc0 / 4, 0xe0 / 4,
 };
@@ -55,7 +70,9 @@ static const uint8_t weight_bank_first[TILES_PER_BLOCK] = {
 
 static int32_t corrected_bias[OUTPUT_CHANNELS];
 static int8_t input_block[BLOCK_INPUTS];
+#ifndef VWW_HYBRID
 static int8_t output_sw[BLOCK_OUTPUTS];
+#endif
 static int8_t output_axi[BLOCK_OUTPUTS];
 #ifdef VWW_CFU
 static int8_t output_cfu[BLOCK_OUTPUTS];
@@ -74,13 +91,14 @@ enum {
     PHASE_WINDOWS_PER_BLOCK = 1 + 4 * TILES_PER_BLOCK,
 };
 
-static struct {
+struct phase_times {
     uint32_t activation_load;
     uint32_t weight_load;
     uint32_t start_wait;
     uint32_t accumulator_read;
     uint32_t requantize;
-} phase_cycles;
+};
+static struct phase_times phase_cycles;
 
 static inline uint32_t phase_cycle(void) {
     uint32_t value;
@@ -99,6 +117,20 @@ static void prepare_bias(void) {
         corrected_bias[channel] = vww_bias[channel] - VWW_INPUT_ZERO_POINT * weight_sum;
     }
 }
+
+#ifdef VWW_PACKED_INT8
+static void configure_requantizer(void) {
+    volatile uint32_t *const regs = (volatile uint32_t *)(uintptr_t)AXI_GEMM_BASE;
+    for (uint32_t channel = 0; channel < OUTPUT_CHANNELS; ++channel) {
+        regs[QUANT_BIAS_FIRST_WORD + channel] = (uint32_t)corrected_bias[channel];
+        regs[QUANT_MULTIPLIER_FIRST_WORD + channel] = (uint32_t)vww_multiplier[channel];
+        regs[QUANT_SHIFT_FIRST_WORD + channel] = (uint32_t)(int32_t)vww_shift[channel];
+    }
+    regs[QUANT_GLOBAL_WORD] = (uint8_t)VWW_OUTPUT_ZERO_POINT |
+                            ((uint32_t)(uint8_t)VWW_ACT_MIN << 8) |
+                            ((uint32_t)(uint8_t)VWW_ACT_MAX << 16);
+}
+#endif
 
 static inline int32_t saturating_rounding_doubling_high_mul(int32_t value,
                                                              int32_t multiplier) {
@@ -216,7 +248,22 @@ static __attribute__((noinline)) void layer_cfu(const int8_t *restrict input,
 }
 #endif
 
-static __attribute__((noinline)) uint32_t layer_axi(const int8_t *restrict input,
+#ifdef VWW_HYBRID
+struct wait_times {
+    uint32_t dma_jobs;
+    uint32_t dma_polls;
+    uint32_t dma_cycles;
+    uint32_t accelerator_cycles;
+};
+#endif
+
+static __attribute__((noinline)) uint32_t layer_axi(
+#ifdef VWW_HYBRID
+                                                     const uint32_t *restrict input,
+                                                     bool dma_activation, struct wait_times *wait,
+#else
+                                                     const int8_t *restrict input,
+#endif
                                                      int8_t *restrict output,
                                                      uint32_t active_pixels,
                                                      bool reload_weights) {
@@ -228,10 +275,26 @@ static __attribute__((noinline)) uint32_t layer_axi(const int8_t *restrict input
     const uint32_t activation_start = phase_cycle();
 #endif
     // All four output-channel groups consume the same activation block.
+#ifdef VWW_HYBRID
+    if (dma_activation) {
+        const uint32_t polls = copy_dma_words((uintptr_t)input, (uintptr_t)(regs + A_FIRST_WORD),
+                                              BLOCK_INPUTS / 4U, &wait->dma_cycles);
+        if (polls == 0U) {
+            return 0;
+        }
+        wait->dma_polls += polls;
+        ++wait->dma_jobs;
+    } else {
+        for (uint32_t word = 0; word < BLOCK_INPUTS / 4U; ++word) {
+            regs[A_FIRST_WORD + word] = input[word];
+        }
+    }
+#else
     for (uint32_t word = 0; word < BLOCK_INPUTS / 4U; ++word) {
         const int8_t *const a = &input[4U * word];
         regs[A_FIRST_WORD + word] = pack4(a[0], a[1], a[2], a[3]);
     }
+#endif
 
 #ifdef VWW_PROFILE_PHASES
     phase_cycles.activation_load += phase_cycle() - activation_start;
@@ -262,10 +325,15 @@ static __attribute__((noinline)) uint32_t layer_axi(const int8_t *restrict input
 #endif
 #ifdef VWW_WEIGHT_REUSE
         regs[START_WORD] = 1U | (bank << 1);
+#elif defined(VWW_PACKED_INT8)
+        regs[START_WORD] = 1U | ((first / OUTPUT_TILE_CHANNELS) << 1);
 #else
         regs[START_WORD] = 1U;
 #endif
 
+#ifdef VWW_HYBRID
+        const uint32_t accelerator_poll_start = phase_cycle();
+#endif
         uint32_t tile_polls = 0;
         do {
             ++tile_polls;
@@ -280,7 +348,15 @@ static __attribute__((noinline)) uint32_t layer_axi(const int8_t *restrict input
 #ifdef VWW_PROFILE_PHASES
         const uint32_t read_start = phase_cycle();
 #endif
+#if defined(VWW_PACKED_INT8)
+        uint32_t packed_rows[PIXELS_PER_BLOCK];
+        for (uint32_t pixel = 0; pixel < active_pixels; ++pixel) {
+            packed_rows[pixel] = regs[C_FIRST_WORD + pixel];
+        }
 #ifdef VWW_GROUP_ACCUMULATORS
+        __asm__ volatile ("" : : "m"(packed_rows) : "memory");
+#endif
+#elif defined(VWW_GROUP_ACCUMULATORS)
         int32_t accumulated[PIXELS_PER_BLOCK * OUTPUT_TILE_CHANNELS];
         for (uint32_t i = 0; i < PIXELS_PER_BLOCK * OUTPUT_TILE_CHANNELS; ++i) {
             accumulated[i] = (int32_t)regs[C_FIRST_WORD + i];
@@ -292,6 +368,13 @@ static __attribute__((noinline)) uint32_t layer_axi(const int8_t *restrict input
         const uint32_t requantize_start = phase_cycle();
 #endif
         for (uint32_t pixel = 0; pixel < active_pixels; ++pixel) {
+#ifdef VWW_PACKED_INT8
+            uint8_t *const row = (uint8_t *)output + pixel * OUTPUT_CHANNELS + first;
+            const uint32_t packed = packed_rows[pixel];
+            for (uint32_t column = 0; column < OUTPUT_TILE_CHANNELS; ++column) {
+                row[column] = (uint8_t)(packed >> (8U * column));
+            }
+#else
             for (uint32_t column = 0; column < OUTPUT_TILE_CHANNELS; ++column) {
                 const uint32_t channel = first + column;
                 const uint32_t index = pixel * OUTPUT_TILE_CHANNELS + column;
@@ -303,6 +386,7 @@ static __attribute__((noinline)) uint32_t layer_axi(const int8_t *restrict input
                 output[pixel * OUTPUT_CHANNELS + channel] = requantize(raw + corrected_bias[channel],
                                                                       channel);
             }
+#endif
         }
 #ifdef VWW_PROFILE_PHASES
         const uint32_t end = phase_cycle();
@@ -310,6 +394,9 @@ static __attribute__((noinline)) uint32_t layer_axi(const int8_t *restrict input
         phase_cycles.start_wait += read_start - wait_start;
         phase_cycles.accumulator_read += requantize_start - read_start;
         phase_cycles.requantize += end - requantize_start;
+#ifdef VWW_HYBRID
+        wait->accelerator_cycles += read_start - accelerator_poll_start;
+#endif
 #endif
     }
     return polls;
@@ -334,11 +421,18 @@ static inline uint32_t hash_byte(uint32_t hash, int8_t value) {
     return (hash ^ (uint8_t)value) * FNV_PRIME;
 }
 
+#ifndef VWW_HYBRID
 int main(void) {
     neorv32_rte_setup();
     neorv32_uart0_setup(UART_BAUD, 0);
     neorv32_cpu_csr_clr(CSR_MCOUNTINHIBIT, 1U << CSR_MCOUNTINHIBIT_CY);
     prepare_bias();
+
+#ifdef VWW_PACKED_INT8
+    const uint64_t config_start = read_cycles();
+    configure_requantizer();
+    const uint32_t config_cycles = (uint32_t)(read_cycles() - config_start);
+#endif
 
     struct timing sw = {.min = UINT32_MAX};
     struct timing axi = {.min = UINT32_MAX};
@@ -448,6 +542,9 @@ int main(void) {
                          block * TILES_PER_BLOCK, sw_hash, axi_hash, total_polls);
     neorv32_uart0_printf("VWW_TIMINGS,%u,%u,%u,%u\n", sw.min, sw.max, axi.min, axi.max);
     neorv32_uart0_printf("VWW_EMPTY,%u,%u,%u\n", empty.total, empty.min, empty.max);
+#ifdef VWW_PACKED_INT8
+    neorv32_uart0_printf("VWW_PACKED_INT8,%u,%u\n", config_cycles, 4U * QUANT_CONFIG_WORDS);
+#endif
 #ifdef VWW_PROFILE_PHASES
     struct timing phase_empty = {.min = UINT32_MAX};
     const uint32_t phase_windows = block * PHASE_WINDOWS_PER_BLOCK;
@@ -482,3 +579,99 @@ int main(void) {
 #endif
     return block != VWW_BLOCKS || mismatches != 0U;
 }
+#else
+struct transport_times {
+    struct timing total;
+    struct phase_times phases;
+    struct wait_times wait;
+    uint32_t first_block_cycles;
+    uint32_t status_polls;
+    uint32_t mismatches;
+    uint32_t hash;
+};
+
+static int report_transport_error(const char *reason, uint32_t block, uint32_t method) {
+    neorv32_uart0_printf("VWW_ERROR,HYBRID_%s,%u,%u\n", reason, block, method);
+    neorv32_gpio_port_set(UINT32_C(0x80000000));
+    return 1;
+}
+
+int main(void) {
+    struct transport_times methods[2] = {{.total.min = UINT32_MAX, .hash = FNV_OFFSET},
+                                         {.total.min = UINT32_MAX, .hash = FNV_OFFSET}};
+    uint32_t packed_inputs[2][BLOCK_INPUTS / 4U];
+    int8_t references[2][BLOCK_OUTPUTS];
+    uint32_t reference_hash = FNV_OFFSET;
+    uint32_t packing_cycles = 0;
+    neorv32_rte_setup();
+    neorv32_uart0_setup(UART_BAUD, 0);
+    neorv32_cpu_csr_clr(CSR_MCOUNTINHIBIT, 1U << CSR_MCOUNTINHIBIT_CY);
+    if (neorv32_dma_available() == 0) {
+        return report_transport_error("DMA", 0, 0);
+    }
+    neorv32_dma_enable();
+    prepare_bias();
+
+    for (uint32_t step = 0; step <= VWW_BLOCKS; ++step) {
+        if (step < VWW_BLOCKS) {
+            int8_t *const reference = references[step & 1U];
+            uint32_t *const packed = packed_inputs[step & 1U];
+            vww_input_block(step, input_block);
+            layer_sw(input_block, reference, PIXELS_PER_BLOCK);
+            for (uint32_t i = 0; i < BLOCK_OUTPUTS; ++i) {
+                reference_hash = hash_byte(reference_hash, reference[i]);
+            }
+
+            const uint32_t pack_start = phase_cycle();
+            for (uint32_t word = 0; word < BLOCK_INPUTS / 4U; ++word) {
+                const int8_t *const a = input_block + 4U * word;
+                packed[word] = pack4(a[0], a[1], a[2], a[3]);
+            }
+            packing_cycles += phase_cycle() - pack_start;
+        }
+        for (uint32_t method = 0; method < 2; ++method) {
+            // Offset the two streams so neighboring invocations use different pixels.
+            if (step < method || step - method == VWW_BLOCKS) {
+                continue;
+            }
+            const uint32_t block = step - method;
+            const uint32_t *const packed = packed_inputs[block & 1U];
+            const int8_t *const reference = references[block & 1U];
+            struct transport_times *const stats = &methods[method];
+            const bool reload = block == 0U;
+            phase_cycles = stats->phases;
+            const uint32_t start = phase_cycle();
+            const uint32_t polls = layer_axi(packed, method != 0U, &stats->wait,
+                                             output_axi, PIXELS_PER_BLOCK, reload);
+            const uint32_t elapsed = phase_cycle() - start;
+            stats->phases = phase_cycles;
+            if (polls == 0 || !record_timing(&stats->total, elapsed)) {
+                return report_transport_error("TRANSFER", block, method);
+            }
+            if (reload) {
+                stats->first_block_cycles = elapsed;
+            }
+            stats->status_polls += polls;
+            for (uint32_t i = 0; i < BLOCK_OUTPUTS; ++i) {
+                stats->mismatches += reference[i] != output_axi[i];
+                stats->hash = hash_byte(stats->hash, output_axi[i]);
+            }
+        }
+    }
+    neorv32_uart0_printf("VWW_HYBRID_REF,%u,%u,%u,%u\n", VWW_BLOCKS, VWW_BLOCKS * BLOCK_OUTPUTS,
+                         reference_hash, packing_cycles);
+    for (uint32_t method = 0; method < 2; ++method) {
+        const struct transport_times *const stats = &methods[method];
+        neorv32_uart0_printf("VWW_HYBRID,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u\n",
+                             method, VWW_BLOCKS * BLOCK_OUTPUTS, stats->mismatches, stats->hash,
+                             stats->total.total, stats->total.min, stats->total.max, stats->first_block_cycles,
+                             stats->phases.activation_load, stats->phases.weight_load,
+                             stats->phases.start_wait, stats->phases.accumulator_read, stats->phases.requantize,
+                             stats->wait.accelerator_cycles, stats->wait.dma_cycles, stats->wait.dma_jobs,
+                             stats->wait.dma_polls, stats->status_polls);
+    }
+    neorv32_uart0_puts("END_VWW_AXI\n");
+    neorv32_gpio_port_set(UINT32_C(0x80000000));
+    return methods[0].mismatches || methods[1].mismatches;
+}
+#endif

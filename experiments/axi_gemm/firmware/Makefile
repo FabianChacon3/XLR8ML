@@ -17,6 +17,12 @@ USER_FLAGS += -DVWW_BLOCKS=$(VWW_BLOCKS)
 ifeq ($(VWW_CFU),1)
 USER_FLAGS += -DVWW_CFU
 endif
+ifeq ($(VWW_PACKED_INT8),1)
+USER_FLAGS += -DVWW_PACKED_INT8
+endif
+ifeq ($(VWW_HYBRID),1)
+USER_FLAGS += -DVWW_HYBRID
+endif
 ifdef VWW_WEIGHT_REUSE
 USER_FLAGS += -DVWW_WEIGHT_REUSE=$(VWW_WEIGHT_REUSE) -DVWW_ACTIVE_PIXELS=$(VWW_ACTIVE_PIXELS)
 endif
@@ -26,6 +32,29 @@ endif
 ifeq ($(VWW_PHASE_MODE),profile)
 USER_FLAGS += -DVWW_PROFILE_PHASES
 endif
+endif
+
+ifeq ($(DF_DMA),1)
+USER_FLAGS += -DDF_DMA
+ifeq ($(DF_GROUPED),1)
+USER_FLAGS += -DDF_GROUPED
+endif
+ifeq ($(DF_SWEEP),1)
+USER_FLAGS += -DDF_SWEEP
+endif
+ifeq ($(DF_HYBRID),1)
+USER_FLAGS += -DDF_HYBRID
+endif
+endif
+
+ifeq ($(DF_WINDOWS),1)
+USER_FLAGS += -DDF_WINDOWS
+endif
+ifeq ($(DF_VWW_WINDOWS),1)
+USER_FLAGS += -DDF_VWW_WINDOWS
+endif
+ifdef DF_VWW_FULL_GROUP
+USER_FLAGS += -DDF_VWW_FULL_GROUP=$(DF_VWW_FULL_GROUP)
 endif
 
 include $(NEORV32_HOME)/sw/common/common.mk

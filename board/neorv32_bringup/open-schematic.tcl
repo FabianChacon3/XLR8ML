@@ -15,6 +15,7 @@ if {$depth ni {4 8}} {
 set core_sources [glob -directory [file join $original_ip src neorv32] *.vhd]
 read_vhdl -vhdl2008 -library neorv32 $core_sources
 read_vhdl -vhdl2008 [list \
+    [file join $project_root experiments axi_gemm xlr8ml_vww_requant.vhd] \
     [file join $board_dir xlr8ml_axi_echo_target.vhd] \
     [file join $board_dir xlr8ml_axi_gemm_target.vhd] \
     [file join $board_dir xlr8ml_nexys_top.vhd]]

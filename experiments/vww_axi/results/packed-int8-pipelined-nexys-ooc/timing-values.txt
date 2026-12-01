@@ -1,0 +1,5 @@
+period_ns=10.000
+wns_ns=0.775
+whs_ns=0.069
+setup_startpoint=peripheral/core_reset_reg/C
+setup_endpoint=peripheral/array_inst/tile_b_reg[117]/R

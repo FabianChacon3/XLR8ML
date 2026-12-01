@@ -1,0 +1,2851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XLR8ML_Impl — Complete Call Flow &amp; Architecture Documentation</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<style>
+:root {
+  --bg: #0f172a; --surface: #1e293b; --border: #334155;
+  --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8;
+  --warn: #fbbf24; --err: #f87171; --ok: #34d399;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+.container { max-width: 1200px; margin: 0 auto; padding: 40px 24px; }
+h1 { font-size: 2.4rem; margin-bottom: 8px; background: linear-gradient(135deg, var(--accent), #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+h2 { font-size: 1.7rem; margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); }
+h3 { font-size: 1.25rem; margin: 32px 0 12px; color: var(--accent); }
+h4 { font-size: 1.05rem; margin: 20px 0 8px; color: var(--warn); }
+p { margin: 8px 0; color: var(--muted); }
+.subtitle { color: var(--muted); font-size: 1.1rem; margin-bottom: 32px; }
+.mermaid { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin: 20px 0; overflow-x: auto; position: relative; }
+.mermaid.is-enhanced { padding: 0; overflow: hidden; min-height: 260px; }
+.mermaid-viewport { padding: 54px 24px 24px; overflow: hidden; cursor: grab; touch-action: none; min-height: 260px; }
+.mermaid-viewport.is-dragging { cursor: grabbing; }
+.mermaid-viewport svg { max-width: none !important; height: auto; transform-origin: 0 0; transition: transform 120ms ease; }
+.mermaid-toolbar { position: absolute; top: 10px; right: 10px; z-index: 3; display: flex; align-items: center; gap: 6px; padding: 6px; background: rgba(15,23,42,0.92); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.28); }
+.mermaid-toolbar button, .mermaid-toolbar .zoom-level { height: 28px; min-width: 32px; border: 1px solid var(--border); border-radius: 6px; background: #1e293b; color: var(--text); font: 600 0.78rem system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; }
+.mermaid-toolbar button { cursor: pointer; }
+.mermaid-toolbar button:hover { border-color: var(--accent); color: var(--accent); }
+.mermaid-toolbar .zoom-level { min-width: 52px; color: var(--muted); background: transparent; }
+.call-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+.call-table th { background: #1a2744; color: var(--accent); text-align: left; padding: 10px 14px; border: 1px solid var(--border); }
+.call-table td { padding: 8px 14px; border: 1px solid var(--border); vertical-align: top; }
+.call-table tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.tag-async { background: #7c3aed33; color: #a78bfa; }
+.tag-class { background: #05966933; color: var(--ok); }
+.tag-func { background: #2563eb33; color: var(--accent); }
+.tag-cmd { background: #d9770633; color: var(--warn); }
+.tag-endpoint { background: #dc262633; color: var(--err); }
+.tag-hook { background: #db277733; color: #f472b6; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin: 16px 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin: 16px 0; }
+.arrow-chain { font-family: 'Fira Code', monospace; font-size: 0.85rem; color: var(--accent); padding: 10px; background: rgba(56,189,248,0.06); border-radius: 6px; }
+code { font-family: 'Fira Code', 'Cascadia Code', monospace; background: rgba(255,255,255,0.06); padding: 1px 6px; border-radius: 3px; font-size: 0.88em; }
+ul, ol { margin: 8px 0 8px 24px; color: var(--muted); }
+li { margin: 4px 0; }
+a { color: var(--accent); }
+hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+.nav { position: sticky; top: 0; background: var(--bg); z-index: 10; padding: 12px 0; border-bottom: 1px solid var(--border); display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.9rem; }
+.nav a { text-decoration: none; }
+.nav a:hover { text-decoration: underline; }
+@media (max-width: 768px) { .container { padding: 16px; } h1 { font-size: 1.8rem; } }
+
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>XLR8ML_Impl — Complete Call Flow &amp; Architecture Documentation</h1>
+<p class="subtitle">Generated from graphify knowledge graph: 297 nodes, 591 edges, 41 communities. Commit: dc25a25</p>
+
+<div class="nav">
+    <a href="#overview">Architecture Overview</a>
+    <a href="#extract-pipeline">Extraction Pipeline</a>
+    <a href="#build-graph">Graph Build</a>
+    <a href="#cli-skills">CLI &amp; Skill Installers</a>
+    <a href="#tests-fixtures">Tests &amp; Fixtures</a>
+    <a href="#experiments-prepare-echo">Experiments Prepare Echo</a>
+    <a href="#vww-axi-summarizepy">Vww Axi Summarizepy</a>
+    <a href="#generate-vectorspy-tools">Generate Vectorspy Tools</a>
+    <a href="#echoc-experiments-soc">Echoc Experiments Soc</a>
+    <a href="#xlr8ml-power-tbsv">Xlr8Ml Power Tbsv</a>
+    <a href="#tile-sweepsv-experiments">Tile Sweepsv Experiments</a>
+    <a href="#echo-pulp-linksv">Echo Pulp Linksv</a>
+    <a href="#pulp-tbsv-experiments">Pulp Tbsv Experiments</a>
+    <a href="#clock-modelssv-experiments">Clock Modelssv Experiments</a>
+    <a href="#vww-tilesv-tile">Vww Tilesv Tile</a>
+    <a href="#other">Other</a>
+</div>
+
+<!-- ====== Architecture Overview ====== -->
+<h2 id="overview">1. Architecture Overview</h2>
+
+<div class="mermaid">
+
+%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    EXTRACT_PIPELINE_5F350230("Extraction Pipeline<br/><small>65 nodes</small>")
+    class EXTRACT_PIPELINE_5F350230 module;
+    BUILD_GRAPH_321CBB04("Graph Build<br/><small>7 nodes</small>")
+    class BUILD_GRAPH_321CBB04 module;
+    CLI_SKILLS_9964CBB8("CLI &amp; Skill Installers<br/><small>125 nodes</small>")
+    class CLI_SKILLS_9964CBB8 module;
+    TESTS_FIXTURES_B84B1DCC("Tests &amp; Fixtures<br/><small>9 nodes</small>")
+    class TESTS_FIXTURES_B84B1DCC module;
+    EXPERIMENTS_PREPARE_ECHO_5792661A("Experiments Prepare Echo<br/><small>22 nodes</small>")
+    class EXPERIMENTS_PREPARE_ECHO_5792661A module;
+    VWW_AXI_SUMMARIZEPY_C718B479("Vww Axi Summarizepy<br/><small>10 nodes</small>")
+    class VWW_AXI_SUMMARIZEPY_C718B479 module;
+    GENERATE_VECTORSPY_TOOLS_4635D30C("Generate Vectorspy Tools<br/><small>9 nodes</small>")
+    class GENERATE_VECTORSPY_TOOLS_4635D30C module;
+    ECHOC_EXPERIMENTS_SOC_D92D2458("Echoc Experiments Soc<br/><small>4 nodes</small>")
+    class ECHOC_EXPERIMENTS_SOC_D92D2458 module;
+    XLR8ML_POWER_TBSV_4D5527B5("Xlr8Ml Power Tbsv<br/><small>3 nodes</small>")
+    class XLR8ML_POWER_TBSV_4D5527B5 module;
+    TILE_SWEEPSV_EXPERIMENTS_63A46E28("Tile Sweepsv Experiments<br/><small>3 nodes</small>")
+    class TILE_SWEEPSV_EXPERIMENTS_63A46E28 module;
+    ECHO_PULP_LINKSV_AB353AE9("Echo Pulp Linksv<br/><small>3 nodes</small>")
+    class ECHO_PULP_LINKSV_AB353AE9 module;
+    PULP_TBSV_EXPERIMENTS_15A9A1B0("Pulp Tbsv Experiments<br/><small>3 nodes</small>")
+    class PULP_TBSV_EXPERIMENTS_15A9A1B0 module;
+    CLOCK_MODELSSV_EXPERIMENTS_2D8B727B("Clock Modelssv Experiments<br/><small>3 nodes</small>")
+    class CLOCK_MODELSSV_EXPERIMENTS_2D8B727B module;
+    VWW_TILESV_TILE_E0DE14C4("Vww Tilesv Tile<br/><small>3 nodes</small>")
+    class VWW_TILESV_TILE_E0DE14C4 module;
+    OTHER_D0941E68("Other<br/><small>28 nodes</small>")
+    class OTHER_D0941E68 module;
+    CLI_SKILLS_9964CBB8 -->|imports x19| EXTRACT_PIPELINE_5F350230
+    EXTRACT_PIPELINE_5F350230 -->|calls x14| VWW_AXI_SUMMARIZEPY_C718B479
+    EXTRACT_PIPELINE_5F350230 -->|calls x9| CLI_SKILLS_9964CBB8
+    EXTRACT_PIPELINE_5F350230 -->|imports x7| EXPERIMENTS_PREPARE_ECHO_5792661A
+    VWW_AXI_SUMMARIZEPY_C718B479 -->|calls x7| CLI_SKILLS_9964CBB8
+    EXPERIMENTS_PREPARE_ECHO_5792661A -->|imports x7| EXTRACT_PIPELINE_5F350230
+    EXPERIMENTS_PREPARE_ECHO_5792661A -->|imports x4| CLI_SKILLS_9964CBB8
+    GENERATE_VECTORSPY_TOOLS_4635D30C -->|calls x3| EXTRACT_PIPELINE_5F350230
+    CLI_SKILLS_9964CBB8 -->|imports x3| EXPERIMENTS_PREPARE_ECHO_5792661A
+    GENERATE_VECTORSPY_TOOLS_4635D30C -->|calls x2| CLI_SKILLS_9964CBB8
+    VWW_AXI_SUMMARIZEPY_C718B479 -->|imports x2| EXTRACT_PIPELINE_5F350230
+    ECHOC_EXPERIMENTS_SOC_D92D2458 -->|imports| CLI_SKILLS_9964CBB8
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h4>Architecture Layers</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>Layer</th><th>Nodes</th><th>Communities</th></tr>
+      <tr><td>Extraction Pipeline</td><td>65</td><td><code>1, 3</code></td></tr><tr><td>Graph Build</td><td>7</td><td><code>14, 19, 21</code></td></tr><tr><td>CLI &amp; Skill Installers</td><td>125</td><td><code>0, 2, 4, 6, 10</code></td></tr><tr><td>Tests &amp; Fixtures</td><td>9</td><td><code>8</code></td></tr><tr><td>Experiments Prepare Echo</td><td>22</td><td><code>5</code></td></tr><tr><td>Vww Axi Summarizepy</td><td>10</td><td><code>7</code></td></tr><tr><td>Generate Vectorspy Tools</td><td>9</td><td><code>9</code></td></tr><tr><td>Echoc Experiments Soc</td><td>4</td><td><code>11</code></td></tr><tr><td>Xlr8Ml Power Tbsv</td><td>3</td><td><code>12</code></td></tr><tr><td>Tile Sweepsv Experiments</td><td>3</td><td><code>13</code></td></tr><tr><td>Echo Pulp Linksv</td><td>3</td><td><code>15</code></td></tr><tr><td>Pulp Tbsv Experiments</td><td>3</td><td><code>16</code></td></tr><tr><td>Clock Modelssv Experiments</td><td>3</td><td><code>17</code></td></tr><tr><td>Vww Tilesv Tile</td><td>3</td><td><code>18</code></td></tr><tr><td>Other</td><td>28</td><td><code>20, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40</code></td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Core Flow</h4>
+    <div class="arrow-chain">Graph Build -&gt; Extraction Pipeline -&gt; Vww Axi Summarizepy -&gt; CLI &amp; Skill Installers -&gt; Experiments Prepare Echo -&gt; Tests &amp; Fixtures -&gt; Generate Vectorspy Tools</div>
+  </div>
+</div>
+<div class="grid">
+  <div class="card">
+    <h4>Graph Report Highlights</h4>
+    <ul>
+      <li>297 nodes · 591 edges · 41 communities (12 shown, 29 thin omitted)</li>
+      <li>Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 11 edges (avg confidence: 0.85)</li>
+      <li>Token cost: 0 input · 0 output</li>
+      <li>1. `main()` - 15 edges</li>
+      <li>2. `main()` - 14 edges</li>
+      <li>3. `extract_layer()` - 13 edges</li>
+    </ul>
+  </div>
+</div>
+<hr>
+<!-- ====== 2. Extraction Pipeline ====== -->
+<h2 id="extract-pipeline">2. Extraction Pipeline</h2>
+<p>Extraction Pipeline groups implementation around vww, experiments, extract, conv, mostly in experiments/vww_tile/extract_vww_tile.py, experiments/vww_axi/extract_vww_layer.py, experiments/vww_axi/validate_litert.py. This section covers 65 nodes and 152 internal edges; the diagram shows only representative relationships to stay readable.</p>
+
+<div class="mermaid">
+%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    %% Section: Extraction Pipeline (65 nodes, 152 edges)
+    subgraph extract_pipeline_experiments_vww_axi_extract_vww_b917ed9d["experiments/vww_axi/extract_vww_layer.py"]
+        experiments_vww_axi_extract_vww_layer_main_ec51d736("main()<br/><small>experiments/vww_axi/extract_vww_layer.py</small>")
+        experiments_vww_axi_extract_vww_layer_layer_refe_57e60fea("layer_reference()<br/><small>experiments/vww_axi/extract_vww_layer.py</small>")
+        experiments_vww_axi_extract_vww_layer_input_pixe_8ece7a3a("input_pixel()<br/><small>experiments/vww_axi/extract_vww_layer.py</small>")
+        experiments_vww_axi_extract_vww_layer_requantize_b0432750("requantize()<br/><small>experiments/vww_axi/extract_vww_layer.py</small>")
+        experiments_vww_axi_extract_vww_layer_output_qua_dfc3d3af("output_quantization()<br/><small>experiments/vww_axi/extract_vww_layer.py</small>")
+        experiments_vww_axi_extract_vww_layer_occupied_b_553dbe17("occupied_block_hashes()<br/><small>experiments/vww_axi/extract_vww_layer.py</small>")
+        experiments_vww_axi_extract_vww_layer_write_head_a71cd932("write_header()<br/><small>experiments/vww_axi/extract_vww_layer.py</small>")
+    end
+    subgraph extract_pipeline_External_generated_e23197dc["External / generated"]
+        numpy_a65e1d38("numpy")
+        hashlib_7616ac97("hashlib")
+        math_7a488390("math")
+        argparse_e750ee7c("argparse")
+    end
+    subgraph extract_pipeline_experiments_conv_dataflows_extr_16e4f5a1["experiments/conv_dataflows/extract_vww_conv3x3.py"]
+        experiments_conv_dataflows_extract_vww_conv3x3_86326aa0("extract_vww_conv3x3.py")
+        experiments_conv_dataflows_extract_vww_conv3x3_g_ba73dfe2("generate()<br/><small>experiments/conv_dataflows/extract_vww_conv3x3.py</small>")
+        experiments_conv_dataflows_extract_vww_conv3x3_f_5bfe93a7("fnv32()<br/><small>experiments/conv_dataflows/extract_vww_conv3x3.py</small>")
+        experiments_conv_dataflows_extract_vww_conv3x3_c_7fc4429e("c_array()<br/><small>experiments/conv_dataflows/extract_vww_conv3x3.py</small>")
+    end
+    subgraph extract_pipeline_experiments_vww_axi_validate_li_ba4fede4["experiments/vww_axi/validate_litert.py"]
+        experiments_vww_axi_validate_litert_dd0a8b27("validate_litert.py")
+        experiments_vww_axi_validate_litert_main_2e3c6d72("main()<br/><small>experiments/vww_axi/validate_litert.py</small>")
+    end
+    experiments_conv_dataflows_summarize_vww_full_82777f87("summarize_vww_full.py")
+    experiments_conv_dataflows_extract_vww_conv3x3_g_ba73dfe2 -->|calls| experiments_conv_dataflows_extract_vww_conv3x3_f_5bfe93a7
+    experiments_conv_dataflows_extract_vww_conv3x3_g_ba73dfe2 -->|calls| numpy_a65e1d38
+    experiments_conv_dataflows_extract_vww_conv3x3_g_ba73dfe2 -->|calls| experiments_conv_dataflows_extract_vww_conv3x3_c_7fc4429e
+    experiments_conv_dataflows_extract_vww_conv3x3_g_ba73dfe2 -->|calls| hashlib_7616ac97
+    experiments_vww_axi_extract_vww_layer_layer_refe_57e60fea -->|calls| math_7a488390
+    experiments_vww_axi_extract_vww_layer_layer_refe_57e60fea -->|calls| experiments_vww_axi_extract_vww_layer_input_pixe_8ece7a3a
+    experiments_vww_axi_extract_vww_layer_layer_refe_57e60fea -->|calls| experiments_vww_axi_extract_vww_layer_requantize_b0432750
+    experiments_vww_axi_extract_vww_layer_main_ec51d736 -->|calls| argparse_e750ee7c
+    experiments_vww_axi_extract_vww_layer_main_ec51d736 -->|calls| experiments_vww_axi_extract_vww_layer_output_qua_dfc3d3af
+    experiments_vww_axi_extract_vww_layer_main_ec51d736 -->|calls| experiments_vww_axi_extract_vww_layer_layer_refe_57e60fea
+    experiments_vww_axi_extract_vww_layer_main_ec51d736 -->|calls| hashlib_7616ac97
+    experiments_vww_axi_extract_vww_layer_main_ec51d736 -->|calls| experiments_vww_axi_extract_vww_layer_occupied_b_553dbe17
+    experiments_vww_axi_extract_vww_layer_main_ec51d736 -->|calls| experiments_vww_axi_extract_vww_layer_write_head_a71cd932
+    experiments_vww_axi_extract_vww_layer_output_qua_dfc3d3af -->|calls| math_7a488390
+    experiments_vww_axi_validate_litert_main_2e3c6d72 -->|calls| experiments_vww_axi_extract_vww_layer_output_qua_dfc3d3af
+    experiments_vww_axi_validate_litert_main_2e3c6d72 -->|calls| experiments_vww_axi_extract_vww_layer_layer_refe_57e60fea
+    experiments_vww_axi_validate_litert_main_2e3c6d72 -->|calls| numpy_a65e1d38
+    experiments_vww_axi_validate_litert_main_2e3c6d72 -->|calls| hashlib_7616ac97
+    experiments_conv_dataflows_extract_vww_conv3x3_86326aa0 -->|imports| numpy_a65e1d38
+    experiments_conv_dataflows_extract_vww_conv3x3_86326aa0 -->|imports| argparse_e750ee7c
+    experiments_conv_dataflows_extract_vww_conv3x3_86326aa0 -->|imports| hashlib_7616ac97
+    experiments_conv_dataflows_extract_vww_conv3x3_86326aa0 -->|imports| experiments_vww_axi_validate_litert_dd0a8b27
+    experiments_vww_axi_validate_litert_dd0a8b27 -->|imports| hashlib_7616ac97
+    experiments_vww_axi_validate_litert_dd0a8b27 -->|imports| experiments_vww_axi_extract_vww_layer_layer_refe_57e60fea
+    %% Omitted for readability: 47 nodes, 5 edges
+    class experiments_vww_axi_extract_vww_layer_main_ec51d736 function;
+    class experiments_vww_axi_extract_vww_layer_layer_refe_57e60fea function;
+    class experiments_vww_axi_extract_vww_layer_input_pixe_8ece7a3a function;
+    class experiments_vww_axi_extract_vww_layer_requantize_b0432750 function;
+    class experiments_vww_axi_extract_vww_layer_output_qua_dfc3d3af function;
+    class experiments_vww_axi_extract_vww_layer_occupied_b_553dbe17 function;
+    class experiments_vww_axi_extract_vww_layer_write_head_a71cd932 function;
+    class numpy_a65e1d38 function;
+    class hashlib_7616ac97 function;
+    class math_7a488390 function;
+    class argparse_e750ee7c function;
+    class experiments_conv_dataflows_extract_vww_conv3x3_86326aa0 module;
+    class experiments_conv_dataflows_extract_vww_conv3x3_g_ba73dfe2 function;
+    class experiments_conv_dataflows_extract_vww_conv3x3_f_5bfe93a7 function;
+    class experiments_conv_dataflows_extract_vww_conv3x3_c_7fc4429e function;
+    class experiments_vww_axi_validate_litert_dd0a8b27 module;
+    class experiments_vww_axi_validate_litert_main_2e3c6d72 function;
+    class experiments_conv_dataflows_summarize_vww_full_82777f87 module;
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<h3>Call Details</h3>
+<table class="call-table">
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:28%">Node</th>
+  <th style="width:10%">Type</th>
+  <th style="width:17%">Caller</th>
+  <th style="width:20%">Callees</th>
+  <th style="width:20%">Description</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><code>c_array()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/extract_vww_conv3x3.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>generate()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/extract_vww_conv3x3.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>c_array() node in experiments/conv_dataflows/extract_vww_conv3x3.py.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><code>fnv32()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/extract_vww_conv3x3.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>generate()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/extract_vww_conv3x3.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>fnv32() node in experiments/conv_dataflows/extract_vww_conv3x3.py.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><code>generate()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/extract_vww_conv3x3.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>c_array()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/extract_vww_conv3x3.py</small><br><code>extract_layer()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small><br><code>fnv32()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/extract_vww_conv3x3.py</small><br>+6 more</td>
+  <td>generate() node in experiments/conv_dataflows/extract_vww_conv3x3.py.</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><code>model()</code><br><small style="color:var(--muted)">experiments/kalagi_os4x4/summarize-sizes.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>main()</code><br><small style="color:var(--muted)">experiments/kalagi_os4x4/summarize-sizes.py</small><br><code>read()</code><br><small style="color:var(--muted)">experiments/vww_axi/validate_litert.py</small><br><code>read()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small><br>+1 more</td>
+  <td>No direct outbound edge</td>
+  <td>model() node in experiments/kalagi_os4x4/summarize-sizes.py.</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><code>input_pixel()</code><br><small style="color:var(--muted)">experiments/vww_axi/extract_vww_layer.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>layer_reference()</code><br><small style="color:var(--muted)">experiments/vww_axi/extract_vww_layer.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>input_pixel() node in experiments/vww_axi/extract_vww_layer.py.</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td><code>layer_reference()</code><br><small style="color:var(--muted)">experiments/vww_axi/extract_vww_layer.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>main()</code><br><small style="color:var(--muted)">experiments/vww_axi/validate_litert.py</small><br><code>main()</code><br><small style="color:var(--muted)">experiments/vww_axi/extract_vww_layer.py</small><br><code>validate_litert.py</code><br><small style="color:var(--muted)">experiments/vww_axi/validate_litert.py</small></td>
+  <td><code>input_pixel()</code><br><small style="color:var(--muted)">experiments/vww_axi/extract_vww_layer.py</small><br><code>math</code><br><code>requantize()</code><br><small style="color:var(--muted)">experiments/vww_axi/extract_vww_layer.py</small></td>
+  <td>layer_reference() node in experiments/vww_axi/extract_vww_layer.py.</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td><code>main()</code><br><small style="color:var(--muted)">experiments/vww_axi/extract_vww_layer.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>argparse</code><br><code>extract_layer()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small><br><code>hashlib</code><br>+5 more</td>
+  <td>main() node in experiments/vww_axi/extract_vww_layer.py.</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td><code>occupied_block_hashes()</code><br><small style="color:var(--muted)">experiments/vww_axi/extract_vww_layer.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>main()</code><br><small style="color:var(--muted)">experiments/vww_axi/extract_vww_layer.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>Caches analysis results or computes cache keys.</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td><code>output_quantization()</code><br><small style="color:var(--muted)">experiments/vww_axi/extract_vww_layer.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>main()</code><br><small style="color:var(--muted)">experiments/vww_axi/validate_litert.py</small><br><code>main()</code><br><small style="color:var(--muted)">experiments/vww_axi/extract_vww_layer.py</small><br><code>validate_litert.py</code><br><small style="color:var(--muted)">experiments/vww_axi/validate_litert.py</small></td>
+  <td><code>math</code><br><code>quantize_multiplier()</code><br><small style="color:var(--muted)">experiments/vww_axi/extract_vww_layer.py</small></td>
+  <td>output_quantization() node in experiments/vww_axi/extract_vww_layer.py.</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td><code>quantize_multiplier()</code><br><small style="color:var(--muted)">experiments/vww_axi/extract_vww_layer.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>generate()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/extract_vww_conv3x3.py</small><br><code>output_quantization()</code><br><small style="color:var(--muted)">experiments/vww_axi/extract_vww_layer.py</small></td>
+  <td><code>math</code></td>
+  <td>quantize_multiplier() node in experiments/vww_axi/extract_vww_layer.py.</td>
+</tr>
+<tr>
+  <td>11</td>
+  <td><code>requantize()</code><br><small style="color:var(--muted)">experiments/vww_axi/extract_vww_layer.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>generate()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/extract_vww_conv3x3.py</small><br><code>layer_reference()</code><br><small style="color:var(--muted)">experiments/vww_axi/extract_vww_layer.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>requantize() node in experiments/vww_axi/extract_vww_layer.py.</td>
+</tr>
+<tr>
+  <td>12</td>
+  <td><code>write_header()</code><br><small style="color:var(--muted)">experiments/vww_axi/extract_vww_layer.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>main()</code><br><small style="color:var(--muted)">experiments/vww_axi/extract_vww_layer.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>write_header() node in experiments/vww_axi/extract_vww_layer.py.</td>
+</tr>
+<tr>
+  <td>13</td>
+  <td><code>isolated_model()</code><br><small style="color:var(--muted)">experiments/vww_axi/validate_litert.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>generate()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/extract_vww_conv3x3.py</small><br><code>main()</code><br><small style="color:var(--muted)">experiments/vww_axi/validate_litert.py</small></td>
+  <td><code>struct</code></td>
+  <td>isolated_model() node in experiments/vww_axi/validate_litert.py.</td>
+</tr>
+<tr>
+  <td>14</td>
+  <td><code>dereference()</code><br><small style="color:var(--muted)">experiments/vww_axi/validate_litert.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>read()</code><br><small style="color:var(--muted)">experiments/vww_axi/validate_litert.py</small></td>
+  <td>dereference() node in experiments/vww_axi/validate_litert.py.</td>
+</tr>
+<tr>
+  <td>15</td>
+  <td><code>field_location()</code><br><small style="color:var(--muted)">experiments/vww_axi/validate_litert.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>read()</code><br><small style="color:var(--muted)">experiments/vww_axi/validate_litert.py</small></td>
+  <td>field_location() node in experiments/vww_axi/validate_litert.py.</td>
+</tr>
+<tr>
+  <td>16</td>
+  <td><code>read()</code><br><small style="color:var(--muted)">experiments/vww_axi/validate_litert.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>dereference()</code><br><small style="color:var(--muted)">experiments/vww_axi/validate_litert.py</small><br><code>field_location()</code><br><small style="color:var(--muted)">experiments/vww_axi/validate_litert.py</small></td>
+  <td><code>model()</code><br><small style="color:var(--muted)">experiments/kalagi_os4x4/summarize-sizes.py</small></td>
+  <td>read() node in experiments/vww_axi/validate_litert.py.</td>
+</tr>
+<tr>
+  <td>17</td>
+  <td><code>main()</code><br><small style="color:var(--muted)">experiments/vww_axi/validate_litert.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>extract_layer()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small><br><code>hashlib</code><br><code>isolated_model()</code><br><small style="color:var(--muted)">experiments/vww_axi/validate_litert.py</small><br>+4 more</td>
+  <td>main() node in experiments/vww_axi/validate_litert.py.</td>
+</tr>
+<tr>
+  <td>18</td>
+  <td><code>extract_layer()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>extract_tile()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small><br><code>generate()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/extract_vww_conv3x3.py</small><br><code>main()</code><br><small style="color:var(--muted)">experiments/vww_axi/extract_vww_layer.py</small><br>+1 more</td>
+  <td><code>hashlib</code><br><code>struct</code></td>
+  <td>extract_layer() node in experiments/vww_tile/extract_vww_tile.py.</td>
+</tr>
+<tr>
+  <td>19</td>
+  <td><code>dereference()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>quantization()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small><br><code>vector()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small></td>
+  <td><code>read()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small></td>
+  <td>dereference() node in experiments/vww_tile/extract_vww_tile.py.</td>
+</tr>
+<tr>
+  <td>20</td>
+  <td><code>field()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>quantization()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small><br><code>scalar()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small><br><code>vector()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small></td>
+  <td><code>read()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small></td>
+  <td>field() node in experiments/vww_tile/extract_vww_tile.py.</td>
+</tr>
+<tr>
+  <td>21</td>
+  <td><code>quantization()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>dereference()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small><br><code>field()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small><br><code>scalar()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small><br>+1 more</td>
+  <td>quantization() node in experiments/vww_tile/extract_vww_tile.py.</td>
+</tr>
+<tr>
+  <td>22</td>
+  <td><code>read()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>dereference()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small><br><code>field()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small><br><code>scalar()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small><br>+1 more</td>
+  <td><code>model()</code><br><small style="color:var(--muted)">experiments/kalagi_os4x4/summarize-sizes.py</small></td>
+  <td>read() node in experiments/vww_tile/extract_vww_tile.py.</td>
+</tr>
+<tr>
+  <td>23</td>
+  <td><code>scalar()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>quantization()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small></td>
+  <td><code>field()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small><br><code>read()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small></td>
+  <td>scalar() node in experiments/vww_tile/extract_vww_tile.py.</td>
+</tr>
+<tr>
+  <td>24</td>
+  <td><code>vector()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>quantization()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small></td>
+  <td><code>dereference()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small><br><code>field()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small><br><code>model()</code><br><small style="color:var(--muted)">experiments/kalagi_os4x4/summarize-sizes.py</small><br>+1 more</td>
+  <td>vector() node in experiments/vww_tile/extract_vww_tile.py.</td>
+</tr>
+<tr>
+  <td>25</td>
+  <td><code>extract_tile()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>main()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small></td>
+  <td><code>extract_layer()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small></td>
+  <td>extract_tile() node in experiments/vww_tile/extract_vww_tile.py.</td>
+</tr>
+<tr>
+  <td>26</td>
+  <td><code>main()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>argparse</code><br><code>extract_tile()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small><br><code>write_vectors()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small></td>
+  <td>main() node in experiments/vww_tile/extract_vww_tile.py.</td>
+</tr>
+<tr>
+  <td>27</td>
+  <td><code>write_vectors()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>main()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small></td>
+  <td><code>json</code></td>
+  <td>write_vectors() node in experiments/vww_tile/extract_vww_tile.py.</td>
+</tr>
+<tr>
+  <td>28</td>
+  <td><code>pack()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>pack() node in experiments/vww_tile/extract_vww_tile.py.</td>
+</tr>
+<tr>
+  <td>29</td>
+  <td><code>extract_vww_conv3x3.py</code><br><small style="color:var(--muted)">experiments/conv_dataflows/extract_vww_conv3x3.py</small></td>
+  <td><span class="tag tag-class">Module</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>ai_edge_litert_interpreter</code><br><code>argparse</code><br><code>extract_vww_layer.py</code><br><small style="color:var(--muted)">experiments/vww_axi/extract_vww_layer.py</small><br>+8 more</td>
+  <td>Module file in experiments/conv_dataflows/extract_vww_conv3x3.py.</td>
+</tr>
+<tr>
+  <td>30</td>
+  <td><code>extract_vww_layer.py</code><br><small style="color:var(--muted)">experiments/vww_axi/extract_vww_layer.py</small></td>
+  <td><span class="tag tag-class">Module</span></td>
+  <td><code>extract_vww_conv3x3.py</code><br><small style="color:var(--muted)">experiments/conv_dataflows/extract_vww_conv3x3.py</small><br><code>validate_litert.py</code><br><small style="color:var(--muted)">experiments/vww_axi/validate_litert.py</small></td>
+  <td><code>argparse</code><br><code>extract_vww_tile.py</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small><br><code>hashlib</code><br>+4 more</td>
+  <td>Module file in experiments/vww_axi/extract_vww_layer.py.</td>
+</tr>
+</table>
+
+<div class="grid">
+  <div class="card">
+    <h4>Key Files</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>File</th><th>Coverage</th></tr>
+      <tr><td><code>experiments/vww_tile/extract_vww_tile.py</code></td><td>12 nodes</td></tr>
+<tr><td><code>experiments/vww_axi/extract_vww_layer.py</code></td><td>10 nodes</td></tr>
+<tr><td><code>experiments/conv_dataflows/summarize_transport.py</code></td><td>7 nodes</td></tr>
+<tr><td><code>experiments/vww_axi/validate_litert.py</code></td><td>7 nodes</td></tr>
+<tr><td><code>experiments/conv_dataflows/summarize_vww_full.py</code></td><td>6 nodes</td></tr>
+<tr><td><code>experiments/conv_dataflows/extract_vww_conv3x3.py</code></td><td>5 nodes</td></tr>
+<tr><td><code>board/neorv32_bringup/validate-board.py</code></td><td>4 nodes</td></tr>
+<tr><td><code>experiments/conv_dataflows/summarize_windows.py</code></td><td>3 nodes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Design Notes</h4>
+    <p>This section comes from graphify community clustering. Relationship summary: calls x61, contains x39, imports x23, imports x19. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+  </div>
+</div>
+<hr>
+
+<!-- ====== 3. Graph Build ====== -->
+<h2 id="build-graph">3. Graph Build</h2>
+<p>Graph Build groups implementation around build, firmwaresh, board, buildsh, mostly in soc_echo_common/firmware/build.sh, board/neorv32_bringup/build-board-firmware.sh, experiments/axi_gemm/build_firmware.sh. This section covers 7 nodes and 5 internal edges; the diagram shows only representative relationships to stay readable.</p>
+
+<div class="mermaid">
+%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    %% Section: Graph Build (7 nodes, 5 edges)
+    subgraph build_graph_soc_echo_common_firmware_build_sh_4a3149ae["soc_echo_common/firmware/build.sh"]
+        experiments_soc_echo_common_firmware_build_sh_en_6f9210ff("build.sh script<br/><small>soc_echo_common/firmware/build.sh</small>")
+        experiments_soc_echo_common_firmware_build_build_3bd72034("build()<br/><small>soc_echo_common/firmware/build.sh</small>")
+        experiments_soc_echo_common_firmware_build_c19925be("build.sh")
+    end
+    subgraph build_graph_board_neorv32_bringup_build_board_fi_72b59422["board/neorv32_bringup/build-board-firmware.sh"]
+        board_neorv32_bringup_build_board_firmware_38165574("build-board-firmware.sh")
+        board_neorv32_bringup_build_board_firmware_sh_en_91628a4b("build-board-firmware.sh script<br/><small>board/neorv32_bringup/build-board-firmware.sh</small>")
+    end
+    subgraph build_graph_experiments_axi_gemm_build_firmware_13fe1d11["experiments/axi_gemm/build_firmware.sh"]
+        experiments_axi_gemm_build_firmware_d5b7cb1e("build_firmware.sh")
+        experiments_axi_gemm_build_firmware_sh_entry_c636d5c7("build_firmware.sh script<br/><small>experiments/axi_gemm/build_firmware.sh</small>")
+    end
+    experiments_soc_echo_common_firmware_build_sh_en_6f9210ff -->|calls| experiments_soc_echo_common_firmware_build_build_3bd72034
+    class experiments_soc_echo_common_firmware_build_sh_en_6f9210ff function;
+    class experiments_soc_echo_common_firmware_build_build_3bd72034 function;
+    class experiments_soc_echo_common_firmware_build_c19925be function;
+    class board_neorv32_bringup_build_board_firmware_38165574 function;
+    class board_neorv32_bringup_build_board_firmware_sh_en_91628a4b function;
+    class experiments_axi_gemm_build_firmware_d5b7cb1e function;
+    class experiments_axi_gemm_build_firmware_sh_entry_c636d5c7 function;
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<h3>Call Details</h3>
+<table class="call-table">
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:28%">Node</th>
+  <th style="width:10%">Type</th>
+  <th style="width:17%">Caller</th>
+  <th style="width:20%">Callees</th>
+  <th style="width:20%">Description</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><code>build.sh</code><br><small style="color:var(--muted)">soc_echo_common/firmware/build.sh</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>build.sh node in soc_echo_common/firmware/build.sh.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><code>build()</code><br><small style="color:var(--muted)">soc_echo_common/firmware/build.sh</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>build.sh script</code><br><small style="color:var(--muted)">soc_echo_common/firmware/build.sh</small></td>
+  <td>No direct outbound edge</td>
+  <td>build() node in soc_echo_common/firmware/build.sh.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><code>build.sh script</code><br><small style="color:var(--muted)">soc_echo_common/firmware/build.sh</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>build()</code><br><small style="color:var(--muted)">soc_echo_common/firmware/build.sh</small></td>
+  <td>build.sh script node in soc_echo_common/firmware/build.sh.</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><code>build-board-firmware.sh</code><br><small style="color:var(--muted)">board/neorv32_bringup/build-board-firmware.sh</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>build-board-firmware.sh node in board/neorv32_bringup/build-board-firmware.sh.</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><code>build-board-firmware.sh script</code><br><small style="color:var(--muted)">board/neorv32_bringup/build-board-firmware.sh</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>build-board-firmware.sh script node in board/neorv32_bringup/build-board-firmware.sh.</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td><code>build_firmware.sh</code><br><small style="color:var(--muted)">experiments/axi_gemm/build_firmware.sh</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>build_firmware.sh node in experiments/axi_gemm/build_firmware.sh.</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td><code>build_firmware.sh script</code><br><small style="color:var(--muted)">experiments/axi_gemm/build_firmware.sh</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>build_firmware.sh script node in experiments/axi_gemm/build_firmware.sh.</td>
+</tr>
+</table>
+
+<div class="grid">
+  <div class="card">
+    <h4>Key Files</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>File</th><th>Coverage</th></tr>
+      <tr><td><code>soc_echo_common/firmware/build.sh</code></td><td>3 nodes</td></tr>
+<tr><td><code>board/neorv32_bringup/build-board-firmware.sh</code></td><td>2 nodes</td></tr>
+<tr><td><code>experiments/axi_gemm/build_firmware.sh</code></td><td>2 nodes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Design Notes</h4>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x3, defines x1, calls x1. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+  </div>
+</div>
+<hr>
+
+<!-- ====== 4. CLI & Skill Installers ====== -->
+<h2 id="cli-skills">4. CLI &amp; Skill Installers</h2>
+<p>CLI &amp; Skill Installers groups implementation around experiments, firmware, axi, mainc, mostly in conv_dataflows/firmware/main.c, vww_axi/firmware/main.c, experiments/conv_dataflows/summarize.py. This section covers 125 nodes and 256 internal edges; the diagram shows only representative relationships to stay readable.</p>
+
+<div class="mermaid">
+%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    %% Section: CLI &amp; Skill Installers (125 nodes, 256 edges)
+    subgraph cli_skills_experiments_conv_dataflows_summarize_92aadde5["experiments/conv_dataflows/summarize.py"]
+        experiments_conv_dataflows_summarize_axi_38076b95("axi()<br/><small>experiments/conv_dataflows/summarize.py</small>")
+        experiments_conv_dataflows_summarize_read_record_6eac6d26("read_record()<br/><small>experiments/conv_dataflows/summarize.py</small>")
+        experiments_conv_dataflows_summarize_schedules_5b59055d("schedules()<br/><small>experiments/conv_dataflows/summarize.py</small>")
+        experiments_conv_dataflows_summarize_write_csv_ce75023e("write_csv()<br/><small>experiments/conv_dataflows/summarize.py</small>")
+        experiments_conv_dataflows_summarize_isolated_496170bd("isolated()<br/><small>experiments/conv_dataflows/summarize.py</small>")
+        experiments_conv_dataflows_summarize_read_utiliz_28131c5a("read_utilization()<br/><small>experiments/conv_dataflows/summarize.py</small>")
+    end
+    subgraph cli_skills_conv_dataflows_firmware_main_c_14e9b560["conv_dataflows/firmware/main.c"]
+        experiments_conv_dataflows_firmware_main_main_3884a8ac("main()<br/><small>conv_dataflows/firmware/main.c</small>")
+        experiments_conv_dataflows_firmware_main_c51ac318("conv dataflows/firmware/main.c")
+        experiments_conv_dataflows_firmware_main_run_cas_e5e2c236("run_case()<br/><small>conv_dataflows/firmware/main.c</small>")
+    end
+    subgraph cli_skills_External_generated_0c226fa1["External / generated"]
+        re_c387c982("re")
+        csv_6cc98174("csv")
+    end
+    subgraph cli_skills_experiments_axi_echo_summarize_py_45c9f072["experiments/axi_echo/summarize.py"]
+        experiments_axi_echo_summarize_main_0b31d04b("main()<br/><small>experiments/axi_echo/summarize.py</small>")
+        experiments_axi_echo_summarize_write_csv_7e7ba509("write_csv()<br/><small>experiments/axi_echo/summarize.py</small>")
+    end
+    subgraph cli_skills_experiments_axi_gemm_summarize_py_368ca5aa["experiments/axi_gemm/summarize.py"]
+        experiments_axi_gemm_summarize_main_5ee57abe("main()<br/><small>experiments/axi_gemm/summarize.py</small>")
+        experiments_axi_gemm_summarize_write_csv_b849f161("write_csv()<br/><small>experiments/axi_gemm/summarize.py</small>")
+    end
+    subgraph cli_skills_vww_axi_firmware_main_c_7449a665["vww_axi/firmware/main.c"]
+        experiments_vww_axi_firmware_main_main_759fd6d4("main()<br/><small>vww_axi/firmware/main.c</small>")
+        experiments_vww_axi_firmware_main_dc3dcf42("vww_axi/firmware/main.c")
+    end
+    experiments_axi_gemm_firmware_main_main_58f2da2f("main()<br/><small>axi_gemm/firmware/main.c</small>")
+    experiments_axi_echo_summarize_main_0b31d04b -->|calls| re_c387c982
+    experiments_axi_echo_summarize_main_0b31d04b -->|calls| experiments_axi_echo_summarize_write_csv_7e7ba509
+    experiments_axi_echo_summarize_write_csv_7e7ba509 -->|calls| csv_6cc98174
+    experiments_axi_gemm_summarize_main_5ee57abe -->|calls| re_c387c982
+    experiments_axi_gemm_summarize_main_5ee57abe -->|calls| experiments_axi_gemm_summarize_write_csv_b849f161
+    experiments_axi_gemm_summarize_write_csv_b849f161 -->|calls| csv_6cc98174
+    experiments_conv_dataflows_summarize_axi_38076b95 -->|calls| re_c387c982
+    experiments_conv_dataflows_summarize_axi_38076b95 -->|calls| experiments_conv_dataflows_summarize_read_record_6eac6d26
+    experiments_conv_dataflows_summarize_axi_38076b95 -->|calls| experiments_conv_dataflows_summarize_schedules_5b59055d
+    experiments_conv_dataflows_summarize_axi_38076b95 -->|calls| experiments_conv_dataflows_summarize_write_csv_ce75023e
+    experiments_conv_dataflows_summarize_isolated_496170bd -->|calls| experiments_conv_dataflows_summarize_write_csv_ce75023e
+    experiments_conv_dataflows_summarize_isolated_496170bd -->|calls| experiments_conv_dataflows_summarize_read_utiliz_28131c5a
+    experiments_conv_dataflows_summarize_isolated_496170bd -->|calls| re_c387c982
+    experiments_conv_dataflows_summarize_isolated_496170bd -->|calls| experiments_conv_dataflows_summarize_schedules_5b59055d
+    experiments_conv_dataflows_summarize_read_record_6eac6d26 -->|calls| re_c387c982
+    experiments_conv_dataflows_summarize_read_utiliz_28131c5a -->|calls| re_c387c982
+    experiments_conv_dataflows_summarize_write_csv_ce75023e -->|calls| csv_6cc98174
+    experiments_conv_dataflows_firmware_main_main_3884a8ac -->|calls| experiments_conv_dataflows_firmware_main_run_cas_e5e2c236
+    %% Omitted for readability: 107 nodes, 0 edges
+    class experiments_conv_dataflows_summarize_axi_38076b95 function;
+    class experiments_conv_dataflows_summarize_read_record_6eac6d26 function;
+    class experiments_conv_dataflows_summarize_schedules_5b59055d function;
+    class experiments_conv_dataflows_summarize_write_csv_ce75023e function;
+    class experiments_conv_dataflows_summarize_isolated_496170bd function;
+    class experiments_conv_dataflows_summarize_read_utiliz_28131c5a function;
+    class experiments_conv_dataflows_firmware_main_main_3884a8ac function;
+    class experiments_conv_dataflows_firmware_main_c51ac318 function;
+    class experiments_conv_dataflows_firmware_main_run_cas_e5e2c236 function;
+    class re_c387c982 function;
+    class csv_6cc98174 function;
+    class experiments_axi_echo_summarize_main_0b31d04b function;
+    class experiments_axi_echo_summarize_write_csv_7e7ba509 function;
+    class experiments_axi_gemm_summarize_main_5ee57abe function;
+    class experiments_axi_gemm_summarize_write_csv_b849f161 function;
+    class experiments_vww_axi_firmware_main_main_759fd6d4 function;
+    class experiments_vww_axi_firmware_main_dc3dcf42 function;
+    class experiments_axi_gemm_firmware_main_main_58f2da2f function;
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<h3>Call Details</h3>
+<table class="call-table">
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:28%">Node</th>
+  <th style="width:10%">Type</th>
+  <th style="width:17%">Caller</th>
+  <th style="width:20%">Callees</th>
+  <th style="width:20%">Description</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><code>main()</code><br><small style="color:var(--muted)">experiments/axi_echo/summarize.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>re</code><br><code>write_csv()</code><br><small style="color:var(--muted)">experiments/axi_echo/summarize.py</small></td>
+  <td>main() node in experiments/axi_echo/summarize.py.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><code>write_csv()</code><br><small style="color:var(--muted)">experiments/axi_echo/summarize.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>main()</code><br><small style="color:var(--muted)">experiments/axi_echo/summarize.py</small></td>
+  <td><code>csv</code></td>
+  <td>write_csv() node in experiments/axi_echo/summarize.py.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><code>main()</code><br><small style="color:var(--muted)">experiments/axi_gemm/summarize.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>re</code><br><code>write_csv()</code><br><small style="color:var(--muted)">experiments/axi_gemm/summarize.py</small></td>
+  <td>main() node in experiments/axi_gemm/summarize.py.</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><code>write_csv()</code><br><small style="color:var(--muted)">experiments/axi_gemm/summarize.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>main()</code><br><small style="color:var(--muted)">experiments/axi_gemm/summarize.py</small></td>
+  <td><code>csv</code></td>
+  <td>write_csv() node in experiments/axi_gemm/summarize.py.</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><code>axi()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/summarize.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>re</code><br><code>read_record()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/summarize.py</small><br><code>schedules()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/summarize.py</small><br>+1 more</td>
+  <td>axi() node in experiments/conv_dataflows/summarize.py.</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td><code>isolated()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/summarize.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>re</code><br><code>read_utilization()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/summarize.py</small><br><code>schedules()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/summarize.py</small><br>+1 more</td>
+  <td>isolated() node in experiments/conv_dataflows/summarize.py.</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td><code>read_record()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/summarize.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>axi()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/summarize.py</small></td>
+  <td><code>re</code></td>
+  <td>read_record() node in experiments/conv_dataflows/summarize.py.</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td><code>read_utilization()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/summarize.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>isolated()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/summarize.py</small></td>
+  <td><code>re</code></td>
+  <td>read_utilization() node in experiments/conv_dataflows/summarize.py.</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td><code>schedules()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/summarize.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>axi()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/summarize.py</small><br><code>isolated()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/summarize.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>schedules() node in experiments/conv_dataflows/summarize.py.</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td><code>write_csv()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/summarize.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>axi()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/summarize.py</small><br><code>isolated()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/summarize.py</small></td>
+  <td><code>csv</code></td>
+  <td>write_csv() node in experiments/conv_dataflows/summarize.py.</td>
+</tr>
+<tr>
+  <td>11</td>
+  <td><code>echo_cycles_per_byte()</code><br><small style="color:var(--muted)">experiments/kalagi_os4x4/summarize-sizes.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>main()</code><br><small style="color:var(--muted)">experiments/kalagi_os4x4/summarize-sizes.py</small></td>
+  <td><code>csv</code></td>
+  <td>echo_cycles_per_byte() node in experiments/kalagi_os4x4/summarize-sizes.py.</td>
+</tr>
+<tr>
+  <td>12</td>
+  <td><code>main()</code><br><small style="color:var(--muted)">experiments/kalagi_os4x4/summarize-sizes.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>csv</code><br><code>echo_cycles_per_byte()</code><br><small style="color:var(--muted)">experiments/kalagi_os4x4/summarize-sizes.py</small><br><code>model()</code><br><small style="color:var(--muted)">experiments/kalagi_os4x4/summarize-sizes.py</small><br>+2 more</td>
+  <td>main() node in experiments/kalagi_os4x4/summarize-sizes.py.</td>
+</tr>
+<tr>
+  <td>13</td>
+  <td><code>read_measurements()</code><br><small style="color:var(--muted)">experiments/kalagi_os4x4/summarize-sizes.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>main()</code><br><small style="color:var(--muted)">experiments/kalagi_os4x4/summarize-sizes.py</small></td>
+  <td><code>re</code></td>
+  <td>read_measurements() node in experiments/kalagi_os4x4/summarize-sizes.py.</td>
+</tr>
+<tr>
+  <td>14</td>
+  <td><code>utilization()</code><br><small style="color:var(--muted)">experiments/kalagi_os4x4/summarize-sizes.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>main()</code><br><small style="color:var(--muted)">experiments/kalagi_os4x4/summarize-sizes.py</small></td>
+  <td><code>re</code></td>
+  <td>utilization() node in experiments/kalagi_os4x4/summarize-sizes.py.</td>
+</tr>
+<tr>
+  <td>15</td>
+  <td><code>copy_instructions()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/summarize.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>main()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/summarize.py</small></td>
+  <td><code>re</code></td>
+  <td>copy_instructions() node in experiments/soc_echo_common/summarize.py.</td>
+</tr>
+<tr>
+  <td>16</td>
+  <td><code>main()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/summarize.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>copy_instructions()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/summarize.py</small><br><code>validate()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/summarize.py</small><br><code>write_csv()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/summarize.py</small></td>
+  <td>main() node in experiments/soc_echo_common/summarize.py.</td>
+</tr>
+<tr>
+  <td>17</td>
+  <td><code>validate()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/summarize.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>main()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/summarize.py</small></td>
+  <td><code>re</code></td>
+  <td>validate() node in experiments/soc_echo_common/summarize.py.</td>
+</tr>
+<tr>
+  <td>18</td>
+  <td><code>write_csv()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/summarize.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>main()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/summarize.py</small></td>
+  <td><code>csv</code></td>
+  <td>write_csv() node in experiments/soc_echo_common/summarize.py.</td>
+</tr>
+<tr>
+  <td>19</td>
+  <td><code>analyze()</code><br><small style="color:var(--muted)">results/sabatini_kv260/compare_e2e.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>main()</code><br><small style="color:var(--muted)">results/sabatini_kv260/compare_e2e.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>Orchestrates analysis and returns structured documentation data.</td>
+</tr>
+<tr>
+  <td>20</td>
+  <td><code>main()</code><br><small style="color:var(--muted)">results/sabatini_kv260/compare_e2e.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>analyze()</code><br><small style="color:var(--muted)">results/sabatini_kv260/compare_e2e.py</small><br><code>argparse</code><br><code>csv</code></td>
+  <td>main() node in results/sabatini_kv260/compare_e2e.py.</td>
+</tr>
+<tr>
+  <td>21</td>
+  <td><code>axi_dma_probe/summarize.py</code><br><small style="color:var(--muted)">experiments/axi_dma_probe/summarize.py</small></td>
+  <td><span class="tag tag-class">Module</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>csv</code><br><code>pathlib</code><br><code>re</code><br>+1 more</td>
+  <td>Module file in experiments/axi_dma_probe/summarize.py.</td>
+</tr>
+<tr>
+  <td>22</td>
+  <td><code>axi_echo/summarize.py</code><br><small style="color:var(--muted)">experiments/axi_echo/summarize.py</small></td>
+  <td><span class="tag tag-class">Module</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>csv</code><br><code>pathlib</code><br><code>re</code><br>+2 more</td>
+  <td>Module file in experiments/axi_echo/summarize.py.</td>
+</tr>
+<tr>
+  <td>23</td>
+  <td><code>Path</code><br><small style="color:var(--muted)"></small></td>
+  <td><span class="tag tag-class">Class</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Path node in project.</td>
+</tr>
+<tr>
+  <td>24</td>
+  <td><code>axi_gemm/summarize.py</code><br><small style="color:var(--muted)">experiments/axi_gemm/summarize.py</small></td>
+  <td><span class="tag tag-class">Module</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>csv</code><br><code>pathlib</code><br><code>re</code><br>+2 more</td>
+  <td>Module file in experiments/axi_gemm/summarize.py.</td>
+</tr>
+<tr>
+  <td>25</td>
+  <td><code>Path</code><br><small style="color:var(--muted)"></small></td>
+  <td><span class="tag tag-class">Class</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Path node in project.</td>
+</tr>
+<tr>
+  <td>26</td>
+  <td><code>conv_dataflows/summarize.py</code><br><small style="color:var(--muted)">experiments/conv_dataflows/summarize.py</small></td>
+  <td><span class="tag tag-class">Module</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>argparse</code><br><code>collections</code><br><code>csv</code><br>+2 more</td>
+  <td>Module file in experiments/conv_dataflows/summarize.py.</td>
+</tr>
+<tr>
+  <td>27</td>
+  <td><code>summarize-sizes.py</code><br><small style="color:var(--muted)">experiments/kalagi_os4x4/summarize-sizes.py</small></td>
+  <td><span class="tag tag-class">Module</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>argparse</code><br><code>collections</code><br><code>csv</code><br>+2 more</td>
+  <td>Module file in experiments/kalagi_os4x4/summarize-sizes.py.</td>
+</tr>
+<tr>
+  <td>28</td>
+  <td><code>soc_echo_common/summarize.py</code><br><small style="color:var(--muted)">experiments/soc_echo_common/summarize.py</small></td>
+  <td><span class="tag tag-class">Module</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>argparse</code><br><code>csv</code><br><code>pathlib</code><br>+2 more</td>
+  <td>Module file in experiments/soc_echo_common/summarize.py.</td>
+</tr>
+<tr>
+  <td>29</td>
+  <td><code>compare_e2e.py</code><br><small style="color:var(--muted)">results/sabatini_kv260/compare_e2e.py</small></td>
+  <td><span class="tag tag-class">Module</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>argparse</code><br><code>collections</code><br><code>csv</code><br>+2 more</td>
+  <td>Module file in results/sabatini_kv260/compare_e2e.py.</td>
+</tr>
+<tr>
+  <td>30</td>
+  <td><code>Path</code><br><small style="color:var(--muted)"></small></td>
+  <td><span class="tag tag-class">Class</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Path node in project.</td>
+</tr>
+</table>
+
+<div class="grid">
+  <div class="card">
+    <h4>Key Files</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>File</th><th>Coverage</th></tr>
+      <tr><td><code>conv_dataflows/firmware/main.c</code></td><td>21 nodes</td></tr>
+<tr><td><code>vww_axi/firmware/main.c</code></td><td>18 nodes</td></tr>
+<tr><td><code>axi_gemm/firmware/main.c</code></td><td>8 nodes</td></tr>
+<tr><td><code>experiments/conv_dataflows/summarize.py</code></td><td>8 nodes</td></tr>
+<tr><td><code>experiments/kalagi_os4x4/summarize-sizes.py</code></td><td>6 nodes</td></tr>
+<tr><td><code>experiments/soc_echo_common/summarize.py</code></td><td>6 nodes</td></tr>
+<tr><td><code>experiments/vww_axi/plot_reuse.py</code></td><td>6 nodes</td></tr>
+<tr><td><code>axi_dma_probe/firmware/main.c</code></td><td>5 nodes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Design Notes</h4>
+    <p>This section comes from graphify community clustering. Relationship summary: calls x109, contains x83, imports x42, explains x9. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+  </div>
+</div>
+<hr>
+
+<!-- ====== 5. Tests & Fixtures ====== -->
+<h2 id="tests-fixtures">5. Tests &amp; Fixtures</h2>
+<p>Tests &amp; Fixtures groups implementation around conv, dataflows, experiments, dataflow, mostly in experiments/conv_dataflows/tb_conv_dataflows.sv, experiments/conv_dataflows/conv_dataflow_tile.sv. This section covers 9 nodes and 8 internal edges; the diagram shows only representative relationships to stay readable.</p>
+
+<div class="mermaid">
+%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    %% Section: Tests &amp; Fixtures (9 nodes, 8 edges)
+    subgraph tests_fixtures_experiments_conv_dataflows_tb_con_26dffc56["experiments/conv_dataflows/tb_conv_dataflows.sv"]
+        experiments_conv_dataflows_tb_conv_dataflows_dat_72f50a45("dataflow_strip_case<br/><small>experiments/conv_dataflows/tb_conv_dataflows.sv</small>")
+        experiments_conv_dataflows_tb_conv_dataflows_2d6a16b6("tb_conv_dataflows.sv")
+        experiments_conv_dataflows_tb_conv_dataflows_tb_2c297296("tb_conv_dataflows<br/><small>experiments/conv_dataflows/tb_conv_dataflows.sv</small>")
+        experiments_conv_dataflows_tb_conv_dataflows_dat_9f2c21e7("exercise<br/><small>experiments/conv_dataflows/tb_conv_dataflows.sv</small>")
+        experiments_conv_dataflows_tb_conv_dataflows_dat_27dd3254("next_byte()<br/><small>experiments/conv_dataflows/tb_conv_dataflows.sv</small>")
+    end
+    subgraph tests_fixtures_experiments_conv_dataflows_conv_d_b53d961e["experiments/conv_dataflows/conv_dataflow_tile.sv"]
+        experiments_conv_dataflows_conv_dataflow_tile_0fa64cac("conv_dataflow_tile.sv")
+        experiments_conv_dataflows_conv_dataflow_tile_co_e1166aa0("conv_dataflow_tile<br/><small>experiments/conv_dataflows/conv_dataflow_tile.sv</small>")
+        experiments_conv_dataflows_conv_dataflow_tile_co_ad2c38ee("input_sample()<br/><small>experiments/conv_dataflows/conv_dataflow_tile.sv</small>")
+        experiments_conv_dataflows_conv_dataflow_tile_co_b1953ec9("filter_sample()<br/><small>experiments/conv_dataflows/conv_dataflow_tile.sv</small>")
+    end
+    experiments_conv_dataflows_conv_dataflow_tile_0fa64cac -->|defines| experiments_conv_dataflows_conv_dataflow_tile_co_e1166aa0
+    experiments_conv_dataflows_tb_conv_dataflows_2d6a16b6 -->|defines| experiments_conv_dataflows_tb_conv_dataflows_tb_2c297296
+    experiments_conv_dataflows_tb_conv_dataflows_2d6a16b6 -->|defines| experiments_conv_dataflows_tb_conv_dataflows_dat_72f50a45
+    experiments_conv_dataflows_tb_conv_dataflows_dat_72f50a45 -->|instantiates| experiments_conv_dataflows_tb_conv_dataflows_dat_9f2c21e7
+    experiments_conv_dataflows_tb_conv_dataflows_dat_72f50a45 -->|instantiates| experiments_conv_dataflows_conv_dataflow_tile_co_e1166aa0
+    experiments_conv_dataflows_conv_dataflow_tile_co_e1166aa0 -->|contains| experiments_conv_dataflows_conv_dataflow_tile_co_ad2c38ee
+    experiments_conv_dataflows_conv_dataflow_tile_co_e1166aa0 -->|contains| experiments_conv_dataflows_conv_dataflow_tile_co_b1953ec9
+    experiments_conv_dataflows_tb_conv_dataflows_dat_72f50a45 -->|contains| experiments_conv_dataflows_tb_conv_dataflows_dat_27dd3254
+    class experiments_conv_dataflows_tb_conv_dataflows_dat_72f50a45 function;
+    class experiments_conv_dataflows_tb_conv_dataflows_2d6a16b6 function;
+    class experiments_conv_dataflows_tb_conv_dataflows_tb_2c297296 function;
+    class experiments_conv_dataflows_tb_conv_dataflows_dat_9f2c21e7 function;
+    class experiments_conv_dataflows_tb_conv_dataflows_dat_27dd3254 function;
+    class experiments_conv_dataflows_conv_dataflow_tile_0fa64cac function;
+    class experiments_conv_dataflows_conv_dataflow_tile_co_e1166aa0 function;
+    class experiments_conv_dataflows_conv_dataflow_tile_co_ad2c38ee function;
+    class experiments_conv_dataflows_conv_dataflow_tile_co_b1953ec9 function;
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<h3>Call Details</h3>
+<table class="call-table">
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:28%">Node</th>
+  <th style="width:10%">Type</th>
+  <th style="width:17%">Caller</th>
+  <th style="width:20%">Callees</th>
+  <th style="width:20%">Description</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><code>conv_dataflow_tile.sv</code><br><small style="color:var(--muted)">experiments/conv_dataflows/conv_dataflow_tile.sv</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>conv_dataflow_tile.sv node in experiments/conv_dataflows/conv_dataflow_tile.sv.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><code>conv_dataflow_tile</code><br><small style="color:var(--muted)">experiments/conv_dataflows/conv_dataflow_tile.sv</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>conv_dataflow_tile node in experiments/conv_dataflows/conv_dataflow_tile.sv.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><code>filter_sample()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/conv_dataflow_tile.sv</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>filter_sample() node in experiments/conv_dataflows/conv_dataflow_tile.sv.</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><code>input_sample()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/conv_dataflow_tile.sv</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>input_sample() node in experiments/conv_dataflows/conv_dataflow_tile.sv.</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><code>tb_conv_dataflows.sv</code><br><small style="color:var(--muted)">experiments/conv_dataflows/tb_conv_dataflows.sv</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>tb_conv_dataflows.sv node in experiments/conv_dataflows/tb_conv_dataflows.sv.</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td><code>dataflow_strip_case</code><br><small style="color:var(--muted)">experiments/conv_dataflows/tb_conv_dataflows.sv</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>dataflow_strip_case node in experiments/conv_dataflows/tb_conv_dataflows.sv.</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td><code>exercise</code><br><small style="color:var(--muted)">experiments/conv_dataflows/tb_conv_dataflows.sv</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>exercise node in experiments/conv_dataflows/tb_conv_dataflows.sv.</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td><code>next_byte()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/tb_conv_dataflows.sv</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>next_byte() node in experiments/conv_dataflows/tb_conv_dataflows.sv.</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td><code>tb_conv_dataflows</code><br><small style="color:var(--muted)">experiments/conv_dataflows/tb_conv_dataflows.sv</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>tb_conv_dataflows node in experiments/conv_dataflows/tb_conv_dataflows.sv.</td>
+</tr>
+</table>
+
+<div class="grid">
+  <div class="card">
+    <h4>Key Files</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>File</th><th>Coverage</th></tr>
+      <tr><td><code>experiments/conv_dataflows/tb_conv_dataflows.sv</code></td><td>5 nodes</td></tr>
+<tr><td><code>experiments/conv_dataflows/conv_dataflow_tile.sv</code></td><td>4 nodes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Design Notes</h4>
+    <p>This section comes from graphify community clustering. Relationship summary: defines x3, contains x3, instantiates x2. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+  </div>
+</div>
+<hr>
+
+<!-- ====== 6. Experiments Prepare Echo ====== -->
+<h2 id="experiments-prepare-echo">6. Experiments Prepare Echo</h2>
+<p>Experiments Prepare Echo groups implementation around experiments, prepare, echo, axi, mostly in experiments/soc_echo_common/prepare.py, experiments/conv_dataflows/prepare_axi.py, experiments/axi_dma_probe/prepare_testbench.py. This section covers 22 nodes and 32 internal edges; the diagram shows only representative relationships to stay readable.</p>
+
+<div class="mermaid">
+%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    %% Section: Experiments Prepare Echo (22 nodes, 32 edges)
+    subgraph experiments_prepare_echo_experiments_soc_echo_co_45864d52["experiments/soc_echo_common/prepare.py"]
+        experiments_soc_echo_common_prepare_d02b59b7("prepare.py")
+        experiments_soc_echo_common_prepare_neorv_fc0929f2("neorv()<br/><small>experiments/soc_echo_common/prepare.py</small>")
+        experiments_soc_echo_common_prepare_pulp_0df256e3("pulp()<br/><small>experiments/soc_echo_common/prepare.py</small>")
+        experiments_soc_echo_common_prepare_replace_cface6d6("replace()<br/><small>experiments/soc_echo_common/prepare.py</small>")
+        experiments_soc_echo_common_prepare_words_bc32e852("words()<br/><small>experiments/soc_echo_common/prepare.py</small>")
+        experiments_soc_echo_common_prepare_xsim_sources_d16fff7c("xsim_sources()<br/><small>experiments/soc_echo_common/prepare.py</small>")
+        experiments_soc_echo_common_prepare_shared_targe_df46f263("shared_target()<br/><small>experiments/soc_echo_common/prepare.py</small>")
+    end
+    subgraph experiments_prepare_echo_External_generated_a4546c80["External / generated"]
+        subprocess_d2d1e1c0("subprocess")
+        struct_d118e5a3("struct")
+        sys_b4c56ee8("sys")
+        shutil_74870859("shutil")
+    end
+    subgraph experiments_prepare_echo_experiments_conv_datafl_8b62a75f["experiments/conv_dataflows/prepare_axi.py"]
+        experiments_conv_dataflows_prepare_axi_435c0d34("prepare_axi.py")
+        experiments_conv_dataflows_prepare_axi_prepare_db7679a1("prepare()<br/><small>experiments/conv_dataflows/prepare_axi.py</small>")
+        experiments_conv_dataflows_prepare_axi_update_b869677e("update()<br/><small>experiments/conv_dataflows/prepare_axi.py</small>")
+    end
+    subgraph experiments_prepare_echo_experiments_axi_dma_pro_8cec5861["experiments/axi_dma_probe/prepare_testbench.py"]
+        experiments_axi_dma_probe_prepare_testbench_8f586c53("prepare_testbench.py")
+        experiments_axi_dma_probe_prepare_testbench_rati_0a0e2a8d("Constrain the echo testbench to one unc...<br/><small>experiments/axi_dma_probe/prepare_testbench.py</small>")
+    end
+    experiments_axi_echo_prepare_testbench_fe0f7d19("prepare_testbench.py")
+    experiments_axi_gemm_prepare_testbench_9a4460b0("prepare_testbench.py")
+    experiments_conv_dataflows_prepare_axi_prepare_db7679a1 -->|calls| subprocess_d2d1e1c0
+    experiments_conv_dataflows_prepare_axi_prepare_db7679a1 -->|calls| experiments_conv_dataflows_prepare_axi_update_b869677e
+    experiments_soc_echo_common_prepare_neorv_fc0929f2 -->|calls| subprocess_d2d1e1c0
+    experiments_soc_echo_common_prepare_neorv_fc0929f2 -->|calls| experiments_soc_echo_common_prepare_replace_cface6d6
+    experiments_soc_echo_common_prepare_neorv_fc0929f2 -->|calls| experiments_soc_echo_common_prepare_words_bc32e852
+    experiments_soc_echo_common_prepare_pulp_0df256e3 -->|calls| experiments_soc_echo_common_prepare_words_bc32e852
+    experiments_soc_echo_common_prepare_pulp_0df256e3 -->|calls| experiments_soc_echo_common_prepare_xsim_sources_d16fff7c
+    experiments_soc_echo_common_prepare_shared_targe_df46f263 -->|calls| experiments_soc_echo_common_prepare_replace_cface6d6
+    experiments_soc_echo_common_prepare_words_bc32e852 -->|calls| struct_d118e5a3
+    experiments_soc_echo_common_prepare_xsim_sources_d16fff7c -->|calls| experiments_soc_echo_common_prepare_replace_cface6d6
+    experiments_axi_dma_probe_prepare_testbench_8f586c53 -->|imports| sys_b4c56ee8
+    experiments_axi_echo_prepare_testbench_fe0f7d19 -->|imports| sys_b4c56ee8
+    experiments_axi_gemm_prepare_testbench_9a4460b0 -->|imports| sys_b4c56ee8
+    experiments_conv_dataflows_prepare_axi_435c0d34 -->|imports| subprocess_d2d1e1c0
+    experiments_conv_dataflows_prepare_axi_435c0d34 -->|imports| sys_b4c56ee8
+    experiments_conv_dataflows_prepare_axi_435c0d34 -->|imports| shutil_74870859
+    experiments_soc_echo_common_prepare_d02b59b7 -->|imports| struct_d118e5a3
+    experiments_soc_echo_common_prepare_d02b59b7 -->|imports| subprocess_d2d1e1c0
+    experiments_soc_echo_common_prepare_d02b59b7 -->|imports| sys_b4c56ee8
+    %% Omitted for readability: 4 nodes, 0 edges
+    class experiments_soc_echo_common_prepare_d02b59b7 module;
+    class experiments_soc_echo_common_prepare_neorv_fc0929f2 function;
+    class experiments_soc_echo_common_prepare_pulp_0df256e3 function;
+    class experiments_soc_echo_common_prepare_replace_cface6d6 function;
+    class experiments_soc_echo_common_prepare_words_bc32e852 function;
+    class experiments_soc_echo_common_prepare_xsim_sources_d16fff7c function;
+    class experiments_soc_echo_common_prepare_shared_targe_df46f263 function;
+    class subprocess_d2d1e1c0 function;
+    class struct_d118e5a3 function;
+    class sys_b4c56ee8 function;
+    class shutil_74870859 function;
+    class experiments_conv_dataflows_prepare_axi_435c0d34 module;
+    class experiments_conv_dataflows_prepare_axi_prepare_db7679a1 function;
+    class experiments_conv_dataflows_prepare_axi_update_b869677e function;
+    class experiments_axi_dma_probe_prepare_testbench_8f586c53 test;
+    class experiments_axi_dma_probe_prepare_testbench_rati_0a0e2a8d concept;
+    class experiments_axi_echo_prepare_testbench_fe0f7d19 test;
+    class experiments_axi_gemm_prepare_testbench_9a4460b0 test;
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<h3>Call Details</h3>
+<table class="call-table">
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:28%">Node</th>
+  <th style="width:10%">Type</th>
+  <th style="width:17%">Caller</th>
+  <th style="width:20%">Callees</th>
+  <th style="width:20%">Description</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><code>prepare()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/prepare_axi.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>subprocess</code><br><code>update()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/prepare_axi.py</small></td>
+  <td>prepare() node in experiments/conv_dataflows/prepare_axi.py.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><code>update()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/prepare_axi.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>prepare()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/prepare_axi.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>update() node in experiments/conv_dataflows/prepare_axi.py.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><code>neorv()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/prepare.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>replace()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/prepare.py</small><br><code>subprocess</code><br><code>words()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/prepare.py</small></td>
+  <td>neorv() node in experiments/soc_echo_common/prepare.py.</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><code>pulp()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/prepare.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>words()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/prepare.py</small><br><code>xsim_sources()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/prepare.py</small></td>
+  <td>pulp() node in experiments/soc_echo_common/prepare.py.</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><code>replace()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/prepare.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>neorv()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/prepare.py</small><br><code>shared_target()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/prepare.py</small><br><code>xsim_sources()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/prepare.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>replace() node in experiments/soc_echo_common/prepare.py.</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td><code>shared_target()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/prepare.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>replace()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/prepare.py</small></td>
+  <td>shared_target() node in experiments/soc_echo_common/prepare.py.</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td><code>words()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/prepare.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>neorv()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/prepare.py</small><br><code>pulp()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/prepare.py</small></td>
+  <td><code>struct</code></td>
+  <td>words() node in experiments/soc_echo_common/prepare.py.</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td><code>xsim_sources()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/prepare.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>pulp()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/prepare.py</small></td>
+  <td><code>re</code><br><code>replace()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/prepare.py</small></td>
+  <td>xsim_sources() node in experiments/soc_echo_common/prepare.py.</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td><code>axi_dma_probe/prepare_testbench.py</code><br><small style="color:var(--muted)">experiments/axi_dma_probe/prepare_testbench.py</small></td>
+  <td><span class="tag tag-func">Test</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>pathlib</code><br><code>re</code><br><code>sys</code></td>
+  <td>Module file in experiments/axi_dma_probe/prepare_testbench.py.</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td><code>axi_echo/prepare_testbench.py</code><br><small style="color:var(--muted)">experiments/axi_echo/prepare_testbench.py</small></td>
+  <td><span class="tag tag-func">Test</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>pathlib</code><br><code>sys</code></td>
+  <td>Module file in experiments/axi_echo/prepare_testbench.py.</td>
+</tr>
+<tr>
+  <td>11</td>
+  <td><code>axi_gemm/prepare_testbench.py</code><br><small style="color:var(--muted)">experiments/axi_gemm/prepare_testbench.py</small></td>
+  <td><span class="tag tag-func">Test</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>pathlib</code><br><code>re</code><br><code>sys</code></td>
+  <td>Module file in experiments/axi_gemm/prepare_testbench.py.</td>
+</tr>
+<tr>
+  <td>12</td>
+  <td><code>prepare_axi.py</code><br><small style="color:var(--muted)">experiments/conv_dataflows/prepare_axi.py</small></td>
+  <td><span class="tag tag-class">Module</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>argparse</code><br><code>pathlib</code><br><code>shutil</code><br>+2 more</td>
+  <td>Module file in experiments/conv_dataflows/prepare_axi.py.</td>
+</tr>
+<tr>
+  <td>13</td>
+  <td><code>prepare.py</code><br><small style="color:var(--muted)">experiments/soc_echo_common/prepare.py</small></td>
+  <td><span class="tag tag-class">Module</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>argparse</code><br><code>pathlib</code><br><code>re</code><br>+3 more</td>
+  <td>Module file in experiments/soc_echo_common/prepare.py.</td>
+</tr>
+<tr>
+  <td>14</td>
+  <td><code>Constrain the echo testbench to one uncached CPU with its built-in DMA enabled.</code><br><small style="color:var(--muted)">experiments/axi_dma_probe/prepare_testbench.py</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Design note for Constrain the echo testbench to one uncached CPU with its built-in DMA enabled..</td>
+</tr>
+<tr>
+  <td>15</td>
+  <td><code>Connect the existing NEORV32 simulation harness to the AXI echo model.</code><br><small style="color:var(--muted)">experiments/axi_echo/prepare_testbench.py</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Design note for Connect the existing NEORV32 simulation harness to the AXI echo model..</td>
+</tr>
+<tr>
+  <td>16</td>
+  <td><code>Connect the pinned NEORV32 testbench to the AXI GEMM peripheral.</code><br><small style="color:var(--muted)">experiments/axi_gemm/prepare_testbench.py</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Design note for Connect the pinned NEORV32 testbench to the AXI GEMM peripheral..</td>
+</tr>
+<tr>
+  <td>17</td>
+  <td><code>Stage the 8x4 convolution strip behind the tested NEORV32 XBUS–AXI target.</code><br><small style="color:var(--muted)">experiments/conv_dataflows/prepare_axi.py</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Design note for Stage the 8x4 convolution strip behind the tested NEORV32 XBUS–AXI target..</td>
+</tr>
+<tr>
+  <td>18</td>
+  <td><code>Stage the same word echo target on the two simulated interconnects.</code><br><small style="color:var(--muted)">experiments/soc_echo_common/prepare.py</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Design note for Stage the same word echo target on the two simulated interconnects..</td>
+</tr>
+<tr>
+  <td>19</td>
+  <td><code>shutil</code><br><small style="color:var(--muted)"></small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>prepare_axi.py</code><br><small style="color:var(--muted)">experiments/conv_dataflows/prepare_axi.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>shutil node in project.</td>
+</tr>
+<tr>
+  <td>20</td>
+  <td><code>struct</code><br><small style="color:var(--muted)"></small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>extract_layer()</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small><br><code>extract_vww_tile.py</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small><br><code>isolated_model()</code><br><small style="color:var(--muted)">experiments/vww_axi/validate_litert.py</small><br>+3 more</td>
+  <td>No direct outbound edge</td>
+  <td>struct node in project.</td>
+</tr>
+<tr>
+  <td>21</td>
+  <td><code>subprocess</code><br><small style="color:var(--muted)"></small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>neorv()</code><br><small style="color:var(--muted)">experiments/soc_echo_common/prepare.py</small><br><code>prepare()</code><br><small style="color:var(--muted)">experiments/conv_dataflows/prepare_axi.py</small><br><code>prepare.py</code><br><small style="color:var(--muted)">experiments/soc_echo_common/prepare.py</small><br>+1 more</td>
+  <td>No direct outbound edge</td>
+  <td>subprocess node in project.</td>
+</tr>
+<tr>
+  <td>22</td>
+  <td><code>sys</code><br><small style="color:var(--muted)"></small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>extract_vww_conv3x3.py</code><br><small style="color:var(--muted)">experiments/conv_dataflows/extract_vww_conv3x3.py</small><br><code>extract_vww_layer.py</code><br><small style="color:var(--muted)">experiments/vww_axi/extract_vww_layer.py</small><br><code>prepare.py</code><br><small style="color:var(--muted)">experiments/soc_echo_common/prepare.py</small><br>+8 more</td>
+  <td>No direct outbound edge</td>
+  <td>sys node in project.</td>
+</tr>
+</table>
+
+<div class="grid">
+  <div class="card">
+    <h4>Key Files</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>File</th><th>Coverage</th></tr>
+      <tr><td><code>experiments/soc_echo_common/prepare.py</code></td><td>8 nodes</td></tr>
+<tr><td><code>experiments/conv_dataflows/prepare_axi.py</code></td><td>4 nodes</td></tr>
+<tr><td><code>experiments/axi_dma_probe/prepare_testbench.py</code></td><td>2 nodes</td></tr>
+<tr><td><code>experiments/axi_echo/prepare_testbench.py</code></td><td>2 nodes</td></tr>
+<tr><td><code>experiments/axi_gemm/prepare_testbench.py</code></td><td>2 nodes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Design Notes</h4>
+    <p>This section comes from graphify community clustering. Relationship summary: calls x10, imports x8, contains x8, explains x5. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+  </div>
+</div>
+<hr>
+
+<!-- ====== 7. Vww Axi Summarizepy ====== -->
+<h2 id="vww-axi-summarizepy">7. Vww Axi Summarizepy</h2>
+<p>Vww Axi Summarizepy groups implementation around vww, axi, summarizepy, experiments, mostly in experiments/vww_axi/summarize.py. This section covers 10 nodes and 21 internal edges; the diagram shows only representative relationships to stay readable.</p>
+
+<div class="mermaid">
+%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    %% Section: Vww Axi Summarizepy (10 nodes, 21 edges)
+    subgraph vww_axi_summarizepy_experiments_vww_axi_summariz_1da40e39["experiments/vww_axi/summarize.py"]
+        experiments_vww_axi_summarize_main_512ed790("main()<br/><small>experiments/vww_axi/summarize.py</small>")
+        experiments_vww_axi_summarize_hybrid_metrics_876b473a("hybrid_metrics()<br/><small>experiments/vww_axi/summarize.py</small>")
+        experiments_vww_axi_summarize_a26c65a5("summarize.py")
+        experiments_vww_axi_summarize_phase_metrics_8680900e("phase_metrics()<br/><small>experiments/vww_axi/summarize.py</small>")
+        experiments_vww_axi_summarize_resident_metrics_780a6f56("resident_metrics()<br/><small>experiments/vww_axi/summarize.py</small>")
+        experiments_vww_axi_summarize_read_record_0e534aa6("read_record()<br/><small>experiments/vww_axi/summarize.py</small>")
+        experiments_vww_axi_summarize_write_record_b87d4600("write_record()<br/><small>experiments/vww_axi/summarize.py</small>")
+        experiments_vww_axi_summarize_rationale_2_862ab22b("Validate the VWW AXI run against the in...<br/><small>experiments/vww_axi/summarize.py</small>")
+    end
+    subgraph vww_axi_summarizepy_External_generated_19e88702["External / generated"]
+        json_05d97e6e("json")
+        experiments_vww_axi_summarize_py_path_c149c046("Path")
+    end
+    experiments_vww_axi_summarize_hybrid_metrics_876b473a -->|calls| json_05d97e6e
+    experiments_vww_axi_summarize_hybrid_metrics_876b473a -->|calls| experiments_vww_axi_summarize_read_record_0e534aa6
+    experiments_vww_axi_summarize_main_512ed790 -->|calls| experiments_vww_axi_summarize_hybrid_metrics_876b473a
+    experiments_vww_axi_summarize_main_512ed790 -->|calls| experiments_vww_axi_summarize_read_record_0e534aa6
+    experiments_vww_axi_summarize_main_512ed790 -->|calls| json_05d97e6e
+    experiments_vww_axi_summarize_main_512ed790 -->|calls| experiments_vww_axi_summarize_resident_metrics_780a6f56
+    experiments_vww_axi_summarize_main_512ed790 -->|calls| experiments_vww_axi_summarize_phase_metrics_8680900e
+    experiments_vww_axi_summarize_main_512ed790 -->|calls| experiments_vww_axi_summarize_write_record_b87d4600
+    experiments_vww_axi_summarize_phase_metrics_8680900e -->|calls| experiments_vww_axi_summarize_read_record_0e534aa6
+    experiments_vww_axi_summarize_resident_metrics_780a6f56 -->|calls| experiments_vww_axi_summarize_read_record_0e534aa6
+    experiments_vww_axi_summarize_a26c65a5 -->|imports| json_05d97e6e
+    class experiments_vww_axi_summarize_main_512ed790 function;
+    class experiments_vww_axi_summarize_hybrid_metrics_876b473a function;
+    class experiments_vww_axi_summarize_a26c65a5 module;
+    class experiments_vww_axi_summarize_phase_metrics_8680900e function;
+    class experiments_vww_axi_summarize_resident_metrics_780a6f56 function;
+    class experiments_vww_axi_summarize_read_record_0e534aa6 function;
+    class experiments_vww_axi_summarize_write_record_b87d4600 function;
+    class experiments_vww_axi_summarize_rationale_2_862ab22b concept;
+    class json_05d97e6e function;
+    class experiments_vww_axi_summarize_py_path_c149c046 klass;
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<h3>Call Details</h3>
+<table class="call-table">
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:28%">Node</th>
+  <th style="width:10%">Type</th>
+  <th style="width:17%">Caller</th>
+  <th style="width:20%">Callees</th>
+  <th style="width:20%">Description</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><code>hybrid_metrics()</code><br><small style="color:var(--muted)">experiments/vww_axi/summarize.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>main()</code><br><small style="color:var(--muted)">experiments/vww_axi/summarize.py</small></td>
+  <td><code>csv</code><br><code>json</code><br><code>re</code><br>+1 more</td>
+  <td>hybrid_metrics() node in experiments/vww_axi/summarize.py.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><code>main()</code><br><small style="color:var(--muted)">experiments/vww_axi/summarize.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>hybrid_metrics()</code><br><small style="color:var(--muted)">experiments/vww_axi/summarize.py</small><br><code>json</code><br><code>phase_metrics()</code><br><small style="color:var(--muted)">experiments/vww_axi/summarize.py</small><br>+4 more</td>
+  <td>main() node in experiments/vww_axi/summarize.py.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><code>phase_metrics()</code><br><small style="color:var(--muted)">experiments/vww_axi/summarize.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>main()</code><br><small style="color:var(--muted)">experiments/vww_axi/summarize.py</small></td>
+  <td><code>read_record()</code><br><small style="color:var(--muted)">experiments/vww_axi/summarize.py</small></td>
+  <td>phase_metrics() node in experiments/vww_axi/summarize.py.</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><code>read_record()</code><br><small style="color:var(--muted)">experiments/vww_axi/summarize.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>hybrid_metrics()</code><br><small style="color:var(--muted)">experiments/vww_axi/summarize.py</small><br><code>main()</code><br><small style="color:var(--muted)">experiments/vww_axi/summarize.py</small><br><code>phase_metrics()</code><br><small style="color:var(--muted)">experiments/vww_axi/summarize.py</small><br>+1 more</td>
+  <td><code>re</code></td>
+  <td>read_record() node in experiments/vww_axi/summarize.py.</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><code>resident_metrics()</code><br><small style="color:var(--muted)">experiments/vww_axi/summarize.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>main()</code><br><small style="color:var(--muted)">experiments/vww_axi/summarize.py</small></td>
+  <td><code>read_record()</code><br><small style="color:var(--muted)">experiments/vww_axi/summarize.py</small></td>
+  <td>resident_metrics() node in experiments/vww_axi/summarize.py.</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td><code>write_record()</code><br><small style="color:var(--muted)">experiments/vww_axi/summarize.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>main()</code><br><small style="color:var(--muted)">experiments/vww_axi/summarize.py</small></td>
+  <td><code>csv</code></td>
+  <td>write_record() node in experiments/vww_axi/summarize.py.</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td><code>vww_axi/summarize.py</code><br><small style="color:var(--muted)">experiments/vww_axi/summarize.py</small></td>
+  <td><span class="tag tag-class">Module</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>argparse</code><br><code>csv</code><br><code>json</code><br>+2 more</td>
+  <td>Module file in experiments/vww_axi/summarize.py.</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td><code>Path</code><br><small style="color:var(--muted)"></small></td>
+  <td><span class="tag tag-class">Class</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Path node in project.</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td><code>Validate the VWW AXI run against the independent quantized-layer reference.</code><br><small style="color:var(--muted)">experiments/vww_axi/summarize.py</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Design note for Validate the VWW AXI run against the independent quantized-layer reference..</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td><code>json</code><br><small style="color:var(--muted)"></small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>extract_vww_conv3x3.py</code><br><small style="color:var(--muted)">experiments/conv_dataflows/extract_vww_conv3x3.py</small><br><code>extract_vww_layer.py</code><br><small style="color:var(--muted)">experiments/vww_axi/extract_vww_layer.py</small><br><code>extract_vww_tile.py</code><br><small style="color:var(--muted)">experiments/vww_tile/extract_vww_tile.py</small><br>+14 more</td>
+  <td>No direct outbound edge</td>
+  <td>json node in project.</td>
+</tr>
+</table>
+
+<div class="grid">
+  <div class="card">
+    <h4>Key Files</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>File</th><th>Coverage</th></tr>
+      <tr><td><code>experiments/vww_axi/summarize.py</code></td><td>8 nodes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Design Notes</h4>
+    <p>This section comes from graphify community clustering. Relationship summary: calls x10, contains x6, references x3, imports x1. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+  </div>
+</div>
+<hr>
+
+<!-- ====== 8. Generate Vectorspy Tools ====== -->
+<h2 id="generate-vectorspy-tools">8. Generate Vectorspy Tools</h2>
+<p>Generate Vectorspy Tools groups implementation around generate, vectorspy, tools, reference, mostly in tools/generate_vectors.py. This section covers 9 nodes and 14 internal edges; the diagram shows only representative relationships to stay readable.</p>
+
+<div class="mermaid">
+%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    %% Section: Generate Vectorspy Tools (9 nodes, 14 edges)
+    subgraph generate_vectorspy_tools_tools_generate_vectors_2469be7f["tools/generate_vectors.py"]
+        tools_generate_vectors_main_95608a3d("main()<br/><small>tools/generate_vectors.py</small>")
+        tools_generate_vectors_1a134937("generate_vectors.py")
+        tools_generate_vectors_write_header_0294c26c("write_header()<br/><small>tools/generate_vectors.py</small>")
+        tools_generate_vectors_reference_6c8333cd("reference()<br/><small>tools/generate_vectors.py</small>")
+        tools_generate_vectors_write_reference_893d8f32("write_reference()<br/><small>tools/generate_vectors.py</small>")
+        tools_generate_vectors_c_rows_fe7250d8("c_rows()<br/><small>tools/generate_vectors.py</small>")
+        tools_generate_vectors_rationale_2_6752e034("Generate deterministic synthetic INT8 o...<br/><small>tools/generate_vectors.py</small>")
+    end
+    subgraph generate_vectorspy_tools_External_generated_b2b91e71["External / generated"]
+        random_a415ab5c("random")
+        tools_generate_vectors_py_path_995c79bc("Path")
+    end
+    tools_generate_vectors_main_95608a3d -->|calls| random_a415ab5c
+    tools_generate_vectors_main_95608a3d -->|calls| tools_generate_vectors_reference_6c8333cd
+    tools_generate_vectors_main_95608a3d -->|calls| tools_generate_vectors_write_header_0294c26c
+    tools_generate_vectors_main_95608a3d -->|calls| tools_generate_vectors_write_reference_893d8f32
+    tools_generate_vectors_write_header_0294c26c -->|calls| tools_generate_vectors_c_rows_fe7250d8
+    tools_generate_vectors_1a134937 -->|imports| random_a415ab5c
+    class tools_generate_vectors_main_95608a3d function;
+    class tools_generate_vectors_1a134937 module;
+    class tools_generate_vectors_write_header_0294c26c function;
+    class tools_generate_vectors_reference_6c8333cd function;
+    class tools_generate_vectors_write_reference_893d8f32 function;
+    class tools_generate_vectors_c_rows_fe7250d8 function;
+    class tools_generate_vectors_rationale_2_6752e034 concept;
+    class random_a415ab5c function;
+    class tools_generate_vectors_py_path_995c79bc klass;
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<h3>Call Details</h3>
+<table class="call-table">
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:28%">Node</th>
+  <th style="width:10%">Type</th>
+  <th style="width:17%">Caller</th>
+  <th style="width:20%">Callees</th>
+  <th style="width:20%">Description</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><code>c_rows()</code><br><small style="color:var(--muted)">tools/generate_vectors.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>write_header()</code><br><small style="color:var(--muted)">tools/generate_vectors.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>c_rows() node in tools/generate_vectors.py.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><code>main()</code><br><small style="color:var(--muted)">tools/generate_vectors.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>argparse</code><br><code>random</code><br><code>reference()</code><br><small style="color:var(--muted)">tools/generate_vectors.py</small><br>+2 more</td>
+  <td>main() node in tools/generate_vectors.py.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><code>reference()</code><br><small style="color:var(--muted)">tools/generate_vectors.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>main()</code><br><small style="color:var(--muted)">tools/generate_vectors.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>reference() node in tools/generate_vectors.py.</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><code>write_header()</code><br><small style="color:var(--muted)">tools/generate_vectors.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>main()</code><br><small style="color:var(--muted)">tools/generate_vectors.py</small></td>
+  <td><code>c_rows()</code><br><small style="color:var(--muted)">tools/generate_vectors.py</small></td>
+  <td>write_header() node in tools/generate_vectors.py.</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><code>write_reference()</code><br><small style="color:var(--muted)">tools/generate_vectors.py</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>main()</code><br><small style="color:var(--muted)">tools/generate_vectors.py</small></td>
+  <td><code>csv</code></td>
+  <td>write_reference() node in tools/generate_vectors.py.</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td><code>generate_vectors.py</code><br><small style="color:var(--muted)">tools/generate_vectors.py</small></td>
+  <td><span class="tag tag-class">Module</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>argparse</code><br><code>csv</code><br><code>pathlib</code><br>+1 more</td>
+  <td>Module file in tools/generate_vectors.py.</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td><code>Path</code><br><small style="color:var(--muted)"></small></td>
+  <td><span class="tag tag-class">Class</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Path node in project.</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td><code>Generate deterministic synthetic INT8 operands and an INT32 Conv1D reference.</code><br><small style="color:var(--muted)">tools/generate_vectors.py</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Design note for Generate deterministic synthetic INT8 operands and an INT32 Conv1D reference..</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td><code>random</code><br><small style="color:var(--muted)"></small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>generate_vectors.py</code><br><small style="color:var(--muted)">tools/generate_vectors.py</small><br><code>main()</code><br><small style="color:var(--muted)">tools/generate_vectors.py</small></td>
+  <td>No direct outbound edge</td>
+  <td>random node in project.</td>
+</tr>
+</table>
+
+<div class="grid">
+  <div class="card">
+    <h4>Key Files</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>File</th><th>Coverage</th></tr>
+      <tr><td><code>tools/generate_vectors.py</code></td><td>7 nodes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Design Notes</h4>
+    <p>This section comes from graphify community clustering. Relationship summary: calls x5, contains x5, references x2, imports x1. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+  </div>
+</div>
+<hr>
+
+<!-- ====== 9. Echoc Experiments Soc ====== -->
+<h2 id="echoc-experiments-soc">9. Echoc Experiments Soc</h2>
+<p>Echoc Experiments Soc groups implementation around echoc, experiments, soc, echo, mostly in soc_echo_common/firmware/echo.c. This section covers 4 nodes and 5 internal edges; the diagram shows only representative relationships to stay readable.</p>
+
+<div class="mermaid">
+%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    %% Section: Echoc Experiments Soc (4 nodes, 5 edges)
+    experiments_soc_echo_common_firmware_echo_main_e3967747("main()<br/><small>soc_echo_common/firmware/echo.c</small>")
+    experiments_soc_echo_common_firmware_echo_cycles_b0c5bbbe("cycles()<br/><small>soc_echo_common/firmware/echo.c</small>")
+    experiments_soc_echo_common_firmware_echo_copy_w_a40c539c("copy_words()<br/><small>soc_echo_common/firmware/echo.c</small>")
+    experiments_soc_echo_common_firmware_echo_9f347bd4("echo.c")
+    experiments_soc_echo_common_firmware_echo_main_e3967747 -->|calls| experiments_soc_echo_common_firmware_echo_cycles_b0c5bbbe
+    experiments_soc_echo_common_firmware_echo_main_e3967747 -->|calls| experiments_soc_echo_common_firmware_echo_copy_w_a40c539c
+    class experiments_soc_echo_common_firmware_echo_main_e3967747 function;
+    class experiments_soc_echo_common_firmware_echo_cycles_b0c5bbbe function;
+    class experiments_soc_echo_common_firmware_echo_copy_w_a40c539c function;
+    class experiments_soc_echo_common_firmware_echo_9f347bd4 function;
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<h3>Call Details</h3>
+<table class="call-table">
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:28%">Node</th>
+  <th style="width:10%">Type</th>
+  <th style="width:17%">Caller</th>
+  <th style="width:20%">Callees</th>
+  <th style="width:20%">Description</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><code>copy_words()</code><br><small style="color:var(--muted)">soc_echo_common/firmware/echo.c</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>main()</code><br><small style="color:var(--muted)">soc_echo_common/firmware/echo.c</small></td>
+  <td>No direct outbound edge</td>
+  <td>copy_words() node in soc_echo_common/firmware/echo.c.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><code>cycles()</code><br><small style="color:var(--muted)">soc_echo_common/firmware/echo.c</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>main()</code><br><small style="color:var(--muted)">soc_echo_common/firmware/echo.c</small></td>
+  <td>No direct outbound edge</td>
+  <td>cycles() node in soc_echo_common/firmware/echo.c.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><code>main()</code><br><small style="color:var(--muted)">soc_echo_common/firmware/echo.c</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>copy_words()</code><br><small style="color:var(--muted)">soc_echo_common/firmware/echo.c</small><br><code>cycles()</code><br><small style="color:var(--muted)">soc_echo_common/firmware/echo.c</small></td>
+  <td>main() node in soc_echo_common/firmware/echo.c.</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><code>echo.c</code><br><small style="color:var(--muted)">soc_echo_common/firmware/echo.c</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>stdint</code></td>
+  <td>echo.c node in soc_echo_common/firmware/echo.c.</td>
+</tr>
+</table>
+
+<div class="grid">
+  <div class="card">
+    <h4>Key Files</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>File</th><th>Coverage</th></tr>
+      <tr><td><code>soc_echo_common/firmware/echo.c</code></td><td>4 nodes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Design Notes</h4>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x3, calls x2. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+  </div>
+</div>
+<hr>
+
+<!-- ====== 10. Xlr8Ml Power Tbsv ====== -->
+<h2 id="xlr8ml-power-tbsv">10. Xlr8Ml Power Tbsv</h2>
+<p>Xlr8Ml Power Tbsv groups implementation around xlr8ml, power, tbsv, board, mostly in board/neorv32_bringup/xlr8ml_power_tb.sv. This section covers 3 nodes and 2 internal edges; the diagram shows only representative relationships to stay readable.</p>
+
+<div class="mermaid">
+%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    %% Section: Xlr8Ml Power Tbsv (3 nodes, 2 edges)
+    subgraph xlr8ml_power_tbsv_board_neorv32_bringup_xlr8ml_p_87b161dd["board/neorv32_bringup/xlr8ml_power_tb.sv"]
+        board_neorv32_bringup_xlr8ml_power_tb_b25942da("xlr8ml_power_tb.sv")
+        board_neorv32_bringup_xlr8ml_power_tb_xlr8ml_pow_e5f98385("xlr8ml_power_tb<br/><small>board/neorv32_bringup/xlr8ml_power_tb.sv</small>")
+    end
+    xlr8ml_nexys_top_ed570cd1("xlr8ml_nexys_top")
+    board_neorv32_bringup_xlr8ml_power_tb_b25942da -->|defines| board_neorv32_bringup_xlr8ml_power_tb_xlr8ml_pow_e5f98385
+    board_neorv32_bringup_xlr8ml_power_tb_xlr8ml_pow_e5f98385 -->|instantiates| xlr8ml_nexys_top_ed570cd1
+    class board_neorv32_bringup_xlr8ml_power_tb_b25942da function;
+    class board_neorv32_bringup_xlr8ml_power_tb_xlr8ml_pow_e5f98385 function;
+    class xlr8ml_nexys_top_ed570cd1 function;
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<h3>Call Details</h3>
+<table class="call-table">
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:28%">Node</th>
+  <th style="width:10%">Type</th>
+  <th style="width:17%">Caller</th>
+  <th style="width:20%">Callees</th>
+  <th style="width:20%">Description</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><code>xlr8ml_power_tb.sv</code><br><small style="color:var(--muted)">board/neorv32_bringup/xlr8ml_power_tb.sv</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>xlr8ml_power_tb.sv node in board/neorv32_bringup/xlr8ml_power_tb.sv.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><code>xlr8ml_power_tb</code><br><small style="color:var(--muted)">board/neorv32_bringup/xlr8ml_power_tb.sv</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>xlr8ml_power_tb node in board/neorv32_bringup/xlr8ml_power_tb.sv.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><code>xlr8ml_nexys_top</code><br><small style="color:var(--muted)"></small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>xlr8ml_nexys_top node in project.</td>
+</tr>
+</table>
+
+<div class="grid">
+  <div class="card">
+    <h4>Key Files</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>File</th><th>Coverage</th></tr>
+      <tr><td><code>board/neorv32_bringup/xlr8ml_power_tb.sv</code></td><td>2 nodes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Design Notes</h4>
+    <p>This section comes from graphify community clustering. Relationship summary: defines x1, instantiates x1. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+  </div>
+</div>
+<hr>
+
+<!-- ====== 11. Tile Sweepsv Experiments ====== -->
+<h2 id="tile-sweepsv-experiments">11. Tile Sweepsv Experiments</h2>
+<p>Tile Sweepsv Experiments groups implementation around tile, sweepsv, experiments, kalagi, mostly in experiments/kalagi_os4x4/tb_tile_sweep.sv. This section covers 3 nodes and 2 internal edges; the diagram shows only representative relationships to stay readable.</p>
+
+<div class="mermaid">
+%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    %% Section: Tile Sweepsv Experiments (3 nodes, 2 edges)
+    subgraph tile_sweepsv_experiments_experiments_kalagi_os4x_42b890c1["experiments/kalagi_os4x4/tb_tile_sweep.sv"]
+        experiments_kalagi_os4x4_tb_tile_sweep_e30b27c6("tb_tile_sweep.sv")
+        experiments_kalagi_os4x4_tb_tile_sweep_tb_tile_s_17f2c50b("tb_tile_sweep<br/><small>experiments/kalagi_os4x4/tb_tile_sweep.sv</small>")
+    end
+    tb_systolic_ff6347d2("tb_systolic")
+    experiments_kalagi_os4x4_tb_tile_sweep_e30b27c6 -->|defines| experiments_kalagi_os4x4_tb_tile_sweep_tb_tile_s_17f2c50b
+    experiments_kalagi_os4x4_tb_tile_sweep_tb_tile_s_17f2c50b -->|instantiates| tb_systolic_ff6347d2
+    class experiments_kalagi_os4x4_tb_tile_sweep_e30b27c6 function;
+    class experiments_kalagi_os4x4_tb_tile_sweep_tb_tile_s_17f2c50b function;
+    class tb_systolic_ff6347d2 function;
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<h3>Call Details</h3>
+<table class="call-table">
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:28%">Node</th>
+  <th style="width:10%">Type</th>
+  <th style="width:17%">Caller</th>
+  <th style="width:20%">Callees</th>
+  <th style="width:20%">Description</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><code>tb_tile_sweep.sv</code><br><small style="color:var(--muted)">experiments/kalagi_os4x4/tb_tile_sweep.sv</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>tb_tile_sweep.sv node in experiments/kalagi_os4x4/tb_tile_sweep.sv.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><code>tb_tile_sweep</code><br><small style="color:var(--muted)">experiments/kalagi_os4x4/tb_tile_sweep.sv</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>tb_tile_sweep node in experiments/kalagi_os4x4/tb_tile_sweep.sv.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><code>tb_systolic</code><br><small style="color:var(--muted)"></small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>tb_systolic node in project.</td>
+</tr>
+</table>
+
+<div class="grid">
+  <div class="card">
+    <h4>Key Files</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>File</th><th>Coverage</th></tr>
+      <tr><td><code>experiments/kalagi_os4x4/tb_tile_sweep.sv</code></td><td>2 nodes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Design Notes</h4>
+    <p>This section comes from graphify community clustering. Relationship summary: defines x1, instantiates x1. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+  </div>
+</div>
+<hr>
+
+<!-- ====== 12. Echo Pulp Linksv ====== -->
+<h2 id="echo-pulp-linksv">12. Echo Pulp Linksv</h2>
+<p>Echo Pulp Linksv groups implementation around echo, pulp, linksv, experiments, mostly in experiments/soc_echo_common/pulp_echo_link.sv. This section covers 3 nodes and 2 internal edges; the diagram shows only representative relationships to stay readable.</p>
+
+<div class="mermaid">
+%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    %% Section: Echo Pulp Linksv (3 nodes, 2 edges)
+    subgraph echo_pulp_linksv_experiments_soc_echo_common_pul_b1eba7a0["experiments/soc_echo_common/pulp_echo_link.sv"]
+        experiments_soc_echo_common_pulp_echo_link_fe306adc("pulp_echo_link.sv")
+        experiments_soc_echo_common_pulp_echo_link_pulp_0b731a09("pulp_echo_link<br/><small>experiments/soc_echo_common/pulp_echo_link.sv</small>")
+    end
+    xlr8ml_axi_echo_target_946a041c("xlr8ml_axi_echo_target")
+    experiments_soc_echo_common_pulp_echo_link_fe306adc -->|defines| experiments_soc_echo_common_pulp_echo_link_pulp_0b731a09
+    experiments_soc_echo_common_pulp_echo_link_pulp_0b731a09 -->|instantiates| xlr8ml_axi_echo_target_946a041c
+    class experiments_soc_echo_common_pulp_echo_link_fe306adc function;
+    class experiments_soc_echo_common_pulp_echo_link_pulp_0b731a09 function;
+    class xlr8ml_axi_echo_target_946a041c function;
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<h3>Call Details</h3>
+<table class="call-table">
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:28%">Node</th>
+  <th style="width:10%">Type</th>
+  <th style="width:17%">Caller</th>
+  <th style="width:20%">Callees</th>
+  <th style="width:20%">Description</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><code>pulp_echo_link.sv</code><br><small style="color:var(--muted)">experiments/soc_echo_common/pulp_echo_link.sv</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>pulp_echo_link.sv node in experiments/soc_echo_common/pulp_echo_link.sv.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><code>pulp_echo_link</code><br><small style="color:var(--muted)">experiments/soc_echo_common/pulp_echo_link.sv</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>pulp_echo_link node in experiments/soc_echo_common/pulp_echo_link.sv.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><code>xlr8ml_axi_echo_target</code><br><small style="color:var(--muted)"></small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>xlr8ml_axi_echo_target node in project.</td>
+</tr>
+</table>
+
+<div class="grid">
+  <div class="card">
+    <h4>Key Files</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>File</th><th>Coverage</th></tr>
+      <tr><td><code>experiments/soc_echo_common/pulp_echo_link.sv</code></td><td>2 nodes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Design Notes</h4>
+    <p>This section comes from graphify community clustering. Relationship summary: defines x1, instantiates x1. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+  </div>
+</div>
+<hr>
+
+<!-- ====== 13. Pulp Tbsv Experiments ====== -->
+<h2 id="pulp-tbsv-experiments">13. Pulp Tbsv Experiments</h2>
+<p>Pulp Tbsv Experiments groups implementation around pulp, tbsv, experiments, soc, mostly in experiments/soc_echo_common/pulp_tb.sv. This section covers 3 nodes and 2 internal edges; the diagram shows only representative relationships to stay readable.</p>
+
+<div class="mermaid">
+%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    %% Section: Pulp Tbsv Experiments (3 nodes, 2 edges)
+    subgraph pulp_tbsv_experiments_experiments_soc_echo_commo_4474dd5f["experiments/soc_echo_common/pulp_tb.sv"]
+        experiments_soc_echo_common_pulp_tb_877bf181("pulp_tb.sv")
+        experiments_soc_echo_common_pulp_tb_pulp_tb_9eab8b1a("pulp_tb<br/><small>experiments/soc_echo_common/pulp_tb.sv</small>")
+    end
+    xilinx_pulpissimo_6012dd78("xilinx_pulpissimo")
+    experiments_soc_echo_common_pulp_tb_877bf181 -->|defines| experiments_soc_echo_common_pulp_tb_pulp_tb_9eab8b1a
+    experiments_soc_echo_common_pulp_tb_pulp_tb_9eab8b1a -->|instantiates| xilinx_pulpissimo_6012dd78
+    class experiments_soc_echo_common_pulp_tb_877bf181 function;
+    class experiments_soc_echo_common_pulp_tb_pulp_tb_9eab8b1a function;
+    class xilinx_pulpissimo_6012dd78 function;
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<h3>Call Details</h3>
+<table class="call-table">
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:28%">Node</th>
+  <th style="width:10%">Type</th>
+  <th style="width:17%">Caller</th>
+  <th style="width:20%">Callees</th>
+  <th style="width:20%">Description</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><code>pulp_tb.sv</code><br><small style="color:var(--muted)">experiments/soc_echo_common/pulp_tb.sv</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>pulp_tb.sv node in experiments/soc_echo_common/pulp_tb.sv.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><code>pulp_tb</code><br><small style="color:var(--muted)">experiments/soc_echo_common/pulp_tb.sv</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>pulp_tb node in experiments/soc_echo_common/pulp_tb.sv.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><code>xilinx_pulpissimo</code><br><small style="color:var(--muted)"></small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>xilinx_pulpissimo node in project.</td>
+</tr>
+</table>
+
+<div class="grid">
+  <div class="card">
+    <h4>Key Files</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>File</th><th>Coverage</th></tr>
+      <tr><td><code>experiments/soc_echo_common/pulp_tb.sv</code></td><td>2 nodes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Design Notes</h4>
+    <p>This section comes from graphify community clustering. Relationship summary: defines x1, instantiates x1. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+  </div>
+</div>
+<hr>
+
+<!-- ====== 14. Clock Modelssv Experiments ====== -->
+<h2 id="clock-modelssv-experiments">14. Clock Modelssv Experiments</h2>
+<p>Clock Modelssv Experiments groups implementation around clock, modelssv, experiments, soc, mostly in results/pulpissimo-xsim/clock_models.sv. This section covers 3 nodes and 2 internal edges; the diagram shows only representative relationships to stay readable.</p>
+
+<div class="mermaid">
+%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    %% Section: Clock Modelssv Experiments (3 nodes, 2 edges)
+    experiments_soc_echo_common_results_pulpissimo_x_9445d03f("clock_models.sv")
+    experiments_soc_echo_common_results_pulpissimo_x_2f9199b4("xilinx_slow_clk_mngr<br/><small>results/pulpissimo-xsim/clock_models.sv</small>")
+    experiments_soc_echo_common_results_pulpissimo_x_ff48f124("xilinx_clk_mngr<br/><small>results/pulpissimo-xsim/clock_models.sv</small>")
+    experiments_soc_echo_common_results_pulpissimo_x_9445d03f -->|defines| experiments_soc_echo_common_results_pulpissimo_x_2f9199b4
+    experiments_soc_echo_common_results_pulpissimo_x_9445d03f -->|defines| experiments_soc_echo_common_results_pulpissimo_x_ff48f124
+    class experiments_soc_echo_common_results_pulpissimo_x_9445d03f function;
+    class experiments_soc_echo_common_results_pulpissimo_x_2f9199b4 function;
+    class experiments_soc_echo_common_results_pulpissimo_x_ff48f124 function;
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<h3>Call Details</h3>
+<table class="call-table">
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:28%">Node</th>
+  <th style="width:10%">Type</th>
+  <th style="width:17%">Caller</th>
+  <th style="width:20%">Callees</th>
+  <th style="width:20%">Description</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><code>clock_models.sv</code><br><small style="color:var(--muted)">results/pulpissimo-xsim/clock_models.sv</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>clock_models.sv node in results/pulpissimo-xsim/clock_models.sv.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><code>xilinx_clk_mngr</code><br><small style="color:var(--muted)">results/pulpissimo-xsim/clock_models.sv</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>xilinx_clk_mngr node in results/pulpissimo-xsim/clock_models.sv.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><code>xilinx_slow_clk_mngr</code><br><small style="color:var(--muted)">results/pulpissimo-xsim/clock_models.sv</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>xilinx_slow_clk_mngr node in results/pulpissimo-xsim/clock_models.sv.</td>
+</tr>
+</table>
+
+<div class="grid">
+  <div class="card">
+    <h4>Key Files</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>File</th><th>Coverage</th></tr>
+      <tr><td><code>results/pulpissimo-xsim/clock_models.sv</code></td><td>3 nodes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Design Notes</h4>
+    <p>This section comes from graphify community clustering. Relationship summary: defines x2. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+  </div>
+</div>
+<hr>
+
+<!-- ====== 15. Vww Tilesv Tile ====== -->
+<h2 id="vww-tilesv-tile">15. Vww Tilesv Tile</h2>
+<p>Vww Tilesv Tile groups implementation around vww, tilesv, tile, experiments, mostly in experiments/vww_tile/tb_vww_tile.sv. This section covers 3 nodes and 2 internal edges; the diagram shows only representative relationships to stay readable.</p>
+
+<div class="mermaid">
+%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    %% Section: Vww Tilesv Tile (3 nodes, 2 edges)
+    subgraph vww_tilesv_tile_experiments_vww_tile_tb_vww_tile_8d5521c6["experiments/vww_tile/tb_vww_tile.sv"]
+        experiments_vww_tile_tb_vww_tile_bb387cb8("tb_vww_tile.sv")
+        experiments_vww_tile_tb_vww_tile_tb_vww_tile_dead2b76("tb_vww_tile<br/><small>experiments/vww_tile/tb_vww_tile.sv</small>")
+    end
+    systolic4x4_os_e7290038("systolic4x4_os")
+    experiments_vww_tile_tb_vww_tile_bb387cb8 -->|defines| experiments_vww_tile_tb_vww_tile_tb_vww_tile_dead2b76
+    experiments_vww_tile_tb_vww_tile_tb_vww_tile_dead2b76 -->|instantiates| systolic4x4_os_e7290038
+    class experiments_vww_tile_tb_vww_tile_bb387cb8 function;
+    class experiments_vww_tile_tb_vww_tile_tb_vww_tile_dead2b76 function;
+    class systolic4x4_os_e7290038 function;
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<h3>Call Details</h3>
+<table class="call-table">
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:28%">Node</th>
+  <th style="width:10%">Type</th>
+  <th style="width:17%">Caller</th>
+  <th style="width:20%">Callees</th>
+  <th style="width:20%">Description</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><code>tb_vww_tile.sv</code><br><small style="color:var(--muted)">experiments/vww_tile/tb_vww_tile.sv</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>tb_vww_tile.sv node in experiments/vww_tile/tb_vww_tile.sv.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><code>tb_vww_tile</code><br><small style="color:var(--muted)">experiments/vww_tile/tb_vww_tile.sv</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>tb_vww_tile node in experiments/vww_tile/tb_vww_tile.sv.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><code>systolic4x4_os</code><br><small style="color:var(--muted)"></small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>systolic4x4_os node in project.</td>
+</tr>
+</table>
+
+<div class="grid">
+  <div class="card">
+    <h4>Key Files</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>File</th><th>Coverage</th></tr>
+      <tr><td><code>experiments/vww_tile/tb_vww_tile.sv</code></td><td>2 nodes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Design Notes</h4>
+    <p>This section comes from graphify community clustering. Relationship summary: defines x1, instantiates x1. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+  </div>
+</div>
+<hr>
+
+<!-- ====== 16. Other ====== -->
+<h2 id="other">16. Other</h2>
+<p>Other groups implementation around experiments, run, runsh, runps1, mostly in experiments/axi_echo/run.sh, experiments/kalagi_os4x4/run.sh, experiments/kalagi_os4x4/tb_systolic.sv. This section covers 28 nodes and 8 internal edges; the diagram shows only representative relationships to stay readable.</p>
+
+<div class="mermaid">
+%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    %% Section: Other (28 nodes, 8 edges)
+    subgraph other_experiments_axi_echo_run_sh_1f041621["experiments/axi_echo/run.sh"]
+        experiments_axi_echo_run_8a1537c9("axi_echo/run.sh")
+        experiments_axi_echo_run_sh_entry_5d0d1241("run.sh script<br/><small>experiments/axi_echo/run.sh</small>")
+    end
+    subgraph other_experiments_kalagi_os4x4_run_sh_0b07fd41["experiments/kalagi_os4x4/run.sh"]
+        experiments_kalagi_os4x4_run_b1510887("kalagi_os4x4/run.sh")
+        experiments_kalagi_os4x4_run_sh_entry_d1c44a77("run.sh script<br/><small>experiments/kalagi_os4x4/run.sh</small>")
+    end
+    subgraph other_experiments_kalagi_os4x4_tb_systolic_sv_d31f6af8["experiments/kalagi_os4x4/tb_systolic.sv"]
+        experiments_kalagi_os4x4_tb_systolic_aeaf3807("tb_systolic.sv")
+        experiments_kalagi_os4x4_tb_systolic_sv_random_i_86aaea90("random_int8()<br/><small>experiments/kalagi_os4x4/tb_systolic.sv</small>")
+    end
+    subgraph other_experiments_soc_echo_common_pulp_bootrom_s_1b629df5["experiments/soc_echo_common/pulp_bootrom.sv"]
+        experiments_soc_echo_common_pulp_bootrom_de98f8f7("pulp_bootrom.sv")
+        experiments_soc_echo_common_pulp_bootrom_fpga_bo_f4655391("fpga_bootrom<br/><small>experiments/soc_echo_common/pulp_bootrom.sv</small>")
+    end
+    subgraph other_experiments_vww_tile_run_sh_ce176896["experiments/vww_tile/run.sh"]
+        experiments_vww_tile_run_aae9f318("vww_tile/run.sh")
+        experiments_vww_tile_run_sh_entry_668a7141("run.sh script<br/><small>experiments/vww_tile/run.sh</small>")
+    end
+    subgraph other_results_sainz_cfu_run_in_container_sh_415792ca["results/sainz_cfu/run-in-container.sh"]
+        results_sainz_cfu_run_in_container_8712c2d7("run-in-container.sh")
+        results_sainz_cfu_run_in_container_sh_entry_5688eca0("run-in-container.sh script<br/><small>results/sainz_cfu/run-in-container.sh</small>")
+    end
+    subgraph other_tools_check_host_sh_b32901b7["tools/check-host.sh"]
+        tools_check_host_0dddca9b("check-host.sh")
+        tools_check_host_sh_entry_720ddcd0("check-host.sh script<br/><small>tools/check-host.sh</small>")
+    end
+    subgraph other_tools_run_sim_sh_7853407a["tools/run-sim.sh"]
+        tools_run_sim_sh_tools_run_sim_1c86f8dc("run-sim.sh")
+        tools_run_sim_sh_entry_a6e5967b("run-sim.sh script<br/><small>tools/run-sim.sh</small>")
+    end
+    board_neorv32_bringup_estimate_vww_power_4bc8aa28("estimate-vww-power.ps1")
+    board_neorv32_bringup_run_integrated_15ea0647("run-integrated.ps1")
+    experiments_soc_echo_common_pulp_bootrom_de98f8f7 -->|defines| experiments_soc_echo_common_pulp_bootrom_fpga_bo_f4655391
+    experiments_axi_echo_run_8a1537c9 -->|contains| experiments_axi_echo_run_sh_entry_5d0d1241
+    experiments_kalagi_os4x4_run_b1510887 -->|contains| experiments_kalagi_os4x4_run_sh_entry_d1c44a77
+    experiments_kalagi_os4x4_tb_systolic_aeaf3807 -->|contains| experiments_kalagi_os4x4_tb_systolic_sv_random_i_86aaea90
+    experiments_vww_tile_run_aae9f318 -->|contains| experiments_vww_tile_run_sh_entry_668a7141
+    results_sainz_cfu_run_in_container_8712c2d7 -->|contains| results_sainz_cfu_run_in_container_sh_entry_5688eca0
+    tools_check_host_0dddca9b -->|contains| tools_check_host_sh_entry_720ddcd0
+    tools_run_sim_sh_tools_run_sim_1c86f8dc -->|contains| tools_run_sim_sh_entry_a6e5967b
+    %% Omitted for readability: 10 nodes, 0 edges
+    class experiments_axi_echo_run_8a1537c9 function;
+    class experiments_axi_echo_run_sh_entry_5d0d1241 function;
+    class experiments_kalagi_os4x4_run_b1510887 function;
+    class experiments_kalagi_os4x4_run_sh_entry_d1c44a77 function;
+    class experiments_kalagi_os4x4_tb_systolic_aeaf3807 function;
+    class experiments_kalagi_os4x4_tb_systolic_sv_random_i_86aaea90 function;
+    class experiments_soc_echo_common_pulp_bootrom_de98f8f7 function;
+    class experiments_soc_echo_common_pulp_bootrom_fpga_bo_f4655391 function;
+    class experiments_vww_tile_run_aae9f318 function;
+    class experiments_vww_tile_run_sh_entry_668a7141 function;
+    class results_sainz_cfu_run_in_container_8712c2d7 function;
+    class results_sainz_cfu_run_in_container_sh_entry_5688eca0 function;
+    class tools_check_host_0dddca9b function;
+    class tools_check_host_sh_entry_720ddcd0 function;
+    class tools_run_sim_sh_tools_run_sim_1c86f8dc function;
+    class tools_run_sim_sh_entry_a6e5967b function;
+    class board_neorv32_bringup_estimate_vww_power_4bc8aa28 function;
+    class board_neorv32_bringup_run_integrated_15ea0647 function;
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<h3>Call Details</h3>
+<table class="call-table">
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:28%">Node</th>
+  <th style="width:10%">Type</th>
+  <th style="width:17%">Caller</th>
+  <th style="width:20%">Callees</th>
+  <th style="width:20%">Description</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><code>axi_echo/run.sh</code><br><small style="color:var(--muted)">experiments/axi_echo/run.sh</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>axi_echo/run.sh node in experiments/axi_echo/run.sh.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><code>run.sh script</code><br><small style="color:var(--muted)">experiments/axi_echo/run.sh</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>run.sh script node in experiments/axi_echo/run.sh.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><code>kalagi_os4x4/run.sh</code><br><small style="color:var(--muted)">experiments/kalagi_os4x4/run.sh</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>kalagi_os4x4/run.sh node in experiments/kalagi_os4x4/run.sh.</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><code>run.sh script</code><br><small style="color:var(--muted)">experiments/kalagi_os4x4/run.sh</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>run.sh script node in experiments/kalagi_os4x4/run.sh.</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><code>tb_systolic.sv</code><br><small style="color:var(--muted)">experiments/kalagi_os4x4/tb_systolic.sv</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>tb_systolic.sv node in experiments/kalagi_os4x4/tb_systolic.sv.</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td><code>random_int8()</code><br><small style="color:var(--muted)">experiments/kalagi_os4x4/tb_systolic.sv</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>random_int8() node in experiments/kalagi_os4x4/tb_systolic.sv.</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td><code>pulp_bootrom.sv</code><br><small style="color:var(--muted)">experiments/soc_echo_common/pulp_bootrom.sv</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>pulp_bootrom.sv node in experiments/soc_echo_common/pulp_bootrom.sv.</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td><code>fpga_bootrom</code><br><small style="color:var(--muted)">experiments/soc_echo_common/pulp_bootrom.sv</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>fpga_bootrom node in experiments/soc_echo_common/pulp_bootrom.sv.</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td><code>vww_tile/run.sh</code><br><small style="color:var(--muted)">experiments/vww_tile/run.sh</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>vww_tile/run.sh node in experiments/vww_tile/run.sh.</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td><code>run.sh script</code><br><small style="color:var(--muted)">experiments/vww_tile/run.sh</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>run.sh script node in experiments/vww_tile/run.sh.</td>
+</tr>
+<tr>
+  <td>11</td>
+  <td><code>run-in-container.sh</code><br><small style="color:var(--muted)">results/sainz_cfu/run-in-container.sh</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>run-in-container.sh node in results/sainz_cfu/run-in-container.sh.</td>
+</tr>
+<tr>
+  <td>12</td>
+  <td><code>run-in-container.sh script</code><br><small style="color:var(--muted)">results/sainz_cfu/run-in-container.sh</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>run-in-container.sh script node in results/sainz_cfu/run-in-container.sh.</td>
+</tr>
+<tr>
+  <td>13</td>
+  <td><code>check-host.sh</code><br><small style="color:var(--muted)">tools/check-host.sh</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>check-host.sh node in tools/check-host.sh.</td>
+</tr>
+<tr>
+  <td>14</td>
+  <td><code>check-host.sh script</code><br><small style="color:var(--muted)">tools/check-host.sh</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>check-host.sh script node in tools/check-host.sh.</td>
+</tr>
+<tr>
+  <td>15</td>
+  <td><code>run-sim.sh script</code><br><small style="color:var(--muted)">tools/run-sim.sh</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>run-sim.sh script node in tools/run-sim.sh.</td>
+</tr>
+<tr>
+  <td>16</td>
+  <td><code>run-sim.sh</code><br><small style="color:var(--muted)">tools/run-sim.sh</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>run-sim.sh node in tools/run-sim.sh.</td>
+</tr>
+<tr>
+  <td>17</td>
+  <td><code>estimate-vww-power.ps1</code><br><small style="color:var(--muted)">board/neorv32_bringup/estimate-vww-power.ps1</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>estimate-vww-power.ps1 node in board/neorv32_bringup/estimate-vww-power.ps1.</td>
+</tr>
+<tr>
+  <td>18</td>
+  <td><code>run-integrated.ps1</code><br><small style="color:var(--muted)">board/neorv32_bringup/run-integrated.ps1</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>run-integrated.ps1 node in board/neorv32_bringup/run-integrated.ps1.</td>
+</tr>
+<tr>
+  <td>19</td>
+  <td><code>axi_dma_probe/run.ps1</code><br><small style="color:var(--muted)">experiments/axi_dma_probe/run.ps1</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>axi_dma_probe/run.ps1 node in experiments/axi_dma_probe/run.ps1.</td>
+</tr>
+<tr>
+  <td>20</td>
+  <td><code>axi_gemm/run.ps1</code><br><small style="color:var(--muted)">experiments/axi_gemm/run.ps1</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>axi_gemm/run.ps1 node in experiments/axi_gemm/run.ps1.</td>
+</tr>
+<tr>
+  <td>21</td>
+  <td><code>conv_dataflows/run.ps1</code><br><small style="color:var(--muted)">experiments/conv_dataflows/run.ps1</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>conv_dataflows/run.ps1 node in experiments/conv_dataflows/run.ps1.</td>
+</tr>
+<tr>
+  <td>22</td>
+  <td><code>run-axi.ps1</code><br><small style="color:var(--muted)">experiments/conv_dataflows/run-axi.ps1</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>run-axi.ps1 node in experiments/conv_dataflows/run-axi.ps1.</td>
+</tr>
+<tr>
+  <td>23</td>
+  <td><code>run-sweep.ps1</code><br><small style="color:var(--muted)">experiments/kalagi_os4x4/run-sweep.ps1</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>run-sweep.ps1 node in experiments/kalagi_os4x4/run-sweep.ps1.</td>
+</tr>
+<tr>
+  <td>24</td>
+  <td><code>systolic4x4_os.sv</code><br><small style="color:var(--muted)">experiments/kalagi_os4x4/systolic4x4_os.sv</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>systolic4x4_os.sv node in experiments/kalagi_os4x4/systolic4x4_os.sv.</td>
+</tr>
+<tr>
+  <td>25</td>
+  <td><code>soc_echo_common/run.ps1</code><br><small style="color:var(--muted)">experiments/soc_echo_common/run.ps1</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>soc_echo_common/run.ps1 node in experiments/soc_echo_common/run.ps1.</td>
+</tr>
+<tr>
+  <td>26</td>
+  <td><code>vww_axi/run.ps1</code><br><small style="color:var(--muted)">experiments/vww_axi/run.ps1</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>vww_axi/run.ps1 node in experiments/vww_axi/run.ps1.</td>
+</tr>
+<tr>
+  <td>27</td>
+  <td><code>run-sim.ps1</code><br><small style="color:var(--muted)">tools/run-sim.ps1</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>run-sim.ps1 node in tools/run-sim.ps1.</td>
+</tr>
+<tr>
+  <td>28</td>
+  <td><code>setup-env.ps1</code><br><small style="color:var(--muted)">tools/setup-env.ps1</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>setup-env.ps1 node in tools/setup-env.ps1.</td>
+</tr>
+</table>
+
+<div class="grid">
+  <div class="card">
+    <h4>Key Files</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>File</th><th>Coverage</th></tr>
+      <tr><td><code>experiments/axi_echo/run.sh</code></td><td>2 nodes</td></tr>
+<tr><td><code>experiments/kalagi_os4x4/run.sh</code></td><td>2 nodes</td></tr>
+<tr><td><code>experiments/kalagi_os4x4/tb_systolic.sv</code></td><td>2 nodes</td></tr>
+<tr><td><code>experiments/soc_echo_common/pulp_bootrom.sv</code></td><td>2 nodes</td></tr>
+<tr><td><code>experiments/vww_tile/run.sh</code></td><td>2 nodes</td></tr>
+<tr><td><code>results/sainz_cfu/run-in-container.sh</code></td><td>2 nodes</td></tr>
+<tr><td><code>tools/check-host.sh</code></td><td>2 nodes</td></tr>
+<tr><td><code>tools/run-sim.sh</code></td><td>2 nodes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Design Notes</h4>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x7, defines x1. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+  </div>
+</div>
+<hr>
+
+<h2 id="stats">Project Statistics</h2>
+
+<div class="grid">
+  <div class="card">
+    <h4>Graph</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><td>Nodes</td><td>297</td></tr>
+      <tr><td>Edges</td><td>591</td></tr>
+      <tr><td>Hyperedges</td><td>0</td></tr>
+      <tr><td>Communities</td><td>41</td></tr>
+      <tr><td>Documented Sections</td><td>15</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Edge Confidence</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><td>EXTRACTED</td><td>580</td></tr>
+      <tr><td>INFERRED</td><td>11</td></tr>
+      <tr><td>AMBIGUOUS</td><td>0</td></tr>
+    </table>
+  </div>
+</div>
+
+<div style="text-align:center; padding:40px 0; color: var(--muted); font-size:0.9rem;">
+  <p>XLR8ML_Impl — Architecture Documentation</p>
+  <p>Generated: 2026-12-01 02:30 UTC · graphify callflow-html</p>
+</div>
+
+</div><!-- .container -->
+
+<script>
+(function () {
+  const mermaidConfig = {
+    startOnLoad: false,
+    theme: 'dark',
+    securityLevel: 'loose',
+    flowchart: { htmlLabels: true, useMaxWidth: true },
+    themeVariables: {
+      primaryColor: '#1e293b',
+      primaryTextColor: '#e2e8f0',
+      primaryBorderColor: '#38bdf8',
+      secondaryColor: '#0f172a',
+      tertiaryColor: '#334155',
+      lineColor: '#64748b',
+      textColor: '#e2e8f0',
+    }
+  };
+
+  mermaid.initialize(mermaidConfig);
+
+  function clamp(value, min, max) {
+    return Math.min(max, Math.max(min, value));
+  }
+
+  function enhanceMermaidDiagrams() {
+    document.querySelectorAll('.mermaid').forEach((container) => {
+      if (container.dataset.zoomReady === 'true') return;
+      const svg = container.querySelector('svg');
+      if (!svg) return;
+
+      container.dataset.zoomReady = 'true';
+      container.classList.add('is-enhanced');
+
+      const viewport = document.createElement('div');
+      viewport.className = 'mermaid-viewport';
+      svg.parentNode.insertBefore(viewport, svg);
+      viewport.appendChild(svg);
+
+      const toolbar = document.createElement('div');
+      toolbar.className = 'mermaid-toolbar';
+      toolbar.innerHTML = [
+        '<button type="button" data-action="zoom-out" title="Zoom out">-</button>',
+        '<span class="zoom-level" data-role="level">100%</span>',
+        '<button type="button" data-action="zoom-in" title="Zoom in">+</button>',
+        '<button type="button" data-action="fit" title="Fit width">Fit</button>',
+        '<button type="button" data-action="reset" title="Reset view">Reset</button>'
+      ].join('');
+      container.insertBefore(toolbar, viewport);
+
+      const state = { scale: 1, x: 0, y: 0, dragging: false, startX: 0, startY: 0, originX: 0, originY: 0 };
+      const level = toolbar.querySelector('[data-role="level"]');
+
+      function applyTransform() {
+        svg.style.transform = `translate(${state.x}px, ${state.y}px) scale(${state.scale})`;
+        level.textContent = `${Math.round(state.scale * 100)}%`;
+      }
+
+      function zoomBy(delta) {
+        state.scale = clamp(state.scale + delta, 0.25, 3);
+        applyTransform();
+      }
+
+      function reset() {
+        state.scale = 1;
+        state.x = 0;
+        state.y = 0;
+        applyTransform();
+      }
+
+      function fitWidth() {
+        const rawWidth = svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width
+          ? svg.viewBox.baseVal.width
+          : svg.getBoundingClientRect().width / state.scale;
+        if (!rawWidth) {
+          reset();
+          return;
+        }
+        state.scale = clamp((viewport.clientWidth - 48) / rawWidth, 0.25, 1.4);
+        state.x = 0;
+        state.y = 0;
+        applyTransform();
+      }
+
+      toolbar.addEventListener('click', (event) => {
+        const button = event.target.closest('button[data-action]');
+        if (!button) return;
+        const action = button.dataset.action;
+        if (action === 'zoom-in') zoomBy(0.15);
+        if (action === 'zoom-out') zoomBy(-0.15);
+        if (action === 'fit') fitWidth();
+        if (action === 'reset') reset();
+      });
+
+      viewport.addEventListener('wheel', (event) => {
+        if (!event.ctrlKey && !event.metaKey) return;
+        event.preventDefault();
+        zoomBy(event.deltaY < 0 ? 0.1 : -0.1);
+      }, { passive: false });
+
+      viewport.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0) return;
+        state.dragging = true;
+        state.startX = event.clientX;
+        state.startY = event.clientY;
+        state.originX = state.x;
+        state.originY = state.y;
+        viewport.classList.add('is-dragging');
+        viewport.setPointerCapture(event.pointerId);
+      });
+
+      viewport.addEventListener('pointermove', (event) => {
+        if (!state.dragging) return;
+        state.x = state.originX + event.clientX - state.startX;
+        state.y = state.originY + event.clientY - state.startY;
+        applyTransform();
+      });
+
+      function endDrag(event) {
+        if (!state.dragging) return;
+        state.dragging = false;
+        viewport.classList.remove('is-dragging');
+        if (viewport.hasPointerCapture(event.pointerId)) {
+          viewport.releasePointerCapture(event.pointerId);
+        }
+      }
+
+      viewport.addEventListener('pointerup', endDrag);
+      viewport.addEventListener('pointercancel', endDrag);
+      applyTransform();
+    });
+  }
+
+  function renderMermaid() {
+    const result = mermaid.run
+      ? mermaid.run({ querySelector: '.mermaid' })
+      : Promise.resolve();
+    Promise.resolve(result)
+      .then(enhanceMermaidDiagrams)
+      .catch((error) => {
+        console.error('Mermaid render failed:', error);
+        enhanceMermaidDiagrams();
+      });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderMermaid);
+  } else {
+    renderMermaid();
+  }
+})();
+</script>
+
+</body>
+</html>

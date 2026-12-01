@@ -5,18 +5,21 @@ module conv_dataflow_tile #(
     parameter integer LANES = 8,
     parameter integer OUTPUT_CHANNELS = 4,
     parameter integer INPUT_CHANNELS = 8,
-    parameter integer FILTER = 3
+    parameter integer FILTER = 3,
+    parameter integer WINDOW_FEEDER = 0,
+    parameter integer STRIDE = 1
 ) (
     input  wire clk,
     input  wire reset,
     input  wire start,
-    input  wire [FILTER*(LANES+FILTER-1)*INPUT_CHANNELS*8-1:0] activations,
+    input  wire [(WINDOW_FEEDER ? LANES*FILTER*FILTER : FILTER*((LANES-1)*STRIDE+FILTER))*INPUT_CHANNELS*8-1:0] activations,
+    input  wire expanded_windows,
     input  wire [FILTER*FILTER*INPUT_CHANNELS*OUTPUT_CHANNELS*8-1:0] weights,
     output reg busy,
     output reg done,
     output wire [LANES*OUTPUT_CHANNELS*32-1:0] results
 );
-    localparam integer STRIP = LANES + FILTER - 1;
+    localparam integer STRIP = (LANES-1)*STRIDE + FILTER;
     localparam integer GROUPS = (INPUT_CHANNELS + LANES - 1) / LANES;
     localparam integer REDUCTION_LANES = 2 ** $clog2(LANES);
     localparam integer FILTER_BITS = FILTER > 1 ? $clog2(FILTER) : 1;
@@ -27,12 +30,14 @@ module conv_dataflow_tile #(
 
     reg [$bits(activations)-1:0] activation_tile;
     reg [$bits(weights)-1:0] weight_tile;
+    reg expanded_tile;
     wire accept = start && !busy && !reset;
 
     always @(posedge clk) begin
         if (accept) begin
             activation_tile <= activations;
             weight_tile <= weights;
+            expanded_tile <= expanded_windows;
         end
     end
 
@@ -54,7 +59,14 @@ module conv_dataflow_tile #(
             wire signed [7:0] shared_weight [0:OUTPUT_CHANNELS-1];
 
             for (genvar pixel = 0; pixel < LANES; pixel++) begin : activation_stream
-                assign shared_activation[pixel] = input_sample(activation_tile, int'(row), pixel+int'(col), int'(channel));
+                if (WINDOW_FEEDER) begin : compare_layouts
+                    wire [7:0] window_sample = activation_tile[
+                        (((pixel*FILTER + int'(row))*FILTER + int'(col))*INPUT_CHANNELS + int'(channel))*8 +: 8];
+                    assign shared_activation[pixel] = expanded_tile ? window_sample :
+                        input_sample(activation_tile, int'(row), pixel*STRIDE+int'(col), int'(channel));
+                end else begin : compact_only
+                    assign shared_activation[pixel] = input_sample(activation_tile, int'(row), pixel*STRIDE+int'(col), int'(channel));
+                end
             end
             for (genvar out_ch = 0; out_ch < OUTPUT_CHANNELS; out_ch++) begin : weight_stream
                 assign shared_weight[out_ch] = filter_sample(weight_tile, int'(row), int'(col), int'(channel), out_ch);

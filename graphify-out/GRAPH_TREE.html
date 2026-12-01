@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>XLR8ML_Impl — graphify tree viewer</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f9f9;
+      color: #333;
+    }
+    h1 {
+      margin: 20px 0 0 24px;
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: #1e3a56;
+    }
+    .controls {
+      margin: 20px 0 15px 24px;
+    }
+    button {
+      margin-right: 10px;
+      padding: 8px 18px;
+      background: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s ease-in-out;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    button:active {
+      background: #004085;
+    }
+    #tree-container {
+      width: calc(100vw - 48px); /* Adjust for body margin/padding */
+      height: 85vh;
+      overflow: auto;
+      border-radius: 8px;
+      background: #fff;
+      margin-left: 24px;
+      margin-right: 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      border: 1px solid #ddd;
+    }
+    svg {
+      background: #fff;
+      border-radius: 8px;
+      display: block; /* Important for D3 */
+    }
+    .node circle {
+      stroke-width: 2.5px;
+    }
+    .node text { /* Base style for the <text> container */
+      font: 13px 'Segoe UI', sans-serif;
+      paint-order: stroke fill; /* Ensures text is readable over lines */
+      stroke: #fff; /* White halo */
+      stroke-width: 3px; /* Halo thickness */
+      stroke-linejoin: round;
+      stroke-opacity: 0.85; /* Halo opacity */
+    }
+    .link {
+      fill: none;
+      stroke-opacity: 0.7;
+      stroke-width: 2px;
+    }
+  </style>
+</head>
+<body>
+  <h1>XLR8ML_Impl — Knowledge Graph</h1>
+  <div class="controls">
+    <button onclick="expandAll()">Expand All</button>
+    <button onclick="collapseAll()">Collapse All</button>
+    <button onclick="resetView()">Reset View</button>
+  </div>
+  <div id="tree-container">
+    <svg id="tree-svg" width="6000" height="8000"></svg>
+  </div>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script>
+    const initialJsonData = {"name":"XLR8ML_Impl","total_count":208,"children":[{"name":"board","total_count":7,"children":[{"name":"neorv32_bringup","total_count":7,"children":[{"name":"build-board-firmware.sh","total_count":1,"children":[{"name":"build-board-firmware.sh script","total_count":1,"children":[]}]},{"name":"validate-board.py","total_count":3,"children":[{"name":"main()","total_count":1,"children":[]},{"name":"records()","total_count":1,"children":[]},{"name":"Validate UART payloads from the integrated board RTL XSim runs.","total_count":1,"children":[]}]},{"name":"xlr8ml_power_tb.sv","total_count":1,"children":[{"name":"xlr8ml_power_tb","total_count":1,"children":[]}]},{"name":"estimate-vww-power.ps1","total_count":1,"children":[]},{"name":"run-integrated.ps1","total_count":1,"children":[]}]}]},{"name":"experiments","total_count":184,"children":[{"name":"axi_dma_probe","total_count":7,"children":[{"name":"firmware","total_count":4,"children":[{"name":"main.c","total_count":4,"children":[{"name":"dma_copy()","total_count":1,"children":[]},{"name":"main()","total_count":1,"children":[]},{"name":"read_cycles()","total_count":1,"children":[]},{"name":"run_case()","total_count":1,"children":[]}]}]},{"name":"prepare_testbench.py","total_count":1,"children":[{"name":"Constrain the echo testbench to one uncached CPU with its built-in DMA enabled.","total_count":1,"children":[]}]},{"name":"summarize.py","total_count":1,"children":[{"name":"Validate the simulated AXI echo round trips and record raw mcycle totals.","total_count":1,"children":[]}]},{"name":"run.ps1","total_count":1,"children":[]}]},{"name":"axi_echo","total_count":8,"children":[{"name":"firmware","total_count":3,"children":[{"name":"main.c","total_count":3,"children":[{"name":"fill_pattern()","total_count":1,"children":[]},{"name":"main()","total_count":1,"children":[]},{"name":"read_cycles()","total_count":1,"children":[]}]}]},{"name":"prepare_testbench.py","total_count":1,"children":[{"name":"Connect the existing NEORV32 simulation harness to the AXI echo model.","total_count":1,"children":[]}]},{"name":"run.sh","total_count":1,"children":[{"name":"run.sh script","total_count":1,"children":[]}]},{"name":"summarize.py","total_count":3,"children":[{"name":"main()","total_count":1,"children":[]},{"name":"Validate the AXI echo experiment and write its per-run and summary CSVs.","total_count":1,"children":[]},{"name":"write_csv()","total_count":1,"children":[]}]}]},{"name":"axi_gemm","total_count":15,"children":[{"name":"build_firmware.sh","total_count":1,"children":[{"name":"build_firmware.sh script","total_count":1,"children":[]}]},{"name":"firmware","total_count":9,"children":[{"name":"dma_poll.h","total_count":2,"children":[{"name":"copy_dma_words()","total_count":1,"children":[]},{"name":"poll_cycle()","total_count":1,"children":[]}]},{"name":"main.c","total_count":7,"children":[{"name":"gemm_axi()","total_count":1,"children":[]},{"name":"gemm_sw()","total_count":1,"children":[]},{"name":"main()","total_count":1,"children":[]},{"name":"next_int8()","total_count":1,"children":[]},{"name":"pack4()","total_count":1,"children":[]},{"name":"prepare_case()","total_count":1,"children":[]},{"name":"read_cycles()","total_count":1,"children":[]}]}]},{"name":"prepare_testbench.py","total_count":1,"children":[{"name":"Connect the pinned NEORV32 testbench to the AXI GEMM peripheral.","total_count":1,"children":[]}]},{"name":"summarize.py","total_count":3,"children":[{"name":"Check the integrated RTL results and summarize the software/AXI comparison.","total_count":1,"children":[]},{"name":"main()","total_count":1,"children":[]},{"name":"write_csv()","total_count":1,"children":[]}]},{"name":"run.ps1","total_count":1,"children":[]}]},{"name":"conv_dataflows","total_count":61,"children":[{"name":"conv_dataflow_tile.sv","total_count":3,"children":[{"name":"conv_dataflow_tile","total_count":1,"children":[]},{"name":"filter_sample()","total_count":1,"children":[]},{"name":"input_sample()","total_count":1,"children":[]}]},{"name":"extract_vww_conv3x3.py","total_count":4,"children":[{"name":"Build stride-2 fixtures from MLCommons VWW operator 0 and check them with\u2026","total_count":1,"children":[]},{"name":"c_array()","total_count":1,"children":[]},{"name":"fnv32()","total_count":1,"children":[]},{"name":"generate()","total_count":1,"children":[]}]},{"name":"firmware","total_count":22,"children":[{"name":"main.c","total_count":20,"children":[{"name":"convolve()","total_count":1,"children":[]},{"name":"convolve_full_tile()","total_count":1,"children":[]},{"name":"copy_words()","total_count":1,"children":[]},{"name":"cycle()","total_count":1,"children":[]},{"name":"dma_copy()","total_count":1,"children":[]},{"name":"fail_case()","total_count":1,"children":[]},{"name":"main()","total_count":1,"children":[]},{"name":"make_windows()","total_count":1,"children":[]},{"name":"next_byte()","total_count":1,"children":[]},{"name":"pack_words()","total_count":1,"children":[]},{"name":"prepare()","total_count":1,"children":[]},{"name":"prepare_activations()","total_count":1,"children":[]},{"name":"prepare_strip()","total_count":1,"children":[]},{"name":"print_full_tile()","total_count":1,"children":[]},{"name":"requantize_full_tile()","total_count":1,"children":[]},{"name":"run_case()","total_count":1,"children":[]},{"name":"run_full_tile()","total_count":1,"children":[]},{"name":"run_sweep_case()","total_count":1,"children":[]},{"name":"run_window_case()","total_count":1,"children":[]},{"name":"write_packed()","total_count":1,"children":[]}]},{"name":"vww_conv3x3.h","total_count":1,"children":[]},{"name":"vww_conv3x3_quant.h","total_count":1,"children":[]}]},{"name":"plot.py","total_count":3,"children":[{"name":"main()","total_count":1,"children":[]},{"name":"Plot isolated cycles, local traffic estimates, and the measured AXI phases.","total_count":1,"children":[]},{"name":"read_rows()","total_count":1,"children":[]}]},{"name":"prepare_axi.py","total_count":3,"children":[{"name":"prepare()","total_count":1,"children":[]},{"name":"Stage the 8x4 convolution strip behind the tested NEORV32 XBUS\u2013AXI target.","total_count":1,"children":[]},{"name":"update()","total_count":1,"children":[]}]},{"name":"summarize.py","total_count":7,"children":[{"name":"axi()","total_count":1,"children":[]},{"name":"isolated()","total_count":1,"children":[]},{"name":"read_record()","total_count":1,"children":[]},{"name":"read_utilization()","total_count":1,"children":[]},{"name":"schedules()","total_count":1,"children":[]},{"name":"Validate the XSim cases and report the storage and traffic models for the strip.","total_count":1,"children":[]},{"name":"write_csv()","total_count":1,"children":[]}]},{"name":"summarize_transport.py","total_count":6,"children":[{"name":"records()","total_count":1,"children":[]},{"name":"summarize()","total_count":1,"children":[]},{"name":"tile_metrics()","total_count":1,"children":[]},{"name":"Validate serial CPU/DMA convolution measurements and emit per-case and total\u2026","total_count":1,"children":[]},{"name":"validate_activity()","total_count":1,"children":[]},{"name":"write_sweep()","total_count":1,"children":[]}]},{"name":"summarize_vww_full.py","total_count":5,"children":[{"name":"Check every output of VWW operator 0 and assemble the phased cycle comparison.","total_count":1,"children":[]},{"name":"check_outputs()","total_count":1,"children":[]},{"name":"main()","total_count":1,"children":[]},{"name":"read_group()","total_count":1,"children":[]},{"name":"row()","total_count":1,"children":[]}]},{"name":"summarize_windows.py","total_count":2,"children":[{"name":"summarize()","total_count":1,"children":[]},{"name":"Verify the paired 3x3 window-feeder experiment against C and the AXI monitor.","total_count":1,"children":[]}]},{"name":"tb_conv_dataflows.sv","total_count":4,"children":[{"name":"dataflow_strip_case","total_count":1,"children":[]},{"name":"exercise","total_count":1,"children":[]},{"name":"next_byte()","total_count":1,"children":[]},{"name":"tb_conv_dataflows","total_count":1,"children":[]}]},{"name":"run-axi.ps1","total_count":1,"children":[]},{"name":"run.ps1","total_count":1,"children":[]}]},{"name":"kalagi_os4x4","total_count":11,"children":[{"name":"run.sh","total_count":1,"children":[{"name":"run.sh script","total_count":1,"children":[]}]},{"name":"summarize-sizes.py","total_count":6,"children":[{"name":"echo_cycles_per_byte()","total_count":1,"children":[]},{"name":"main()","total_count":1,"children":[]},{"name":"model()","total_count":1,"children":[]},{"name":"read_measurements()","total_count":1,"children":[]},{"name":"utilization()","total_count":1,"children":[]},{"name":"Validate the RTL size sweep and model VWW traffic at the CPU-to-AXI boundary.","total_count":1,"children":[]}]},{"name":"tb_systolic.sv","total_count":1,"children":[{"name":"random_int8()","total_count":1,"children":[]}]},{"name":"tb_tile_sweep.sv","total_count":1,"children":[{"name":"tb_tile_sweep","total_count":1,"children":[]}]},{"name":"run-sweep.ps1","total_count":1,"children":[]},{"name":"systolic4x4_os.sv","total_count":1,"children":[]}]},{"name":"soc_echo_common","total_count":23,"children":[{"name":"firmware","total_count":5,"children":[{"name":"build.sh","total_count":2,"children":[{"name":"build()","total_count":1,"children":[]},{"name":"build.sh script","total_count":1,"children":[]}]},{"name":"echo.c","total_count":3,"children":[{"name":"copy_words()","total_count":1,"children":[]},{"name":"cycles()","total_count":1,"children":[]},{"name":"main()","total_count":1,"children":[]}]}]},{"name":"prepare.py","total_count":7,"children":[{"name":"neorv()","total_count":1,"children":[]},{"name":"pulp()","total_count":1,"children":[]},{"name":"replace()","total_count":1,"children":[]},{"name":"shared_target()","total_count":1,"children":[]},{"name":"Stage the same word echo target on the two simulated interconnects.","total_count":1,"children":[]},{"name":"words()","total_count":1,"children":[]},{"name":"xsim_sources()","total_count":1,"children":[]}]},{"name":"pulp_bootrom.sv","total_count":1,"children":[{"name":"fpga_bootrom","total_count":1,"children":[]}]},{"name":"pulp_echo_link.sv","total_count":1,"children":[{"name":"pulp_echo_link","total_count":1,"children":[]}]},{"name":"pulp_tb.sv","total_count":1,"children":[{"name":"pulp_tb","total_count":1,"children":[]}]},{"name":"results","total_count":2,"children":[{"name":"pulpissimo-xsim","total_count":2,"children":[{"name":"clock_models.sv","total_count":2,"children":[{"name":"xilinx_clk_mngr","total_count":1,"children":[]},{"name":"xilinx_slow_clk_mngr","total_count":1,"children":[]}]}]}]},{"name":"summarize.py","total_count":5,"children":[{"name":"copy_instructions()","total_count":1,"children":[]},{"name":"main()","total_count":1,"children":[]},{"name":"Validate the matching AXI echo runs and summarize CPU invocation costs.","total_count":1,"children":[]},{"name":"validate()","total_count":1,"children":[]},{"name":"write_csv()","total_count":1,"children":[]}]},{"name":"run.ps1","total_count":1,"children":[]}]},{"name":"vww_axi","total_count":46,"children":[{"name":"extract_vww_layer.py","total_count":9,"children":[{"name":"Generate quantization constants and an independent VWW pointwise-conv reference.","total_count":1,"children":[]},{"name":"input_pixel()","total_count":1,"children":[]},{"name":"layer_reference()","total_count":1,"children":[]},{"name":"main()","total_count":1,"children":[]},{"name":"occupied_block_hashes()","total_count":1,"children":[]},{"name":"output_quantization()","total_count":1,"children":[]},{"name":"quantize_multiplier()","total_count":1,"children":[]},{"name":"requantize()","total_count":1,"children":[]},{"name":"write_header()","total_count":1,"children":[]}]},{"name":"firmware","total_count":18,"children":[{"name":"main.c","total_count":17,"children":[{"name":"cfu_self_test()","total_count":1,"children":[]},{"name":"configure_requantizer()","total_count":1,"children":[]},{"name":"dot4()","total_count":1,"children":[]},{"name":"hash_byte()","total_count":1,"children":[]},{"name":"layer_cfu()","total_count":1,"children":[]},{"name":"layer_sw()","total_count":1,"children":[]},{"name":"main()","total_count":1,"children":[]},{"name":"pack4()","total_count":1,"children":[]},{"name":"phase_cycle()","total_count":1,"children":[]},{"name":"prepare_bias()","total_count":1,"children":[]},{"name":"prepare_cfu_weights()","total_count":1,"children":[]},{"name":"read_cycles()","total_count":1,"children":[]},{"name":"record_timing()","total_count":1,"children":[]},{"name":"report_transport_error()","total_count":1,"children":[]},{"name":"requantize()","total_count":1,"children":[]},{"name":"rounding_divide_by_power_of_two()","total_count":1,"children":[]},{"name":"saturating_rounding_doubling_high_mul()","total_count":1,"children":[]}]},{"name":"vww_layer.h","total_count":1,"children":[{"name":"vww_input_block()","total_count":1,"children":[]}]}]},{"name":"plot_reuse.py","total_count":5,"children":[{"name":"Build the VWW reuse sweep table and cycle/intensity figure from XSim summaries.","total_count":1,"children":[]},{"name":"draw()","total_count":1,"children":[]},{"name":"load_runs()","total_count":1,"children":[]},{"name":"main()","total_count":1,"children":[]},{"name":"write_csv()","total_count":1,"children":[]}]},{"name":"summarize.py","total_count":7,"children":[{"name":"hybrid_metrics()","total_count":1,"children":[]},{"name":"main()","total_count":1,"children":[]},{"name":"phase_metrics()","total_count":1,"children":[]},{"name":"read_record()","total_count":1,"children":[]},{"name":"resident_metrics()","total_count":1,"children":[]},{"name":"Validate the VWW AXI run against the independent quantized-layer reference.","total_count":1,"children":[]},{"name":"write_record()","total_count":1,"children":[]}]},{"name":"validate_litert.py","total_count":6,"children":[{"name":"dereference()","total_count":1,"children":[]},{"name":"field_location()","total_count":1,"children":[]},{"name":"isolated_model()","total_count":1,"children":[]},{"name":"Keep the original model's tensors, weights and options and run only operator 2.","total_count":1,"children":[]},{"name":"main()","total_count":1,"children":[]},{"name":"read()","total_count":1,"children":[]}]},{"name":"run.ps1","total_count":1,"children":[]}]},{"name":"vww_tile","total_count":13,"children":[{"name":"extract_vww_tile.py","total_count":11,"children":[{"name":"dereference()","total_count":1,"children":[]},{"name":"extract_layer()","total_count":1,"children":[]},{"name":"extract_tile()","total_count":1,"children":[]},{"name":"field()","total_count":1,"children":[]},{"name":"main()","total_count":1,"children":[]},{"name":"pack()","total_count":1,"children":[]},{"name":"quantization()","total_count":1,"children":[]},{"name":"read()","total_count":1,"children":[]},{"name":"scalar()","total_count":1,"children":[]},{"name":"vector()","total_count":1,"children":[]},{"name":"write_vectors()","total_count":1,"children":[]}]},{"name":"run.sh","total_count":1,"children":[{"name":"run.sh script","total_count":1,"children":[]}]},{"name":"tb_vww_tile.sv","total_count":1,"children":[{"name":"tb_vww_tile","total_count":1,"children":[]}]}]}]},{"name":"firmware","total_count":3,"children":[{"name":"main.c","total_count":3,"children":[{"name":"conv1d()","total_count":1,"children":[]},{"name":"main()","total_count":1,"children":[]},{"name":"read_cycle_counter()","total_count":1,"children":[]}]}]},{"name":"results","total_count":4,"children":[{"name":"sabatini_kv260","total_count":3,"children":[{"name":"compare_e2e.py","total_count":3,"children":[{"name":"analyze()","total_count":1,"children":[]},{"name":"Compare end-to-end latencies in the released Sabatini et al. timing grid.","total_count":1,"children":[]},{"name":"main()","total_count":1,"children":[]}]}]},{"name":"sainz_cfu","total_count":1,"children":[{"name":"run-in-container.sh","total_count":1,"children":[{"name":"run-in-container.sh script","total_count":1,"children":[]}]}]}]},{"name":"tools","total_count":10,"children":[{"name":"check-host.sh","total_count":1,"children":[{"name":"check-host.sh script","total_count":1,"children":[]}]},{"name":"generate_vectors.py","total_count":6,"children":[{"name":"c_rows()","total_count":1,"children":[]},{"name":"Generate deterministic synthetic INT8 operands and an INT32 Conv1D reference.","total_count":1,"children":[]},{"name":"main()","total_count":1,"children":[]},{"name":"reference()","total_count":1,"children":[]},{"name":"write_header()","total_count":1,"children":[]},{"name":"write_reference()","total_count":1,"children":[]}]},{"name":"run-sim.sh","total_count":1,"children":[{"name":"run-sim.sh script","total_count":1,"children":[]}]},{"name":"run-sim.ps1","total_count":1,"children":[]},{"name":"setup-env.ps1","total_count":1,"children":[]}]}]};
+
+    function transformData(jsonData) {
+        // Helper function to recursively build the children structure
+        function processNode(node, parentL1StageName) {
+            let displayName = node.name;
+            // Append total_count if it exists and is not already in the name
+            if (node.total_count !== undefined) {
+                if (!/\(Total Count: \d+\)$/.test(displayName)) {
+                    displayName += ` (Total Count: ${node.total_count})`;
+                }
+            }
+
+            const newNode = { name: displayName };
+
+            if (parentL1StageName === "Root") {
+                 newNode.originalStageName = node.name;
+            } else {
+                newNode.originalStageName = parentL1StageName;
+            }
+
+            if (node.children && node.children.length > 0) {
+                const stageNameToPass = (parentL1StageName === "Root") ? node.name : parentL1StageName;
+                newNode.children = node.children.map(child => processNode(child, stageNameToPass));
+            }
+
+            return newNode;
+        }
+
+        let rootDisplayName = jsonData.name;
+        if (jsonData.total_count !== undefined && !/\(Total Count: \d+\)$/.test(rootDisplayName)) {
+            rootDisplayName += ` (Total Count: ${jsonData.total_count})`;
+        }
+
+        return {
+            name: rootDisplayName,
+            originalStageName: "Root",
+            children: (jsonData.children || []).map(child => processNode(child, "Root"))
+        };
+    }
+
+    const treeData = transformData(initialJsonData);
+
+    // Auto-populated phaseColors: every depth-1 child of the root gets
+    // a stable colour from a bigger palette so all top-level dirs are
+    // distinguishable.
+    const PALETTE = [
+      ["#3498DB","#2980B9","#AED6F1"], ["#2ECC71","#27AE60","#A9DFBF"],
+      ["#E74C3C","#C0392B","#F5B7B1"], ["#9B59B6","#8E44AD","#D7BDE2"],
+      ["#F39C12","#D68910","#FAD7A0"], ["#1ABC9C","#117864","#A2D9CE"],
+      ["#34495E","#1B2631","#ABB2B9"], ["#E67E22","#BA4A00","#F5CBA7"],
+      ["#16A085","#0E6655","#A2D9CE"], ["#D35400","#A04000","#EDBB99"],
+      ["#7F8C8D","#566573","#D5DBDB"], ["#C0392B","#7B241C","#F5B7B1"],
+      ["#2E86C1","#1B4F72","#A9CCE3"], ["#28B463","#196F3D","#A9DFBF"],
+      ["#AF7AC5","#6C3483","#D2B4DE"],
+    ];
+    const phaseColors = { "Root": { fill: "#4A4A4A", stroke: "#333333", collapsedFill: "#6C757D" },
+                          "Default": { fill: "#BDC3C7", stroke: "#95A5A6", collapsedFill: "#ECF0F1" } };
+    (initialJsonData.children || []).forEach((c, i) => {
+      const pal = PALETTE[i % PALETTE.length];
+      phaseColors[c.name] = { fill: pal[0], stroke: pal[1], collapsedFill: pal[2] };
+    });
+
+    const levelSpecificPalettes = {
+      0: { fill: "#4A4A4A", stroke: "#333333", collapsedFill: "#6C757D" },
+      2: { fill: "#6ab04c", stroke: "#508a38", collapsedFill: "#a3d391" },
+      3: { fill: "#f0932b", stroke: "#d0730f", collapsedFill: "#f6c07e" },
+      4: { fill: "#be2edd", stroke: "#a01cb3", collapsedFill: "#e08bf2" },
+      5: { fill: "#00a8ff", stroke: "#007ac1", collapsedFill: "#74d2ff" },
+      6: { fill: "#e55039", stroke: "#c23620", collapsedFill: "#f09a8d" },
+      default: { fill: "#747d8c", stroke: "#57606f", collapsedFill: "#a4b0be" }
+    };
+
+    const svgElement = d3.select("#tree-svg");
+    const initialSvgWidth = +svgElement.attr("width");
+    const initialSvgHeight = +svgElement.attr("height");
+    const margin = { top: 40, right: 120, bottom: 80, left: 450 };
+    let width = initialSvgWidth - margin.left - margin.right;
+    let height = initialSvgHeight - margin.top - margin.bottom;
+    const duration = 500;
+    let nodeCounter = 0;
+    const g = svgElement.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+    const treemap = d3.tree().nodeSize([40, 0]);
+    let rootNode = d3.hierarchy(treeData, d => d.children);
+    rootNode.x0 = 0;
+    rootNode.y0 = 0;
+
+    if (rootNode.children) {
+      rootNode.children.forEach(d_child => {
+        if (d_child.children) { collapseBranch(d_child); }
+      });
+    }
+    updateTree(rootNode);
+
+    function collapseBranch(d) { if (d.children) { d._children = d.children; d._children.forEach(collapseBranch); d.children = null; } }
+    function expandBranch(d) { if (d._children) { d.children = d._children; d._children = null; } if (d.children) { d.children.forEach(expandBranch); } }
+    window.expandAll = () => { expandBranch(rootNode); updateTree(rootNode); };
+    window.collapseAll = () => { if (rootNode.children) { rootNode.children.forEach(collapseBranch); } updateTree(rootNode); };
+    window.resetView = () => { if (rootNode.children) { rootNode.children.forEach(d_child => { if (d_child.children || d_child._children) { collapseBranch(d_child); } }); } if (rootNode._children && !rootNode.children) { rootNode.children = rootNode._children; rootNode._children = null; } updateTree(rootNode); };
+
+    function updateTree(source) {
+      const treeLayoutData = treemap(rootNode);
+      let nodes = treeLayoutData.descendants();
+      let links = treeLayoutData.descendants().slice(1);
+
+      let minX = 0;
+      let maxX = 0;
+      if (nodes.length > 0) {
+        minX = d3.min(nodes, d => d.x);
+        maxX = d3.max(nodes, d => d.x);
+      }
+
+      let neededHeight = Math.max(initialSvgHeight, maxX - minX + margin.top + margin.bottom + 100);
+      svgElement.transition().duration(duration / 2).attr("height", neededHeight);
+      g.transition().duration(duration / 2).attr("transform", `translate(${margin.left},${margin.top - minX + 40})`);
+
+      nodes.forEach(d => { d.y = d.depth * 400; }); // Adjust horizontal separation if needed
+
+      const node = g.selectAll('g.node').data(nodes, d => d.id || (d.id = ++nodeCounter));
+      const nodeEnter = node.enter().append('g')
+        .attr('class', d => "node" + (d.children || d._children ? " node--internal" : " node--leaf") + (d._children ? " _children" : ""))
+        .attr('transform', d => `translate(${source.y0},${source.x0})`)
+        .on('click', (event, d) => { if (d.children) { d._children = d.children; d.children = null; } else if (d._children) { d.children = d._children; d._children = null; } updateTree(d); })
+        .style('cursor', d => (d.children || d._children) ? 'pointer' : 'default');
+
+      nodeEnter.append('circle').attr('r', 1e-6);
+
+      nodeEnter.append('text')
+        .attr('dy', '.35em')
+        .attr('x', d => d.children || d._children ? -14 : 14)
+        .attr('text-anchor', d => d.children || d._children ? 'end' : 'start')
+        .style("fill-opacity", 1e-6)
+        .call(wrapText, 380);
+
+      const nodeUpdate = nodeEnter.merge(node);
+      nodeUpdate.transition().duration(duration)
+        .attr('transform', d => `translate(${d.y},${d.x})`)
+        .attr('class', d => "node" + (d.children ? " node--internal" : " node--leaf") + (d._children ? " node--internal _children" : ""));
+
+      nodeUpdate.select('circle').attr('r', 8.5)
+        .style('fill', d => {
+            let palette;
+            if (d.depth === 0) {
+                palette = levelSpecificPalettes[0];
+            } else if (d.depth === 1) {
+                palette = phaseColors[d.data.originalStageName] || phaseColors.Default;
+            } else {
+                palette = levelSpecificPalettes[d.depth] || levelSpecificPalettes.default;
+            }
+            if (d._children) return palette.collapsedFill;
+            if (d.children) return palette.fill;
+            return "#fff";
+        })
+        .style('stroke', d => {
+            let palette;
+            if (d.depth === 0) {
+                palette = levelSpecificPalettes[0];
+            } else if (d.depth === 1) {
+                palette = phaseColors[d.data.originalStageName] || phaseColors.Default;
+            } else {
+                palette = levelSpecificPalettes[d.depth] || levelSpecificPalettes.default;
+            }
+            return palette.stroke;
+        });
+      nodeUpdate.select('text').style("fill-opacity", 1).call(wrapText, 380);
+
+      const nodeExit = node.exit().transition().duration(duration).attr('transform', d => `translate(${source.y},${source.x})`).remove();
+      nodeExit.select('circle').attr('r', 1e-6);
+      nodeExit.select('text').style('fill-opacity', 1e-6);
+
+      const link = g.selectAll('path.link').data(links, d => d.id);
+      const linkEnter = link.enter().insert('path', "g").attr('class', 'link').attr('d', d => { const o = { x: source.x0, y: source.y0 }; return diagonal(o, o); });
+
+      linkEnter.merge(link).transition().duration(duration).attr('d', d => diagonal(d, d.parent))
+        .style('stroke', d => {
+            const sourceNode = d.parent;
+            if (!sourceNode) return phaseColors.Default.stroke;
+            const l1AncestorName = sourceNode.data.originalStageName;
+            const colorPalette = phaseColors[l1AncestorName] || phaseColors.Default;
+            return colorPalette.stroke;
+        });
+      link.exit().transition().duration(duration).attr('d', d => { const o = { x: source.x, y: source.y }; return diagonal(o, o); }).remove();
+      nodes.forEach(d => { d.x0 = d.x; d.y0 = d.y; });
+    }
+
+    function diagonal(s, d) { return `M ${s.y} ${s.x} C ${(s.y + d.y) / 2} ${s.x}, ${(s.y + d.y) / 2} ${d.x}, ${d.y} ${d.x}`; }
+
+    function wrapText(textElements, maxWidth) {
+        const textPartColors = {
+            name: '#343a40',
+            count: '#0056b3'
+        };
+        const countRegex = /(\s\(Total Count: \d+\))$/;
+
+        textElements.each(function () {
+            const textD3 = d3.select(this);
+            const originalNodeText = textD3.datum().data.name;
+            const x = parseFloat(textD3.attr("x") || 0);
+            const initialDy = textD3.attr("dy");
+            const textAnchor = textD3.attr("text-anchor");
+            const lineHeight = 1.1;
+
+            textD3.text(null);
+
+            let namePart = originalNodeText;
+            let countPartText = "";
+
+            const countMatch = originalNodeText.match(countRegex);
+            if (countMatch && originalNodeText.endsWith(countMatch[0])) {
+                namePart = originalNodeText.substring(0, originalNodeText.length - countMatch[0].length).trim();
+                countPartText = countMatch[0].trim();
+            }
+
+            const tokens = [];
+            namePart.split(/\s+/).filter(Boolean).forEach(word => {
+                tokens.push({ text: word, type: 'name' });
+            });
+            if (countPartText) {
+                tokens.push({ text: countPartText, type: 'count' });
+            }
+
+            if (tokens.length === 0 && originalNodeText) {
+                tokens.push({ text: originalNodeText, type: 'name' });
+            }
+
+            let currentTspan = textD3.append("tspan").attr("x", x).attr("dy", initialDy);
+            if (textAnchor === "end") currentTspan.attr("text-anchor", "end");
+
+            let lineTokens = [];
+
+            for (let i = 0; i < tokens.length; i++) {
+                const tokenObj = tokens[i];
+
+                lineTokens.push(tokenObj);
+                currentTspan.text(lineTokens.map(t => t.text).join(" "));
+
+                if (currentTspan.node().getComputedTextLength() > maxWidth && lineTokens.length > 1) {
+                    lineTokens.pop();
+
+                    currentTspan.text(null);
+                    lineTokens.forEach((prevToken, idx) => {
+                        currentTspan.append("tspan")
+                            .text((idx > 0 ? " " : "") + prevToken.text)
+                            .style("fill", textPartColors[prevToken.type] || textPartColors.name)
+                            .style("font-weight", prevToken.type === 'count' ? "bold" : "normal");
+                    });
+
+                    lineTokens = [tokenObj];
+                    currentTspan = textD3.append("tspan").attr("x", x).attr("dy", lineHeight + "em");
+                    if (textAnchor === "end") currentTspan.attr("text-anchor", "end");
+                }
+            }
+
+            currentTspan.text(null);
+            lineTokens.forEach((token, idx) => {
+                currentTspan.append("tspan")
+                    .text((idx > 0 ? " " : "") + token.text)
+                    .style("fill", textPartColors[token.type] || textPartColors.name)
+                    .style("font-weight", token.type === 'count' ? "bold" : "normal");
+            });
+
+            if (textD3.selectAll("tspan > tspan").empty() && textD3.select("tspan").text().length === 0 && originalNodeText) {
+                let t = textD3.select("tspan");
+                let displayText = originalNodeText;
+                t.text(displayText).style("fill", textPartColors.name);
+                if (t.node() && t.node().getComputedTextLength() > maxWidth && displayText.length > 20) {
+                    let estimatedChars = Math.floor(maxWidth / (t.node().getComputedTextLength()/displayText.length) );
+                    displayText = displayText.substring(0, Math.max(0, estimatedChars - 3)) + "...";
+                    t.text(displayText);
+                }
+            }
+        });
+    }
+  </script>
+</body>
+</html>

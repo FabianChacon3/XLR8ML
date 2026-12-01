@@ -4,7 +4,10 @@ use ieee.std_logic_1164.all;
 library neorv32;
 
 entity xlr8ml_nexys_top is
-  generic (K_DEPTH : positive := 8);
+  generic (
+    K_DEPTH     : positive := 8;
+    PACKED_INT8 : boolean := false
+  );
   port (
     clk_0         : in  std_logic;
     resetn_0      : in  std_logic;
@@ -127,7 +130,8 @@ begin
   -- Buffer the destination on each address handshake. W can precede AW in
   -- AXI, so hold WREADY low until its matching address identifies the target.
   -- This link carries only single-beat uncached words and allows one outstanding
-  -- transfer per direction. Out-of-map addresses are rejected by the targets.
+  -- transfer per direction. The GEMM target also decodes the packed parameter
+  -- page at 0xF0000100. Out-of-map addresses are rejected by the targets.
   aw_echo <= echo_selected(m_awaddr);
   ar_echo <= echo_selected(m_araddr);
   echo_awvalid <= m_awvalid and aw_echo and not write_pending;
@@ -207,7 +211,7 @@ begin
     );
 
   gemm : entity work.xlr8ml_axi_gemm_target
-    generic map (K_DEPTH => K_DEPTH)
+    generic map (K_DEPTH => K_DEPTH, PACKED_INT8 => PACKED_INT8)
     port map (
       clk => clk_0, resetn => resetn,
       awaddr   => m_awaddr,
@@ -234,7 +238,8 @@ begin
       bready   => gemm_bready,
       write_count_o => open, read_count_o => open,
       tile_count_o => open, compute_cycles_o => open,
-      write_service_cycles_o => open, read_service_cycles_o => open
+      write_service_cycles_o => open, read_service_cycles_o => open,
+      requant_cycles_o => open
     );
 end architecture;
 

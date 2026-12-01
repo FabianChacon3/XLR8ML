@@ -8,17 +8,18 @@ Se generó [neorv32_profiler_base.bit](neorv32_profiler_base.bit) con Vivado 202
 
 En la sesión de inspección, el servidor de hardware de Vivado arrancó y reportó **cero destinos JTAG**. Para la prueba física, conectar la Nexys encendida al puerto USB-JTAG con un cable de datos. Cargar el bitstream por JTAG y abrir su puerto serie a **19200 baudios, 8N1**. Pulsar el reset de CPU si hace falta volver a emitir el banner. El valor MAC y los ciclos de la prueba previa corresponden a GHDL. Se registrará por separado lo que devuelva la placa. [Inspección del proyecto y JTAG](inspect.log)
 
-El proyecto se abrió en modo lectura, que marcó sus dos IP como bloqueados en esa sesión. El [reporte de IP](ip-status.rpt) indica `Project read-only` para NEORV32 y la constante. La integración usa una copia del proyecto junto con el directorio hermano `packaged_ip`.
+El proyecto original se abrió en modo lectura, que marcó sus dos IP como bloqueados en esa sesión. El [reporte de IP](ip-status.rpt) indica `Project read-only` para NEORV32 y la constante.
 
 La inspección y el bitstream inicial se pueden repetir con [inspect.tcl](inspect.tcl) y [build-baseline.tcl](build-baseline.tcl).
 
 ## Prototipo integrado a 100 MHz
 
-El lanzador copia el XPR de `D:/TG_test` y su directorio `packaged_ip` a una carpeta temporal. Instala en la copia una imagen IMEM de 16 KiB compilada en Docker y crea un proyecto Vivado separado que instancia el RTL del wrapper AXI4 del IP empaquetado. El [top](xlr8ml_nexys_top.vhd) reutiliza los pines de reloj, reset y UART de la Nexys. Usa 8 KiB de DMEM, `XBUS_EN=true`, Zicntr y las cachés desactivadas. El selector AXI admite un acceso de una palabra pendiente por dirección de transferencia. [Restricciones](nexys.xdc)
+El lanzador compila en Docker la imagen de IMEM de 16 KiB. [build-integrated.tcl](build-integrated.tcl) extrae el NEORV32 de `vendor/neorv32-6232d44c.tar.gz`, carga la imagen compilada e instancia el wrapper AXI4 de esa revisión. El flujo se reproduce con el repositorio y las herramientas fijadas. Para contrastar el entorno original se puede pasar `-OriginalProject D:/TG_test` y usar sus fuentes `packaged_ip`. El [top](xlr8ml_nexys_top.vhd) reutiliza los pines de reloj, reset y UART de la Nexys. Usa 8 KiB de DMEM, `XBUS_EN=true`, Zicntr y las cachés desactivadas. El selector AXI admite un acceso de una palabra pendiente por dirección de transferencia. [Restricciones](nexys.xdc)
 
 | Rango sin caché | Función |
 | --- | --- |
 | `0xf0000000–0xf00000ff` | Registro de control, A, B y acumulados para VWW y GEMM. En la compilación GEMM K=4, el rango implementado termina en `0xf000007f`. |
+| `0xf0000100–0xf00001c3` | Parámetros de requantización, habilitados por `-PackedInt8`. En ese modo, cuatro palabras en `0xf0000080–0xf000008f` devuelven los 16 resultados INT8 de la tesela. |
 | `0xf0001000–0xf00013ff` | Memoria de eco de 1.024 bytes con habilitación de escritura por byte. El firmware de eco cambia la dirección base en su copia temporal. |
 
 Los dos agentes AXI derivan del [eco de referencia](../../experiments/axi_echo/README.md) y del [GEMM de referencia](../../experiments/axi_gemm/README.md). El SoC conserva un solo puente XBUS–AXI4. La ruta GEMM/VWW de placa usa el mapa base de esta réplica con el arreglo OS de 4×4. El eco se sintetizó como RAM distribuida. El reporte usa tiles físicos de BRAM de 36 Kib, con cada RAMB18 contado como medio tile.
@@ -27,6 +28,7 @@ Los dos agentes AXI derivan del [eco de referencia](../../experiments/axi_echo/R
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | VWW, 16 bloques, K=8, mapeo automático | 5.767 | 3.867 | 7 | 0 | −0,450 / +0,014 | [Timing](results/vww16-auto-f939e261f5/timing-routed.rpt) · [Recursos](results/vww16-auto-f939e261f5/utilization-routed.rpt) |
 | VWW, 16 bloques, K=8, DSP | 4.199 | 3.170 | 7 | 16 | +0,909 / +0,020 | [Timing](results/vww16-dsp-e99e6f8a42/timing-routed.rpt) · [Recursos](results/vww16-dsp-e99e6f8a42/utilization-routed.rpt) · [Bitstream](results/vww16-dsp-e99e6f8a42/xlr8ml-integrated.bit) |
+| VWW INT8 segmentado, 576 bloques, K=8, DSP | 4.954 | 4.991 | 7 | 20 | +0,848 / +0,024 | [Timing](results/vww576-packed-int8-dsp-479c7d12a9/timing-routed.rpt) · [Recursos](results/vww576-packed-int8-dsp-479c7d12a9/utilization-routed.rpt) · [Bitstream](results/vww576-packed-int8-dsp-479c7d12a9/xlr8ml-integrated.bit) |
 | GEMM, K=4, DSP | 2.768 | 2.638 | 7 | 16 | +1,156 / +0,019 | [Timing](results/gemm-dsp-d7c2037a7e/timing-routed.rpt) · [Recursos](results/gemm-dsp-d7c2037a7e/utilization-routed.rpt) · [Bitstream](results/gemm-dsp-d7c2037a7e/xlr8ml-integrated.bit) |
 | Eco, K=8, DSP | 4.197 | 3.170 | 5 | 16 | +0,835 / +0,012 | [Timing](results/echo-dsp-e0295f56e1/timing-routed.rpt) · [Recursos](results/echo-dsp-e0295f56e1/utilization-routed.rpt) · [Bitstream](results/echo-dsp-e0295f56e1/xlr8ml-integrated.bit) |
 
@@ -43,6 +45,21 @@ Con el mismo top de la implementación y UART rápido de simulación, Vivado XSi
 | VWW, K=8, primer bloque | 64 salidas INT8 exactas y huella `fff65272`. [Log XSim](results/xsim-vww1-952f0f6900/simulation.log) |
 | VWW, K=8, 16 bloques | 1.024 salidas INT8 exactas y huella `1060897a`. C registró 708.203 ciclos y AXI 376.015. [Log XSim](results/xsim-vww16-d581e76559/simulation.log) |
 
+### Salida INT8 segmentada en el SoC
+
+NEORV32 carga los operandos por el puente XBUS–AXI4 y arranca cada tesela de 4×4. El destino AXI usa el [mismo requantizador segmentado](../../experiments/axi_gemm/xlr8ml_vww_requant.vhd) del banco de referencia. Aplica sesgo, corrección de punto cero, escala y redondeo por canal, y saturación antes de devolver cuatro bytes por palabra. El firmware mide desde la configuración aplicable hasta la recuperación de las salidas. UART imprime fuera de la ventana.
+
+Las dos corridas de XSim usaron NEORV32 `6232d44c`, la misma capa puntual con 16 bloques de cuatro píxeles, GCC `-O3` y copia por CPU. La referencia C registró 708.203 ciclos en las dos. Las 1.024 salidas por ruta coincidieron exactamente con la referencia cotejada con LiteRT y dieron la huella `1060897a`.
+
+| Ruta en el SoC | Ciclos | Retorno útil | Lecturas AXI con sondeo | Evidencia |
+| --- | ---: | ---: | ---: | --- |
+| Acumulados INT32 y requantización en CPU | 376.015 | 4.096 B | 4.352 B | [Log XSim](results/xsim-vww16-int32-ce5db85fbf/simulation.log) |
+| Requantización segmentada y retorno INT8 | 82.097 | 1.024 B | 1.792 B | [Log XSim](results/xsim-vww16-packed-int8-fc9c012623/simulation.log) |
+
+La reducción de latencia fue **78,2 %**. La ruta INT8 incluye 769 ciclos y 196 B de escritura de configuración por canal. Los bytes útiles de retorno bajaron **75 %**. El total de lecturas incluye 64 sondeos de estado en la ruta INT32 y 192 en la ruta INT8. La diferencia de ciclos combina la requantización en RTL y el nuevo tráfico de retorno.
+
+Los controles comprobaron 42 casos de eco en el top con `PACKED_INT8=true` y 144 acumulados exactos de GEMM en la configuración K=4. El bitstream con UART físico contiene el firmware de 576 bloques. Vivado cerró setup y hold a 100 MHz y generó el bitstream con cero errores DRC. El cotejo integrado en XSim cubrió 16 bloques. Las 36.864 salidas de la capa completa se verificaron en el banco de operador. [Eco](results/xsim-echo-packed-int8-2dbecbc058/simulation.log) · [GEMM](results/xsim-gemm-bd7a942436/simulation.log) · [Capa completa en el banco de operador](../../experiments/vww_axi/README.md#requantización-segmentada) · [Huellas de implementación](results/vww576-packed-int8-dsp-479c7d12a9/artifacts.sha256)
+
 ## Estimación posimplementación de potencia
 
 La estimación usa el netlist funcional del checkpoint VWW con DSP y la misma IMEM de 16 bloques con UART físico. El SAIF registra **229,790 µs** del primer bloque, entre la primera dirección AXI de carga de A y la última respuesta de lectura de acumulados. El banco comprobó 44 respuestas de escritura y 68 de lectura. La ventana incluye la requantización intercalada con las lecturas. Termina antes de la requantización posterior a la última lectura y excluye el arranque, el kernel de referencia y UART. [Ventana XSim](results/power-vww-f7c64b5e57/xsim-window.log) · [Guía SAIF de Vivado](https://docs.amd.com/r/2024.2-English/ug900-vivado-logic-simulation/Generating-SAIF-Dumping)
@@ -53,33 +70,52 @@ Vivado anotó **5.969 de 9.292 redes (64 %)**. A 25 °C de ambiente, reportó **
 
 Desde PowerShell en esta carpeta, con Docker Desktop, Python 3.10 o posterior y Vivado 2024.2. El lanzador deja la copia y la evidencia en la carpeta temporal que imprime. `-Simulate` selecciona UART rápido y comprueba la salida de XSim. El flujo de bitstream compila con UART físico.
 
-### Inspeccionar conexiones en Vivado GUI sin guardar proyectos `.xpr`
-
-No hace falta conservar proyectos `.xpr`: teniendo las fuentes y [build-integrated.tcl](build-integrated.tcl), Vivado puede regenerar cualquier corrida y sus reportes desde cero. El diseño integrado no usa *Block Design* (`.bd`), sino RTL puro conectado en [xlr8ml_nexys_top.vhd](xlr8ml_nexys_top.vhd).
-
-Para ver en Vivado GUI qué módulos y buses quedaron conectados (en memoria, sin crear ni guardar un `.xpr` en disco), ejecuta desde PowerShell en esta carpeta:
-
-```powershell
-& 'C:\Xilinx\Vivado\2024.2\bin\vivado.bat' -mode batch -nojournal -nolog -source .\open-schematic.tcl -tclargs 8
-```
-
-Usa `8` para VWW/Eco (`K_DEPTH=8`) o `4` para GEMM (`K_DEPTH=4`). Esto carga las fuentes, elabora el RTL y abre la ventana gráfica mostrando el esquemático de `xlr8ml_nexys_top` ([script Tcl](open-schematic.tcl)). Si alguna vez quieres revisar el *timing* o el *Device view* ya enrutado sin recompilar, puedes abrir el archivo `xlr8ml-integrated-routed.dcp` que deja `run-integrated.ps1` en la carpeta que imprime al final (`Results in ...`).
+### Compilar el firmware y ejecutar Vivado
 
 ```powershell
 .\run-integrated.ps1 -Firmware Echo -Simulate
 .\run-integrated.ps1 -Firmware Gemm -Simulate
 .\run-integrated.ps1 -Firmware Vww -Blocks 1 -Simulate
 .\run-integrated.ps1 -Firmware Vww -Blocks 16 -Simulate
+.\run-integrated.ps1 -Firmware Echo -PackedInt8 -Simulate
+.\run-integrated.ps1 -Firmware Vww -Blocks 16 -PackedInt8 -Simulate
+.\run-integrated.ps1 -Firmware Vww -Blocks 576 -PackedInt8
 .\run-integrated.ps1 -Firmware Echo
 .\run-integrated.ps1 -Firmware Gemm
 .\run-integrated.ps1 -Firmware Vww -Blocks 16
 .\estimate-vww-power.ps1 -BuildDir <carpeta-temporal-VWW>
 ```
 
-Las consultas del 28 y 29 de noviembre de 2026 encontraron **cero destinos JTAG**. La programación y las mediciones con la Nexys requieren que Hardware Manager detecte la placa. [Consulta JTAG del 28](results/jtag-2026-11-28.log) · [Primera consulta del 29](results/jtag-2026-11-29.log) · [Consulta del 29 a las 12:33](results/jtag-2026-11-29-final.log) · [Última consulta del 29](results/jtag-2026-11-29-1335.log) · [Tcl de consulta](check-jtag.tcl)
+### Regenerar el bitstream con el Tcl y la IMEM archivada
+
+Desde PowerShell en la raíz del repositorio, usa el NEORV32 versionado y la IMEM de 576 bloques con UART físico. El Tcl configura `K_DEPTH=8` y `PACKED_INT8=true`, sintetiza, enruta y verifica los márgenes de setup y hold antes de escribir el bitstream. Las fuentes, los reportes y el checkpoint permiten repetir la implementación y revisarla en Vivado. [Tcl de implementación](build-integrated.tcl) · [Huella de la IMEM](results/vww576-packed-int8-dsp-479c7d12a9/firmware/image.sha256) · [Checkpoint](results/vww576-packed-int8-dsp-479c7d12a9/xlr8ml-integrated-routed.dcp)
+
+```powershell
+$project = (Get-Location).Path
+$board = Join-Path $project 'board/neorv32_bringup'
+$imem = Join-Path $board 'results/vww576-packed-int8-dsp-479c7d12a9/firmware/neorv32_imem_image.vhd'
+$out = Join-Path ([IO.Path]::GetTempPath()) ('xlr8ml-tcl-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $out | Out-Null
+Push-Location -LiteralPath $out
+try {
+    & 'C:/Xilinx/Vivado/2024.2/bin/vivado.bat' -mode batch -nojournal `
+        -source (Join-Path $board 'build-integrated.tcl') `
+        -tclargs $board $project vendored 8 0 dsp vww true $imem
+    if ($LASTEXITCODE -ne 0) { throw "Falló Vivado en $out" }
+} finally {
+    Pop-Location
+}
+Write-Output "Resultados en $out"
+```
+
+En Vivado GUI, `open_checkpoint` con la ruta al `.dcp` abre el diseño enrutado. Las conexiones RTL están en el top. Para el entorno original de `D:/TG_test`, el script de esquema acepta `-tclargs 8` para VWW y eco o `-tclargs 4` para GEMM. [Top VHDL](xlr8ml_nexys_top.vhd) · [Tcl de esquema del entorno original](open-schematic.tcl)
+
+### Programar y cotejar la placa
+
+La consulta del 30 de noviembre de 2026 encontró **cero destinos JTAG**. La programación y las mediciones con la Nexys requieren que Hardware Manager detecte la placa. [Consulta JTAG del 30](results/jtag-2026-11-30-int8.log) · [Última consulta del 29](results/jtag-2026-11-29-1335.log) · [Tcl de consulta](check-jtag.tcl)
 
 1. Confirmar el dispositivo `xc7a100t` y el banner del bitstream [de diagnóstico](neorv32_profiler_base.bit), con UART a 19200 baudios, 8N1.
 2. Ejecutar eco, GEMM y VWW en ese orden con sus bitstreams y reiniciar la CPU para cada captura. El bitstream integrado arranca el firmware directamente desde IMEM.
-3. Validar cada captura UART con `python .\validate-board.py echo ruta.log`, `python .\validate-board.py gemm ruta.log` o `python .\validate-board.py vww ruta.log` para 16 bloques.
+3. Validar cada captura UART con `python .\validate-board.py echo ruta.log`, `python .\validate-board.py gemm ruta.log` o `python .\validate-board.py vww ruta.log` para 16 bloques. Para el firmware INT8 de capa completa, usar `python .\validate-board.py vww ruta.log ..\..\experiments\vww_axi\reference.json 576 --packed-int8`.
 4. Guardar la captura, la huella del bitstream, la configuración del core, memoria y reloj, los ciclos brutos y la calibración vacía de firmware. Comparar los ciclos de placa con la corrida XSim del mismo top y firmware.
 

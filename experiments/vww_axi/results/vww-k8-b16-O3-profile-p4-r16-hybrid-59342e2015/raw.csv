@@ -1,0 +1,3 @@
+mode,outputs_checked,mismatches,checksum,total_cycles,min_block_cycles,max_block_cycles,first_block_cycles,activation_copy_cycles,weight_load_cycles,start_wait_cycles,read_cycles,requantize_cycles,accelerator_poll_cycles,dma_poll_cycles,dma_jobs,dma_polls,status_polls
+0,1024,0,274762106,168163,10396,11995,11995,2624,3240,4352,16320,127099,2816,0,0,0,64
+1,1024,0,274762106,174003,10761,12360,12360,8464,3240,4352,16320,127099,2816,4608,16,64,64

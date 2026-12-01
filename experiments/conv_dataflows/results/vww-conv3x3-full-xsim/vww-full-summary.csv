@@ -1,0 +1,4 @@
+route,tiles,exact_outputs,shared_input_cycles,weight_load_cycles,window_prepare_cycles,activation_load_cycles,start_wait_cycles,result_read_cycles,c_compute_cycles,hardware_cycles_within_wait,cpu_requant_cycles,cycles_with_input_ready,cycles_with_input_generation,activation_axi_bytes,weight_axi_bytes,start_axi_bytes,result_axi_bytes,poll_axi_bytes
+direct_c,576,18432,2790630,0,0,0,0,0,6527808,0,2114448,8642256,11432886,0,0,0,0,0
+compact_strip,576,18432,2790630,2996,4032,1245312,36864,464832,0,16128,2078736,3832772,6623402,89856,216,2304,73728,4608
+expanded_windows,576,18432,2790630,2996,1467072,1720512,36864,464832,0,16128,2078736,5771012,8561642,124416,216,2304,73728,4608

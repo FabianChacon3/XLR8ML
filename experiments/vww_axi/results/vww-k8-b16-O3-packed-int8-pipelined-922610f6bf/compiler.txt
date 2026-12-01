@@ -1,0 +1,67 @@
+docker_image=sha256:b87b3f1af9ba72d9486466ea777cf4248e96e20d9dba76d67259bc185db3859c
+gcc_effort=-O3
+4bd93a841765882a5e0dae0d7801226ecde74627102e5eb93689dcb5339ffee1  /vendor/neorv32-6232d44c.tar.gz
+9c07204837e138a5d9774338f919be90f9477e9a4d24fb252136dd5a28931aab  /experiment/firmware/main.c
+riscv64-unknown-elf-gcc () 16.1.0
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+   text	   data	    bss	    dec	    hex	filename
+  10028	      0	    480	  10508	   290c	/out/main.elf
+vww_blocks=16
+vww_phase_mode=none
+vww_cfu=0
+vww_packed_int8=1
+5b486746751cf823493c779dda1b13fa155e1ab7cad6abe336fa22d7a97ba599  /experiment/firmware/vww_layer.h
+8b681d0e79d22bf10a7712d12d2d50a1d6623a84b6e00b4f3a2f16ef84f219b6  /experiment/reference.json
+NEORV32_HOME ?= ../neorv32
+RISCV_PREFIX ?= riscv64-unknown-elf-
+MARCH ?= rv32im_zicsr_zifencei
+MABI ?= ilp32
+EFFORT ?= -O2
+
+SIM_UART ?= 0
+ROM_KIB ?= 16
+RAM_KIB ?= 8
+USER_FLAGS += -Wl,--defsym,__neorv32_rom_size=$(ROM_KIB)k,--defsym,__neorv32_ram_size=$(RAM_KIB)k
+ifeq ($(SIM_UART),1)
+USER_FLAGS += -DUART0_SIM_MODE
+endif
+
+ifdef VWW_BLOCKS
+USER_FLAGS += -DVWW_BLOCKS=$(VWW_BLOCKS)
+ifeq ($(VWW_CFU),1)
+USER_FLAGS += -DVWW_CFU
+endif
+ifeq ($(VWW_PACKED_INT8),1)
+USER_FLAGS += -DVWW_PACKED_INT8
+endif
+ifeq ($(VWW_HYBRID),1)
+USER_FLAGS += -DVWW_HYBRID
+endif
+ifdef VWW_WEIGHT_REUSE
+USER_FLAGS += -DVWW_WEIGHT_REUSE=$(VWW_WEIGHT_REUSE) -DVWW_ACTIVE_PIXELS=$(VWW_ACTIVE_PIXELS)
+endif
+ifneq ($(filter grouped profile,$(VWW_PHASE_MODE)),)
+USER_FLAGS += -DVWW_GROUP_ACCUMULATORS
+endif
+ifeq ($(VWW_PHASE_MODE),profile)
+USER_FLAGS += -DVWW_PROFILE_PHASES
+endif
+endif
+
+ifeq ($(DF_DMA),1)
+USER_FLAGS += -DDF_DMA
+ifeq ($(DF_GROUPED),1)
+USER_FLAGS += -DDF_GROUPED
+endif
+ifeq ($(DF_SWEEP),1)
+USER_FLAGS += -DDF_SWEEP
+endif
+ifeq ($(DF_HYBRID),1)
+USER_FLAGS += -DDF_HYBRID
+endif
+endif
+
+include $(NEORV32_HOME)/sw/common/common.mk

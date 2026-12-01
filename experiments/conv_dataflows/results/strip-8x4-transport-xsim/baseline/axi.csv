@@ -1,0 +1,4 @@
+flow,cases,verified_outputs,c_cycles,axi_total_cycles,load_cycles,start_wait_cycles,read_output_cycles,accelerator_cycles,status_reads,axi_writes,axi_reads,axi_total_bytes,c_over_axi,output_hash
+os,4,128,155332,32664,29080,412,3172,292,16,532,144,2704,4.755449,4a4b89dd
+ws,4,128,155332,32748,29080,496,3172,328,20,532,148,2720,4.743251,4a4b89dd
+rs,4,128,155332,32832,29080,580,3172,412,24,532,152,2736,4.731116,4a4b89dd

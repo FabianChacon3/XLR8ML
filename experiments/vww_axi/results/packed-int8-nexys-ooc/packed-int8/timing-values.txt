@@ -1,0 +1,5 @@
+period_ns=10.000
+wns_ns=-19.042
+whs_ns=0.134
+setup_startpoint=peripheral/packed_index_reg[1]_rep__1/C
+setup_endpoint=peripheral/packed_c_reg[112]/D

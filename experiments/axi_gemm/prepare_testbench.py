@@ -9,11 +9,17 @@ import sys
 top = Path(sys.argv[1])
 source = top.read_text(encoding="utf-8")
 options = sys.argv[2:]
+dma = options[-1:] == ["dma"]
+if dma:
+    options = options[:-1]
 cfu = options[-1:] == ["cfu"]
 if cfu:
     options = options[:-1]
-if options not in ([], ["vww"], ["vww", "resident-b"]) or (cfu and not options):
-    raise SystemExit("Expected optional target 'vww [resident-b] [cfu]'.")
+packed_int8 = options[-1:] == ["packed-int8"]
+if packed_int8:
+    options = options[:-1]
+if options not in ([], ["vww"], ["vww", "resident-b"]) or ((cfu or packed_int8 or dma) and not options):
+    raise SystemExit("Expected optional target 'vww [resident-b] [packed-int8] [cfu] [dma]'.")
 vww = bool(options)
 resident_b = options == ["vww", "resident-b"]
 timing_signals = (
@@ -52,6 +58,7 @@ mappings = {
     "  signal gpio_dir, gpio_out, gpio_in :": (
         "  signal gemm_writes, gemm_reads : natural;\n"
         + (f"  signal {', '.join(timing_signals)} : natural;\n" if vww else "")
+        + ("  signal gemm_requant : natural;\n" if packed_int8 else "")
         + "  signal gpio_dir, gpio_out, gpio_in :"
     ),
 }
@@ -59,9 +66,11 @@ if vww:
     # The operator uses GPIO, UART0 and XBUS. Drop inactive peripherals that
     # otherwise add clocked logic to long behavioral simulations.
     for name in ("UART1", "SPI", "SDI", "TWI", "TWD", "WDT", "TRNG",
-                 "CFS", "NEOLED", "ONEWIRE", "DMA", "SLINK", "TRACEBUF"):
+                 "CFS", "NEOLED", "ONEWIRE", "SLINK", "TRACEBUF"):
         key = f"IO_{name}_EN"
         mappings[f"    {key:<20}=> true,"] = f"    {key:<20}=> false,"
+    if not dma:
+        mappings["    IO_DMA_EN           => true,"] = "    IO_DMA_EN           => false,"
     for name, count in (("PWM", 8), ("GPTMR", 4)):
         key = f"IO_{name}_NUM"
         mappings[f"    {key:<20}=> {count},"] = f"    {key:<20}=> 0,"
@@ -79,6 +88,8 @@ if resident_b:
     generic_map = "  generic map (K_DEPTH => 8, RESIDENT_B => true)\n"
 elif vww:
     generic_map = "  generic map (K_DEPTH => 8)\n"
+if packed_int8:
+    generic_map = generic_map.removesuffix(")\n") + ", PACKED_INT8 => true)\n"
 port_map = ""
 timing_report = ""
 progress = ""
@@ -95,6 +106,9 @@ if vww:
     timing_report = '    report "AXI_VWW_TIMING," & ' + ' & "," & '.join(
         f"natural'image({signal})" for signal in timing_signals
     ) + ";\n"
+    if packed_int8:
+        port_map += ",\n    requant_cycles_o => gemm_requant"
+        timing_report += '    report "AXI_VWW_REQUANT," & natural\'image(gemm_requant);\n'
 
 connection = f"""
   msi <= '0';

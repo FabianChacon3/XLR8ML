@@ -1,0 +1,5 @@
+period_ns=10.000
+k_depth=8
+packed_int8=true
+wns_ns=0.848
+whs_ns=0.024

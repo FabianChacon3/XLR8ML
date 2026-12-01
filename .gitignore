@@ -1,0 +1,33 @@
+# Python / host tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# graphify: keep reports, graph data and HTML; discard local state/cache
+graphify-out/cache/
+graphify-out/.graphify_*
+graphify-out/.needs_update
+
+# Vivado / XSim / GHDL temporary work products
+**/.Xil/
+**/xsim.dir/
+**/*.jou
+**/*.backup.jou
+**/*.backup.log
+**/*.str
+**/*.pb
+**/*.wdb
+**/*.vcd
+**/*.tmp
+**/*.temp
+**/~*
+*.o
+
+# Local editor / OS files
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

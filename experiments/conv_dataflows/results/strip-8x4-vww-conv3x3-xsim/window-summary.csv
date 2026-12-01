@@ -1,0 +1,3 @@
+layout,cases,checked_outputs,prepare_cycles,load_activation_cycles,start_wait_cycles,compute_cycles,read_cycles,total_cycles,activation_bytes,result_bytes,axi_write_bytes,axi_read_bytes,status_polls,mismatches
+compact_strip,8,256,56,17296,512,224,6272,24136,1248,1024,1280,1088,16,0
+expanded_windows,8,256,20424,23896,512,224,6272,51104,1728,1024,1760,1088,16,0

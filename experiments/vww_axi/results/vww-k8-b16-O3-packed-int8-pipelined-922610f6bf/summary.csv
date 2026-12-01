@@ -1,0 +1,2 @@
+blocks,positions,tiles,outputs_checked,mismatches,sw_cycles,axi_total_cycles,array_cycles,axi_write_service_cycles,axi_read_service_cycles,axi_writes,axi_reads,input_payload_bytes,output_payload_bytes,empty_cycles,speedup_sw_over_axi,fnv1a32,requant_config_cycles,requant_config_payload_bytes,requant_hardware_cycles,axi_layer_cycles_with_config,axi_total_read_bytes_with_status,axi_total_write_bytes_with_config_and_start,requant_cycles_per_tile
+16,64,64,1024,0,245867,43568,960,1506,448,753,448,2560,1024,512,5.551549,1060897a,720,196,1792,44288,1792,3012,28

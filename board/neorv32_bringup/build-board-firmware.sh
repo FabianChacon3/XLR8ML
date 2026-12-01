@@ -6,6 +6,7 @@ optimization=$2
 blocks=$3
 image=$4
 sim_uart=$5
+packed_int8=${6:-0}
 stage=$(mktemp -d)
 archive=/project/vendor/neorv32-6232d44c.tar.gz
 trap 'rm -rf -- "$stage"' EXIT
@@ -16,6 +17,9 @@ case "$mode" in
     vww)
         source=/project/experiments/vww_axi/firmware
         make_args+=("VWW_BLOCKS=$blocks")
+        if [[ $packed_int8 == 1 ]]; then
+            make_args+=("VWW_PACKED_INT8=1")
+        fi
         ;;
     echo) source=/project/experiments/axi_echo/firmware ;;
     gemm) source=/project/experiments/axi_gemm/firmware ;;
@@ -41,6 +45,7 @@ cp "$stage/firmware/main.elf" "$stage/firmware/main.asm" \
    "$stage/neorv32/rtl/core/neorv32_imem_image.vhd" /out/
 {
     printf 'docker_image=%s\nfirmware=%s\ngcc_effort=-%s\nsim_uart=%s\n' "$image" "$mode" "$optimization" "$sim_uart"
+    printf 'packed_int8=%s\n' "$packed_int8"
     sha256sum "$archive" "$stage/firmware/main.c" "$stage/firmware/Makefile"
     if [[ $mode == vww ]]; then
         printf 'vww_blocks=%s\n' "$blocks"

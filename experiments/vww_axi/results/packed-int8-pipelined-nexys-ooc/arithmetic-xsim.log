@@ -1,0 +1,32 @@
+#-----------------------------------------------------------
+# xsim v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Mon Nov 30 01:42:39 2026
+# Process ID         : 3744
+# Current directory  : C:/Users/Fabia/Desktop/TG_Lectures/.xlr8ml-requant-pipeline/arithmetic-xsim
+# Command line       : xsim.exe -log simulation.log -mode tcl -source {xsim.dir/vww_requant_check/xsim_script.tcl}
+# Log file           : C:/Users/Fabia/Desktop/TG_Lectures/.xlr8ml-requant-pipeline/arithmetic-xsim/simulation.log
+# Journal file       : C:/Users/Fabia/Desktop/TG_Lectures/.xlr8ml-requant-pipeline/arithmetic-xsim\xsim.jou
+# Running On         : FabianCh
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen AI 7 350 w/ Radeon 860M              
+# CPU Frequency      : 1996 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16233 MB
+# Swap memory        : 27471 MB
+# Total Virtual      : 43705 MB
+# Available Virtual  : 14819 MB
+#-----------------------------------------------------------
+source xsim.dir/vww_requant_check/xsim_script.tcl
+# xsim {vww_requant_check} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+Note: VWW_REQUANT_TEST_PASS,4613
+Time: 52396 ns  Iteration: 0  Process: /tb_vww_requant/stimulus  File: C:/Users/Fabia/Desktop/TG_Lectures/.xlr8ml-requant-pipeline/experiments/vww_axi/rtl/tb_vww_requant.vhd
+$finish called at time : 52396 ns
+exit
+INFO: [Common 17-206] Exiting xsim at Mon Nov 30 01:42:41 2026...

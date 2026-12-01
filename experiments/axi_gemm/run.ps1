@@ -7,7 +7,9 @@ param(
     [ValidateSet('None','Grouped','Profile')] [string]$VwwPhaseMode = 'None',
     [ValidateRange(0,576)] [int]$VwwWeightReuse = 0,
     [ValidateRange(1,4)] [int]$VwwActivePixels = 4,
-    [switch]$VwwCfu
+    [switch]$VwwCfu,
+    [switch]$VwwPackedInt8,
+    [switch]$VwwHybrid
 )
 
 $ErrorActionPreference = 'Stop'
@@ -17,16 +19,25 @@ $benchArgs = @()
 $simArgs = @()
 $summaryArgs = @(9)
 $resultPrefix = "gemm-k4-$Optimization"
+if ($VwwHybrid) {
+    if ($VwwBlocks -eq 0 -or $VwwPackedInt8 -or $VwwCfu -or $VwwActivePixels -ne 4 -or
+            ($VwwWeightReuse -ne 0 -and $VwwWeightReuse -ne $VwwBlocks) -or $VwwPhaseMode -eq 'Grouped') {
+        throw 'El ensayo híbrido VWW usa cuatro píxeles, un llenado de pesos, acumulados INT32 y perfil por fases.'
+    }
+    $VwwWeightReuse = $VwwBlocks
+    $VwwPhaseMode = 'Profile'
+}
 if ($VwwBlocks -eq 0 -and ($VwwPhaseMode -ne 'None' -or $VwwWeightReuse -gt 0)) {
     throw 'Los modos de fases y residencia requieren una corrida VWW.'
 }
 if ($VwwWeightReuse -eq 0 -and $VwwActivePixels -ne 4) {
     throw 'ActivePixels requiere el banco de residencia de pesos.'
 }
-if ($VwwWeightReuse -gt 0 -and $VwwPhaseMode -ne 'None') {
+if ($VwwWeightReuse -gt 0 -and $VwwPhaseMode -ne 'None' -and -not $VwwHybrid) {
     throw 'El barrido de residencia mide las ventanas externas sin marcas de fase.'
 }
 if ($VwwCfu -and $VwwBlocks -eq 0) { throw 'VwwCfu requires a VWW run.' }
+if ($VwwPackedInt8 -and $VwwBlocks -eq 0) { throw 'VwwPackedInt8 requiere una corrida VWW.' }
 if ($VwwBlocks -gt 0) {
     $experiment = Join-Path $project 'experiments/vww_axi'
     $benchArgs = @('vww')
@@ -44,10 +55,21 @@ if ($VwwBlocks -gt 0) {
         $summaryArgs += @('--weight-reuse', $VwwWeightReuse, '--active-pixels', $VwwActivePixels)
         $resultPrefix += "-p$VwwActivePixels-r$VwwWeightReuse"
     }
+    if ($VwwPackedInt8) {
+        $benchArgs += 'packed-int8'
+        $summaryArgs += @('--packed-int8', '--pipelined-int8')
+        $resultPrefix += '-packed-int8-pipelined'
+    }
     if ($VwwCfu) {
         $benchArgs += 'cfu'
         $summaryArgs += '--require-cfu'
         $resultPrefix += '-cfu'
+    }
+    if ($VwwHybrid) {
+        $benchArgs += 'dma'
+        $summaryArgs += '--hybrid'
+        $resultPrefix += '-hybrid'
+        $simArgs = @('400ms')
     }
 }
 $vendor = Join-Path $project 'vendor'
@@ -81,6 +103,8 @@ try {
         '--env', "XLR8ML_VWW_WEIGHT_REUSE=$VwwWeightReuse",
         '--env', "XLR8ML_VWW_ACTIVE_PIXELS=$VwwActivePixels",
         '--env', "XLR8ML_VWW_CFU=$([int]$VwwCfu.IsPresent)",
+        '--env', "XLR8ML_VWW_PACKED_INT8=$([int]$VwwPackedInt8.IsPresent)",
+        '--env', "XLR8ML_VWW_HYBRID=$([int]$VwwHybrid.IsPresent)",
         '--entrypoint', '/bin/bash',
         $Image, '-lc', 'bash /runner/build_firmware.sh'
     )
@@ -92,6 +116,7 @@ try {
     $core = Join-Path $scratch 'neorv32'
     Copy-Item -LiteralPath (Join-Path $build 'neorv32_imem_image.vhd') -Destination (Join-Path $core 'rtl/core')
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'xlr8ml_axi_gemm.vhd') -Destination (Join-Path $core 'sim')
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'xlr8ml_vww_requant.vhd') -Destination (Join-Path $core 'sim')
     if ($VwwCfu) {
         $cfuRtl = Join-Path $experiment 'rtl/neorv32_cpu_alu_cfu.vhd'
         Copy-Item -LiteralPath $cfuRtl -Destination (Join-Path $core 'rtl/core')
@@ -118,6 +143,7 @@ try {
         Copy-Item -LiteralPath (Join-Path $build $name) -Destination $result
     }
     $rtlSources = @($rtl, (Join-Path $PSScriptRoot 'xlr8ml_axi_gemm.vhd'), (Join-Path $PSScriptRoot 'prepare_testbench.py'))
+    if ($VwwPackedInt8) { $rtlSources += (Join-Path $PSScriptRoot 'xlr8ml_vww_requant.vhd') }
     if ($VwwCfu) { $rtlSources += $cfuRtl }
     $sources = foreach ($path in $rtlSources) {
         $hash = Get-FileHash -Algorithm SHA256 -LiteralPath $path

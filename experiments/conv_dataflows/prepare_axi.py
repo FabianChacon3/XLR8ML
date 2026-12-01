@@ -12,32 +12,38 @@ def update(source, old, new):
     return source.replace(old, new)
 
 
-def prepare(project, work, neo, flow):
+def prepare(project, work, neo, flow, transport=False, window_feeder=False, vww=False):
     experiment = Path(__file__).resolve().parent
     runner = project / "experiments/axi_gemm"
     core = neo / "rtl/core"
     copy2(work / "firmware/neorv32_imem_image.vhd", core)
     original = (runner / "xlr8ml_axi_gemm.vhd").read_text(encoding="utf-8")
+    b_offset, c_offset, activation_bytes = (0x250, 0x370, 576) if window_feeder else (0x100, 0x300, 240)
+    if vww:
+        b_offset, c_offset, activation_bytes = 0x100, 0x300, 216
+    channels, stride = (3, 2) if vww else (8, 1)
+    weight_bytes = 3 * 3 * channels * 4
     source = update(original,
         "  constant b_offset_c : natural := 8 * K_DEPTH;\n"
         "  constant c_offset_c : natural := 16 * K_DEPTH;\n"
         "  constant operand_bytes_c : natural := 4 * K_DEPTH;\n"
         "  constant result_bytes_c : natural := 64;",
-        "  constant b_offset_c : natural := 16#100#;\n"
-        "  constant c_offset_c : natural := 16#300#;\n"
-        "  constant activation_bytes_c : natural := 240;\n"
-        "  constant operand_bytes_c : natural := 288;\n"
+        f"  constant b_offset_c : natural := 16#{b_offset:x}#;\n"
+        f"  constant c_offset_c : natural := 16#{c_offset:x}#;\n"
+        f"  constant activation_bytes_c : natural := {activation_bytes};\n"
+        f"  constant operand_bytes_c : natural := {weight_bytes};\n"
         "  constant result_bytes_c : natural := 128;")
     anchor = source.index("  component systolic4x4_os is")
     end = source.index("  signal core_reset", anchor)
-    source = source[:anchor] + """  component conv_dataflow_tile is
+    source = source[:anchor] + f"""  component conv_dataflow_tile is
     generic (FLOW : integer := 0; LANES : integer := 8;
              OUTPUT_CHANNELS : integer := 4; INPUT_CHANNELS : integer := 8;
-             FILTER : integer := 3);
+             FILTER : integer := 3; WINDOW_FEEDER : integer := 0; STRIDE : integer := 1);
     port (
       clk, reset, start : in std_logic;
-      activations : in std_logic_vector(1919 downto 0);
-      weights : in std_logic_vector(2303 downto 0);
+      activations : in std_logic_vector({8 * activation_bytes - 1} downto 0);
+      expanded_windows : in std_logic;
+      weights : in std_logic_vector({8 * weight_bytes - 1} downto 0);
       busy, done : out std_logic;
       results : out std_logic_vector(1023 downto 0)
     );
@@ -58,9 +64,18 @@ def prepare(project, work, neo, flow):
     source = update(source, "  array_inst : systolic4x4_os\n    generic map (K => K_DEPTH)",
                     f"  array_inst : conv_dataflow_tile\n"
                     f"    generic map (FLOW => {flow}, LANES => 8, OUTPUT_CHANNELS => 4,\n"
-                    "                 INPUT_CHANNELS => 8, FILTER => 3)")
+                    f"                 INPUT_CHANNELS => {channels}, FILTER => 3,\n"
+                    f"                 WINDOW_FEEDER => {int(window_feeder)}, STRIDE => {stride})")
     for old, new in (("matrix_a =>", "activations =>"), ("matrix_b =>", "weights =>"), ("matrix_c =>", "results =>")):
         source = update(source, old, new)
+    expanded = "expanded_windows" if window_feeder else "'0'"
+    source = update(source, "      activations => tile_a,",
+                    f"      activations => tile_a,\n      expanded_windows => {expanded},")
+    if window_feeder:
+        source = update(source, "  signal core_reset", "  signal expanded_windows : std_logic;\n  signal core_reset")
+        source = update(source, "      tile_a           <=", "      expanded_windows <= '0';\n      tile_a           <=")
+        source = update(source, "              core_start <= '1';",
+                        "              expanded_windows <= stored_data(1);\n              core_start <= '1';")
     source = update(source, "offset < a_offset_c + operand_bytes_c", "offset < a_offset_c + activation_bytes_c")
     source = update(source, "            -- All B banks are aligned to the operand size in bytes.\n"
                             "            word_lsb := (offset mod operand_bytes_c) * 8;",
@@ -87,8 +102,14 @@ def prepare(project, work, neo, flow):
     source = update(source, "weight_banks(weight_bank)(byte_lsb + 7 downto byte_lsb)",
                     "tile_b(byte_lsb + 7 downto byte_lsb)")
     (neo / "sim/xlr8ml_axi_gemm.vhd").write_text(source, encoding="utf-8", newline="\n")
-    subprocess.run([sys.executable, str(runner / "prepare_testbench.py"), str(neo / "sim/neorv32_tb.vhd"),
-                    "vww"], check=True)
+    copy2(runner / "xlr8ml_vww_requant.vhd", neo / "sim")
+    bench = neo / "sim/neorv32_tb.vhd"
+    subprocess.run([sys.executable, str(runner / "prepare_testbench.py"), str(bench), "vww"], check=True)
+    if transport:
+        # Keep every other SoC setting identical to the original 3x3 benchmark.
+        dma_enable = f"    {'IO_DMA_EN':<20}=> "
+        source = update(bench.read_text(encoding="utf-8"), dma_enable + "false,", dma_enable + "true,")
+        bench.write_text(source, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
@@ -97,5 +118,12 @@ if __name__ == "__main__":
     parser.add_argument("work", type=Path)
     parser.add_argument("neo", type=Path)
     parser.add_argument("flow", type=int, choices=(0, 1, 2))
+    parser.add_argument("--transport", action="store_true")
+    parser.add_argument("--window-feeder", action="store_true")
+    parser.add_argument("--vww", action="store_true")
     args = parser.parse_args()
-    prepare(args.project, args.work, args.neo, args.flow)
+    if args.window_feeder and (args.flow != 0 or args.transport):
+        parser.error("--window-feeder requires standalone OS comparison without DMA")
+    if args.vww and not args.window_feeder:
+        parser.error("--vww requires --window-feeder")
+    prepare(args.project, args.work, args.neo, args.flow, args.transport, args.window_feeder, args.vww)

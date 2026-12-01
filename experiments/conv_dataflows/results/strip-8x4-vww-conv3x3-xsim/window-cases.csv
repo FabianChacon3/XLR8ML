@@ -1,0 +1,17 @@
+layout,case,checked_outputs,prepare_cycles,load_activation_cycles,start_wait_cycles,compute_cycles,read_cycles,total_cycles,activation_bytes,result_bytes,axi_write_bytes,axi_read_bytes,status_polls,mismatches,output_hash
+compact_strip,0,32,7,2162,64,28,784,3017,156,128,160,136,2,0,c17134e1
+compact_strip,1,32,7,2162,64,28,784,3017,156,128,160,136,2,0,b4e83f23
+compact_strip,2,32,7,2162,64,28,784,3017,156,128,160,136,2,0,cfb9d196
+compact_strip,3,32,7,2162,64,28,784,3017,156,128,160,136,2,0,bfe1bd47
+compact_strip,4,32,7,2162,64,28,784,3017,156,128,160,136,2,0,040ef79c
+compact_strip,5,32,7,2162,64,28,784,3017,156,128,160,136,2,0,249498f0
+compact_strip,6,32,7,2162,64,28,784,3017,156,128,160,136,2,0,8d2cf6f8
+compact_strip,7,32,7,2162,64,28,784,3017,156,128,160,136,2,0,90e16d21
+expanded_windows,0,32,2553,2987,64,28,784,6388,216,128,220,136,2,0,c17134e1
+expanded_windows,1,32,2553,2987,64,28,784,6388,216,128,220,136,2,0,b4e83f23
+expanded_windows,2,32,2553,2987,64,28,784,6388,216,128,220,136,2,0,cfb9d196
+expanded_windows,3,32,2553,2987,64,28,784,6388,216,128,220,136,2,0,bfe1bd47
+expanded_windows,4,32,2553,2987,64,28,784,6388,216,128,220,136,2,0,040ef79c
+expanded_windows,5,32,2553,2987,64,28,784,6388,216,128,220,136,2,0,249498f0
+expanded_windows,6,32,2553,2987,64,28,784,6388,216,128,220,136,2,0,8d2cf6f8
+expanded_windows,7,32,2553,2987,64,28,784,6388,216,128,220,136,2,0,90e16d21

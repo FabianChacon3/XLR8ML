@@ -1,0 +1,7 @@
+method,cases,checked_outputs,pack_to_dmem_cycles,c_cycles,load_cycles,compute_cycles,input_payload_bytes,output_payload_bytes,axi_write_bytes,axi_read_bytes,load_a_cycles,load_b_cycles,load_group_cycles,start_wait_cycles,read_cycles,total_cycles,status_polls,dma_a_polls,dma_b_polls,dma_group_polls,dma_read_polls,mismatches,dma_load_poll_cycles,dma_read_poll_cycles,accelerator_poll_cycles,cpu_poll_cycles,cycles_with_packing
+cpu_inline,4,128,0,155319,29308,292,2112,512,2128,576,13356,15952,0,492,3156,32956,16,0,0,0,0,0,0,0,380,380,32956
+cpu_split,4,128,6787,155319,13412,292,2112,512,2128,576,6124,7288,0,492,3156,17060,16,0,0,0,0,0,0,0,380,380,23847
+dma_split,4,128,6787,155319,14288,292,2112,512,2128,576,6556,7732,0,492,4168,18948,16,84,100,0,44,0,12584,3180,380,16144,25735
+cpu_grouped,4,128,6787,155319,13348,292,2112,512,2128,576,0,0,13348,492,3156,16996,16,0,0,0,0,0,0,0,380,380,23783
+dma_grouped,4,128,6787,155319,13124,292,2112,512,2128,576,0,0,13124,492,4168,17784,16,0,0,180,44,0,12256,3180,380,15816,24571
+dma_load_cpu_read,4,128,6787,155319,13124,292,2112,512,2128,576,0,0,13124,492,3156,16772,16,0,0,180,0,0,12256,0,380,12636,23559

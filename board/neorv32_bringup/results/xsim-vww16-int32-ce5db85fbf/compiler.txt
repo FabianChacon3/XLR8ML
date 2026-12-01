@@ -1,0 +1,18 @@
+docker_image=sha256:b87b3f1af9ba72d9486466ea777cf4248e96e20d9dba76d67259bc185db3859c
+firmware=vww
+gcc_effort=-O3
+sim_uart=1
+packed_int8=0
+4bd93a841765882a5e0dae0d7801226ecde74627102e5eb93689dcb5339ffee1  /project/vendor/neorv32-6232d44c.tar.gz
+0ce0ff47fc1f39bbccb2b073f8b33e396ea5b775e43b5823d47c57e790cb2377  /tmp/tmp.ktAdt6864o/firmware/main.c
+974a70b7c4cde7e2a88300a7e725a1b682d6d2c43c90e53a7a396213f498cc11  /tmp/tmp.ktAdt6864o/firmware/Makefile
+vww_blocks=16
+5b486746751cf823493c779dda1b13fa155e1ab7cad6abe336fa22d7a97ba599  /tmp/tmp.ktAdt6864o/firmware/vww_layer.h
+8b681d0e79d22bf10a7712d12d2d50a1d6623a84b6e00b4f3a2f16ef84f219b6  /project/experiments/vww_axi/reference.json
+riscv64-unknown-elf-gcc () 16.1.0
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+   text	   data	    bss	    dec	    hex	filename
+  10260	      0	    480	  10740	   29f4	/out/main.elf

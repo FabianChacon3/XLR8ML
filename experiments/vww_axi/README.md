@@ -85,6 +85,90 @@ Agrupar las lecturas cambió el total AXI en **+10.944 ciclos** respecto a la ru
 
 Se movieron 6.656 bytes útiles por AXI y 7.168 bytes al contar también el control. En las tres variantes, el periférico contó 704 escrituras y 1.088 lecturas, incluidos 64 sondeos. El servicio AXI acumuló 1.408 ciclos de escritura y 1.088 de lectura. El arreglo acumuló 960 ciclos (15 por tesela). Los contadores del periférico observan actividad dentro de las ventanas de CPU.
 
+## Requantización INT8 en el periférico
+
+La comparación usa el arreglo OS 4×4 con `K=8`, copia por CPU sobre AXI y `Profile` en las dos rutas. En XSim 2024.2 a 100 MHz, ambas procesaron los primeros 16 bloques del operador VWW, con 64 píxeles, 64 teselas y 2.560 bytes de activaciones y pesos. Se cotejaron las 1.024 salidas elemento a elemento con C, con cero discrepancias y huella `1060897a`. Esa huella corresponde al prefijo de la referencia validada con LiteRT 2.4.1 `BUILTIN_REF`. [Referencia por bloque](reference.json) · [Cotejo LiteRT de la capa completa](litert_validation.json)
+
+En la variante `-PackedInt8`, el firmware configura una vez los 16 sesgos compensados, multiplicadores Q31 y desplazamientos por canal. Una palabra adicional contiene el punto cero de salida y los límites de saturación. La ventana de configuración incluye las 49 escrituras por AXI y el trabajo de CPU para emitirlas. Tras terminar el arreglo, el periférico suma el sesgo, aplica el redondeo de la multiplicación Q31 y el redondeo del desplazamiento, añade el punto cero y satura. Cada palabra contiene los cuatro canales de un píxel. El periférico activa `DONE` cuando están listas las cuatro palabras. El perfil siguiente y la primera corrida completa corresponden a la implementación combinacional original. [RTL del periférico](../axi_gemm/xlr8ml_axi_gemm.vhd) · [Firmware](firmware/main.c)
+
+| Medición para los 16 bloques | INT32 y postproceso en CPU | INT8 empaquetado en el periférico |
+| --- | ---: | ---: |
+| **Ciclos AXI, incluida la configuración** | **183.407** | **50.768** |
+| Configuración de la requantización, ciclos / bytes escritos | 0 / 0 | 720 / 196 |
+| Empaquetado y carga de activaciones, ciclos | 2.128 | 2.128 |
+| Empaquetado y carga de pesos, ciclos | 25.216 | 22.720 |
+| Arranque y espera de `DONE`, ciclos | 3.904 | 4.288 |
+| Cómputo del arreglo, ciclos RTL | 960 | 960 |
+| Requantización en el periférico, ciclos RTL | 0 | 1.024 |
+| Lectura y materialización del resultado, ciclos | 16.000 | 3.520 |
+| Postproceso y guardado en DMEM, ciclos CPU | 123.439 | 8.896 |
+| **Bytes de resultados leídos por AXI** | **4.096** | **1.024** |
+| Bytes leídos por AXI, incluido `STATUS` | 4.352 | 1.536 |
+| Bytes totales escritos por AXI | 2.816 | 3.012 |
+
+La latencia AXI instrumentada bajó **72,3 %** con la configuración incluida. La fase de lectura bajó **78,0 %** y el volumen de resultados **75,0 %**. Con el sondeo, las lecturas totales bajaron **64,7 %**. Los sondeos pasaron de 64 a 128 porque `DONE` espera el resultado INT8. Tanto el cómputo como la requantización RTL transcurren dentro de la ventana de arranque y espera. Los dos firmwares se compilaron por separado con GCC `-O3`. La fase de peso cambió aun con los mismos 2.048 bytes escritos, por lo que el efecto de reducir las palabras de resultado se observa en la fase de lectura. En la columna INT8, el postproceso de CPU cubre desempaquetar y guardar. [CSV INT32](results/vww-k8-b16-O3-profile-dd3054a799/summary.csv) · [Log INT32](results/vww-k8-b16-O3-profile-dd3054a799/simulation.log) · [CSV INT8](results/vww-k8-b16-O3-profile-packed-int8-e84cd005fb/summary.csv) · [Log INT8](results/vww-k8-b16-O3-profile-packed-int8-e84cd005fb/simulation.log)
+
+El ensayo instrumentado corresponde al prefijo de 16 bloques en simulación.
+
+### Capa 1×1 completa
+
+Las dos corridas parten de las mismas fuentes RTL, con los mismos pesos y activaciones sintéticas, copia por CPU, Vivado XSim 2024.2 a 100 MHz simulados y GCC `-O3` en Docker. El firmware compara cada salida con C y coteja ambas huellas con la referencia validada en LiteRT 2.4.1 `BUILTIN_REF`. En las dos rutas se verificaron **36.864 salidas exactas** en **576 bloques**, con cero discrepancias y huella `8487faf0`. Las cifras siguientes usan la ventana de capa sin el modo `Profile` del desglose de 16 bloques. [Control INT32](results/vww-k8-b576-O3-fa429a94a0/summary.csv) · [Salida INT8](results/vww-k8-b576-O3-packed-int8-881062be33/summary.csv) · [Referencia LiteRT](litert_validation.json)
+
+| Medición de la capa | INT32 y requantización en CPU | INT8 empaquetado |
+| --- | ---: | ---: |
+| Ciclos del operador, incluida la configuración | 5.910.391 | 1.520.784 |
+| Ciclos de configuración de requantización | 0 | 720 |
+| Bytes de entrada, activaciones y pesos | 92.160 | 92.160 |
+| Bytes de resultados | 147.456 | 36.864 |
+| Bytes totales leídos, incluido `STATUS` | 156.672 | 55.296 |
+
+La latencia simulada de la capa bajó **74,3 %**, de 59,10 a 15,21 ms. El retorno útil bajó **75 %**. Con los sondeos incluidos, el retorno AXI bajó **64,7 %**. La configuración añadió 196 B de escrituras y la requantización requirió 36.864 ciclos dentro del periférico, incluidos en la latencia de la capa. El control y la variante computaron 2.304 teselas y el arreglo registró 34.560 ciclos en ambos casos. [Log INT32](results/vww-k8-b576-O3-fa429a94a0/simulation.log) · [Log INT8](results/vww-k8-b576-O3-packed-int8-881062be33/simulation.log)
+
+### Área y temporización del periférico
+
+Vivado 2024.2 sintetizó, colocó y enrutó el periférico usado en XSim sobre `xc7a100tcsg324-1`. Las implementaciones usan el mismo puente XBUS–AXI4, arreglo OS 4×4 con `K=8` y objetivo de 100 MHz. La envolvente de síntesis deja abiertos los contadores de diagnóstico. El análisis cubre los caminos internos del periférico aislado. [Comparación original](results/packed-int8-nexys-ooc/comparison.csv) · [Temporización segmentada](results/packed-int8-pipelined-nexys-ooc/timing-routed.rpt)
+
+| Formato del periférico | LUT | FF | DSP | BRAM36 | WNS a 100 MHz |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Acumulados INT32 | 2.090 | 1.802 | 16 | 0 | +0,630 ns |
+| INT8 combinacional | 3.080 | 3.096 | 20 | 0 | −19,042 ns |
+| INT8 segmentado | 2.920 | 3.636 | 20 | 0 | +0,775 ns |
+
+El camino crítico combinacional iba del índice de salida al registro de salida empaquetada, con 28,855 ns de retardo de datos. La versión segmentada añade 540 FF frente a esa variante y utiliza 160 LUT menos. El peor camino de la versión segmentada queda en el reset del arreglo. El margen de hold es +0,069 ns. Quedan pendientes la implementación del SoC integrado y la validación en placa. [Vivado segmentado](results/packed-int8-pipelined-nexys-ooc/implementation.log) · [Utilización](results/packed-int8-pipelined-nexys-ooc/utilization-routed.rpt) · [Huellas](results/packed-int8-pipelined-nexys-ooc/inputs.sha256)
+
+El análisis de área se reproduce con Vivado desde la raíz de XLR8ML.
+
+```powershell
+$out = Join-Path ([IO.Path]::GetTempPath()) ('vww-output-formats-' + [guid]::NewGuid().ToString('N'))
+& 'C:/Xilinx/Vivado/2024.2/bin/vivado.bat' -mode batch -nojournal `
+    -source .\experiments\vww_axi\rtl\synth-output-formats.tcl -tclargs . $out packed-int8
+```
+
+### Requantización segmentada
+
+El modo actual `-PackedInt8` registra la selección de operandos, la suma del sesgo, la multiplicación Q31 con cuatro productos parciales, los dos redondeos y la saturación. Conserva el orden de los bytes y acepta un acumulado por ciclo. La fase posterior al arreglo toma **28 ciclos por tesela**, 16 de entrada y 12 hasta retirar el último byte. El periférico conserva `BUSY` durante el vaciado.
+
+En los **576 bloques** de la capa 1×1 se verificaron **36.864 salidas exactas** con C y se conservó la huella `8487faf0` cotejada con LiteRT. Con la configuración incluida, la variante segmentada tomó **1.569.168 ciclos**, un **73,5 % menos** que el control INT32 de 5.910.391 ciclos. Son 48.384 ciclos adicionales frente a la versión combinacional. Los sondeos pasaron de dos a tres por tesela y el retorno útil se mantuvo en **36.864 B**. Incluido `STATUS`, se leyeron 64.512 B frente a 156.672 B del control INT32. [CSV de capa completa segmentada](results/vww-k8-b576-O3-packed-int8-pipelined-6dccefca2e/summary.csv) · [Log](results/vww-k8-b576-O3-packed-int8-pipelined-6dccefca2e/simulation.log)
+
+Además de la corrida corta de VWW, un banco aislado verificó **4.613 resultados** contra una referencia de producto de 64 bits. Cubre empates de redondeo, los desplazamientos admitidos, saturación, etiquetas consecutivas, burbujas y descarte de una salida en curso tras un reset. [RTL aritmético](../axi_gemm/xlr8ml_vww_requant.vhd) · [Banco](rtl/tb_vww_requant.vhd) · [Log](results/packed-int8-pipelined-nexys-ooc/arithmetic-xsim.log) · [Corrida corta](results/vww-k8-b16-O3-packed-int8-pipelined-922610f6bf/summary.csv)
+
+Desde la raíz de XLR8ML, el banco aislado se puede repetir con los ejecutables de XSim. La corrida aprobada emite `VWW_REQUANT_TEST_PASS,4613`.
+
+```powershell
+$project = (Get-Location).Path
+$bin = 'C:/Xilinx/Vivado/2024.2/bin'
+$scratch = Join-Path ([IO.Path]::GetTempPath()) ('vww-requant-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $scratch | Out-Null
+Push-Location -LiteralPath $scratch
+try {
+    & "$bin/xvhdl.bat" --2008 -work work "$project/experiments/axi_gemm/xlr8ml_vww_requant.vhd" "$project/experiments/vww_axi/rtl/tb_vww_requant.vhd"
+    & "$bin/xelab.bat" work.tb_vww_requant -s vww_requant_check
+    & "$bin/xsim.bat" vww_requant_check -runall -log simulation.log
+} finally {
+    Pop-Location
+}
+```
+
 ## Barrido de residencia de pesos y punto de cruce
 
 Se compararon 17 corridas en XSim 2024.2 a 100 MHz con GCC `-O3` en Docker. En cada corrida, C y AXI procesaron las mismas posiciones y coincidieron elemento a elemento y con la huella de la referencia Python derivada del FlatBuffer. Se verificaron 5.040 salidas sumando las 17 corridas, con cero discrepancias.
@@ -126,6 +210,22 @@ Se compararon 17 corridas en XSim 2024.2 a 100 MHz con GCC `-O3` en Docker. En c
 
 La comparación física usa la misma IMEM de 16 bloques, SoC, arreglo K=8 mapeado a DSP y restricciones de 100 MHz. Se habilitaron los cuatro bancos en el destino AXI. El top enrutado pasó de 4.199 a 8.312 LUT y de 3.170 a 3.986 FF. Ambos resultados conservaron 7 teselas BRAM y 16 DSP. La holgura WNS pasó de +0,909 a +0,754 ns. Los ciclos del barrido provienen de XSim, con firmware que selecciona y reutiliza los cuatro bancos. [Comparación física y reproducción](results/resident-b-nexys/README.md)
 
+## DMA de activaciones con pesos residentes
+
+`-Hybrid` compara dos rutas en la misma imagen de firmware, con la capa 1×1 de Visual Wake Words, arreglo 4×4 a 100 MHz simulados y cuatro bancos de pesos. Se cargan 128 B de pesos por CPU una vez por ruta. Cada bloque carga los mismos 32 B de activaciones ya empaquetadas y los reutiliza en las cuatro teselas de canales de salida. La ruta híbrida usa el DMA sólo para esos 32 B. Ambas leen los acumulados INT32 y requantizan en CPU. Se verificaron 1.024 salidas exactas por ruta en 16 bloques, con huella `1060897a`. [CSV](results/vww-k8-b16-O3-profile-p4-r16-hybrid-59342e2015/summary.csv) · [Log](results/vww-k8-b16-O3-profile-p4-r16-hybrid-59342e2015/simulation.log)
+
+| Medición para 16 bloques | CPU / CPU | DMA de activaciones / CPU |
+| --- | ---: | ---: |
+| Carga de activaciones | 2.624 | 8.464 |
+| Fase de pesos | 3.240 | 3.240 |
+| Arranque y espera del arreglo | 4.352 | 4.352 |
+| Lectura de acumulados | 16.320 | 16.320 |
+| Requantización y guardado | 127.099 | 127.099 |
+| **Total con activaciones preparadas** | **168.163** | **174.003** |
+| Sondeo CPU dentro del total | 2.816 | 7.424 |
+
+Los tiempos son ciclos brutos. Empaquetar las activaciones en DMEM costó otros 1.328 ciclos comunes. Cada ruta movió 640 B útiles de ida y 4.096 B útiles de vuelta. Con control, fueron 896 B de ida y 4.352 B de vuelta. El monitor AXI comprobó la suma de las dos rutas. La penalización de 5.840 ciclos (3,5 %) se concentró en los 16 trabajos DMA de activaciones. La CPU dedicó 4.608 ciclos al sondeo de esos trabajos. En ambas rutas, el sondeo del arreglo fue de 2.816 ciclos. Esta prueba cubre el prefijo de 16 bloques del operador en XSim.
+
 ## Repetir la prueba
 
 Abre PowerShell en `XLR8ML_Impl/experiments/vww_axi`. Se necesita Docker Desktop con la imagen local de IIC-OSIC-TOOLS, Vivado 2024.2, Python 3.10 o posterior y las carpetas vecinas. Los pesos y la referencia ya están incluidos. El comando corto permite comprobar el entorno antes de ejecutar la capa completa.
@@ -134,12 +234,17 @@ Abre PowerShell en `XLR8ML_Impl/experiments/vww_axi`. Se necesita Docker Desktop
 .\run.ps1 -Blocks 16 -Optimization O3
 .\run.ps1 -Blocks 16 -Optimization O3 -PhaseMode Grouped
 .\run.ps1 -Blocks 16 -Optimization O3 -PhaseMode Profile
+.\run.ps1 -Blocks 16 -Optimization O3 -PhaseMode Profile -PackedInt8
 .\run.ps1 -Blocks 16 -Optimization O3 -WeightReuse 8 -ActivePixels 1
 .\run.ps1 -Blocks 16 -Optimization O3 -WeightReuse 16 -ActivePixels 1
+.\run.ps1 -Blocks 16 -Hybrid
 .\run.ps1 -Optimization O3
+.\run.ps1 -Blocks 576 -Optimization O3 -PackedInt8
 ```
 
-Cada corrida crea un directorio en `results/` con `raw.csv`, `summary.csv`, `simulation.log`, `compiler.txt`, `rtl.sha256`, ELF y desensamblado. El log debe terminar con `END_VWW_AXI` y los contadores de AXI. En modo `Profile`, el validador exige también `VWW_PHASES` y `VWW_PHASE_EMPTY` y guarda sus métricas en ambos CSV. Al correr la capa completa, el validador exige 576 bloques, 36.864 resultados, cero discrepancias y la huella `8487faf0`. Durante la corrida larga, XSim registra el tiempo simulado cada 20 ms. [Lanzador](run.ps1)
+Cada corrida crea un directorio en `results/` con `raw.csv`, `summary.csv`, `simulation.log`, `compiler.txt`, `rtl.sha256`, ELF y desensamblado. El log debe terminar con `END_VWW_AXI` y los contadores de AXI. El perfil de formatos usa `VWW_PHASES` y `VWW_PHASE_EMPTY`. El modo `-Hybrid` registra `VWW_HYBRID` para ambas rutas en una simulación. Al correr la capa completa, el validador exige 576 bloques, 36.864 resultados por ruta, cero discrepancias y la huella `8487faf0`. Durante la corrida larga, XSim registra el tiempo simulado cada 20 ms. [Lanzador](run.ps1)
+
+Usa `Profile` para desglosar las fases de 16 bloques y las dos corridas de 576 para cotejar la capa completa. Compara `axi_total_cycles` del control con `axi_layer_cycles_with_config` de la variante `-PackedInt8`. El lanzador usa la versión segmentada y pasa `--pipelined-int8` al validador para comprobar sus 28 ciclos por tesela. [Validador de resultados](summarize.py)
 
 Para regenerar el CSV consolidado y la gráfica con Matplotlib, pasa una corrida validada por combinación. La lista de directorios fuente queda registrada en la última columna del consolidado.
 

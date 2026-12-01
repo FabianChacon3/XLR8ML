@@ -1,0 +1,9 @@
+layout,case,checked_outputs,prepare_cycles,load_activation_cycles,start_wait_cycles,compute_cycles,read_cycles,total_cycles,activation_bytes,result_bytes,axi_write_bytes,axi_read_bytes,status_polls,mismatches,output_hash
+compact_strip,0,32,7,3313,106,73,784,4210,240,128,244,144,4,0,f3d17645
+compact_strip,1,32,7,3318,106,73,784,4215,240,128,244,144,4,0,0b2ae445
+compact_strip,2,32,7,3318,106,73,784,4215,240,128,244,144,4,0,28eda302
+compact_strip,3,32,7,3318,106,73,784,4215,240,128,244,144,4,0,49b7811f
+expanded_windows,0,32,1833,7933,106,73,784,10656,576,128,580,144,4,0,f3d17645
+expanded_windows,1,32,1833,7938,106,73,784,10661,576,128,580,144,4,0,0b2ae445
+expanded_windows,2,32,1833,7938,106,73,784,10661,576,128,580,144,4,0,28eda302
+expanded_windows,3,32,1833,7938,106,73,784,10661,576,128,580,144,4,0,49b7811f

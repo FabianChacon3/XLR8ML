@@ -1,0 +1,63 @@
+{
+  "model_sha256": "597a384c8c2c8a1276f04702f25013b7838f2f814f1ca7c174d295b73e3d6b7b",
+  "operator_index": 0,
+  "input_shape": [
+    1,
+    96,
+    96,
+    3
+  ],
+  "output_shape": [
+    1,
+    48,
+    48,
+    8
+  ],
+  "stride": 2,
+  "input_zero_point": -128,
+  "input": "deterministic synthetic INT8",
+  "input_sha256": "2f28e2346e4718e6ba733e45e3a2564528197742d86d39853b260d84c320c3e9",
+  "positions_yx": [
+    [
+      0,
+      0
+    ],
+    [
+      11,
+      16
+    ],
+    [
+      31,
+      32
+    ],
+    [
+      47,
+      40
+    ]
+  ],
+  "output_channel_groups": [
+    [
+      0,
+      3
+    ],
+    [
+      4,
+      7
+    ]
+  ],
+  "case_hashes": [
+    3245421793,
+    3035119395,
+    3485061526,
+    3219242311,
+    68089756,
+    613718256,
+    2368534264,
+    2430692641
+  ],
+  "litert_version": "2.4.1",
+  "resolver": "BUILTIN_REF",
+  "litert_outputs_checked": 18432,
+  "litert_mismatches": 0,
+  "litert_output_sha256": "a5d0abc74b129fe40136490a01c71e6511daeee193a8b9f8b5355fca93adea26"
+}

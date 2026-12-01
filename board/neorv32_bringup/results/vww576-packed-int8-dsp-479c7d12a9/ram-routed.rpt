@@ -1,0 +1,135 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.2 (win64) Build 5239630 Fri Nov 08 22:35:27 MST 2024
+| Date         : Mon Nov 30 03:49:15 2026
+| Host         : FabianCh running 64-bit major release  (build 9200)
+| Command      : report_ram_utilization -file ram-routed.rpt
+| Design       : xlr8ml_nexys_top
+| Device       : xc7a100tcsg324-1
+| Speed File   : -1
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+RAM Usage Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Memory Description
+3. Memory Utilization - Inferred
+4. Memory Performance - Inferred
+5. Block Ram / URAM Memory Power - Inferred
+
+1. Summary
+----------
+
++--------------------------+------------+-----------+-------+-----------+
+| Memory Type              | Total Used | Available | Util% | Inferred% |
++--------------------------+------------+-----------+-------+-----------+
+| BlockRAM                 |          7 |       135 |  5.19 |    100.00 |
+|  RAMB36E1                |          5 |           |       |    100.00 |
+|  RAMB18E1                |          4 |           |       |    100.00 |
+| LUTMs as Distributed RAM |        280 |     19000 |  1.47 |    100.00 |
+|  LUTMs as RAM32M         |         24 |           |       |    100.00 |
+|  LUTMs as RAM128X1D      |        256 |           |       |    100.00 |
++--------------------------+------------+-----------+-------+-----------+
+*  Each RAMB18 is calculated as 0.5 BlockRAM
+**  Tables 2, 3, 4 and 5 cover RAMs inferred by Vivado Synthesis using XPMs or RTL inference
+***  XRAMs are not reported for detailed tables
+
+
+2. Memory Description
+---------------------
+
++-------------------------------------------------------------------------------------------------------------------+------------+-------------+------------------------+------------------------+
+| Memory Name                                                                                                       | Array Size | Memory Type | Port 1 Dimension / Map | Port 2 Dimension / Map |
++-------------------------------------------------------------------------------------------------------------------+------------+-------------+------------------------+------------------------+
+| soc/neorv32_top_inst/memory_system.imem_enabled.imem_inst/imem_rom.imem_rom_inst/rdata                            |     131072 | RAM_SP      |                        | 4096x32                |
+|  soc/neorv32_top_inst/memory_system.imem_enabled.imem_inst/imem_rom.imem_rom_inst/rdata_reg_0                     |      32768 |             |                        |  A:A:4096x8            |
+|  soc/neorv32_top_inst/memory_system.imem_enabled.imem_inst/imem_rom.imem_rom_inst/rdata_reg_1                     |      32768 |             |                        |  A:A:4096x8            |
+|  soc/neorv32_top_inst/memory_system.imem_enabled.imem_inst/imem_rom.imem_rom_inst/rdata_reg_2                     |      32768 |             |                        |  A:A:4096x8            |
+|  soc/neorv32_top_inst/memory_system.imem_enabled.imem_inst/imem_rom.imem_rom_inst/rdata_reg_3                     |      32768 |             |                        |  A:A:4096x8            |
+| soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[0].dmem_ram/memory_large.spram             |      16384 | RAM_SP      | 2048x8                 |                        |
+|  soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[0].dmem_ram/memory_large.spram_reg        |      16384 |             |  A:A:2048x8            |                        |
+| soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[1].dmem_ram/memory_large.spram             |      16384 | RAM_SP      | 2048x8                 |                        |
+|  soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[1].dmem_ram/memory_large.spram_reg        |      16384 |             |  A:A:2048x8            |                        |
+| soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[2].dmem_ram/memory_large.spram             |      16384 | RAM_SP      | 2048x8                 |                        |
+|  soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[2].dmem_ram/memory_large.spram_reg        |      16384 |             |  A:A:2048x8            |                        |
+| soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[3].dmem_ram/memory_large.spram             |      16384 | RAM_SP      | 2048x8                 |                        |
+|  soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[3].dmem_ram/memory_large.spram_reg        |      16384 |             |  A:A:2048x8            |                        |
+| soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile      |       1024 | RAM_TDP     | 1024x32                | 1024x32                |
+|  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg |      32768 |             |  A:A:32x32             |  B:B:32x32             |
++-------------------------------------------------------------------------------------------------------------------+------------+-------------+------------------------+------------------------+
+
+
+3. Memory Utilization - Inferred
+--------------------------------
+
++-------------------------------------------------------------------------------------------------------------------+-----------+----------------+-----------+-----------+---------+---------------+---------------+---------+---------------+---------------+---------+---------------+---------------+---------+---------------+---------------+
+| Memory Name                                                                                                       | Primitive | Available Bits | Used Bits | Bit Util% | A Depth | A Depth Avail | A Depth Util% | A Width | A Width Avail | A Width Util% | B Depth | B Depth Avail | B Depth Util% | B Width | B Width Avail | B Width Util% |
++-------------------------------------------------------------------------------------------------------------------+-----------+----------------+-----------+-----------+---------+---------------+---------------+---------+---------------+---------------+---------+---------------+---------------+---------+---------------+---------------+
+| soc/neorv32_top_inst/memory_system.imem_enabled.imem_inst/imem_rom.imem_rom_inst/rdata                            |           |                |           |           |         |               |               |         |               |               |         |               |               |         |               |               |
+|  soc/neorv32_top_inst/memory_system.imem_enabled.imem_inst/imem_rom.imem_rom_inst/rdata_reg_0                     | RAMB36E1  |          36864 |     32768 |     88.89 |    4096 |          4096 |        100.00 |       8 |             9 |         88.89 |         |               |               |         |               |               |
+|  soc/neorv32_top_inst/memory_system.imem_enabled.imem_inst/imem_rom.imem_rom_inst/rdata_reg_1                     | RAMB36E1  |          36864 |     32768 |     88.89 |    4096 |          4096 |        100.00 |       8 |             9 |         88.89 |         |               |               |         |               |               |
+|  soc/neorv32_top_inst/memory_system.imem_enabled.imem_inst/imem_rom.imem_rom_inst/rdata_reg_2                     | RAMB36E1  |          36864 |     32768 |     88.89 |    4096 |          4096 |        100.00 |       8 |             9 |         88.89 |         |               |               |         |               |               |
+|  soc/neorv32_top_inst/memory_system.imem_enabled.imem_inst/imem_rom.imem_rom_inst/rdata_reg_3                     | RAMB36E1  |          36864 |     32768 |     88.89 |    4096 |          4096 |        100.00 |       8 |             9 |         88.89 |         |               |               |         |               |               |
+| soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[0].dmem_ram/memory_large.spram             |           |                |           |           |         |               |               |         |               |               |         |               |               |         |               |               |
+|  soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[0].dmem_ram/memory_large.spram_reg        | RAMB18E1  |          18432 |     16384 |     88.89 |    2048 |          2048 |        100.00 |       8 |             9 |         88.89 |         |               |               |         |               |               |
+| soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[1].dmem_ram/memory_large.spram             |           |                |           |           |         |               |               |         |               |               |         |               |               |         |               |               |
+|  soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[1].dmem_ram/memory_large.spram_reg        | RAMB18E1  |          18432 |     16384 |     88.89 |    2048 |          2048 |        100.00 |       8 |             9 |         88.89 |         |               |               |         |               |               |
+| soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[2].dmem_ram/memory_large.spram             |           |                |           |           |         |               |               |         |               |               |         |               |               |         |               |               |
+|  soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[2].dmem_ram/memory_large.spram_reg        | RAMB18E1  |          18432 |     16384 |     88.89 |    2048 |          2048 |        100.00 |       8 |             9 |         88.89 |         |               |               |         |               |               |
+| soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[3].dmem_ram/memory_large.spram             |           |                |           |           |         |               |               |         |               |               |         |               |               |         |               |               |
+|  soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[3].dmem_ram/memory_large.spram_reg        | RAMB18E1  |          18432 |     16384 |     88.89 |    2048 |          2048 |        100.00 |       8 |             9 |         88.89 |         |               |               |         |               |               |
+| soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile      |           |                |           |           |         |               |               |         |               |               |         |               |               |         |               |               |
+|  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg | RAMB36E1  |          36864 |      1024 |      2.78 |      32 |          1024 |          3.12 |      32 |            36 |         88.89 |      32 |          1024 |          3.12 |      32 |            36 |         88.89 |
++-------------------------------------------------------------------------------------------------------------------+-----------+----------------+-----------+-----------+---------+---------------+---------------+---------+---------------+---------------+---------+---------------+---------------+---------+---------------+---------------+
+
+
+4. Memory Performance - Inferred
+--------------------------------
+
++-------------------------------------------------------------------------------------------------------------------+-----------+------------------------+------------------------+--------------+-------------------------+-------------+-------------------------+-----------+--------+--------+---------+-----------+--------+--------+---------+
+| Memory Name                                                                                                       | Primitive | Port 1 Dimension / Map | Port 2 Dimension / Map | Port A Type  | Port A Requirement (ns) | Port B Type | Port B Requirement (ns) | A Cascade | IREG_A | OREG_A | DOA_REG | B Cascade | IREG_B | OREG_B | DOB_REG |
++-------------------------------------------------------------------------------------------------------------------+-----------+------------------------+------------------------+--------------+-------------------------+-------------+-------------------------+-----------+--------+--------+---------+-----------+--------+--------+---------+
+| soc/neorv32_top_inst/memory_system.imem_enabled.imem_inst/imem_rom.imem_rom_inst/rdata                            |           |                        | 4096x32                |              |                         |             |                         |           |        |        |         |           |        |        |         |
+|  soc/neorv32_top_inst/memory_system.imem_enabled.imem_inst/imem_rom.imem_rom_inst/rdata_reg_0                     | RAMB36E1  |                        |  A:A:4096x8            |         Read |                    10.0 |             |                         |           |        |        |       0 |           |        |        |         |
+|  soc/neorv32_top_inst/memory_system.imem_enabled.imem_inst/imem_rom.imem_rom_inst/rdata_reg_1                     | RAMB36E1  |                        |  A:A:4096x8            |         Read |                    10.0 |             |                         |           |        |        |       0 |           |        |        |         |
+|  soc/neorv32_top_inst/memory_system.imem_enabled.imem_inst/imem_rom.imem_rom_inst/rdata_reg_2                     | RAMB36E1  |                        |  A:A:4096x8            |         Read |                    10.0 |             |                         |           |        |        |       0 |           |        |        |         |
+|  soc/neorv32_top_inst/memory_system.imem_enabled.imem_inst/imem_rom.imem_rom_inst/rdata_reg_3                     | RAMB36E1  |                        |  A:A:4096x8            |         Read |                    10.0 |             |                         |           |        |        |       0 |           |        |        |         |
+| soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[0].dmem_ram/memory_large.spram             |           | 2048x8                 |                        |              |                         |             |                         |           |        |        |         |           |        |        |         |
+|  soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[0].dmem_ram/memory_large.spram_reg        | RAMB18E1  |  A:A:2048x8            |                        | Read / Write |                    10.0 |             |                         |           |        |        |       0 |           |        |        |         |
+| soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[1].dmem_ram/memory_large.spram             |           | 2048x8                 |                        |              |                         |             |                         |           |        |        |         |           |        |        |         |
+|  soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[1].dmem_ram/memory_large.spram_reg        | RAMB18E1  |  A:A:2048x8            |                        | Read / Write |                    10.0 |             |                         |           |        |        |       0 |           |        |        |         |
+| soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[2].dmem_ram/memory_large.spram             |           | 2048x8                 |                        |              |                         |             |                         |           |        |        |         |           |        |        |         |
+|  soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[2].dmem_ram/memory_large.spram_reg        | RAMB18E1  |  A:A:2048x8            |                        | Read / Write |                    10.0 |             |                         |           |        |        |       0 |           |        |        |         |
+| soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[3].dmem_ram/memory_large.spram             |           | 2048x8                 |                        |              |                         |             |                         |           |        |        |         |           |        |        |         |
+|  soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[3].dmem_ram/memory_large.spram_reg        | RAMB18E1  |  A:A:2048x8            |                        | Read / Write |                    10.0 |             |                         |           |        |        |       0 |           |        |        |         |
+| soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile      |           | 1024x32                | 1024x32                |              |                         |             |                         |           |        |        |         |           |        |        |         |
+|  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg | RAMB36E1  |  A:A:32x32             |  B:B:32x32             | Read / Write |                    10.0 |        Read |                    10.0 |           |        |        |       0 |           |        |        |       0 |
++-------------------------------------------------------------------------------------------------------------------+-----------+------------------------+------------------------+--------------+-------------------------+-------------+-------------------------+-----------+--------+--------+---------+-----------+--------+--------+---------+
+
+
+5. Block Ram / URAM Memory Power - Inferred
+-------------------------------------------
+
++-------------------------------------------------------------------------------------------------------------------+-----------+------------------------+------------------------+--------------------+---------------+-------------------+-----------+--------------------+---------------+-------------------+-----------+
+| Memory Name                                                                                                       | Primitive | Port 1 Dimension / Map | Port 2 Dimension / Map | Port A Power Gated | Port A Enable | Port A WRITE_MODE | A Cascade | Port B Power Gated | Port B Enable | Port B WRITE_MODE | B Cascade |
++-------------------------------------------------------------------------------------------------------------------+-----------+------------------------+------------------------+--------------------+---------------+-------------------+-----------+--------------------+---------------+-------------------+-----------+
+| soc/neorv32_top_inst/memory_system.imem_enabled.imem_inst/imem_rom.imem_rom_inst/rdata                            |           | 4096x32                |                        |                    |               |                   |           |                    |               |                   |           |
+|  soc/neorv32_top_inst/memory_system.imem_enabled.imem_inst/imem_rom.imem_rom_inst/rdata_reg_0                     | RAMB36E1  |                        |  A:A:4096x8            |                    |        SIGNAL |       WRITE_FIRST |           |                    |               |                   |           |
+|  soc/neorv32_top_inst/memory_system.imem_enabled.imem_inst/imem_rom.imem_rom_inst/rdata_reg_1                     | RAMB36E1  |                        |  A:A:4096x8            |                    |        SIGNAL |       WRITE_FIRST |           |                    |               |                   |           |
+|  soc/neorv32_top_inst/memory_system.imem_enabled.imem_inst/imem_rom.imem_rom_inst/rdata_reg_2                     | RAMB36E1  |                        |  A:A:4096x8            |                    |        SIGNAL |       WRITE_FIRST |           |                    |               |                   |           |
+|  soc/neorv32_top_inst/memory_system.imem_enabled.imem_inst/imem_rom.imem_rom_inst/rdata_reg_3                     | RAMB36E1  |                        |  A:A:4096x8            |                    |        SIGNAL |       WRITE_FIRST |           |                    |               |                   |           |
+| soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[0].dmem_ram/memory_large.spram             |           | 2048x8                 |                        |                    |               |                   |           |                    |               |                   |           |
+|  soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[0].dmem_ram/memory_large.spram_reg        | RAMB18E1  |  A:A:2048x8            |                        |                    |        SIGNAL |        READ_FIRST |           |                    |               |                   |           |
+| soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[1].dmem_ram/memory_large.spram             |           | 2048x8                 |                        |                    |               |                   |           |                    |               |                   |           |
+|  soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[1].dmem_ram/memory_large.spram_reg        | RAMB18E1  |  A:A:2048x8            |                        |                    |        SIGNAL |        READ_FIRST |           |                    |               |                   |           |
+| soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[2].dmem_ram/memory_large.spram             |           | 2048x8                 |                        |                    |               |                   |           |                    |               |                   |           |
+|  soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[2].dmem_ram/memory_large.spram_reg        | RAMB18E1  |  A:A:2048x8            |                        |                    |        SIGNAL |        READ_FIRST |           |                    |               |                   |           |
+| soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[3].dmem_ram/memory_large.spram             |           | 2048x8                 |                        |                    |               |                   |           |                    |               |                   |           |
+|  soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[3].dmem_ram/memory_large.spram_reg        | RAMB18E1  |  A:A:2048x8            |                        |                    |        SIGNAL |        READ_FIRST |           |                    |               |                   |           |
+| soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile      |           | 1024x32                | 1024x32                |                    |               |                   |           |                    |               |                   |           |
+|  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg | RAMB36E1  |  A:A:32x32             |  B:B:32x32             |                    |         POWER |        READ_FIRST |           |                    |         POWER |       WRITE_FIRST |           |
++-------------------------------------------------------------------------------------------------------------------+-----------+------------------------+------------------------+--------------------+---------------+-------------------+-----------+--------------------+---------------+-------------------+-----------+
+
+
