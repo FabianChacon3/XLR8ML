@@ -1,0 +1,709 @@
+#-----------------------------------------------------------
+# Vivado v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Tue Dec  1 23:21:12 2026
+# Process ID         : 19732
+# Current directory  : C:/Users/Fabia/Desktop/XLR8ML_Impl
+# Command line       : vivado.exe -mode batch -nojournal -log C:\Users\Fabia\Desktop\XLR8ML_Impl\experiments\afib_1d\results\ooc-100mhz\vivado-ooc.log -source .\experiments\afib_1d\synthesize_ooc.tcl -tclargs C:\Users\Fabia\Desktop\XLR8ML_Impl\experiments\afib_1d\results\ooc-100mhz
+# Log file           : C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_1d/results/ooc-100mhz/vivado-ooc.log
+# Journal file       : 
+# Running On         : FabianCh
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen AI 7 350 w/ Radeon 860M              
+# CPU Frequency      : 1996 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16233 MB
+# Swap memory        : 27446 MB
+# Total Virtual      : 43680 MB
+# Available Virtual  : 16390 MB
+#-----------------------------------------------------------
+source {.\experiments\afib_1d\synthesize_ooc.tcl}
+# if {$argc != 1} { error "Usage: synthesize_ooc.tcl <output-directory>" }
+# set experiment [file dirname [file normalize [info script]]]
+# set project [file normalize [file join $experiment ../..]]
+# set out [file normalize [lindex $argv 0]]
+# file mkdir $out
+# set neo_tmp [file join $out neo_src]
+# file mkdir $neo_tmp
+# exec tar -xzf [file join $project vendor neorv32-6232d44c.tar.gz] -C $neo_tmp \
+#     neorv32/rtl/core/neorv32_package.vhd neorv32/rtl/core/neorv32_prim.vhd neorv32/rtl/system_integration/xbus2axi4_bridge.vhd
+# set_param general.maxThreads 8
+# create_project -in_memory conv1d_ooc -part xc7a100tcsg324-1
+# read_vhdl -vhdl2008 [list \
+#     [file join $neo_tmp neorv32 rtl core neorv32_package.vhd] \
+#     [file join $neo_tmp neorv32 rtl core neorv32_prim.vhd] \
+#     [file join $neo_tmp neorv32 rtl system_integration xbus2axi4_bridge.vhd] \
+#     [file join $project experiments axi_gemm xlr8ml_vww_requant.vhd] \
+#     [file join $experiment xlr8ml_axi_conv1d.vhd]]
+# set_property library neorv32 [get_files [list \
+#     [file join $neo_tmp neorv32 rtl core neorv32_package.vhd] \
+#     [file join $neo_tmp neorv32 rtl core neorv32_prim.vhd] \
+#     [file join $neo_tmp neorv32 rtl system_integration xbus2axi4_bridge.vhd]]]
+# read_verilog -sv [file join $experiment conv1d_sliding_tile.sv]
+# synth_design -mode out_of_context -top xlr8ml_axi_conv1d -part xc7a100tcsg324-1
+Command: synth_design -mode out_of_context -top xlr8ml_axi_conv1d -part xc7a100tcsg324-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 7896
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 793.598 ; gain = 477.797
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'xlr8ml_axi_conv1d' [C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_1d/xlr8ml_axi_conv1d.vhd:22]
+INFO: [Synth 8-638] synthesizing module 'xbus2axi4_bridge' [C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_1d/results/ooc-100mhz/neo_src/neorv32/rtl/system_integration/xbus2axi4_bridge.vhd:71]
+	Parameter BURST_EN bound to: 0 - type: bool 
+	Parameter BURST_LEN bound to: 4 - type: integer 
+INFO: [Synth 8-638] synthesizing module 'neorv32_prim_fifo' [C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_1d/results/ooc-100mhz/neo_src/neorv32/rtl/core/neorv32_prim.vhd:43]
+	Parameter AWIDTH bound to: 0 - type: integer 
+	Parameter DWIDTH bound to: 33 - type: integer 
+	Parameter OUTGATE bound to: 0 - type: bool 
+	Parameter ASYNCRD bound to: 1 - type: bool 
+INFO: [Synth 8-256] done synthesizing module 'neorv32_prim_fifo' (0#1) [C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_1d/results/ooc-100mhz/neo_src/neorv32/rtl/core/neorv32_prim.vhd:43]
+INFO: [Synth 8-256] done synthesizing module 'xbus2axi4_bridge' (0#1) [C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_1d/results/ooc-100mhz/neo_src/neorv32/rtl/system_integration/xbus2axi4_bridge.vhd:71]
+INFO: [Synth 8-3491] module 'conv1d_sliding_tile' declared at 'C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_1d/conv1d_sliding_tile.sv:4' bound to instance 'array_inst' of component 'conv1d_sliding_tile' [C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_1d/xlr8ml_axi_conv1d.vhd:137]
+INFO: [Synth 8-6157] synthesizing module 'conv1d_sliding_tile' [C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_1d/conv1d_sliding_tile.sv:4]
+	Parameter LANES bound to: 16 - type: integer 
+	Parameter OUT_CH bound to: 2 - type: integer 
+	Parameter RING_WORDS bound to: 256 - type: integer 
+	Parameter WEIGHT_WORDS bound to: 1024 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'conv1d_sliding_tile' (0#1) [C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_1d/conv1d_sliding_tile.sv:4]
+INFO: [Synth 8-638] synthesizing module 'xlr8ml_vww_requant' [C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/axi_gemm/xlr8ml_vww_requant.vhd:24]
+	Parameter INDEX_WIDTH bound to: 5 - type: integer 
+INFO: [Synth 8-256] done synthesizing module 'xlr8ml_vww_requant' (0#1) [C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/axi_gemm/xlr8ml_vww_requant.vhd:24]
+WARNING: [Synth 8-7193] Integer conversion function is truncating input [C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_1d/xlr8ml_axi_conv1d.vhd:349]
+INFO: [Synth 8-256] done synthesizing module 'xlr8ml_axi_conv1d' (0#1) [C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_1d/xlr8ml_axi_conv1d.vhd:22]
+WARNING: [Synth 8-6014] Unused sequential element w_ack_reg was removed.  [C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_1d/results/ooc-100mhz/neo_src/neorv32/rtl/system_integration/xbus2axi4_bridge.vhd:198]
+WARNING: [Synth 8-7129] Port m_axi_rresp[0] in module xbus2axi4_bridge is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_axi_bresp[0] in module xbus2axi4_bridge is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 952.305 ; gain = 636.504
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 952.305 ; gain = 636.504
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a100tcsg324-1
+---------------------------------------------------------------------------------
+INFO: [Device 21-403] Loading part xc7a100tcsg324-1
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 952.305 ; gain = 636.504
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'xbus2axi4_bridge'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'conv1d_sliding_tile'
+WARNING: [Synth 8-3936] Found unconnected internal register 'high_6_reg' and it is trimmed from '32' to '31' bits. [C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/axi_gemm/xlr8ml_vww_requant.vhd:133]
+WARNING: [Synth 8-3936] Found unconnected internal register 'high_5_reg' and it is trimmed from '32' to '31' bits. [C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/axi_gemm/xlr8ml_vww_requant.vhd:126]
+WARNING: [Synth 8-3936] Found unconnected internal register 'high_4_reg' and it is trimmed from '32' to '31' bits. [C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/axi_gemm/xlr8ml_vww_requant.vhd:122]
+WARNING: [Synth 8-3936] Found unconnected internal register 'high_3_reg' and it is trimmed from '32' to '31' bits. [C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/axi_gemm/xlr8ml_vww_requant.vhd:113]
+WARNING: [Synth 8-3936] Found unconnected internal register 'stored_addr_reg' and it is trimmed from '32' to '13' bits. [C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_1d/xlr8ml_axi_conv1d.vhd:302]
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  s_idle |                              001 |                              000
+           s_single_read |                              010 |                              001
+          s_single_write |                              100 |                              010
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'one-hot' in module 'xbus2axi4_bridge'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                               00 |                               00
+                 PRELOAD |                               01 |                               01
+                     RUN |                               10 |                               10
+                 PUBLISH |                               11 |                               11
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'conv1d_sliding_tile'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 962.023 ; gain = 646.223
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   33 Bit       Adders := 2     
+	   2 Input   32 Bit       Adders := 1     
+	   4 Input   31 Bit       Adders := 2     
+	   2 Input   31 Bit       Adders := 2     
+	   2 Input   18 Bit       Adders := 1     
+	   2 Input   17 Bit       Adders := 1     
+	   2 Input   15 Bit       Adders := 3     
+	   4 Input   14 Bit       Adders := 1     
+	   2 Input   14 Bit       Adders := 3     
+	   2 Input   13 Bit       Adders := 3     
+	   2 Input    8 Bit       Adders := 2     
+	   3 Input    6 Bit       Adders := 1     
+	   2 Input    6 Bit       Adders := 1     
+	   2 Input    5 Bit       Adders := 1     
+	   2 Input    4 Bit       Adders := 4     
+	   2 Input    1 Bit       Adders := 2     
+	   3 Input    1 Bit       Adders := 1     
++---Registers : 
+	              256 Bit    Registers := 1     
+	               33 Bit    Registers := 3     
+	               32 Bit    Registers := 83    
+	               31 Bit    Registers := 6     
+	               18 Bit    Registers := 1     
+	               17 Bit    Registers := 1     
+	               16 Bit    Registers := 4     
+	               12 Bit    Registers := 5     
+	               10 Bit    Registers := 1     
+	                8 Bit    Registers := 82    
+	                6 Bit    Registers := 18    
+	                5 Bit    Registers := 21    
+	                4 Bit    Registers := 6     
+	                3 Bit    Registers := 6     
+	                2 Bit    Registers := 4     
+	                1 Bit    Registers := 29    
++---RAMs : 
+	              32K Bit	(1024 X 32 bit)          RAMs := 1     
+	               8K Bit	(256 X 32 bit)          RAMs := 1     
++---Muxes : 
+	   2 Input  256 Bit        Muxes := 2     
+	   2 Input   32 Bit        Muxes := 7     
+	   4 Input   32 Bit        Muxes := 1     
+	   2 Input   15 Bit        Muxes := 3     
+	   2 Input   13 Bit        Muxes := 4     
+	   2 Input   10 Bit        Muxes := 1     
+	   2 Input    8 Bit        Muxes := 20    
+	   4 Input    8 Bit        Muxes := 46    
+	   4 Input    6 Bit        Muxes := 1     
+	   2 Input    5 Bit        Muxes := 4     
+	   2 Input    4 Bit        Muxes := 4     
+	   4 Input    4 Bit        Muxes := 2     
+	   3 Input    3 Bit        Muxes := 1     
+	   2 Input    3 Bit        Muxes := 2     
+	   4 Input    2 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 10    
+	   3 Input    2 Bit        Muxes := 2     
+	   5 Input    2 Bit        Muxes := 1     
+	   2 Input    1 Bit        Muxes := 328   
+	   4 Input    1 Bit        Muxes := 57    
+	   3 Input    1 Bit        Muxes := 55    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 240 (col length:80)
+BRAMs: 270 (col length: RAMB18 80 RAMB36 40)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+DSP Report: Generating DSP g_lane[0].g_oc[0].sum_reg[0][0], operation Mode is: (P+A2*B2)'.
+DSP Report: register w_reg_reg[0] is absorbed into DSP g_lane[0].g_oc[0].sum_reg[0][0].
+DSP Report: register win_reg[0] is absorbed into DSP g_lane[0].g_oc[0].sum_reg[0][0].
+DSP Report: register g_lane[0].g_oc[0].sum_reg[0][0] is absorbed into DSP g_lane[0].g_oc[0].sum_reg[0][0].
+DSP Report: operator p_62_out is absorbed into DSP g_lane[0].g_oc[0].sum_reg[0][0].
+DSP Report: operator g_lane[0].g_oc[0].product is absorbed into DSP g_lane[0].g_oc[0].sum_reg[0][0].
+DSP Report: Generating DSP g_lane[0].g_oc[1].sum_reg[0][1], operation Mode is: (P+A2*B2)'.
+DSP Report: register w_reg_reg[1] is absorbed into DSP g_lane[0].g_oc[1].sum_reg[0][1].
+DSP Report: register win_reg[0] is absorbed into DSP g_lane[0].g_oc[1].sum_reg[0][1].
+DSP Report: register g_lane[0].g_oc[1].sum_reg[0][1] is absorbed into DSP g_lane[0].g_oc[1].sum_reg[0][1].
+DSP Report: operator p_60_out is absorbed into DSP g_lane[0].g_oc[1].sum_reg[0][1].
+DSP Report: operator g_lane[0].g_oc[1].product is absorbed into DSP g_lane[0].g_oc[1].sum_reg[0][1].
+DSP Report: Generating DSP g_lane[1].g_oc[0].sum_reg[1][0], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[0] is absorbed into DSP g_lane[1].g_oc[0].sum_reg[1][0].
+DSP Report: register g_lane[1].g_oc[0].sum_reg[1][0] is absorbed into DSP g_lane[1].g_oc[0].sum_reg[1][0].
+DSP Report: operator p_58_out is absorbed into DSP g_lane[1].g_oc[0].sum_reg[1][0].
+DSP Report: operator g_lane[1].g_oc[0].product is absorbed into DSP g_lane[1].g_oc[0].sum_reg[1][0].
+DSP Report: Generating DSP g_lane[1].g_oc[1].sum_reg[1][1], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[1] is absorbed into DSP g_lane[1].g_oc[1].sum_reg[1][1].
+DSP Report: register g_lane[1].g_oc[1].sum_reg[1][1] is absorbed into DSP g_lane[1].g_oc[1].sum_reg[1][1].
+DSP Report: operator p_56_out is absorbed into DSP g_lane[1].g_oc[1].sum_reg[1][1].
+DSP Report: operator g_lane[1].g_oc[1].product is absorbed into DSP g_lane[1].g_oc[1].sum_reg[1][1].
+DSP Report: Generating DSP g_lane[2].g_oc[0].sum_reg[2][0], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[0] is absorbed into DSP g_lane[2].g_oc[0].sum_reg[2][0].
+DSP Report: register g_lane[2].g_oc[0].sum_reg[2][0] is absorbed into DSP g_lane[2].g_oc[0].sum_reg[2][0].
+DSP Report: operator p_54_out is absorbed into DSP g_lane[2].g_oc[0].sum_reg[2][0].
+DSP Report: operator g_lane[2].g_oc[0].product is absorbed into DSP g_lane[2].g_oc[0].sum_reg[2][0].
+DSP Report: Generating DSP g_lane[2].g_oc[1].sum_reg[2][1], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[1] is absorbed into DSP g_lane[2].g_oc[1].sum_reg[2][1].
+DSP Report: register g_lane[2].g_oc[1].sum_reg[2][1] is absorbed into DSP g_lane[2].g_oc[1].sum_reg[2][1].
+DSP Report: operator p_52_out is absorbed into DSP g_lane[2].g_oc[1].sum_reg[2][1].
+DSP Report: operator g_lane[2].g_oc[1].product is absorbed into DSP g_lane[2].g_oc[1].sum_reg[2][1].
+DSP Report: Generating DSP g_lane[3].g_oc[0].sum_reg[3][0], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[0] is absorbed into DSP g_lane[3].g_oc[0].sum_reg[3][0].
+DSP Report: register g_lane[3].g_oc[0].sum_reg[3][0] is absorbed into DSP g_lane[3].g_oc[0].sum_reg[3][0].
+DSP Report: operator p_50_out is absorbed into DSP g_lane[3].g_oc[0].sum_reg[3][0].
+DSP Report: operator g_lane[3].g_oc[0].product is absorbed into DSP g_lane[3].g_oc[0].sum_reg[3][0].
+DSP Report: Generating DSP g_lane[3].g_oc[1].sum_reg[3][1], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[1] is absorbed into DSP g_lane[3].g_oc[1].sum_reg[3][1].
+DSP Report: register g_lane[3].g_oc[1].sum_reg[3][1] is absorbed into DSP g_lane[3].g_oc[1].sum_reg[3][1].
+DSP Report: operator p_48_out is absorbed into DSP g_lane[3].g_oc[1].sum_reg[3][1].
+DSP Report: operator g_lane[3].g_oc[1].product is absorbed into DSP g_lane[3].g_oc[1].sum_reg[3][1].
+DSP Report: Generating DSP g_lane[4].g_oc[0].sum_reg[4][0], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[0] is absorbed into DSP g_lane[4].g_oc[0].sum_reg[4][0].
+DSP Report: register g_lane[4].g_oc[0].sum_reg[4][0] is absorbed into DSP g_lane[4].g_oc[0].sum_reg[4][0].
+DSP Report: operator p_46_out is absorbed into DSP g_lane[4].g_oc[0].sum_reg[4][0].
+DSP Report: operator g_lane[4].g_oc[0].product is absorbed into DSP g_lane[4].g_oc[0].sum_reg[4][0].
+DSP Report: Generating DSP g_lane[4].g_oc[1].sum_reg[4][1], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[1] is absorbed into DSP g_lane[4].g_oc[1].sum_reg[4][1].
+DSP Report: register g_lane[4].g_oc[1].sum_reg[4][1] is absorbed into DSP g_lane[4].g_oc[1].sum_reg[4][1].
+DSP Report: operator p_44_out is absorbed into DSP g_lane[4].g_oc[1].sum_reg[4][1].
+DSP Report: operator g_lane[4].g_oc[1].product is absorbed into DSP g_lane[4].g_oc[1].sum_reg[4][1].
+DSP Report: Generating DSP g_lane[5].g_oc[0].sum_reg[5][0], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[0] is absorbed into DSP g_lane[5].g_oc[0].sum_reg[5][0].
+DSP Report: register g_lane[5].g_oc[0].sum_reg[5][0] is absorbed into DSP g_lane[5].g_oc[0].sum_reg[5][0].
+DSP Report: operator p_42_out is absorbed into DSP g_lane[5].g_oc[0].sum_reg[5][0].
+DSP Report: operator g_lane[5].g_oc[0].product is absorbed into DSP g_lane[5].g_oc[0].sum_reg[5][0].
+DSP Report: Generating DSP g_lane[5].g_oc[1].sum_reg[5][1], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[1] is absorbed into DSP g_lane[5].g_oc[1].sum_reg[5][1].
+DSP Report: register g_lane[5].g_oc[1].sum_reg[5][1] is absorbed into DSP g_lane[5].g_oc[1].sum_reg[5][1].
+DSP Report: operator p_40_out is absorbed into DSP g_lane[5].g_oc[1].sum_reg[5][1].
+DSP Report: operator g_lane[5].g_oc[1].product is absorbed into DSP g_lane[5].g_oc[1].sum_reg[5][1].
+DSP Report: Generating DSP g_lane[6].g_oc[0].sum_reg[6][0], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[0] is absorbed into DSP g_lane[6].g_oc[0].sum_reg[6][0].
+DSP Report: register g_lane[6].g_oc[0].sum_reg[6][0] is absorbed into DSP g_lane[6].g_oc[0].sum_reg[6][0].
+DSP Report: operator p_38_out is absorbed into DSP g_lane[6].g_oc[0].sum_reg[6][0].
+DSP Report: operator g_lane[6].g_oc[0].product is absorbed into DSP g_lane[6].g_oc[0].sum_reg[6][0].
+DSP Report: Generating DSP g_lane[6].g_oc[1].sum_reg[6][1], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[1] is absorbed into DSP g_lane[6].g_oc[1].sum_reg[6][1].
+DSP Report: register g_lane[6].g_oc[1].sum_reg[6][1] is absorbed into DSP g_lane[6].g_oc[1].sum_reg[6][1].
+DSP Report: operator p_36_out is absorbed into DSP g_lane[6].g_oc[1].sum_reg[6][1].
+DSP Report: operator g_lane[6].g_oc[1].product is absorbed into DSP g_lane[6].g_oc[1].sum_reg[6][1].
+DSP Report: Generating DSP g_lane[7].g_oc[0].sum_reg[7][0], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[0] is absorbed into DSP g_lane[7].g_oc[0].sum_reg[7][0].
+DSP Report: register g_lane[7].g_oc[0].sum_reg[7][0] is absorbed into DSP g_lane[7].g_oc[0].sum_reg[7][0].
+DSP Report: operator p_34_out is absorbed into DSP g_lane[7].g_oc[0].sum_reg[7][0].
+DSP Report: operator g_lane[7].g_oc[0].product is absorbed into DSP g_lane[7].g_oc[0].sum_reg[7][0].
+DSP Report: Generating DSP g_lane[7].g_oc[1].sum_reg[7][1], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[1] is absorbed into DSP g_lane[7].g_oc[1].sum_reg[7][1].
+DSP Report: register g_lane[7].g_oc[1].sum_reg[7][1] is absorbed into DSP g_lane[7].g_oc[1].sum_reg[7][1].
+DSP Report: operator p_32_out is absorbed into DSP g_lane[7].g_oc[1].sum_reg[7][1].
+DSP Report: operator g_lane[7].g_oc[1].product is absorbed into DSP g_lane[7].g_oc[1].sum_reg[7][1].
+DSP Report: Generating DSP g_lane[8].g_oc[0].sum_reg[8][0], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[0] is absorbed into DSP g_lane[8].g_oc[0].sum_reg[8][0].
+DSP Report: register g_lane[8].g_oc[0].sum_reg[8][0] is absorbed into DSP g_lane[8].g_oc[0].sum_reg[8][0].
+DSP Report: operator p_30_out is absorbed into DSP g_lane[8].g_oc[0].sum_reg[8][0].
+DSP Report: operator g_lane[8].g_oc[0].product is absorbed into DSP g_lane[8].g_oc[0].sum_reg[8][0].
+DSP Report: Generating DSP g_lane[8].g_oc[1].sum_reg[8][1], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[1] is absorbed into DSP g_lane[8].g_oc[1].sum_reg[8][1].
+DSP Report: register g_lane[8].g_oc[1].sum_reg[8][1] is absorbed into DSP g_lane[8].g_oc[1].sum_reg[8][1].
+DSP Report: operator p_28_out is absorbed into DSP g_lane[8].g_oc[1].sum_reg[8][1].
+DSP Report: operator g_lane[8].g_oc[1].product is absorbed into DSP g_lane[8].g_oc[1].sum_reg[8][1].
+DSP Report: Generating DSP g_lane[9].g_oc[0].sum_reg[9][0], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[0] is absorbed into DSP g_lane[9].g_oc[0].sum_reg[9][0].
+DSP Report: register g_lane[9].g_oc[0].sum_reg[9][0] is absorbed into DSP g_lane[9].g_oc[0].sum_reg[9][0].
+DSP Report: operator p_26_out is absorbed into DSP g_lane[9].g_oc[0].sum_reg[9][0].
+DSP Report: operator g_lane[9].g_oc[0].product is absorbed into DSP g_lane[9].g_oc[0].sum_reg[9][0].
+DSP Report: Generating DSP g_lane[9].g_oc[1].sum_reg[9][1], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[1] is absorbed into DSP g_lane[9].g_oc[1].sum_reg[9][1].
+DSP Report: register g_lane[9].g_oc[1].sum_reg[9][1] is absorbed into DSP g_lane[9].g_oc[1].sum_reg[9][1].
+DSP Report: operator p_24_out is absorbed into DSP g_lane[9].g_oc[1].sum_reg[9][1].
+DSP Report: operator g_lane[9].g_oc[1].product is absorbed into DSP g_lane[9].g_oc[1].sum_reg[9][1].
+DSP Report: Generating DSP g_lane[10].g_oc[0].sum_reg[10][0], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[0] is absorbed into DSP g_lane[10].g_oc[0].sum_reg[10][0].
+DSP Report: register g_lane[10].g_oc[0].sum_reg[10][0] is absorbed into DSP g_lane[10].g_oc[0].sum_reg[10][0].
+DSP Report: operator p_22_out is absorbed into DSP g_lane[10].g_oc[0].sum_reg[10][0].
+DSP Report: operator g_lane[10].g_oc[0].product is absorbed into DSP g_lane[10].g_oc[0].sum_reg[10][0].
+DSP Report: Generating DSP g_lane[10].g_oc[1].sum_reg[10][1], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[1] is absorbed into DSP g_lane[10].g_oc[1].sum_reg[10][1].
+DSP Report: register g_lane[10].g_oc[1].sum_reg[10][1] is absorbed into DSP g_lane[10].g_oc[1].sum_reg[10][1].
+DSP Report: operator p_20_out is absorbed into DSP g_lane[10].g_oc[1].sum_reg[10][1].
+DSP Report: operator g_lane[10].g_oc[1].product is absorbed into DSP g_lane[10].g_oc[1].sum_reg[10][1].
+DSP Report: Generating DSP g_lane[11].g_oc[0].sum_reg[11][0], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[0] is absorbed into DSP g_lane[11].g_oc[0].sum_reg[11][0].
+DSP Report: register g_lane[11].g_oc[0].sum_reg[11][0] is absorbed into DSP g_lane[11].g_oc[0].sum_reg[11][0].
+DSP Report: operator p_18_out is absorbed into DSP g_lane[11].g_oc[0].sum_reg[11][0].
+DSP Report: operator g_lane[11].g_oc[0].product is absorbed into DSP g_lane[11].g_oc[0].sum_reg[11][0].
+DSP Report: Generating DSP g_lane[11].g_oc[1].sum_reg[11][1], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[1] is absorbed into DSP g_lane[11].g_oc[1].sum_reg[11][1].
+DSP Report: register g_lane[11].g_oc[1].sum_reg[11][1] is absorbed into DSP g_lane[11].g_oc[1].sum_reg[11][1].
+DSP Report: operator p_16_out is absorbed into DSP g_lane[11].g_oc[1].sum_reg[11][1].
+DSP Report: operator g_lane[11].g_oc[1].product is absorbed into DSP g_lane[11].g_oc[1].sum_reg[11][1].
+DSP Report: Generating DSP g_lane[12].g_oc[0].sum_reg[12][0], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[0] is absorbed into DSP g_lane[12].g_oc[0].sum_reg[12][0].
+DSP Report: register g_lane[12].g_oc[0].sum_reg[12][0] is absorbed into DSP g_lane[12].g_oc[0].sum_reg[12][0].
+DSP Report: operator p_14_out is absorbed into DSP g_lane[12].g_oc[0].sum_reg[12][0].
+DSP Report: operator g_lane[12].g_oc[0].product is absorbed into DSP g_lane[12].g_oc[0].sum_reg[12][0].
+DSP Report: Generating DSP g_lane[12].g_oc[1].sum_reg[12][1], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[1] is absorbed into DSP g_lane[12].g_oc[1].sum_reg[12][1].
+DSP Report: register g_lane[12].g_oc[1].sum_reg[12][1] is absorbed into DSP g_lane[12].g_oc[1].sum_reg[12][1].
+DSP Report: operator p_12_out is absorbed into DSP g_lane[12].g_oc[1].sum_reg[12][1].
+DSP Report: operator g_lane[12].g_oc[1].product is absorbed into DSP g_lane[12].g_oc[1].sum_reg[12][1].
+DSP Report: Generating DSP g_lane[13].g_oc[0].sum_reg[13][0], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[0] is absorbed into DSP g_lane[13].g_oc[0].sum_reg[13][0].
+DSP Report: register g_lane[13].g_oc[0].sum_reg[13][0] is absorbed into DSP g_lane[13].g_oc[0].sum_reg[13][0].
+DSP Report: operator p_10_out is absorbed into DSP g_lane[13].g_oc[0].sum_reg[13][0].
+DSP Report: operator g_lane[13].g_oc[0].product is absorbed into DSP g_lane[13].g_oc[0].sum_reg[13][0].
+DSP Report: Generating DSP g_lane[13].g_oc[1].sum_reg[13][1], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[1] is absorbed into DSP g_lane[13].g_oc[1].sum_reg[13][1].
+DSP Report: register g_lane[13].g_oc[1].sum_reg[13][1] is absorbed into DSP g_lane[13].g_oc[1].sum_reg[13][1].
+DSP Report: operator p_8_out is absorbed into DSP g_lane[13].g_oc[1].sum_reg[13][1].
+DSP Report: operator g_lane[13].g_oc[1].product is absorbed into DSP g_lane[13].g_oc[1].sum_reg[13][1].
+DSP Report: Generating DSP g_lane[14].g_oc[0].sum_reg[14][0], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[0] is absorbed into DSP g_lane[14].g_oc[0].sum_reg[14][0].
+DSP Report: register g_lane[14].g_oc[0].sum_reg[14][0] is absorbed into DSP g_lane[14].g_oc[0].sum_reg[14][0].
+DSP Report: operator p_6_out is absorbed into DSP g_lane[14].g_oc[0].sum_reg[14][0].
+DSP Report: operator g_lane[14].g_oc[0].product is absorbed into DSP g_lane[14].g_oc[0].sum_reg[14][0].
+DSP Report: Generating DSP g_lane[14].g_oc[1].sum_reg[14][1], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[1] is absorbed into DSP g_lane[14].g_oc[1].sum_reg[14][1].
+DSP Report: register g_lane[14].g_oc[1].sum_reg[14][1] is absorbed into DSP g_lane[14].g_oc[1].sum_reg[14][1].
+DSP Report: operator p_4_out is absorbed into DSP g_lane[14].g_oc[1].sum_reg[14][1].
+DSP Report: operator g_lane[14].g_oc[1].product is absorbed into DSP g_lane[14].g_oc[1].sum_reg[14][1].
+DSP Report: Generating DSP g_lane[15].g_oc[0].sum_reg[15][0], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[0] is absorbed into DSP g_lane[15].g_oc[0].sum_reg[15][0].
+DSP Report: register g_lane[15].g_oc[0].sum_reg[15][0] is absorbed into DSP g_lane[15].g_oc[0].sum_reg[15][0].
+DSP Report: operator p_2_out is absorbed into DSP g_lane[15].g_oc[0].sum_reg[15][0].
+DSP Report: operator g_lane[15].g_oc[0].product is absorbed into DSP g_lane[15].g_oc[0].sum_reg[15][0].
+DSP Report: Generating DSP g_lane[15].g_oc[1].sum_reg[15][1], operation Mode is: (P+A*B2)'.
+DSP Report: register w_reg_reg[1] is absorbed into DSP g_lane[15].g_oc[1].sum_reg[15][1].
+DSP Report: register g_lane[15].g_oc[1].sum_reg[15][1] is absorbed into DSP g_lane[15].g_oc[1].sum_reg[15][1].
+DSP Report: operator p_0_out is absorbed into DSP g_lane[15].g_oc[1].sum_reg[15][1].
+DSP Report: operator g_lane[15].g_oc[1].product is absorbed into DSP g_lane[15].g_oc[1].sum_reg[15][1].
+DSP Report: Generating DSP cross_a_3_reg, operation Mode is: (A2*B'')'.
+DSP Report: register cross_a_3_reg is absorbed into DSP cross_a_3_reg.
+DSP Report: register cross_a_3_reg is absorbed into DSP cross_a_3_reg.
+DSP Report: register cross_a_3_reg is absorbed into DSP cross_a_3_reg.
+DSP Report: register cross_a_3_reg is absorbed into DSP cross_a_3_reg.
+DSP Report: operator cross_a_30 is absorbed into DSP cross_a_3_reg.
+DSP Report: Generating DSP cross_4_reg, operation Mode is: (PCIN+(A2*B'')')'.
+DSP Report: register cross_4_reg is absorbed into DSP cross_4_reg.
+DSP Report: register cross_4_reg is absorbed into DSP cross_4_reg.
+DSP Report: register cross_4_reg is absorbed into DSP cross_4_reg.
+DSP Report: register cross_4_reg is absorbed into DSP cross_4_reg.
+DSP Report: register cross_b_3_reg is absorbed into DSP cross_4_reg.
+DSP Report: operator cross_40 is absorbed into DSP cross_4_reg.
+DSP Report: operator cross_b_30 is absorbed into DSP cross_4_reg.
+DSP Report: Generating DSP low_3_reg, operation Mode is: (A2*B'')'.
+DSP Report: register multiplier_1_reg is absorbed into DSP low_3_reg.
+DSP Report: register multiplier_2_reg is absorbed into DSP low_3_reg.
+DSP Report: register scaled_2_reg is absorbed into DSP low_3_reg.
+DSP Report: register low_3_reg is absorbed into DSP low_3_reg.
+DSP Report: operator low_30 is absorbed into DSP low_3_reg.
+DSP Report: Generating DSP high_4_reg, operation Mode is: (A2*B'')'.
+DSP Report: register cross_4_reg is absorbed into DSP high_4_reg.
+DSP Report: register cross_a_3_reg is absorbed into DSP high_4_reg.
+DSP Report: register cross_a_3_reg is absorbed into DSP high_4_reg.
+DSP Report: register high_4_reg is absorbed into DSP high_4_reg.
+DSP Report: register high_3_reg is absorbed into DSP high_4_reg.
+DSP Report: operator high_30 is absorbed into DSP high_4_reg.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:32 ; elapsed = 00:00:44 . Memory (MB): peak = 1245.469 ; gain = 929.668
+---------------------------------------------------------------------------------
+ Sort Area is xlr8ml_axi_conv1d__GB4 cross_a_3_reg_24 : 0 0 : 2116 4370 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB4 cross_a_3_reg_24 : 0 1 : 2254 4370 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB4 low_3_reg_22 : 0 0 : 2074 2074 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB4 high_4_reg_27 : 0 0 : 2047 2047 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[0].g_oc[0].sum_reg[0][0]_0 : 0 0 : 614 614 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[0].g_oc[1].sum_reg[0][1]_2 : 0 0 : 614 614 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[10].g_oc[0].sum_reg[10][0]_16 : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[10].g_oc[1].sum_reg[10][1]_17 : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[11].g_oc[0].sum_reg[11][0]_18 : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[11].g_oc[1].sum_reg[11][1]_19 : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[12].g_oc[0].sum_reg[12][0]_1a : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[12].g_oc[1].sum_reg[12][1]_1b : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[13].g_oc[0].sum_reg[13][0]_1c : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[13].g_oc[1].sum_reg[13][1]_1d : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[14].g_oc[0].sum_reg[14][0]_1e : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[14].g_oc[1].sum_reg[14][1]_1f : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[15].g_oc[0].sum_reg[15][0]_20 : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[15].g_oc[1].sum_reg[15][1]_21 : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[1].g_oc[0].sum_reg[1][0]_3 : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[1].g_oc[1].sum_reg[1][1]_5 : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[2].g_oc[0].sum_reg[2][0]_6 : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[2].g_oc[1].sum_reg[2][1]_7 : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[3].g_oc[0].sum_reg[3][0]_8 : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[3].g_oc[1].sum_reg[3][1]_9 : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[4].g_oc[0].sum_reg[4][0]_a : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[4].g_oc[1].sum_reg[4][1]_b : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[5].g_oc[0].sum_reg[5][0]_c : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[5].g_oc[1].sum_reg[5][1]_d : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[6].g_oc[0].sum_reg[6][0]_e : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[6].g_oc[1].sum_reg[6][1]_f : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[7].g_oc[0].sum_reg[7][0]_10 : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[7].g_oc[1].sum_reg[7][1]_11 : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[8].g_oc[0].sum_reg[8][0]_12 : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[8].g_oc[1].sum_reg[8][1]_13 : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[9].g_oc[0].sum_reg[9][0]_14 : 0 0 : 606 606 : Used 1 time 100
+ Sort Area is xlr8ml_axi_conv1d__GB0 g_lane[9].g_oc[1].sum_reg[9][1]_15 : 0 0 : 606 606 : Used 1 time 100
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Preliminary Mapping Report (see note below)
++------------+----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name | RTL Object     | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++------------+----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|array_inst  | act_ram_reg    | 256 x 32(READ_FIRST)   | W | R |                        |   |   | Port A           | 1      | 0      | 
+|array_inst  | weight_ram_reg | 1 K x 32(READ_FIRST)   | W | R |                        |   |   | Port A           | 0      | 1      | 
++------------+----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+Note: The table above is a preliminary report that shows the Block RAMs at the current stage of the synthesis flow. Some Block RAMs may be reimplemented as non Block RAM primitives later in the synthesis flow. Multiple instantiated Block RAMs are reported only once. 
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++--------------------+-------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name         | DSP Mapping       | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++--------------------+-------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|conv1d_sliding_tile | (P+A2*B2)'        | 8      | 8      | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A2*B2)'        | 8      | 8      | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B2)'         | 8      | 8      | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|xlr8ml_vww_requant  | (A2*B'')'         | 17     | 16     | -      | -      | 33     | 1    | 2    | -    | -    | -     | 1    | 0    | 
+|xlr8ml_vww_requant  | (PCIN+(A2*B'')')' | 16     | 17     | -      | -      | 34     | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|xlr8ml_vww_requant  | (A2*B'')'         | 16     | 16     | -      | -      | 32     | 1    | 2    | -    | -    | -     | 1    | 0    | 
+|xlr8ml_vww_requant  | (A2*B'')'         | 16     | 16     | -      | -      | 32     | 1    | 2    | -    | -    | -     | 1    | 1    | 
++--------------------+-------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:33 ; elapsed = 00:00:45 . Memory (MB): peak = 1245.469 ; gain = 929.668
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Final Mapping Report
++------------+----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name | RTL Object     | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++------------+----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|array_inst  | act_ram_reg    | 256 x 32(READ_FIRST)   | W | R |                        |   |   | Port A           | 1      | 0      | 
+|array_inst  | weight_ram_reg | 1 K x 32(READ_FIRST)   | W | R |                        |   |   | Port A           | 0      | 1      | 
++------------+----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance array_inst/act_ram_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance array_inst/act_ram_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance array_inst/weight_ram_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:35 ; elapsed = 00:00:47 . Memory (MB): peak = 1245.469 ; gain = 929.668
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:40 ; elapsed = 00:00:53 . Memory (MB): peak = 1343.527 ; gain = 1027.727
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:40 ; elapsed = 00:00:53 . Memory (MB): peak = 1343.527 ; gain = 1027.727
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:41 ; elapsed = 00:00:53 . Memory (MB): peak = 1343.527 ; gain = 1027.727
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:41 ; elapsed = 00:00:53 . Memory (MB): peak = 1343.527 ; gain = 1027.727
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:41 ; elapsed = 00:00:54 . Memory (MB): peak = 1345.551 ; gain = 1029.750
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:41 ; elapsed = 00:00:54 . Memory (MB): peak = 1345.551 ; gain = 1029.750
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Static Shift Register Report:
++------------------+-----------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+|Module Name       | RTL Name                          | Length | Width | Reset Signal | Pull out first Reg | Pull out last Reg | SRL16E | SRLC32E | 
++------------------+-----------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+|xlr8ml_axi_conv1d | requantizer/index_s_reg[11][4]    | 12     | 5     | NO           | NO                 | YES               | 5      | 0       | 
+|xlr8ml_axi_conv1d | requantizer/right_shift_reg[7][4] | 6      | 5     | NO           | NO                 | YES               | 5      | 0       | 
+|xlr8ml_axi_conv1d | requantizer/saturate_mul_reg[6]   | 3      | 1     | NO           | NO                 | YES               | 1      | 0       | 
++------------------+-----------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++--------------------+-------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name         | DSP Mapping       | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++--------------------+-------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|conv1d_sliding_tile | (P+A'*B')'        | 30     | 18     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A'*B')'        | 30     | 18     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|conv1d_sliding_tile | (P+A*B')'         | 30     | 18     | -      | -      | 32     | 0    | 1    | -    | -    | -     | 0    | 1    | 
+|xlr8ml_vww_requant  | (A'*B'')'         | 16     | 18     | -      | -      | 0      | 1    | 2    | -    | -    | -     | 0    | 1    | 
+|xlr8ml_vww_requant  | (PCIN+(A'*B'')')' | 30     | 16     | -      | -      | 34     | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|xlr8ml_vww_requant  | ((A'*B'')')'      | 16     | 16     | -      | -      | 32     | 1    | 2    | -    | -    | -     | 1    | 1    | 
+|xlr8ml_vww_requant  | ((A'*B'')')'      | 30     | 18     | -      | -      | 31     | 1    | 2    | -    | -    | -     | 1    | 1    | 
++--------------------+-------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+---------+------+
+|      |Cell     |Count |
++------+---------+------+
+|1     |CARRY4   |   166|
+|2     |DSP48E1  |    36|
+|3     |LUT1     |    63|
+|4     |LUT2     |   254|
+|5     |LUT3     |   604|
+|6     |LUT4     |   664|
+|7     |LUT5     |   622|
+|8     |LUT6     |  1485|
+|9     |MUXF7    |   291|
+|10    |MUXF8    |    70|
+|11    |RAMB18E1 |     1|
+|12    |RAMB36E1 |     1|
+|13    |SRL16E   |    11|
+|14    |FDCE     |  1973|
+|15    |FDPE     |     9|
+|16    |FDRE     |  2025|
+|17    |FDSE     |    40|
++------+---------+------+
+
+Report Instance Areas: 
++------+---------------------+--------------------+------+
+|      |Instance             |Module              |Cells |
++------+---------------------+--------------------+------+
+|1     |top                  |                    |  8315|
+|2     |  array_inst         |conv1d_sliding_tile |  3227|
+|3     |  bridge_inst        |xbus2axi4_bridge    |  1002|
+|4     |    data_buffer_inst |neorv32_prim_fifo   |    42|
+|5     |  requantizer        |xlr8ml_vww_requant  |  1665|
++------+---------------------+--------------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:41 ; elapsed = 00:00:54 . Memory (MB): peak = 1345.551 ; gain = 1029.750
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 10 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:41 ; elapsed = 00:00:54 . Memory (MB): peak = 1345.551 ; gain = 1029.750
+Synthesis Optimization Complete : Time (s): cpu = 00:00:41 ; elapsed = 00:00:54 . Memory (MB): peak = 1345.551 ; gain = 1029.750
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.154 . Memory (MB): peak = 1358.605 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 565 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1477.016 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: 2a71d4da
+INFO: [Common 17-83] Releasing license: Synthesis
+30 Infos, 10 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:46 ; elapsed = 00:01:01 . Memory (MB): peak = 1477.016 ; gain = 1163.207
+# create_clock -name clk -period 10.000 [get_ports clk]
+# report_utilization -file [file join $out utilization-ooc.rpt]
+# report_ram_utilization -file [file join $out ram-ooc.rpt]
+report_ram_utilization: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1761.742 ; gain = 0.000
+report_ram_utilization: Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 1761.742 ; gain = 284.727
+# report_timing_summary -file [file join $out timing-ooc.rpt]
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+# file delete -force $neo_tmp
+# close_project
+INFO: [Common 17-206] Exiting Vivado at Tue Dec  1 23:22:31 2026...

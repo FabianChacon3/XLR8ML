@@ -1,0 +1,3 @@
+model,sw_conv1d_cycles,hw_conv1d_cycles,conv1d_speedup,non_conv1d_sw_cycles,sw_model_cycles,hw_model_cycles,e2e_speedup,sw_latency_100mhz_ms,hw_latency_100mhz_ms
+CNN1,17951305,721446,24.88,2688505,20639810,3409951,6.05,206.398,34.1
+CNN4,47348068,1361074,34.79,3925236,51273304,5286310,9.7,512.733,52.863
