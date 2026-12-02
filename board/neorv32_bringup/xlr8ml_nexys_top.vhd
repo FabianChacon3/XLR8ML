@@ -7,7 +7,8 @@ entity xlr8ml_nexys_top is
   generic (
     K_DEPTH     : positive := 8;
     PACKED_INT8 : boolean := false;
-    CONV_PACKED : boolean := false
+    CONV_PACKED : boolean := false;
+    AFIB_1D     : boolean := false
   );
   port (
     clk_0         : in  std_logic;
@@ -70,6 +71,14 @@ architecture rtl of xlr8ml_nexys_top is
     end if;
     return '0';
   end function;
+
+  function select_natural(cond : boolean; true_val, false_val : natural) return natural is
+  begin
+    if cond then
+      return true_val;
+    end if;
+    return false_val;
+  end function;
 begin
   synchronize_reset : process(clk_0, resetn_0)
   begin
@@ -85,9 +94,10 @@ begin
     generic map (
       CLOCK_FREQUENCY => 100_000_000,
       BOOT_MODE_SELECT => 2,
-      IMEM_EN => true, IMEM_SIZE => 16384,
-      DMEM_EN => true, DMEM_SIZE => 8192,
+      IMEM_EN => true, IMEM_SIZE => select_natural(AFIB_1D, 65536, 16384),
+      DMEM_EN => true, DMEM_SIZE => select_natural(AFIB_1D, 65536, 8192),
       RISCV_ISA_M => true, RISCV_ISA_Zicntr => true, RISCV_ISA_Xcfu => false,
+      CPU_FAST_MUL_EN => AFIB_1D, CPU_FAST_SHIFT_EN => AFIB_1D,
       ICACHE_EN => false, DCACHE_EN => false,
       XBUS_EN => true, XBUS_TIMEOUT => 2048, CACHE_BURSTS_EN => false,
       IO_CFS_EN => false, IO_UART0_EN => true
@@ -134,8 +144,8 @@ begin
   -- transfer per direction. The GEMM target decodes its packed parameter page
   -- at 0xF0000100; the convolution target uses 0xF0000400. Invalid addresses
   -- are rejected by the targets.
-  aw_echo <= echo_selected(m_awaddr);
-  ar_echo <= echo_selected(m_araddr);
+  aw_echo <= '0' when AFIB_1D else echo_selected(m_awaddr);
+  ar_echo <= '0' when AFIB_1D else echo_selected(m_araddr);
   echo_awvalid <= m_awvalid and aw_echo and not write_pending;
   gemm_awvalid <= m_awvalid and not aw_echo and not write_pending;
   m_awready <= '0' when write_pending = '1' else
@@ -212,7 +222,7 @@ begin
       write_count_o => open, read_count_o => open
     );
 
-  gemm_target : if not CONV_PACKED generate
+  gemm_target : if not CONV_PACKED and not AFIB_1D generate
   begin
     gemm : entity work.xlr8ml_axi_gemm_target
       generic map (K_DEPTH => K_DEPTH, PACKED_INT8 => PACKED_INT8)
@@ -247,10 +257,44 @@ begin
     );
   end generate;
 
-  conv_target : if CONV_PACKED generate
+  conv_target : if CONV_PACKED and not AFIB_1D generate
   begin
     conv : entity work.xlr8ml_axi_conv_target
       generic map (K_DEPTH => 8, PACKED_INT8 => true)
+      port map (
+        clk => clk_0, resetn => resetn,
+        awaddr   => m_awaddr,
+        awlen    => m_awlen,
+        awsize   => m_awsize,
+        awvalid  => gemm_awvalid,
+        awready  => gemm_awready,
+        wdata    => m_wdata,
+        wstrb    => m_wstrb,
+        wlast    => m_wlast,
+        wvalid   => gemm_wvalid,
+        wready   => gemm_wready,
+        araddr   => m_araddr,
+        arlen    => m_arlen,
+        arsize   => m_arsize,
+        arvalid  => gemm_arvalid,
+        arready  => gemm_arready,
+        rdata    => gemm_rdata,
+        rresp    => gemm_rresp,
+        rvalid   => gemm_rvalid,
+        rready   => gemm_rready,
+        bresp    => gemm_bresp,
+        bvalid   => gemm_bvalid,
+        bready   => gemm_bready,
+        write_count_o => open, read_count_o => open,
+        tile_count_o => open, compute_cycles_o => open,
+        write_service_cycles_o => open, read_service_cycles_o => open,
+        requant_cycles_o => open
+      );
+  end generate;
+
+  afib_target : if AFIB_1D generate
+  begin
+    conv1d : entity work.xlr8ml_axi_conv1d_target
       port map (
         clk => clk_0, resetn => resetn,
         awaddr   => m_awaddr,

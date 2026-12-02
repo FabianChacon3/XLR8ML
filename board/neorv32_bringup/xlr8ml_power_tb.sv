@@ -18,8 +18,13 @@ module xlr8ml_power_tb;
 
     always @(posedge dut.m_awvalid) begin
         if (resetn && !window_start) begin
+`ifdef AFIB_SAIF
+            if (dut.m_awaddr[7:0] !== 8'h0c)
+                $fatal(1, "First operation should configure AFib Conv1D at offset 0x0c.");
+`else
             if (dut.m_awaddr[7:0] !== 8'h10)
                 $fatal(1, "First operation should load A at offset 0x10.");
+`endif
             window_start = 1;
         end
     end
@@ -32,12 +37,20 @@ module xlr8ml_power_tb;
     always @(posedge dut.gemm_rvalid) begin
         if (window_start && !window_end) begin
             reads = reads + 1;
+`ifdef AFIB_SAIF
+            if (reads == 84) begin
+                if (writes < 28)
+                    $fatal(1, "Unexpected AFib write count at SAIF window end: %0d", writes);
+                window_end = 1;
+            end
+`else
             // Four tiles, each expected to make one status read and 16 C reads.
             if (reads == 68) begin
                 if (writes != 44)
                     $fatal(1, "Unexpected write count at final accumulation read: %0d", writes);
                 window_end = 1;
             end
+`endif
         end
     end
 endmodule

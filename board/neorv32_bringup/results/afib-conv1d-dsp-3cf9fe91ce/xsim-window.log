@@ -1,0 +1,58 @@
+#-----------------------------------------------------------
+# xsim v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Wed Dec  2 00:08:40 2026
+# Process ID         : 32832
+# Current directory  : C:/Users/Fabia/AppData/Local/Temp/xlr8ml-board-3cf9fe91ce
+# Command line       : xsim.exe -log xsim-window.log -mode tcl -source {xsim.dir/afib_power/xsim_script.tcl}
+# Log file           : C:/Users/Fabia/AppData/Local/Temp/xlr8ml-board-3cf9fe91ce/xsim-window.log
+# Journal file       : C:/Users/Fabia/AppData/Local/Temp/xlr8ml-board-3cf9fe91ce\xsim.jou
+# Running On         : FabianCh
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen AI 7 350 w/ Radeon 860M              
+# CPU Frequency      : 1996 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16233 MB
+# Swap memory        : 27446 MB
+# Total Virtual      : 43680 MB
+# Available Virtual  : 13869 MB
+#-----------------------------------------------------------
+source xsim.dir/afib_power/xsim_script.tcl
+# xsim {afib_power} -autoloadwcfg -tclbatch {capture-vww-saif.tcl}
+Time resolution is 1 ps
+source capture-vww-saif.tcl
+## set saif_file [expr {[info exists ::env(XLR8ML_SAIF_FILE)] ? $::env(XLR8ML_SAIF_FILE) : "vww-first-block.saif"}]
+## set scope /xlr8ml_power_tb
+## add_condition -name first_write "$scope/window_start == 1" { stop }
+## run 2ms
+ stop 
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:04 . Memory (MB): peak = 207.316 ; gain = 0.000
+## if {[get_value -radix unsigned $scope/window_start] ne "1"} {
+##     error "No AXI activity after reset."
+## }
+## set start [current_time]
+## open_saif $saif_file
+get_objects: Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 207.316 ; gain = 0.000
+## log_saif [get_objects -r $scope/dut/*]
+## add_condition -name last_read "$scope/window_end == 1" { stop }
+## run 1ms
+ stop 
+## close_saif
+## if {[get_value -radix unsigned $scope/window_end] ne "1"} {
+##     error "SAIF window did not reach target read count."
+## }
+## puts "XLR8ML_SAIF_START=$start"
+XLR8ML_SAIF_START=1064095100 ps
+## puts "XLR8ML_SAIF_END=[current_time]"
+XLR8ML_SAIF_END=1098425100 ps
+## puts "XLR8ML_SAIF_WRITES=[get_value -radix unsigned $scope/writes]"
+XLR8ML_SAIF_WRITES=53
+## puts "XLR8ML_SAIF_READS=[get_value -radix unsigned $scope/reads]"
+XLR8ML_SAIF_READS=84
+## quit
+INFO: xsimkernel Simulation Memory Usage: 91608 KB (Peak: 91608 KB), Simulation CPU Usage: 66436 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec  2 00:10:09 2026...

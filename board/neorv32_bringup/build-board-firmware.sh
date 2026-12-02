@@ -27,6 +27,10 @@ case "$mode" in
         source=/project/experiments/conv_dataflows/firmware
         make_args+=("DF_WINDOWS=1" "DF_VWW_WINDOWS=1" "DF_VWW_FULL_GROUP=0" "DF_PACKED_INT8=1")
         ;;
+    afib)
+        source=/project/experiments/afib_1d/firmware_e2e
+        make_args+=("ROM_KIB=64" "RAM_KIB=64")
+        ;;
     *) printf 'Firmware desconocido: %s\n' "$mode" >&2; exit 2 ;;
 esac
 cp -r "$source" "$stage/firmware"
@@ -58,6 +62,9 @@ cp "$stage/firmware/main.elf" "$stage/firmware/main.asm" \
     if [[ $mode == conv ]]; then
         printf 'df_packed_int8=1\ndf_vww_full_group=0\n'
         sha256sum "$stage/firmware/vww_conv3x3_quant.h"
+    fi
+    if [[ $mode == afib ]]; then
+        printf 'rom_kib=64\nram_kib=64\n'
     fi
     riscv64-unknown-elf-gcc --version
     riscv64-unknown-elf-size /out/main.elf

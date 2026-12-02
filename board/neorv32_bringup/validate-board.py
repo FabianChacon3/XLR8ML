@@ -1,5 +1,6 @@
 """Validate UART payloads from the integrated board RTL XSim runs."""
 import argparse
+import importlib.util
 import json
 from pathlib import Path
 import re
@@ -12,7 +13,7 @@ def records(log: str, tag: str) -> list[tuple[int, ...]]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("firmware", choices=("vww", "echo", "gemm"))
+    parser.add_argument("firmware", choices=("vww", "echo", "gemm", "afib"))
     parser.add_argument("log", type=Path)
     reference = Path(__file__).resolve().parents[2] / "experiments/vww_axi/reference.json"
     parser.add_argument("reference", type=Path, nargs="?", default=reference)
@@ -22,6 +23,13 @@ def main() -> None:
     args = parser.parse_args()
     if args.packed_int8 and args.firmware == "gemm":
         parser.error("El firmware GEMM usa K=4 y lee acumulados INT32.")
+    if args.firmware == "afib":
+        e2e_path = Path(__file__).resolve().parents[2] / "experiments/afib_1d/validate_e2e.py"
+        spec = importlib.util.spec_from_file_location("validate_e2e", e2e_path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        mod.validate_log(args.log)
+        return
     log = args.log.read_text(encoding="utf-8", errors="replace")
     if "NEORV32-RTE-PANIC" in log or "VWW_ERROR," in log or "\nERROR," in log:
         raise SystemExit("El firmware reportó un error.")

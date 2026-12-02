@@ -3,7 +3,7 @@ if {$argc < 7 || $argc > 10} {
 }
 lassign $argv board_dir project_root core_source depth simulation_runtime mapping firmware packed imem_image accelerator
 if {$accelerator eq ""} { set accelerator gemm }
-if {$accelerator ni {gemm conv}} { error "Accelerator must be gemm or conv" }
+if {$accelerator ni {gemm conv conv1d}} { error "Accelerator must be gemm, conv, or conv1d" }
 if {$depth ni {4 8}} { error "Reduction depth must be 4 or 8" }
 if {$packed eq ""} { set packed false }
 if {$packed ni {true false} || ($packed && $depth != 8)} {
@@ -33,7 +33,8 @@ if {$imem_image ne ""} {
     set core_sources [concat $selected [list $imem_image]]
 }
 set conv_packed [expr {$accelerator eq "conv" ? "true" : "false"}]
-set generics [list K_DEPTH=$depth PACKED_INT8=$packed CONV_PACKED=$conv_packed]
+set afib_1d [expr {$accelerator eq "conv1d" ? "true" : "false"}]
+set generics [list K_DEPTH=$depth PACKED_INT8=$packed CONV_PACKED=$conv_packed AFIB_1D=$afib_1d]
 
 create_project xlr8ml_integrated [file join [pwd] vivado] -part xc7a100tcsg324-1
 set_property target_language VHDL [current_project]
@@ -45,9 +46,11 @@ add_files -norecurse [list \
     [file join $board_dir xlr8ml_axi_echo_target.vhd] \
     [file join $board_dir xlr8ml_axi_gemm_target.vhd] \
     [file join $board_dir xlr8ml_axi_conv_target.vhd] \
+    [file join $board_dir xlr8ml_axi_conv1d_target.vhd] \
     [file join $board_dir xlr8ml_nexys_top.vhd] \
     [file join $project_root experiments axi_gemm xlr8ml_vww_requant.vhd] \
     [file join $project_root experiments conv_dataflows conv_dataflow_tile.sv] \
+    [file join $project_root experiments afib_1d conv1d_sliding_tile.sv] \
     [file join $project_root experiments kalagi_os4x4 systolic4x4_os.sv]]
 set_property file_type {VHDL 2008} [get_files -filter {FILE_TYPE == VHDL}]
 add_files -fileset constrs_1 -norecurse [file join $board_dir nexys.xdc]
@@ -85,6 +88,7 @@ report_utilization -hierarchical -hierarchical_depth 3 -file utilization-hierarc
 report_timing_summary -check_timing_verbose -file timing-routed.rpt
 report_drc -file drc-routed.rpt
 report_route_status -file route-status.rpt
+report_ram_utilization -file ram-routed.rpt
 set setup_path [lindex [get_timing_paths -delay_type max -max_paths 1] 0]
 set hold_path [lindex [get_timing_paths -delay_type min -max_paths 1] 0]
 if {$setup_path eq "" || $hold_path eq ""} { error "No constrained setup or hold path." }
@@ -99,9 +103,20 @@ close $f
 if {[get_property SLACK $setup_path] < 0 || [get_property SLACK $hold_path] < 0} {
     error "Timing closure failed; no bitstream written."
 }
-write_bitstream -force xlr8ml-integrated.bit
 if {$firmware eq "vww"} {
     write_checkpoint -force xlr8ml-integrated-routed.dcp
 }
-report_ram_utilization -file ram-routed.rpt
+write_bitstream -force xlr8ml-integrated.bit
+if {$firmware eq "afib"} {
+    write_verilog -mode funcsim -force xlr8ml-routed-sim.v
+    set vivado_bin [file join $::env(XILINX_VIVADO) bin]
+    set glbl [file join $::env(XILINX_VIVADO) data verilog src glbl.v]
+    set ::env(XLR8ML_SAIF_FILE) afib-first-tiles.saif
+    file copy -force [file join $board_dir capture-vww-saif.tcl] capture-vww-saif.tcl
+    exec cmd /c [file nativename [file join $vivado_bin xvlog.bat]] -sv -d AFIB_SAIF xlr8ml-routed-sim.v [file join $board_dir xlr8ml_power_tb.sv] $glbl
+    exec cmd /c [file nativename [file join $vivado_bin xelab.bat]] -debug typical -L unisims_ver -L unimacro_ver -L secureip xlr8ml_power_tb glbl -s afib_power
+    exec cmd /c [file nativename [file join $vivado_bin xsim.bat]] afib_power -tclbatch capture-vww-saif.tcl -log xsim-window.log
+    read_saif -strip_path xlr8ml_power_tb/dut -out_file saif-unmatched.rpt afib-first-tiles.saif
+    report_power -file power-afib.rpt
+}
 

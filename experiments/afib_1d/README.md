@@ -43,5 +43,7 @@ Sustituir el almacenamiento plano en registros por `1,5` tiles BRAM y un registr
 
 ## Reproducción
 - Banco unitario RTL (`2.734` salidas exactas, `0` errores): [tb_conv1d_sliding.sv](tb_conv1d_sliding.sv)
+- Oráculo y firmware encadenado completo `CNN1` en C/host: `validate_e2e.py` y `firmware_e2e/main.c`
 - Simulación SoC XSim completa y validación: `.\experiments\afib_1d\run.ps1`
 - Síntesis OOC Vivado: `vivado -mode batch -nojournal -source .\experiments\afib_1d\synthesize_ooc.tcl -tclargs <out>`
+- SoC integrado Nexys A7-100T (XSim E2E `3,67M` ciclos / `36,75 ms`, bitstream `100 MHz` y potencia SAIF): ver [board/neorv32_bringup/README.md](../../board/neorv32_bringup/README.md#acelerador-afib-conv1d-162-en-el-soc-bloque-d)

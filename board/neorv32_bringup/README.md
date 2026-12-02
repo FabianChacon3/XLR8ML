@@ -21,6 +21,7 @@ El lanzador compila en Docker la imagen de IMEM de 16 KiB. [build-integrated.tcl
 | `0xf0000000–0xf00000ff` | Registro de control, A, B y acumulados para VWW y GEMM. En la compilación GEMM K=4, el rango implementado termina en `0xf000007f`. |
 | `0xf0000100–0xf00001c3` | Parámetros de requantización, habilitados por `-PackedInt8`. En ese modo, cuatro palabras en `0xf0000080–0xf000008f` devuelven los 16 resultados INT8 de la tesela. |
 | `0xf0000000–0xf00004c3`, modo `Conv` | Franja 3×3 8×4: activaciones en `+0x010`, pesos en `+0x100`, ocho palabras INT8 en `+0x300..+0x31c` y cuantización en `+0x400..+0x4c3`. |
+| `0xf0000000–0xf0001fff`, modo `Afib` | Conv1D temporal 16×2 (`AFIB_1D=true`, IMEM/DMEM 64 KiB, `fast_mul`/`fast_shift`): registro/estado `+0x000..+0x00c`, salida INT8 `+0x300..+0x31c`, cuantización `+0x400..+0x4c3`, push de activaciones `+0x800..+0xbff`, pesos en BRAM `+0x1000..+0x1fff` (eco deshabilitado en `AFIB_1D=true`). |
 | `0xf0001000–0xf00013ff` | Memoria de eco de 1.024 bytes con habilitación de escritura por byte. El firmware de eco cambia la dirección base en su copia temporal. |
 
 Los dos agentes AXI derivan del [eco de referencia](../../experiments/axi_echo/README.md) y del [GEMM de referencia](../../experiments/axi_gemm/README.md). El SoC conserva un solo puente XBUS–AXI4. La ruta GEMM/VWW de placa usa el mapa base de esta réplica con el arreglo OS de 4×4. El eco se sintetizó como RAM distribuida. El reporte usa tiles físicos de BRAM de 36 Kib, con cada RAMB18 contado como medio tile.
@@ -31,6 +32,7 @@ Los dos agentes AXI derivan del [eco de referencia](../../experiments/axi_echo/R
 | VWW, 16 bloques, K=8, DSP | 4.199 | 3.170 | 7 | 16 | +0,909 / +0,020 | [Timing](results/vww16-dsp-e99e6f8a42/timing-routed.rpt) · [Recursos](results/vww16-dsp-e99e6f8a42/utilization-routed.rpt) · [Bitstream](results/vww16-dsp-e99e6f8a42/xlr8ml-integrated.bit) |
 | VWW INT8 segmentado, 576 bloques, K=8, DSP | 4.954 | 4.991 | 7 | 20 | +0,848 / +0,024 | [Timing](results/vww576-packed-int8-dsp-479c7d12a9/timing-routed.rpt) · [Recursos](results/vww576-packed-int8-dsp-479c7d12a9/utilization-routed.rpt) · [Bitstream](results/vww576-packed-int8-dsp-479c7d12a9/xlr8ml-integrated.bit) |
 | Conv 3×3 8×4, packed INT8, DSP | 24.713 | 9.486 | 7 | 36 | +0,096 / +0,039 | [Timing](results/conv-packed-int8-dsp-25276c471e/timing-routed.rpt) · [Recursos](results/conv-packed-int8-dsp-25276c471e/utilization-routed.rpt) · [Bitstream](results/conv-packed-int8-dsp-25276c471e/xlr8ml-integrated.bit) |
+| Afib Conv1D 16×2, 64 KiB, fast MUL/SHIFT, DSP | 4.400 | 4.934 | 22,5 | 40 | +0,580 / +0,054 | [Timing](results/afib-conv1d-dsp-3cf9fe91ce/timing-routed.rpt) · [Recursos](results/afib-conv1d-dsp-3cf9fe91ce/utilization-routed.rpt) · [BRAM](results/afib-conv1d-dsp-3cf9fe91ce/ram-routed.rpt) · [Bitstream](results/afib-conv1d-dsp-3cf9fe91ce/xlr8ml-integrated.bit) |
 | GEMM, K=4, DSP | 2.768 | 2.638 | 7 | 16 | +1,156 / +0,019 | [Timing](results/gemm-dsp-d7c2037a7e/timing-routed.rpt) · [Recursos](results/gemm-dsp-d7c2037a7e/utilization-routed.rpt) · [Bitstream](results/gemm-dsp-d7c2037a7e/xlr8ml-integrated.bit) |
 | Eco, K=8, DSP | 4.197 | 3.170 | 5 | 16 | +0,835 / +0,012 | [Timing](results/echo-dsp-e0295f56e1/timing-routed.rpt) · [Recursos](results/echo-dsp-e0295f56e1/utilization-routed.rpt) · [Bitstream](results/echo-dsp-e0295f56e1/xlr8ml-integrated.bit) |
 
@@ -68,6 +70,12 @@ Los controles comprobaron 42 casos de eco en el top con `PACKED_INT8=true` y 144
 
 La carpeta conserva el bitstream y los reportes, no un checkpoint Conv. Las regresiones del selector con `CONV_PACKED=false` comprobaron **144 acumulados GEMM exactos** y **1.024 salidas VWW INT8 exactas**, manteniendo los 82.097 ciclos de la referencia VWW anterior. [GEMM](results/xsim-gemm-75d358bf50/simulation.log) · [VWW packed](results/xsim-vww16-packed-int8-e2d2ca4d33/simulation.log)
 
+### Acelerador Afib Conv1D 16×2 en el SoC (Bloque D)
+
+`-Firmware Afib` selecciona `AFIB_1D=true` en [xlr8ml_nexys_top.vhd](xlr8ml_nexys_top.vhd), amplía `IMEM` y `DMEM` a **64 KiB**, habilita `CPU_FAST_MUL_EN` y `CPU_FAST_SHIFT_EN`, desactiva `echo_selected` (para dejar `0xF0001000–0xF0001FFF` a `weight_ram`) e instancia [xlr8ml_axi_conv1d_target.vhd](xlr8ml_axi_conv1d_target.vhd) con `conv1d_sliding_tile.sv` y `xlr8ml_vww_requant.vhd`. El diseño integrado cerró **4.400 LUT** (**−82,2 %** frente a los `24.713` LUT del SoC `Conv` 2D), **4.934 FF**, **40 DSP** (`32` arreglo + `4` requantizador + `4` CPU) y **22,5 tiles BRAM** (`16,67 %` de los `135` disponibles en la Nexys A7-100T: `16` DMEM, `4` IMEM recortado, `1` regfile CPU y `1,5` en el acelerador; quedan `112,5` tiles libres), con **WNS +0,580 ns / WHS +0,054 ns** a `100 MHz` y `0` errores de DRC ni de ruta. [Log P&R](results/afib-conv1d-dsp-3cf9fe91ce/vivado-integration.log) · [Huellas](results/afib-conv1d-dsp-3cf9fe91ce/artifacts.sha256)
+
+En XSim sobre el SoC completo, el firmware encadenado [firmware_e2e](../../experiments/afib_1d/firmware_e2e/main.c) ejecutó toda la red **CNN1** (Fajardo et al., 2025: `19` capas `Conv1D` en acelerador + `MaxPool`/`AvgPool`/`PreAct ReLU`/`Residual Add`/`Dense` en NEORV32) con **0 discrepancias** frente a [validate_e2e.py](../../experiments/afib_1d/validate_e2e.py): `logits=[46, 1, 1]`, `stage_xor=a8a444b4`, `Red1 SW=1.830.710` vs. `HW=58.315` (**31,39×**) y **3.674.693 ciclos totales fin a fin (`36,75 ms` @ 100 MHz)** (`586.478` ciclos en acelerador = `15,96 %`, `3.088.215` ciclos CPU/resto). Como `write_checkpoint` en Vivado 2024.2 falla con este módulo mixto VHDL-2008/SystemVerilog (igual que en `Conv`), `build-integrated.tcl` exporta directamente el netlist funcional posruteo para capturar SAIF antes de cerrar Vivado: sobre **`34,330 µs`** de ventana activa (`53` escrituras, `84` lecturas AXI, **67 %** de redes anotadas = `8.561/12.739`, confianza `High`), reportó **125 mW totales** a `25 °C` (`40 mW` dinámicos — `23 mW` en `soc` y `18 mW` en `afib_target.conv1d` — y `85 mW` estáticos; **`4,29 µJ`** totales / **`1,37 µJ`** dinámicos en esa ventana). [Log XSim E2E](results/xsim-afib-cnn1-e2e-56a219dd99/simulation.log) · [Potencia Afib](results/afib-conv1d-dsp-3cf9fe91ce/power-afib.rpt) · [Ventana SAIF](results/afib-conv1d-dsp-3cf9fe91ce/xsim-window.log)
+
 ## Estimación posimplementación de potencia
 
 La estimación usa el netlist funcional del checkpoint VWW con DSP y la misma IMEM de 16 bloques con UART físico. El SAIF registra **229,790 µs** del primer bloque, entre la primera dirección AXI de carga de A y la última respuesta de lectura de acumulados. El banco comprobó 44 respuestas de escritura y 68 de lectura. La ventana incluye la requantización intercalada con las lecturas. Termina antes de la requantización posterior a la última lectura y excluye el arranque, el kernel de referencia y UART. [Ventana XSim](results/power-vww-f7c64b5e57/xsim-window.log) · [Guía SAIF de Vivado](https://docs.amd.com/r/2024.2-English/ug900-vivado-logic-simulation/Generating-SAIF-Dumping)
@@ -89,6 +97,8 @@ Desde PowerShell en esta carpeta, con Docker Desktop, Python 3.10 o posterior y 
 .\run-integrated.ps1 -Firmware Vww -Blocks 16 -PackedInt8 -Simulate
 .\run-integrated.ps1 -Firmware Vww -Blocks 576 -PackedInt8
 .\run-integrated.ps1 -Firmware Conv
+.\run-integrated.ps1 -Firmware Afib -Simulate
+.\run-integrated.ps1 -Firmware Afib
 .\run-integrated.ps1 -Firmware Echo
 .\run-integrated.ps1 -Firmware Gemm
 .\run-integrated.ps1 -Firmware Vww -Blocks 16
@@ -125,6 +135,6 @@ La consulta del 30 de noviembre de 2026 encontró **cero destinos JTAG**. La pro
 
 1. Confirmar el dispositivo `xc7a100t` y el banner del bitstream [de diagnóstico](neorv32_profiler_base.bit), con UART a 19200 baudios, 8N1.
 2. Ejecutar eco, GEMM y VWW en ese orden con sus bitstreams y reiniciar la CPU para cada captura. El bitstream integrado arranca el firmware directamente desde IMEM.
-3. Validar cada captura UART con `python .\validate-board.py echo ruta.log`, `python .\validate-board.py gemm ruta.log` o `python .\validate-board.py vww ruta.log` para 16 bloques. Para el firmware INT8 de capa completa, usar `python .\validate-board.py vww ruta.log ..\..\experiments\vww_axi\reference.json 576 --packed-int8`.
+3. Validar cada captura UART con `python .\validate-board.py echo ruta.log`, `python .\validate-board.py gemm ruta.log`, `python .\validate-board.py vww ruta.log` para 16 bloques o `python .\validate-board.py afib ruta.log` para `CNN1` fin a fin. Para el firmware INT8 de capa completa, usar `python .\validate-board.py vww ruta.log ..\..\experiments\vww_axi\reference.json 576 --packed-int8`.
 4. Guardar la captura, la huella del bitstream, la configuración del core, memoria y reloj, los ciclos brutos y la calibración vacía de firmware. Comparar los ciclos de placa con la corrida XSim del mismo top y firmware.
 

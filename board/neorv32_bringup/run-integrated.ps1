@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('Vww','Echo','Gemm','Conv')] [string]$Firmware = 'Vww',
+    [ValidateSet('Vww','Echo','Gemm','Conv','Afib')] [string]$Firmware = 'Vww',
     [ValidateSet('O2','O3')] [string]$Optimization = 'O3',
     [ValidateRange(1,576)] [int]$Blocks = 16,
     [ValidateSet('Auto','Dsp')] [string]$Mapping = 'Dsp',
@@ -21,16 +21,18 @@ if ($PSBoundParameters.ContainsKey('OriginalProject')) {
     $coreSource = (Resolve-Path -LiteralPath $legacy).Path
 }
 $mode = $Firmware.ToLowerInvariant()
-$accelerator = if ($mode -eq 'conv') { 'conv' } else { 'gemm' }
+$accelerator = if ($mode -eq 'conv') { 'conv' } elseif ($mode -eq 'afib') { 'conv1d' } else { 'gemm' }
 $depth = if ($mode -eq 'gemm') { 4 } else { 8 }
-$packed = if ($PackedInt8 -or $mode -eq 'conv') { 'true' } else { 'false' }
-if ($PackedInt8 -and $mode -eq 'gemm') { throw '-PackedInt8 requires the K=8 VWW, Echo or Conv build.' }
+$packed = if ($PackedInt8 -or $mode -in @('conv','afib')) { 'true' } else { 'false' }
+if ($PackedInt8 -and $mode -eq 'gemm') { throw '-PackedInt8 requires the K=8 VWW, Echo, Conv or Afib build.' }
 if ($Simulate -and $mode -eq 'conv') { throw 'Use conv_dataflows/run-axi.ps1 for the full Conv XSim validation.' }
 $simUart = if ($Simulate) { 1 } else { 0 }
 $runtime = '0'
 if ($Simulate) {
     if ($mode -eq 'vww') {
         $runtime = '{0}ms' -f (2 + [Math]::Ceiling(0.9 * $Blocks))
+    } elseif ($mode -eq 'afib') {
+        $runtime = '62ms'
     } elseif ($mode -eq 'echo') {
         $runtime = '8ms'
     } else {
@@ -45,7 +47,7 @@ if ($coreSource -ne 'vendored') {
     $inputs += Get-ChildItem -LiteralPath (Join-Path $coreSource 'src/neorv32') -File -Filter '*.vhd'
 }
 $inputs += Get-ChildItem -LiteralPath $PSScriptRoot -File | Where-Object { $_.Extension -in '.ps1','.tcl','.sh','.vhd','.xdc','.py','.sv' }
-$inputs += Get-Item -LiteralPath (Join-Path $project 'experiments/kalagi_os4x4/systolic4x4_os.sv'), (Join-Path $project 'experiments/axi_gemm/xlr8ml_vww_requant.vhd'), (Join-Path $project 'experiments/conv_dataflows/conv_dataflow_tile.sv')
+$inputs += Get-Item -LiteralPath (Join-Path $project 'experiments/kalagi_os4x4/systolic4x4_os.sv'), (Join-Path $project 'experiments/axi_gemm/xlr8ml_vww_requant.vhd'), (Join-Path $project 'experiments/conv_dataflows/conv_dataflow_tile.sv'), (Join-Path $project 'experiments/afib_1d/conv1d_sliding_tile.sv')
 $inputs | Get-FileHash | ForEach-Object { '{0}  {1}' -f $_.Hash.ToLowerInvariant(), $_.Path.Replace($scratch + '\','') } |
     Set-Content -Encoding ASCII -LiteralPath (Join-Path $scratch 'inputs.sha256')
 

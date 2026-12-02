@@ -1,0 +1,17 @@
+docker_image=sha256:b87b3f1af9ba72d9486466ea777cf4248e96e20d9dba76d67259bc185db3859c
+firmware=afib
+gcc_effort=-O3
+sim_uart=0
+packed_int8=1
+4bd93a841765882a5e0dae0d7801226ecde74627102e5eb93689dcb5339ffee1  /project/vendor/neorv32-6232d44c.tar.gz
+29d8c7b761c1a08a277157ce0a2f8108edeb845023ca95d3cb211599fc50443f  /tmp/tmp.WM2hwiRekG/firmware/main.c
+e565a722453d80f44ad553de2d4dff1bc3d02f9ffaf320ca40f4eeddac824984  /tmp/tmp.WM2hwiRekG/firmware/Makefile
+rom_kib=64
+ram_kib=64
+riscv64-unknown-elf-gcc () 16.1.0
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+   text	   data	    bss	    dec	    hex	filename
+  13344	      0	  15672	  29016	   7158	/out/main.elf
