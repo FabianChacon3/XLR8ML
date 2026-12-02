@@ -31,7 +31,11 @@ enum {
     MAX_POLLS = 512,
 };
 
-static int8_t activations[WIRE_ACTIVATION_BYTES];
+static union {
+    int8_t bytes[WIRE_ACTIVATION_BYTES];
+    uint32_t words[WIRE_ACTIVATION_BYTES / sizeof(uint32_t)];
+} activation_buffer;
+#define activations (activation_buffer.bytes)
 #ifndef DF_VWW_WINDOWS
 static int8_t weights[WEIGHT_BYTES];
 #endif
@@ -106,7 +110,11 @@ enum {
     WINDOW_CASES = CASES,
 #endif
 };
-static int8_t windows[WINDOW_BYTES];
+static union {
+    int8_t bytes[WINDOW_BYTES];
+    uint32_t words[WINDOW_BYTES / sizeof(uint32_t)];
+} window_buffer;
+#define windows (window_buffer.bytes)
 
 static void make_windows(void) {
     int8_t *destination = windows;
@@ -134,17 +142,9 @@ struct full_stats {
 static int8_t expected_int8[RESULT_COUNT];
 static int8_t output_int8[RESULT_COUNT];
 #ifdef DF_PACKED_INT8
-static uint32_t packed_input[WINDOW_BYTES / sizeof(uint32_t)];
+_Static_assert(WIRE_ACTIVATION_BYTES % sizeof(uint32_t) == 0 && WINDOW_BYTES % sizeof(uint32_t) == 0,
+               "Activation buffers must be 4-byte multiples");
 static uint32_t copy_sink[WINDOW_BYTES / sizeof(uint32_t)];
-
-static void pack_input_words(const int8_t *source, uint32_t bytes) {
-    for (uint32_t i = 0; i < bytes; i += 4) {
-        packed_input[i / 4] = (uint32_t)(uint8_t)source[i] |
-                              ((uint32_t)(uint8_t)source[i + 1] << 8) |
-                              ((uint32_t)(uint8_t)source[i + 2] << 16) |
-                              ((uint32_t)(uint8_t)source[i + 3] << 24);
-    }
-}
 
 static __attribute__((noinline, noclone)) void copy_calibrated(
     volatile uint32_t *destination, const uint32_t *source, uint32_t words) {
@@ -222,24 +222,25 @@ static __attribute__((noinline)) void requantize_full_tile(const int32_t *raw, i
 }
 
 static int run_full_tile(volatile uint32_t *regs, uint32_t expanded, struct full_stats *stats) {
+#ifdef DF_PACKED_INT8
+    const uint32_t *words_in = expanded ? window_buffer.words : activation_buffer.words;
+    const uint32_t words = (expanded ? WINDOW_BYTES : WIRE_ACTIVATION_BYTES) / sizeof(uint32_t);
+#else
     const int8_t *data = expanded ? windows : activations;
     const uint32_t bytes = expanded ? WINDOW_BYTES : WIRE_ACTIVATION_BYTES;
+#endif
     const uint32_t begin = cycle();
     if (expanded)
         make_windows();
     const uint32_t prepared = cycle();
 #ifdef DF_PACKED_INT8
-    pack_input_words(data, bytes);
-    const uint32_t packed = cycle();
-    // Calibrate the same word-copy loop in DMEM. This includes source loads,
-    // destination stores, index generation and loop control, but no AXI wait.
-    copy_calibrated(copy_sink, packed_input, bytes / sizeof(uint32_t));
+    // Activation buffers are 4-byte-aligned little-endian unions; calibrate the word copy loop in DMEM.
+    copy_calibrated(copy_sink, words_in, words);
     const uint32_t addressed = cycle();
-    copy_calibrated((volatile uint32_t *)(regs + A_WORD), packed_input,
-                    bytes / sizeof(uint32_t));
+    copy_calibrated((volatile uint32_t *)(regs + A_WORD), words_in, words);
     const uint32_t loaded = cycle();
     const uint32_t mmio = loaded - addressed;
-    const uint32_t address_loop = addressed - packed;
+    const uint32_t address_loop = addressed - prepared;
 #else
     write_packed(regs + A_WORD, data, bytes);
     const uint32_t loaded = cycle();
@@ -272,10 +273,9 @@ static int run_full_tile(volatile uint32_t *regs, uint32_t expanded, struct full
 
     stats->prepare += prepared - begin;
 #ifdef DF_PACKED_INT8
-    stats->pack += packed - prepared;
     stats->address_loop += address_loop;
     stats->axi_handshake += mmio - address_loop;
-    stats->load += packed - prepared + mmio;
+    stats->load += mmio;
 #else
     stats->load += loaded - prepared;
 #endif

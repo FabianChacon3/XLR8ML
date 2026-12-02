@@ -1,4 +1,4 @@
 route,group,tiles,exact_outputs,shared_input_cycles,weight_load_cycles,window_prepare_cycles,activation_load_cycles,pack_cpu_cycles,address_loop_calibration_cycles,axi_handshake_residual_cycles,start_wait_cycles,result_read_cycles,c_compute_cycles,hardware_cycles_within_wait,hardware_requant_cycles,cpu_requant_cycles,cycles_with_input_ready,cycles_with_input_generation,activation_axi_bytes,weight_axi_bytes,start_axi_bytes,result_axi_bytes,poll_axi_bytes
-direct_c,1,288,9216,1397043,0,0,0,0,0,0,0,0,3267360,0,0,1068753,4336113,5733156,0,0,0,0,0
-compact_strip,1,288,9216,1397043,1500,4032,908640,619488,242784,46368,33408,41472,0,20736,12672,0,989052,2386095,44928,108,1152,9216,4608
-expanded_windows,1,288,9216,1397043,1500,734976,1254240,857088,333504,63648,33408,41472,0,20736,12672,0,2065596,3462639,62208,108,1152,9216,4608
+direct_c,1,288,9216,1397043,0,0,0,0,0,0,0,0,3265920,0,0,1067313,4333233,5730276,0,0,0,0,0
+compact_strip,1,288,9216,1397043,1500,3456,288576,0,243648,44928,30528,41472,0,20736,12672,0,365532,1762575,44928,108,1152,9216,4608
+expanded_windows,1,288,9216,1397043,1500,734976,396576,0,334368,62208,30528,41472,0,20736,12672,0,1205052,2602095,62208,108,1152,9216,4608

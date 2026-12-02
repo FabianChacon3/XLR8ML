@@ -107,7 +107,7 @@ def read_group(directory, golden):
             raise ValueError(f"Bad output or firmware measurement in group {group}, format {layout}.")
         if packed:
             pack, address_loop, handshake = profile
-            if min(pack, address_loop) == 0 or load != pack + address_loop + handshake:
+            if address_loop == 0 or load != pack + address_loop + handshake:
                 raise ValueError(f"Inconsistent packed load profile in group {group}, format {layout}.")
         rows.append(row(ROUTES[layout + 1], group, source, weights, prep, load, wait, read, 0,
                         core, requant, activation, polls, packed, profile))

@@ -188,22 +188,22 @@ Las dos corridas completas emiten las salidas físicas de ambos layouts, no los 
 | --- | ---: | ---: | ---: |
 | Generación de la entrada | 2.794.086 | 2.794.086 | 2.794.086 |
 | Carga de pesos | 0 | 3.000 | 3.000 |
-| Preparación de ventanas | 0 | 1.469.952 | 8.064 |
-| Empaquetado CPU | 0 | 1.714.176 | 1.238.976 |
-| Calibración del bucle de direccionamiento | 0 | 667.008 | 485.568 |
-| Handshakes AXI residuales | 0 | 127.296 | 92.736 |
-| **Carga de activaciones total** | **0** | **2.508.480** | **1.817.280** |
-| Cálculo en C | 6.530.688 | 0 | 0 |
-| Arranque y espera | 0 | 66.816 | 66.816 |
+| Preparación de ventanas | 0 | 1.469.952 | 6.912 |
+| Empaquetado CPU | 0 | 0 | 0 |
+| Calibración del bucle de direccionamiento | 0 | 668.736 | 487.296 |
+| Handshakes AXI residuales | 0 | 124.416 | 89.856 |
+| **Carga de activaciones total** | **0** | **793.152** | **577.152** |
+| Cálculo en C | 6.527.808 | 0 | 0 |
+| Arranque y espera | 0 | 61.056 | 61.056 |
 | Lectura de resultados | 0 | 82.944 | 82.944 |
-| Requantización en CPU | 2.116.176 | 0 | 0 |
+| Requantización en CPU | 2.113.296 | 0 | 0 |
 | Requantización hardware, incluida en la espera | 0 | 25.344 | 25.344 |
-| **Ciclos con la entrada disponible** | **8.646.864** | **4.131.192** | **1.978.104** |
-| **Ciclos con la generación de la entrada** | **11.440.950** | **6.925.278** | **4.772.190** |
+| **Ciclos con la entrada disponible** | **8.641.104** | **2.410.104** | **731.064** |
+| **Ciclos con la generación de la entrada** | **11.435.190** | **5.204.190** | **3.525.150** |
 | Retorno útil por AXI | 0 B | 18.432 B | 18.432 B |
 | Salidas INT8 exactas por layout | 18.432 | 18.432 | 18.432 |
 
-La carga de activaciones es la suma de empaquetado y copia MMIO; la calibración de direccionamiento y los handshakes residuales descomponen esa copia, no son fases adicionales. Frente a la ruta INT32 anterior, la franja compacta packed reduce **48,4 %** los ciclos con entrada disponible y **28,0 %** incluyendo la generación. Frente a C, la reducción es **77,1 %** con entrada disponible. El retorno útil baja **75 %**. El empaquetado representa ahora **68,2 %** de la carga compacta; por tanto, el perfil no justifica atribuir el coste restante solamente a XBUS ni presuponer una ganancia de DMA.
+Las activaciones y ventanas residen en uniones alineadas a 4 B (`int8_t`/`uint32_t`), de modo que `copy_calibrated` transfiere palabras directamente sin reempaquetado byte a byte (`pack_cpu_cycles=0`). La calibración de direccionamiento (`21,69` ciclos/palabra) y los handshakes AXI residuales (`4,00` ciclos/palabra) descomponen la carga de activaciones, no son fases adicionales. Frente a la ruta INT32 anterior, la franja compacta packed reduce **80,9 %** los ciclos con entrada disponible y **46,8 %** incluyendo la generación. Frente a C, la reducción es **91,5 %** (**11,82×**) con entrada disponible; el retorno útil baja **75 %**. Dentro de la carga compacta (`577.152` ciclos, `78,9 %` del total con entrada lista), el **84,4 %** corresponde al bucle CPU/DMEM y solo el **15,6 %** (**12,3 %** del total) al handshake AXI residual.
 
 Para cerrar 100 MHz, `WINDOW_FEEDER` registra el primer tap al aceptar la tesela y selecciona el siguiente mientras el actual entra al DSP. La publicación acumula el último tap y `complete` conserva la latencia original de 28 ciclos. Las regresiones verificaron 1.944 acumulados en el banco aislado, 256 en la prueba corta VWW y nuevamente las 18.432 salidas por layout en la capa completa. La primera ruta sin estos registros falló setup con WNS −2,836 ns; la versión final cerró sin errores de ruta. [Timing inicial fallido](../../board/neorv32_bringup/results/conv-packed-int8-dsp-25276c471e/timing-initial-failed.rpt)
 
