@@ -1,0 +1,3 @@
+model,total_macs,conv1d_macs,conv1d_c_out_le2_mac_pct,conv1d_mac_cycles,conv1d_requant_cycles,conv1d_total_cycles,conv1d_pct,conv1d_c_out_le2_cycle_pct,avgpool_cycles,maxpool_cycles,preact_relu_cycles,residual_add_cycles,dense_cycles,total_cycles,latency_100mhz_ms
+CNN1,856230,853152,100.0,16099931,1851374,17951305,86.97,100.0,299704,490084,691060,1124150,83507,20639810,206.398
+CNN4,3165264,3162144,18.67,44169655,3178413,47348068,92.34,26.64,422255,609061,1118067,1691212,84641,51273304,512.733
