@@ -1,0 +1,113 @@
+PULPissimo v7.0.0 · preparación del destino Nexys A7-100T
+Fecha local: 29 de noviembre de 2026
+
+Fuente oficial: https://github.com/pulp-platform/pulpissimo.git
+Revisión: 6b30c654927e704e70ff2bce4ce2d9e10e3895bd
+Top oficial: fpga/pulpissimo-nexys/rtl/xilinx_pulpissimo.v
+Destino: nexysA7-100T / xc7a100tcsg324-1
+Board part Vivado: digilentinc.com:nexys-a7-100t:part0:1.0
+Tool Windows: Vivado 2024.2
+Herramientas Linux: IIC-OSIC-TOOLS sha256:b87b3f1af9ba72d9486466ea777cf4248e96e20d9dba76d67259bc185db3859c
+Bender: 0.22.0, archivo oficial bender-0.22.0-x86_64-linux-gnu-ubuntu20.04.tar.gz
+SHA-256 del archivo Bender: 0f5b2c5e9f822ea8a6fa98db2526da92eca98c1a52fdb316e168b0fc65e30ab1
+
+Configuración de fpga-settings.mk
+BOARD=nexys
+XILINX_PART=xc7a100tcsg324-1
+rev=nexysA7-100T
+FC_CLK_PERIOD_NS=100
+PER_CLK_PERIOD_NS=200
+SLOW_CLK_PERIOD_NS=30517
+CORE_TYPE=0 (CV32E40P), USE_FPU=1, USE_HWPE=0 en xilinx_pulpissimo.v.
+pulp_soc v3.0.0 declara 4 bancos de L2 de 32768 palabras y 2 privados de 8192 palabras.
+Estos valores describen la capacidad configurada de 576 KiB. La implementación determina los recursos utilizados.
+
+Síntesis de los IP de reloj en sus directorios
+vivado.bat -mode batch -nojournal -source tcl/run.tcl
+El adaptador Windows fijó CPUS=2 y general.maxThreads=4, reemplazó getconf
+y utilizó el board part completo. Los parámetros de los relojes se conservaron.
+
+xilinx_clk_mngr
+PRIM_IN_FREQ=100.000, CLKOUT1_REQUESTED_OUT_FREQ=10, CLKOUT2_REQUESTED_OUT_FREQ=5 (MHz)
+Synthesis finished with 0 errors, 0 critical warnings and 1 warnings.
+synth_design completed successfully
+SHA-256 del XCI: e279dfbc4e4c8e9d4252a0df6f55d3b7892374df849794cb0cf0fd9b492235f8
+
+xilinx_slow_clk_mngr
+PRIM_IN_FREQ=100.000, CLKOUT1_REQUESTED_OUT_FREQ=8 (MHz, antes del divisor del RTL)
+Synthesis finished with 0 errors, 0 critical warnings and 1 warnings.
+synth_design completed successfully
+SHA-256 del XCI: 80ec4d4736691027e0728a30df1b348c495f351d05f5da0880595ecdd6d680bc
+
+Intento con la configuración de dependencias de la etiqueta
+BENDER=1 make checkout
+error: Requirement >=0.38.0, <0.39.0 conflicts with other requirements on dependency axi.
+- package register_interface requires >=0.38.0, <0.39.0
+- package pulp_soc requires >=0.29.1, <0.30.0
+
+Reintento con las revisiones históricas
+El fichero Bender.local fijó primero pulp_soc v3.0.0 y register_interface v0.3.1.
+Una dependencia pidió git@github.com:pulp-platform/tech_cells_generic.git y falló al usar SSH.
+Al sustituir SSH por HTTPS en la configuración del proceso, git obtuvo las etiquetas.
+Bender tampoco pudo resolver el rango >=0.2.3, <0.3.0 para ese origen.
+El siguiente Bender.local fijó explícitamente:
+  pulp_soc v3.0.0
+  register_interface v0.3.1
+  tech_cells_generic v0.2.3
+  axi v0.29.1
+  common_cells v1.21.0
+  fpnew v0.6.5
+  tbtools v0.2.1
+Los pins siguen los manifiestos ips_list.yml de PULPissimo y pulp_soc v3.0.0.
+La prueba de relojes precede a la síntesis y al cierre del top PULPissimo.
+
+El checkout fijado generó Bender.lock. make BENDER=1 scripts completó compile.tcl.
+SHA-256 de Bender.lock: c8342e821876fd6db9ce75658dc94a7998bfd7a434e2b7fbbbe6585c1a322fce
+SHA-256 del compile.tcl original: b886354719141d42f96ee8a70b518c90a51886d08d76726c4548e0a66228deb3
+Para la invocación en Windows se reemplazó la raíz Docker /pkg/pulpissimo en compile.tcl
+por la raíz del checkout calculada desde [info script]. El script de proyecto buscó
+por nombre los archivos antiguos que debía reemplazar, respetando las rutas de Bender.
+Intentos de elaborar xilinx_pulpissimo con las restricciones Nexys4DDR/A7
+1. Vivado 2024.2 llegó a synth_design -rtl -name rtl_1 -sfcu y reportó Synth 8-9123
+   en rtl/pulp_soc/soc_interconnect.sv:279. LatencyMode es un enum de AXI 0.29.1.
+   Se añadió conversión explícita a axi_pkg::xbar_latency_e alrededor de la misma expresión.
+2. El siguiente intento superó ese error y reportó Synth 8-439 porque udma_qspi
+   necesita pulp_clock_inverter que el manifiesto FPGA/Bender omitía.
+   Se incorporaron las definiciones Xilinx de tech_cells_generic v0.2.3, conservando
+   las definiciones de gating y mux ya presentes para evitar duplicados.
+3. Con las celdas Xilinx incorporadas, la elaboración llegó al subsistema uDMA.
+   Vivado reportó Synth 8-11365 en rtl/udma_subsystem/udma_subsystem.sv:630.
+   El lock de siete pins dejó udma_i2c v2.0.0, que carece del puerto i2c_eot_o.
+   El tag v1.0.0 que declara ips_list.yml de pulp_soc v3.0.0 contiene ese puerto.
+   Se verificaron las 36 revisiones explícitas de ambos ips_list.yml en caché
+   y se fijaron como conjunto para evitar mezclar interfaces de generaciones distintas.
+El conjunto completo resolvió Bender.lock sin red. La primera generación de Tcl
+se detuvo por el submódulo de gráficos MATLAB export_fig, bajo tb/ de
+cluster_interconnect. El checkout del IP ya estaba en el commit histórico; repetir
+bender script vivado -t fpga -t xilinx produjo el Tcl sin ese submódulo de pruebas.
+Se verificaron los 36 pins por hash de commit frente a Bender.lock.
+udma_i2c v1.0.0 y v1.0.3 apuntan a 7b84fdb22b9c562528781a40b303ab8ef80c4c9a.
+El RTL de ese commit conserva i2c_eot_o.
+SHA-256 de Bender.local histórico: 9ef1d8b1576465aa09b92dce8a3ea36692d6e100a58a1dfee8b62d2472692253
+SHA-256 de Bender.lock histórico: 8bbaca4e5e57e95aeb98ff1502b2dd88e050e7ef5a3b4bccfe211e73ea66159a
+SHA-256 del Tcl FPGA histórico antes de reasignar la raíz: 0bb3a062043c30b9ec5e47e19a155e08ad5ed3ada8a4636b784f20803eff5e95
+4. Con el lock histórico, synth_design -rtl completó la elaboración de xilinx_pulpissimo.
+   El run synth_1 de Vivado 2024.2 llegó a inferencia y gestión de recursos.
+   Synth 8-7049 e 8-7048 reportaron 288 unidades BRAM frente a 270 disponibles.
+   La medición corresponde a PULPissimo v7.0.0 con L2 de 576 KiB, FPU activa y HWPE apagado.
+5. synth_1 completó y generó el reporte de utilización del top sintetizado.
+   xc7a100tcsg324-1 | 56016 LUT | 41164 FF | 144 teselas BRAM36 | 12 DSP.
+   La placa dispone de 135 teselas BRAM36. La demanda observada fue del 106,67 %.
+   opt_design completó y generó xilinx_pulpissimo_opt.dcp.
+   DRC UTLZ-1 bloqueó place_design: 288/270 equivalentes RAMB18 y 144/135 RAMB36E1.
+   Vivado terminó impl_1 antes de colocación. La prueba finaliza en esa comprobación de cabida.
+
+Archivos finales y SHA-256
+607bf5310bf74f145d0ea5a25864a33e6e5e59fa5df8e37d8530c2903e2fbe2a  utilizacion_sintesis.rpt
+4fbbfe84f51662213ac36f62b113cbbda86698f94d089fc551097d61cbd7c615  sintesis.log
+116aa681b57e0cade410e0850c52fe64e59050a09efd98b7d23858ae08a71680  implementacion.log
+
+Adaptaciones archivadas y SHA-256
+0548434c20b8a61651f619536691d3aa35bfa1ea08133c422a8e95c5127fac02  pulpissimo-v7-windows.patch
+a6c74ae3e326d15e17a7115edf58afa109cbbafe7dd39807bf2e68ec5c4f5c47  pulp-soc-v3-enum.patch
+6c446aad53ae810c6b53bd1085829660eab1bfa6991a47073b34a278785b4bee  pulp_clock_legacy_xilinx.sv

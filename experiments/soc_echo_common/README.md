@@ -1,12 +1,12 @@
 # Eco AXI común para NEORV32 y PULPissimo
 
-Este ensayo aporta al §6.3 del Plan TG la línea base de copia por CPU. Usa el mismo destino AXI de eco, el mismo código de copia y tamaños de 4 a 1.024 bytes por sentido. NEORV32 completó la prueba en XSim. El banco completo de PULPissimo quedó en 0 ps tras elaborar, por lo que la comparación de latencia entre SoC sigue abierta. [Ficha de comparación](../../../TG_Lectures/00_Proyecto_y_Guias/03_Comparacion_NEORV32_PULPissimo.md)
+Este ensayo aporta al §6.3 del Plan TG la línea base de copia por CPU. Usa el mismo destino AXI de eco, el mismo código de copia y tamaños de 4 a 1.024 bytes por sentido. NEORV32 completó la prueba en XSim. El banco completo de PULPissimo quedó en 0 ps tras elaborar, por lo que la comparación de latencia entre SoC sigue abierta. [Ficha de comparación](../../docs/00_Proyecto_y_Guias/03_Comparacion_NEORV32_PULPissimo.md)
 
 ## Método
 
 - IIC-OSIC-TOOLS en Docker, con la imagen fijada en el lanzador, compiló ambos ELF con GCC 16.1.0, `-O3`, `rv32i_zicsr` y ABI `ilp32`. Las nueve instrucciones de máquina de `copy_words` coinciden. El arranque y las direcciones de enlace se adaptan a cada SoC.
 - Vivado XSim 2024.2 ejecuta el firmware mientras el destino VHDL conserva 256 palabras y cuenta escrituras y lecturas de la ventana de eco. La CPU llena dos búferes alineados, mide DMEM → eco y eco → DMEM por separado con `mcycle`, compara cada palabra y envía su registro a una ventana auxiliar. El destino registra los resultados y termina la simulación. La preparación, la verificación y la telemetría quedan fuera de las ventanas de copia.
-- NEORV32 `6232d44c` arranca en IMEM de 16 KiB y usa DMEM de 8 KiB. El banco usa 100 MHz, cachés deshabilitadas y el puente XBUS–AXI4. PULPissimo v7.0.0 parte de la variante FPGA con 24 KiB de L2, CV32E40P a 10 MHz, memoria privada para los búferes y ROM simulada para el código. El destino de eco se conecta a la salida AXI del SoC, antes del cruce al clúster. Los ciclos de CPU incluyen las memorias y la interconexión de cada configuración. [Variante PULPissimo de 24 KiB](../../../TG_Lectures/00_Proyecto_y_Guias/Material_de_consulta/PULPissimo_v7.0.0_Nexys/l2_24k/README.md)
+- NEORV32 `6232d44c` arranca en IMEM de 16 KiB y usa DMEM de 8 KiB. El banco usa 100 MHz, cachés deshabilitadas y el puente XBUS–AXI4. PULPissimo v7.0.0 parte de la variante FPGA con 24 KiB de L2, CV32E40P a 10 MHz, memoria privada para los búferes y ROM simulada para el código. El destino de eco se conecta a la salida AXI del SoC, antes del cruce al clúster. Los ciclos de CPU incluyen las memorias y la interconexión de cada configuración. [Variante PULPissimo de 24 KiB](../../docs/00_Proyecto_y_Guias/Material_de_consulta/PULPissimo_v7.0.0_Nexys/l2_24k/README.md)
 
 ## Línea base comprobada en NEORV32
 

@@ -31,3 +31,8 @@ graphify-out/.needs_update
 .idea/
 .DS_Store
 Thumbs.db
+
+# PDF library: copyrighted and too large to version. Attach locally with
+# tools/attach-pdf-library.ps1; see docs/BIBLIOTECA_PDFS.md.
+*.pdf
+docs/**/*.pdf

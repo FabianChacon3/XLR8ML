@@ -258,7 +258,7 @@ El contraste de VWW ya incluye la 1×1 temprana (operador 2, 8→16) y la capa 3
 
 ## Repetir
 
-En PowerShell, desde esta carpeta, `.\run.ps1` ejecuta XSim y síntesis para el bloque aislado. `.\run-axi.ps1` construye el firmware en el contenedor IIC-OSIC-TOOLS y ejecuta los tres modos en Vivado XSim para Windows. Cada script imprime el directorio temporal con los resultados. Para regenerar la figura con Matplotlib, ejecuta `python .\plot.py <isolated.csv> <axi.csv> <comparacion.png>`. Se archivaron también el compilador, los logs de CPU y las huellas de entradas y resultados. [Guía del proyecto](../../../TG_Lectures/00_Proyecto_y_Guias/00_Empezar_aqui.md) · [Huellas](results/strip-8x4-xsim/inputs.sha256)
+En PowerShell, desde esta carpeta, `.\run.ps1` ejecuta XSim y síntesis para el bloque aislado. `.\run-axi.ps1` construye el firmware en el contenedor IIC-OSIC-TOOLS y ejecuta los tres modos en Vivado XSim para Windows. Cada script imprime el directorio temporal con los resultados. Para regenerar la figura con Matplotlib, ejecuta `python .\plot.py <isolated.csv> <axi.csv> <comparacion.png>`. Se archivaron también el compilador, los logs de CPU y las huellas de entradas y resultados. [Guía del proyecto](../../docs/00_Proyecto_y_Guias/00_Empezar_aqui.md) · [Huellas](results/strip-8x4-xsim/inputs.sha256)
 
 ```powershell
 .\run-axi.ps1 -Transport

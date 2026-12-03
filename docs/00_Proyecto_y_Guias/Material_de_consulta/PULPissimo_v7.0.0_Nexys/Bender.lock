@@ -1,0 +1,317 @@
+---
+packages:
+  L2_tcdm_hybrid_interco:
+    revision: fa55e72859dcfb117a2788a77352193bef94ff2b
+    version: 1.0.0
+    source:
+      Git: "https://github.com/pulp-platform/L2_tcdm_hybrid_interco.git"
+    dependencies: []
+  adv_dbg_if:
+    revision: 19eeef8cae1cbec7413877b3f29fe0bd078748d7
+    version: 0.0.2
+    source:
+      Git: "https://github.com/pulp-platform/adv_dbg_if.git"
+    dependencies: []
+  apb:
+    revision: d077333a7e5cc80008935dc2761440532dfdce81
+    version: 0.1.0
+    source:
+      Git: "https://github.com/pulp-platform/apb.git"
+    dependencies: []
+  apb2per:
+    revision: 6fc13fc0bfa71772d91391893e57306d0d95befa
+    version: 0.1.0
+    source:
+      Git: "https://github.com/pulp-platform/apb2per.git"
+    dependencies: []
+  apb_adv_timer:
+    revision: c8faec1e1755386d0e0f31a55ebd80612a3dcea9
+    version: 1.0.4
+    source:
+      Git: "https://github.com/pulp-platform/apb_adv_timer.git"
+    dependencies:
+      - tech_cells_generic
+  apb_fll_if:
+    revision: a1f67b624fe379d4d319c809656b672f0267cfc8
+    version: 0.1.3
+    source:
+      Git: "https://github.com/pulp-platform/apb_fll_if.git"
+    dependencies:
+      - apb
+  apb_gpio:
+    revision: 0e9f142f2f11278445c953ad011fce1c7ed85b66
+    version: ~
+    source:
+      Git: "https://github.com/pulp-platform/apb_gpio.git"
+    dependencies: []
+  apb_interrupt_cntrl:
+    revision: 3580812e4bf321d8cac6822fba8bd4a9bcfdb772
+    version: 0.1.1
+    source:
+      Git: "https://github.com/pulp-platform/apb_interrupt_cntrl.git"
+    dependencies:
+      - common_cells
+  apb_node:
+    revision: 4e350ef4980141397e3e17ced00e310e30f8dc95
+    version: 0.1.1
+    source:
+      Git: "https://github.com/pulp-platform/apb_node.git"
+    dependencies:
+      - apb
+  axi:
+    revision: 442ff3375710513623f95944d66cc2bd09b2f155
+    version: 0.29.1
+    source:
+      Git: "https://github.com/pulp-platform/axi.git"
+    dependencies:
+      - common_cells
+      - common_verification
+  axi_slice:
+    revision: a4f72bc21ac4d7da631e8309d9f8d0c34b735c23
+    version: 1.1.4
+    source:
+      Git: "https://github.com/pulp-platform/axi_slice.git"
+    dependencies:
+      - common_cells
+  cluster_interconnect:
+    revision: 02a5eaef88170037b0b678cb169ab027540865a0
+    version: 1.1.1
+    source:
+      Git: "https://github.com/pulp-platform/cluster_interconnect.git"
+    dependencies:
+      - common_cells
+  common_cells:
+    revision: 6aeee85d0a34fedc06c14f04fd6363c9f7b4eeea
+    version: 1.21.0
+    source:
+      Git: "https://github.com/pulp-platform/common_cells.git"
+    dependencies:
+      - common_verification
+      - tech_cells_generic
+  common_verification:
+    revision: fb1885f48ea46164a10568aeff51884389f67ae3
+    version: 0.2.5
+    source:
+      Git: "https://github.com/pulp-platform/common_verification.git"
+    dependencies: []
+  cv32e40p:
+    revision: 4c9a3ad07da429c7b9e7f325732e545a7dffecd6
+    version: ~
+    source:
+      Git: "https://github.com/pulp-platform/cv32e40p.git"
+    dependencies:
+      - fpnew
+      - tech_cells_generic
+  fpnew:
+    revision: 204706c2ff51d9716f408b3efd3fb3822d660cd0
+    version: 0.6.5
+    source:
+      Git: "https://github.com/pulp-platform/fpnew.git"
+    dependencies:
+      - common_cells
+      - fpu_div_sqrt_mvp
+  fpu_div_sqrt_mvp:
+    revision: 86e1f558b3c95e91577c41b2fc452c86b04e85ac
+    version: 1.0.4
+    source:
+      Git: "https://github.com/pulp-platform/fpu_div_sqrt_mvp.git"
+    dependencies:
+      - common_cells
+  generic_FLL:
+    revision: 1c92dc73a940392182fd4cb7b86f35649b349595
+    version: 0.2.0
+    source:
+      Git: "https://github.com/pulp-platform/generic_FLL.git"
+    dependencies: []
+  hwpe-ctrl:
+    revision: 1916c72f024175f1fe351acc3db3c6e9925a117d
+    version: 1.7.3
+    source:
+      Git: "https://github.com/pulp-platform/hwpe-ctrl.git"
+    dependencies:
+      - tech_cells_generic
+  hwpe-mac-engine:
+    revision: cd48c574f1972ecbe02d3f463a0e12a92acde484
+    version: 1.3.3
+    source:
+      Git: "https://github.com/pulp-platform/hwpe-mac-engine.git"
+    dependencies:
+      - hwpe-ctrl
+      - hwpe-stream
+  hwpe-stream:
+    revision: 05cb8303693065812e9d6bfe10976220fb455666
+    version: 1.10.0
+    source:
+      Git: "https://github.com/pulp-platform/hwpe-stream.git"
+    dependencies:
+      - tech_cells_generic
+  ibex:
+    revision: 95b85ddd1c995ace9f89ee42530f9e24820c1051
+    version: ~
+    source:
+      Git: "https://github.com/lowRISC/ibex.git"
+    dependencies:
+      - tech_cells_generic
+  jtag_pulp:
+    revision: 5ace3495a6d35552e2009e9dece75452ac3cd82b
+    version: 0.1.0
+    source:
+      Git: "https://github.com/pulp-platform/jtag_pulp.git"
+    dependencies: []
+  pulp_soc:
+    revision: 600e595a054f9e12eafa39aa981031feae1b2992
+    version: 3.0.0
+    source:
+      Git: "https://github.com/pulp-platform/pulp_soc.git"
+    dependencies:
+      - L2_tcdm_hybrid_interco
+      - adv_dbg_if
+      - apb
+      - apb2per
+      - apb_adv_timer
+      - apb_fll_if
+      - apb_gpio
+      - apb_interrupt_cntrl
+      - apb_node
+      - axi
+      - axi_slice
+      - cluster_interconnect
+      - common_cells
+      - cv32e40p
+      - fpnew
+      - generic_FLL
+      - hwpe-mac-engine
+      - ibex
+      - jtag_pulp
+      - register_interface
+      - riscv-dbg
+      - scm
+      - tech_cells_generic
+      - timer_unit
+      - udma_camera
+      - udma_core
+      - udma_external_per
+      - udma_filter
+      - udma_hyper
+      - udma_i2c
+      - udma_i2s
+      - udma_qspi
+      - udma_sdio
+      - udma_uart
+  register_interface:
+    revision: 73de8e51b79f416350229b1d2420b2c527e002b8
+    version: 0.3.1
+    source:
+      Git: "https://github.com/pulp-platform/register_interface.git"
+    dependencies:
+      - axi
+      - common_cells
+  riscv-dbg:
+    revision: e19d69efe7d7e4da6c25ed91d5e7f501ab52dd68
+    version: 0.4.1
+    source:
+      Git: "https://github.com/pulp-platform/riscv-dbg.git"
+    dependencies: []
+  scm:
+    revision: 300c13879d3b6e28782e14fd466a7c09c875a031
+    version: 1.0.1
+    source:
+      Git: "https://github.com/pulp-platform/scm.git"
+    dependencies: []
+  tbtools:
+    revision: 4bc2c825df8540a0c0210ab7f484533809801fa2
+    version: 0.2.1
+    source:
+      Git: "https://github.com/pulp-platform/tbtools.git"
+    dependencies: []
+  tech_cells_generic:
+    revision: 63da15065d2270788634562bb2240514a70f76cc
+    version: 0.2.3
+    source:
+      Git: "https://github.com/pulp-platform/tech_cells_generic.git"
+    dependencies:
+      - common_verification
+  timer_unit:
+    revision: 3f4ee3e5b3875a473242de5d0c3ebb5a0fe4b8db
+    version: 1.0.2
+    source:
+      Git: "https://github.com/pulp-platform/timer_unit.git"
+    dependencies: []
+  udma_camera:
+    revision: cfcd80416ef18f8e8139188b8dfa52a8a7f6f7c8
+    version: 1.1.2
+    source:
+      Git: "https://github.com/pulp-platform/udma_camera.git"
+    dependencies:
+      - tech_cells_generic
+      - udma_core
+  udma_core:
+    revision: b3e9f0bd241867149e3f49f0d0124603056ecbe5
+    version: 1.1.0
+    source:
+      Git: "https://github.com/pulp-platform/udma_core.git"
+    dependencies:
+      - common_cells
+      - tech_cells_generic
+  udma_external_per:
+    revision: 71a397519fbab1e36c37daf8f84178ca59d2fb70
+    version: 1.0.3
+    source:
+      Git: "https://github.com/pulp-platform/udma_external_per.git"
+    dependencies:
+      - udma_core
+  udma_filter:
+    revision: 6ae3d3557dbd7e45e06bfb617034b193efb73e34
+    version: 1.0.2
+    source:
+      Git: "https://github.com/pulp-platform/udma_filter.git"
+    dependencies:
+      - udma_core
+  udma_hyper:
+    revision: 83ab704f9d1c5f9e5353268c901fe95c36bcea36
+    version: ~
+    source:
+      Git: "https://github.com/pulp-platform/udma_hyper.git"
+    dependencies: []
+  udma_i2c:
+    revision: 7b84fdb22b9c562528781a40b303ab8ef80c4c9a
+    version: 1.0.3
+    source:
+      Git: "https://github.com/pulp-platform/udma_i2c.git"
+    dependencies:
+      - udma_core
+  udma_i2s:
+    revision: f63cb528dbff7d580c87fd4de90dbdf0ab69048e
+    version: 1.1.2
+    source:
+      Git: "https://github.com/pulp-platform/udma_i2s.git"
+    dependencies:
+      - common_cells
+      - tech_cells_generic
+      - udma_core
+  udma_qspi:
+    revision: ddbe8a2e530a5edafc93fe1a25f47fb4b8716bd8
+    version: 1.0.4
+    source:
+      Git: "https://github.com/pulp-platform/udma_qspi.git"
+    dependencies:
+      - common_cells
+      - tech_cells_generic
+      - udma_core
+  udma_sdio:
+    revision: e768162ef48ad8fd873daa995ac51269fc82ec4f
+    version: 1.1.2
+    source:
+      Git: "https://github.com/pulp-platform/udma_sdio.git"
+    dependencies:
+      - common_cells
+      - tech_cells_generic
+      - udma_core
+  udma_uart:
+    revision: e0da2998cc8208c6d5406deece2dca87f9f66ad0
+    version: 1.0.1
+    source:
+      Git: "https://github.com/pulp-platform/udma_uart.git"
+    dependencies:
+      - common_cells
+      - udma_core

@@ -1,0 +1,73 @@
+--- a/pulp_soc.sv
++++ b/pulp_soc.sv
+@@ -212,10 +212,9 @@
+ );
+ 
+     localparam NB_L2_BANKS = `NB_L2_CHANNELS;
+-    //The L2 parameter do not influence the size of the memories. Change them in the l2_ram_multibank. This parameters
+-    //are only here to save area in the uDMA by only storing relevant bits.
+-    localparam L2_BANK_SIZE          = 32768;            // in 32-bit words
+-    localparam L2_MEM_ADDR_WIDTH     = $clog2(L2_BANK_SIZE * NB_L2_BANKS) - $clog2(NB_L2_BANKS);    // 2**L2_MEM_ADDR_WIDTH rows (64bit each) in L2 --> TOTAL L2 SIZE = 8byte * 2^L2_MEM_ADDR_WIDTH
++    // Four interleaved banks with a separate uDMA offset width.
++    localparam L2_BANK_SIZE          = 1024;             // in 32-bit words
++    localparam L2_UDMA_ADDR_WIDTH    = 17;               // Keep original uDMA offset width.
+     localparam NB_L2_BANKS_PRI       = 2;
+ 
+     localparam ROM_ADDR_WIDTH        = 13;
+@@ -573,7 +572,7 @@
+     //********************************************************
+ 
+     soc_peripherals #(
+-        .MEM_ADDR_WIDTH     ( L2_MEM_ADDR_WIDTH+$clog2(NB_L2_BANKS) ),
++        .MEM_ADDR_WIDTH     ( L2_UDMA_ADDR_WIDTH ),
+         .APB_ADDR_WIDTH     ( 32                                    ),
+         .APB_DATA_WIDTH     ( 32                                    ),
+         .NB_CORES           ( NB_CORES                              ),
+--- a/l2_ram_multi_bank.sv
++++ b/l2_ram_multi_bank.sv
+@@ -21,8 +21,8 @@
+    XBAR_TCDM_BUS.Slave     mem_slave[NB_BANKS],
+    XBAR_TCDM_BUS.Slave     mem_pri_slave[2]
+ );
+-    localparam int unsigned BANK_SIZE_PRI0       = 8192; //Number of 32-bit words
+-    localparam int unsigned BANK_SIZE_PRI1       = 8192; //Number of 32-bit words
++    localparam int unsigned BANK_SIZE_PRI0       = 1024; //Number of 32-bit words
++    localparam int unsigned BANK_SIZE_PRI1       = 1024; //Number of 32-bit words
+ 
+     //Derived parameters
+     localparam int unsigned INTL_MEM_ADDR_WIDTH = $clog2(BANK_SIZE_INTL_SRAM);
+--- a/soc_interconnect_wrap.sv
++++ b/soc_interconnect_wrap.sv
+@@ -92,10 +92,11 @@
+     ////////////////////////////////////////
+     // Address Rules for the interconnect //
+     ////////////////////////////////////////
+-    localparam NR_RULES_L2_DEMUX = 3;
++    localparam NR_RULES_L2_DEMUX = 4;
+     //Everything that is not routed to port 1 or 2 ends up in port 0 by default
+     localparam addr_map_rule_t [NR_RULES_L2_DEMUX-1:0] L2_DEMUX_RULES = '{
+-       '{ idx: 1 , start_addr: `SOC_MEM_MAP_PRIVATE_BANK0_START_ADDR , end_addr: `SOC_MEM_MAP_PRIVATE_BANK1_END_ADDR} , //Both , bank0 and bank1 are in the  same address block
++       '{ idx: 1 , start_addr: `SOC_MEM_MAP_PRIVATE_BANK0_START_ADDR , end_addr: `SOC_MEM_MAP_PRIVATE_BANK0_END_ADDR} ,
++       '{ idx: 1 , start_addr: `SOC_MEM_MAP_PRIVATE_BANK1_START_ADDR , end_addr: `SOC_MEM_MAP_PRIVATE_BANK1_END_ADDR} ,
+        '{ idx: 1 , start_addr: `SOC_MEM_MAP_BOOT_ROM_START_ADDR      , end_addr: `SOC_MEM_MAP_BOOT_ROM_END_ADDR}      ,
+        '{ idx: 2 , start_addr: `SOC_MEM_MAP_TCDM_START_ADDR          , end_addr: `SOC_MEM_MAP_TCDM_END_ADDR }};
+ 
+--- a/includes/soc_mem_map.svh
++++ b/includes/soc_mem_map.svh
+@@ -20,13 +20,13 @@
+ //-----------------------------------------------------------------------------
+ 
+ `define SOC_MEM_MAP_TCDM_START_ADDR          32'h1C01_0000
+-`define SOC_MEM_MAP_TCDM_END_ADDR            32'h1C09_0000
++`define SOC_MEM_MAP_TCDM_END_ADDR            32'h1C01_4000
+ 
+ `define SOC_MEM_MAP_PRIVATE_BANK0_START_ADDR 32'h1C00_0000
+-`define SOC_MEM_MAP_PRIVATE_BANK0_END_ADDR   32'h1C00_8000
++`define SOC_MEM_MAP_PRIVATE_BANK0_END_ADDR   32'h1C00_1000
+ 
+ `define SOC_MEM_MAP_PRIVATE_BANK1_START_ADDR 32'h1C00_8000
+-`define SOC_MEM_MAP_PRIVATE_BANK1_END_ADDR   32'h1C01_0000
++`define SOC_MEM_MAP_PRIVATE_BANK1_END_ADDR   32'h1C00_9000
+ 
+ `define SOC_MEM_MAP_BOOT_ROM_START_ADDR      32'h1A00_0000
+ `define SOC_MEM_MAP_BOOT_ROM_END_ADDR        32'h1A04_0000
