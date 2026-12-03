@@ -1,0 +1,10 @@
+period_ns=10.000
+k_depth=8
+packed_int8=true
+accelerator=conv1d
+afib_lanes=16
+afib_out_ch=2
+afib_pipe_dsp=1
+afib_vec_en=true
+wns_ns=0.549
+whs_ns=0.037
