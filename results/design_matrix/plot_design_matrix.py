@@ -328,13 +328,111 @@ def plot_latency_and_power(rows_by_id: dict[str, dict[str, str]]) -> None:
     plt.close(fig)
 
 
+def plot_versioned_tradeoff(rows_by_id: dict[str, dict[str, str]]) -> None:
+    """Visualize Resource-Time-Efficiency tradeoffs across versions of the same design families."""
+    fig, (ax_vww, ax_conv) = plt.subplots(1, 2, figsize=(13.4, 5.2), layout="constrained")
+
+    # Left: VWW 1x1 architectural versions V1 (INT32 SW requant) -> V2 (4-bank LUT) -> V3 (Packed INT8 HW)
+    # Using exact 16-block / 1024-output normalized throughput & LUTs + SAIF/infeasible callout for V0
+    vww_specs = [
+        ("vww16_dsp", "V1: DSP + INT32 CPU\n(376k cic · 105 mW)", 376015 / 1000.0, 2.72 / 4.199, C_RUST, "s", (12, -34)),
+        ("vww576_packed", "V3: DSP + Requant INT8 HW\n(82k cic · −78,2 % lat.)", 82097 / 1000.0, 12.47 / 4.954, C_GREEN, "o", (20, 4)),
+    ]
+    for did, lbl, kcyc, eff, col, marker, off in vww_specs:
+        r = rows_by_id[did]
+        lut = int(r["total_lut"])
+        sz = lut / 16.0
+        ax_vww.scatter([kcyc], [eff], s=sz, color=col, alpha=0.82, edgecolors="#1f2933", linewidth=1.6, zorder=5)
+        ax_vww.annotate(
+            f"{lbl}\n[{lut:,} LUT ({float(r['lut_pct']):.1f}%) · {r['dsp']} DSP · WNS {float(r['wns_ns']):+.3f}]".replace(",", "."),
+            xy=(kcyc, eff), xytext=off, textcoords="offset points",
+            fontsize=8.0, fontweight="bold", color=col,
+            arrowprops=dict(arrowstyle="-", color=col, lw=1.0),
+        )
+    # Plot V2 (resident-B) efficiency on its measured latency change (-13.9% on 16-block op bench) as LUT warning callout
+    ax_vww.scatter([323.7], [1024 / 323.7 / 8.312], s=8312 / 16.0, color=C_GRAY, alpha=0.65,
+                   edgecolors=C_RED, linewidth=1.6, linestyle="--", zorder=4)
+    ax_vww.annotate(
+        "V2: 4 bancos en registros LUT\n(8.312 LUT [+98 %] por solo −13,9 % latencia op*)\n→ Cumple timing (+0,754 ns) pero mala eficiencia/LUT",
+        xy=(323.7, 1024 / 323.7 / 8.312), xytext=(-145, 42), textcoords="offset points",
+        fontsize=7.8, color="#333333",
+        arrowprops=dict(arrowstyle="-", color=C_GRAY, lw=1.0),
+        bbox=dict(boxstyle="round,pad=0.25", fc="#f7f9fc", ec=C_GRAY),
+    )
+    ax_vww.annotate("", xy=(82.1, 12.47 / 4.954), xytext=(376.0, 2.72 / 4.199),
+                    arrowprops=dict(arrowstyle="-|>", color=C_GREEN, lw=2.0, connectionstyle="arc3,rad=0.22"))
+    ax_vww.text(310, 2.04, "Salto Pareto V1 → V3:\n+18 % LUT, ×3,88 eficiencia/kLUT",
+                fontsize=8.2, color=C_GREEN, fontweight="bold", ha="center")
+    ax_vww.text(0.02, 0.91, "V0 (sin DSP): 5.767 LUT pero WNS −0,450 ns (Inviable)\n*V2: tiempo estimado escalando −13,9 % del banco op. sobre V1",
+                transform=ax_vww.transAxes, fontsize=7.5, color=C_RED)
+    ax_vww.set_xlim(35, 555)
+    ax_vww.set_ylim(0, 3.15)
+    ax_vww.set_xlabel("Tiempo por 16 bloques (miles de ciclos @ 100 MHz) ← mejor", fontsize=9.8)
+    ax_vww.set_ylabel("Eficiencia lógica (salidas / kciclo / kLUT) ↑ mejor", fontsize=9.8)
+    ax_vww.set_title("A. Familia VWW 1×1 (tamaño de burbuja = LUTs totales)", fontsize=10.5, fontweight="bold")
+    style_axes(ax_vww, "both")
+
+    # Right: Spatial/Temporal Conv family: C0 (inviable) -> C1 (2D 24.7k LUT) -> C2 (1D BRAM 4.4k LUT) + Next tradeoff targets
+    # X = LUT % of Nexys, Y = BRAM % of Nexys, annotated with WNS + Efficiency + future V_area / V_eff branches
+    r_c1 = rows_by_id["conv3x3_packed"]
+    r_c2 = rows_by_id["afib_conv1d"]
+    ax_conv.scatter([float(r_c1["lut_pct"])], [float(r_c1["bram_pct"])], s=360, color=C_PURPLE, alpha=0.85,
+                    edgecolors="#1f2933", lw=1.6, zorder=5)
+    ax_conv.annotate(
+        "C1: Conv 2D 3×3 8×4 (Regs LUT)\n39,0 % LUT (24.713) · 5,2 % BRAM · 36 DSP\nWNS +0,096 ns · 50 % ocioso si C_out=2",
+        xy=(float(r_c1["lut_pct"]), float(r_c1["bram_pct"])), xytext=(-200, 30), textcoords="offset points",
+        fontsize=8.0, fontweight="bold", color=C_PURPLE,
+        arrowprops=dict(arrowstyle="-", color=C_PURPLE, lw=1.0),
+    )
+
+    ax_conv.scatter([float(r_c2["lut_pct"])], [float(r_c2["bram_pct"])], s=360, color=C_GREEN, alpha=0.90,
+                    edgecolors="#1f2933", lw=1.8, zorder=6)
+    ax_conv.annotate(
+        "C2 / AFib-Bal: 1D 16×2 (BRAM + 64K + Fast)\n6,9 % LUT (4.400) · 16,7 % BRAM · 40 DSP\nWNS +0,580 ns · 36,75 ms E2E · 125 mW · 6,18 inf/s/kLUT",
+        xy=(float(r_c2["lut_pct"]), float(r_c2["bram_pct"])), xytext=(22, 12), textcoords="offset points",
+        fontsize=8.0, fontweight="bold", color=C_GREEN,
+        arrowprops=dict(arrowstyle="-", color=C_GREEN, lw=1.2),
+    )
+
+    ax_conv.annotate("", xy=(float(r_c2["lut_pct"]) + 0.6, float(r_c2["bram_pct"]) - 0.5),
+                     xytext=(float(r_c1["lut_pct"]) - 0.8, float(r_c1["bram_pct"]) + 0.3),
+                     arrowprops=dict(arrowstyle="-|>", color=C_GREEN, lw=2.0, connectionstyle="arc3,rad=0.18"))
+    ax_conv.text(20.5, 11.4, "−82,2 % LUT\npor +15,5 tiles BRAM\n(dejan 112,5 BRAM libres)",
+                 fontsize=8.0, color=C_GREEN, fontweight="bold", ha="center",
+                 bbox=dict(boxstyle="round,pad=0.25", fc="white", ec=C_GREEN))
+
+    # Next planned AFib version exploration vectors (dashed conceptual targets in same design space)
+    ax_conv.annotate("Próximo chat (ross-ai): explorar 2 versiones más sobre AFib:\n"
+                     "• AFib-MinArea (8×2/8×1, menos DSP/mW, mayor latencia)\n"
+                     "• AFib-MaxEff (DPIP-1 >125 MHz + reducir 84 % CPU no-Conv)",
+                     xy=(7.0, 17.5), xytext=(11.5, 24.0),
+                     fontsize=7.8, color=C_TEAL, fontweight="bold",
+                     arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=1.2, ls="--"),
+                     bbox=dict(boxstyle="round,pad=0.3", fc="#eef6f8", ec=C_TEAL, ls="--"))
+
+    ax_conv.text(0.02, 0.04, "C0 (Conv 2D inicial sin pipeline): WNS −2,836 ns (Inviable @ 100 MHz)",
+                 transform=ax_conv.transAxes, fontsize=7.8, color=C_RED, fontweight="bold")
+    ax_conv.set_xlim(2, 46.5)
+    ax_conv.set_ylim(0, 30)
+    ax_conv.set_xlabel("Uso de Slice LUTs en Nexys A7-100T (% de 63.400) ← menos área", fontsize=9.8)
+    ax_conv.set_ylabel("Uso de Block RAM (% de 135 tiles)", fontsize=9.8)
+    ax_conv.set_title("B. Familia Conv 2D → 1D y hoja de versiones AFib", fontsize=10.5, fontweight="bold")
+    style_axes(ax_conv, "both")
+
+    fig.suptitle("Metodología de versiones por familia: tradeoff Recursos ↔ Tiempo ↔ Eficiencia (más allá de cumplir timing)",
+                 fontsize=12.0, fontweight="bold")
+    fig.savefig(OUT_DIR / "04_tradeoff_familia_versiones.png", dpi=220)
+    plt.close(fig)
+
+
 def main() -> None:
     rows = read_csv(OUT_DIR / "design_matrix.csv")
     rows_by_id = {r["design_id"]: r for r in rows}
     plot_methodology(rows_by_id)
     plot_resources_and_timing(rows)
     plot_latency_and_power(rows_by_id)
-    print("Generated 3 comparison figures in", OUT_DIR)
+    plot_versioned_tradeoff(rows_by_id)
+    print("Generated 4 comparison figures in", OUT_DIR)
 
 
 if __name__ == "__main__":
