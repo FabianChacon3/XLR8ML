@@ -1,4 +1,9 @@
-module tb_conv1d_sliding;
+module tb_conv1d_sliding #(
+    parameter integer TB_LANES = 16,
+    parameter integer TB_OUT_CH = 2,
+    parameter integer TB_RING_WORDS = 256,
+    parameter integer TB_PIPE_DSP = 0
+);
     reg clk = 0;
     always #5 clk = ~clk;
 
@@ -17,9 +22,14 @@ module tb_conv1d_sliding;
     reg [2:0] out_group = 0;
     reg [11:0] out_pos = 0;
     wire busy, done;
-    wire [16*2*32-1:0] results;
+    wire [TB_LANES*TB_OUT_CH*32-1:0] results;
 
-    conv1d_sliding_tile dut (
+    conv1d_sliding_tile #(
+        .LANES(TB_LANES),
+        .OUT_CH(TB_OUT_CH),
+        .RING_WORDS(TB_RING_WORDS),
+        .PIPE_DSP(TB_PIPE_DSP)
+    ) dut (
         .clk(clk), .reset(reset),
         .cfg_write(cfg_write), .cfg_cin_log2(cfg_cin_log2), .cfg_cout_log2(cfg_cout_log2),
         .cfg_stride2(cfg_stride2), .cfg_kernel_m1(cfg_kernel_m1), .cfg_len_in(cfg_len_in),
@@ -98,8 +108,8 @@ module tb_conv1d_sliding;
             w_we <= 0;
 
             next_push_step = 0;
-            for (pos = 0; pos < len_out; pos = pos + 16) begin
-                need_end_step = (pos + 15) * stride - pad_left + k;
+            for (pos = 0; pos < len_out; pos = pos + TB_LANES) begin
+                need_end_step = (pos + TB_LANES - 1) * stride - pad_left + k;
                 if (need_end_step > len_in) need_end_step = len_in;
                 // Align next_push_step upward by 4/cin steps so pushes are 32-bit word aligned
                 while (next_push_step < need_end_step) begin
@@ -122,7 +132,7 @@ module tb_conv1d_sliding;
                     end
                 end
 
-                for (og = 0; og < cout / 2; og = og + 1) begin
+                for (og = 0; og < cout / TB_OUT_CH; og = og + 1) begin
                     @(negedge clk);
                     start <= 1;
                     acc_clear <= 1;
@@ -134,20 +144,20 @@ module tb_conv1d_sliding;
                     wait (done == 1);
                     @(posedge clk);
 
-                    for (p = 0; p < 16; p = p + 1) begin
+                    for (p = 0; p < TB_LANES; p = p + 1) begin
                         if (pos + p < len_out) begin
-                            for (ic = 0; ic < 2; ic = ic + 1) begin
+                            for (ic = 0; ic < TB_OUT_CH; ic = ic + 1) begin
                                 exp_sum = 0;
                                 for (tap = 0; tap < k; tap = tap + 1) begin
                                     t_in = (pos + p) * stride - pad_left + tap;
                                     if (t_in >= 0 && t_in < len_in) begin
                                         for (w_idx = 0; w_idx < cin; w_idx = w_idx + 1) begin
                                             exp_sum = exp_sum + $signed(act_mem[t_in*cin + w_idx]) *
-                                                      $signed(w_mem[((tap*cin + w_idx)*cout) + og*2 + ic]);
+                                                      $signed(w_mem[((tap*cin + w_idx)*cout) + og*TB_OUT_CH + ic]);
                                         end
                                     end
                                 end
-                                got_sum = $signed(results[(p*2 + ic)*32 +: 32]);
+                                got_sum = $signed(results[(p*TB_OUT_CH + ic)*32 +: 32]);
                                 total_checked = total_checked + 1;
                                 if (got_sum !== exp_sum) begin
                                     $display("MISMATCH len=%0d cin=%0d cout=%0d s2=%0d k=%0d pos=%0d og=%0d ic=%0d exp=%0d got=%0d",
@@ -169,34 +179,37 @@ module tb_conv1d_sliding;
         run_layer_test(65,   0, 1, 0, 15, 32'h1111); // C_in=1, C_out=2, s=1, K=16, partial tail
         run_layer_test(67,   1, 1, 1, 15, 32'h2222); // C_in=2, C_out=2, s=2, K=16, odd tail
         run_layer_test(35,   1, 2, 0, 15, 32'h3333); // C_in=2, C_out=4, s=1, K=16
-        run_layer_test(129,  4, 4, 0, 15, 32'h4444); // C_in=16, C_out=16, s=1, K=16 (full CNN4 C12!)
+        run_layer_test(65,   4, 3, 0, 15, 32'h4445); // C_in=16, C_out=8, s=1, K=16
+        if (TB_OUT_CH == 2)
+            run_layer_test(129,  4, 4, 0, 15, 32'h4444); // C_in=16, C_out=16, s=1, K=16 (full CNN4 C12!)
         run_layer_test(33,   2, 2, 0,  0, 32'h5555); // K=1 check
         run_layer_test(33,   3, 3, 1,  7, 32'h6666); // K=8, s=2, C_in=8, C_out=8
 
         // Check acc_clear=0 resident accumulation across two passes (2x result)
-        run_layer_test(16,   1, 1, 0, 15, 32'h7777);
+        run_layer_test(TB_LANES, 1, 1, 0, 15, 32'h7777);
         @(negedge clk);
-        start <= 1; acc_clear <= 0; out_group <= 0; out_pos <= 0;
+        start <= 1; acc_clear <= 0; out_group <= (TB_OUT_CH == 1) ? 3'd1 : 3'd0; out_pos <= 0;
         @(posedge clk);
         @(negedge clk);
         start <= 0;
         wait (done == 1);
         @(posedge clk);
         begin : check_acc_clear0
-            integer p2, oc2, tap2, t_in2, ic2;
+            integer p2, oc2, tap2, t_in2, ic2, ch_idx;
             reg signed [31:0] expected_2x, got_2x;
-            for (p2 = 0; p2 < 16; p2 = p2 + 1) begin
-                for (oc2 = 0; oc2 < 2; oc2 = oc2 + 1) begin
+            for (p2 = 0; p2 < TB_LANES; p2 = p2 + 1) begin
+                for (oc2 = 0; oc2 < TB_OUT_CH; oc2 = oc2 + 1) begin
+                    ch_idx = (TB_OUT_CH == 1) ? 1 : oc2;
                     expected_2x = 0;
                     for (tap2 = 0; tap2 < 16; tap2 = tap2 + 1) begin
                         t_in2 = p2 - 7 + tap2;
-                        if (t_in2 >= 0 && t_in2 < 16) begin
+                        if (t_in2 >= 0 && t_in2 < TB_LANES) begin
                             for (ic2 = 0; ic2 < 2; ic2 = ic2 + 1)
                                 expected_2x = expected_2x + 2 * $signed(act_mem[t_in2*2 + ic2]) *
-                                              $signed(w_mem[((tap2*2 + ic2)*2) + oc2]);
+                                              $signed(w_mem[((tap2*2 + ic2)*2) + ch_idx]);
                         end
                     end
-                    got_2x = $signed(results[(p2*2 + oc2)*32 +: 32]);
+                    got_2x = $signed(results[(p2*TB_OUT_CH + oc2)*32 +: 32]);
                     total_checked = total_checked + 1;
                     if (got_2x !== expected_2x) begin
                         $display("MISMATCH acc_clear=0 p=%0d oc=%0d exp=%0d got=%0d", p2, oc2, expected_2x, got_2x);
@@ -206,7 +219,8 @@ module tb_conv1d_sliding;
             end
         end
 
-        $display("TB_CONV1D_SLIDING,checked=%0d,mismatches=%0d", total_checked, mismatches);
+        $display("TB_CONV1D_SLIDING,lanes=%0d,och=%0d,pipe=%0d,checked=%0d,mismatches=%0d",
+                 TB_LANES, TB_OUT_CH, TB_PIPE_DSP, total_checked, mismatches);
         if (mismatches != 0) $fatal(1, "Unit test failed");
         $finish;
     end

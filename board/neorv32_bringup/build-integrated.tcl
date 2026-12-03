@@ -1,9 +1,13 @@
-if {$argc < 7 || $argc > 10} {
-    error "usage: build-integrated.tcl board_dir project_root vendored|packaged_ip depth simulation_runtime mapping firmware ?packed_int8? ?imem_image? ?accelerator?"
+if {$argc < 7 || $argc > 14} {
+    error "usage: build-integrated.tcl board_dir project_root vendored|packaged_ip depth simulation_runtime mapping firmware ?packed_int8? ?imem_image? ?accelerator? ?afib_lanes? ?afib_out_ch? ?afib_pipe_dsp? ?afib_vec_en?"
 }
-lassign $argv board_dir project_root core_source depth simulation_runtime mapping firmware packed imem_image accelerator
+lassign $argv board_dir project_root core_source depth simulation_runtime mapping firmware packed imem_image accelerator afib_lanes afib_out_ch afib_pipe_dsp afib_vec_en
 if {$accelerator eq ""} { set accelerator gemm }
 if {$accelerator ni {gemm conv conv1d}} { error "Accelerator must be gemm, conv, or conv1d" }
+if {$afib_lanes eq ""} { set afib_lanes 16 }
+if {$afib_out_ch eq ""} { set afib_out_ch 2 }
+if {$afib_pipe_dsp eq ""} { set afib_pipe_dsp 0 }
+if {$afib_vec_en eq ""} { set afib_vec_en false }
 if {$depth ni {4 8}} { error "Reduction depth must be 4 or 8" }
 if {$packed eq ""} { set packed false }
 if {$packed ni {true false} || ($packed && $depth != 8)} {
@@ -34,12 +38,16 @@ if {$imem_image ne ""} {
 }
 set conv_packed [expr {$accelerator eq "conv" ? "true" : "false"}]
 set afib_1d [expr {$accelerator eq "conv1d" ? "true" : "false"}]
-set generics [list K_DEPTH=$depth PACKED_INT8=$packed CONV_PACKED=$conv_packed AFIB_1D=$afib_1d]
+set generics [list K_DEPTH=$depth PACKED_INT8=$packed CONV_PACKED=$conv_packed AFIB_1D=$afib_1d AFIB_LANES=$afib_lanes AFIB_OUT_CH=$afib_out_ch AFIB_PIPE_DSP=$afib_pipe_dsp AFIB_VEC_EN=$afib_vec_en]
 
-create_project xlr8ml_integrated [file join [pwd] vivado] -part xc7a100tcsg324-1
+if {$simulation_runtime eq "0"} {
+    create_project -in_memory xlr8ml_integrated -part xc7a100tcsg324-1
+} else {
+    create_project xlr8ml_integrated [file join [pwd] vivado] -part xc7a100tcsg324-1
+}
 set_property target_language VHDL [current_project]
 set_property simulator_language Mixed [current_project]
-set_param general.maxThreads 8
+set_param general.maxThreads 4
 add_files -norecurse $core_sources
 set_property library neorv32 [get_files $core_sources]
 add_files -norecurse [list \
@@ -86,7 +94,9 @@ route_design
 report_utilization -file utilization-routed.rpt
 report_utilization -hierarchical -hierarchical_depth 3 -file utilization-hierarchical.rpt
 report_timing_summary -check_timing_verbose -file timing-routed.rpt
+report_timing -max_paths 10 -file timing-paths.rpt
 report_drc -file drc-routed.rpt
+report_methodology -file methodology-routed.rpt
 report_route_status -file route-status.rpt
 report_ram_utilization -file ram-routed.rpt
 set setup_path [lindex [get_timing_paths -delay_type max -max_paths 1] 0]
@@ -97,6 +107,10 @@ puts $f "period_ns=10.000"
 puts $f "k_depth=$depth"
 puts $f "packed_int8=$packed"
 puts $f "accelerator=$accelerator"
+puts $f "afib_lanes=$afib_lanes"
+puts $f "afib_out_ch=$afib_out_ch"
+puts $f "afib_pipe_dsp=$afib_pipe_dsp"
+puts $f "afib_vec_en=$afib_vec_en"
 puts $f "wns_ns=[get_property SLACK $setup_path]"
 puts $f "whs_ns=[get_property SLACK $hold_path]"
 close $f
@@ -106,17 +120,30 @@ if {[get_property SLACK $setup_path] < 0 || [get_property SLACK $hold_path] < 0}
 if {$firmware eq "vww"} {
     write_checkpoint -force xlr8ml-integrated-routed.dcp
 }
-write_bitstream -force xlr8ml-integrated.bit
 if {$firmware eq "afib"} {
     write_verilog -mode funcsim -force xlr8ml-routed-sim.v
     set vivado_bin [file join $::env(XILINX_VIVADO) bin]
     set glbl [file join $::env(XILINX_VIVADO) data verilog src glbl.v]
     set ::env(XLR8ML_SAIF_FILE) afib-first-tiles.saif
     file copy -force [file join $board_dir capture-vww-saif.tcl] capture-vww-saif.tcl
-    exec cmd /c [file nativename [file join $vivado_bin xvlog.bat]] -sv -d AFIB_SAIF xlr8ml-routed-sim.v [file join $board_dir xlr8ml_power_tb.sv] $glbl
+    set simv_fh [open xlr8ml-routed-sim.v r]
+    set simv_text [read $simv_fh]
+    close $simv_fh
+    set top_idx [string first "module xlr8ml_nexys_top" $simv_text]
+    set top_body [expr {$top_idx >= 0 ? [string range $simv_text $top_idx [expr {$top_idx + 8192}]] : ""}]
+    set xvlog_args [list -sv -d AFIB_SAIF]
+    if {$top_idx >= 0 && ![regexp {\ym_awaddr\y} $top_body] && [regexp {\ym_araddr\y} $top_body]} {
+        lappend xvlog_args -d AFIB_USE_ARADDR
+    }
+    if {$top_idx >= 0 && ![regexp {\ym_awvalid\y} $top_body] && [regexp {\ygemm_awvalid\y} $top_body]} {
+        lappend xvlog_args -d AFIB_USE_GEMM_AWVALID
+    }
+    exec cmd /c [file nativename [file join $vivado_bin xvlog.bat]] {*}$xvlog_args xlr8ml-routed-sim.v [file join $board_dir xlr8ml_power_tb.sv] $glbl
     exec cmd /c [file nativename [file join $vivado_bin xelab.bat]] -debug typical -L unisims_ver -L unimacro_ver -L secureip xlr8ml_power_tb glbl -s afib_power
     exec cmd /c [file nativename [file join $vivado_bin xsim.bat]] afib_power -tclbatch capture-vww-saif.tcl -log xsim-window.log
     read_saif -strip_path xlr8ml_power_tb/dut -out_file saif-unmatched.rpt afib-first-tiles.saif
     report_power -file power-afib.rpt
 }
+write_bitstream -force xlr8ml-integrated.bit
+close_project
 

@@ -3,17 +3,34 @@
 #include <neorv32.h>
 #endif
 
+#ifndef AFIB_LANES
+#define AFIB_LANES 16
+#endif
+#ifndef AFIB_OUT_CH
+#define AFIB_OUT_CH 2
+#endif
+#ifndef AFIB_VEC_ACCEL
+#define AFIB_VEC_ACCEL 0
+#endif
+
 enum {
     KERNEL = 16,
     PAD_LEFT = 7,
     MAX_ACT = 4100,
     MAX_W = 64, // CNN1 max Conv1D weights = 16 * 2 * 2 = 64 B
     DENSE_W = 1026 * 3,
-    LANES = 16,
+    LANES = AFIB_LANES,
+    OUT_CH = AFIB_OUT_CH,
     MAX_POLLS = 2048,
     REG_START  = 0x000 / 4,
     REG_STATUS = 0x004 / 4,
     REG_SHAPE  = 0x00c / 4,
+    REG_VEC_A      = 0x100 / 4,
+    REG_VEC_B      = 0x104 / 4,
+    REG_VEC_PCFG   = 0x108 / 4,
+    REG_VEC_PMAX   = 0x10c / 4,
+    REG_VEC_PAVG   = 0x110 / 4,
+    REG_VEC_PREACT = 0x114 / 4,
     REG_RES    = 0x300 / 4,
     REG_QBIAS  = 0x400 / 4,
     REG_QMULT  = 0x440 / 4,
@@ -144,6 +161,25 @@ static int conv1d_hw(volatile uint32_t *regs, const act_tensor_t *in, act_tensor
                 copy_words(regs + REG_PUSH, in->words + start_word, nw);
             pushed_steps = (need_words << 2) / c_in;
         }
+        const uint32_t valid = len_out - out_pos < LANES ? len_out - out_pos : LANES;
+#if AFIB_OUT_CH == 1
+        for (uint32_t og = 0; og < c_out; ++og) {
+            regs[REG_START] = 1U | (1U << 1) | (1U << 2) | (og << 4) | (out_pos << 8);
+            uint32_t polls = 0, status = 0;
+            do {
+                status = regs[REG_STATUS];
+                ++polls;
+            } while ((status & 1U) == 0U && polls < MAX_POLLS);
+            if ((status & 1U) == 0U) return 1;
+
+            const uint32_t words = (valid + 3U) >> 2;
+            for (uint32_t w = 0; w < words; ++w) {
+                const uint32_t v = regs[REG_RES + w];
+                for (uint32_t b = 0; b < 4U && (4U * w + b) < valid; ++b)
+                    out->bytes[(out_pos + 4U * w + b) * c_out + og] = (int8_t)(v >> (8U * b));
+            }
+        }
+#else
         regs[REG_START] = 1U | (1U << 1) | (1U << 2) | (out_pos << 8);
         uint32_t polls = 0, status = 0;
         do {
@@ -152,7 +188,6 @@ static int conv1d_hw(volatile uint32_t *regs, const act_tensor_t *in, act_tensor
         } while ((status & 1U) == 0U && polls < MAX_POLLS);
         if ((status & 1U) == 0U) return 1;
 
-        const uint32_t valid = len_out - out_pos < LANES ? len_out - out_pos : LANES;
         const uint32_t full_words = valid >> 1;
         for (uint32_t w = 0; w < full_words; ++w)
             out->words[(out_pos >> 1) + w] = regs[REG_RES + w];
@@ -161,10 +196,81 @@ static int conv1d_hw(volatile uint32_t *regs, const act_tensor_t *in, act_tensor
             out->bytes[(out_pos + valid - 1U) * 2U] = (int8_t)last;
             out->bytes[(out_pos + valid - 1U) * 2U + 1U] = (int8_t)(last >> 8);
         }
+#endif
     }
     return 0;
 }
 #endif
+
+#if AFIB_VEC_ACCEL && !defined(AFIB_HOST_CHECK)
+static void preact_relu_hw(volatile uint32_t *regs, const act_tensor_t *in, act_tensor_t *out, uint32_t len, uint32_t ch) {
+    for (uint32_t c = 0; c < ch; ++c) {
+        regs[REG_QBIAS + c]  = (uint32_t)q_bias[c];
+        regs[REG_QMULT + c]  = (uint32_t)q_mult[c];
+        regs[REG_QSHIFT + c] = (uint32_t)(-(int32_t)q_shift[c]);
+    }
+    regs[REG_QGLOB] = UINT32_C(0x007f0000);
+    const uint32_t total_bytes = len * ch;
+    const uint32_t full_words = total_bytes >> 2;
+    for (uint32_t w = 0; w < full_words; ++w) {
+        regs[REG_VEC_PREACT] = in->words[w];
+        out->words[w] = regs[REG_VEC_PREACT];
+    }
+    const uint32_t rem = total_bytes & 3U;
+    if (rem) {
+        regs[REG_VEC_PREACT] = in->words[full_words];
+        const uint32_t v = regs[REG_VEC_PREACT];
+        for (uint32_t b = 0; b < rem; ++b)
+            out->bytes[(full_words << 2) + b] = (int8_t)(v >> (8U * b));
+    }
+}
+
+static void pool_2ch_hw(volatile uint32_t *regs, const act_tensor_t *in, act_tensor_t *out,
+                        uint32_t len_in, uint32_t stride, uint32_t reg_out) {
+    const uint32_t len_out = (len_in + stride - 1U) / stride;
+    if (stride == 2U) {
+        regs[REG_VEC_PCFG] = 1U;
+        const uint32_t full_words = (len_in >> 2);
+        for (uint32_t ow = 0; ow < full_words; ++ow) {
+            regs[REG_VEC_PMAX] = in->words[2U * ow];
+            regs[REG_VEC_PMAX] = in->words[2U * ow + 1U];
+            out->words[ow] = regs[reg_out];
+        }
+        if (len_in & 1U) {
+            out->bytes[(len_out - 1U) * 2U]      = in->bytes[(len_in - 1U) * 2U];
+            out->bytes[(len_out - 1U) * 2U + 1U] = in->bytes[(len_in - 1U) * 2U + 1U];
+        }
+    } else {
+        regs[REG_VEC_PCFG] = 0U;
+        regs[REG_VEC_PMAX] = in->words[0];
+        const uint32_t pairs_w = len_in >> 1;
+        for (uint32_t k = 1U; k <= pairs_w; ++k) {
+            regs[REG_VEC_PMAX] = in->words[k];
+            out->words[k - 1U] = regs[reg_out];
+        }
+        out->bytes[(len_in - 1U) * 2U]      = in->bytes[(len_in - 1U) * 2U];
+        out->bytes[(len_in - 1U) * 2U + 1U] = in->bytes[(len_in - 1U) * 2U + 1U];
+    }
+}
+
+static void residual_add_hw(volatile uint32_t *regs, const act_tensor_t *a, const act_tensor_t *b,
+                            act_tensor_t *out, uint32_t count) {
+    const uint32_t full_words = count >> 2;
+    for (uint32_t w = 0; w < full_words; ++w) {
+        regs[REG_VEC_A] = a->words[w];
+        regs[REG_VEC_B] = b->words[w];
+        out->words[w] = regs[REG_VEC_B];
+    }
+    const uint32_t rem = count & 3U;
+    if (rem) {
+        regs[REG_VEC_A] = a->words[full_words];
+        regs[REG_VEC_B] = b->words[full_words];
+        const uint32_t v = regs[REG_VEC_B];
+        for (uint32_t k = 0; k < rem; ++k)
+            out->bytes[(full_words << 2) + k] = (int8_t)(v >> (8U * k));
+    }
+}
+#else
 
 static void preact_relu(const int8_t *in, int8_t *out, uint32_t len, uint32_t ch) {
     for (uint32_t pos = 0; pos < len; ++pos) {
@@ -212,6 +318,7 @@ static void residual_add(const int8_t *a, const int8_t *b, int8_t *out, uint32_t
         out[i] = q < -128 ? -128 : q > 127 ? 127 : (int8_t)q;
     }
 }
+#endif
 
 static void dense_3(const int8_t *in, const int8_t *w, int8_t *out, uint32_t flat_len) {
     for (uint32_t c = 0; c < 3U; ++c) {
@@ -279,6 +386,36 @@ int main(void) {
     stage_xor ^= h_red1_hw;
     p_main = &buf1; p_next = &buf0;
 
+#if AFIB_VEC_ACCEL && !defined(AFIB_HOST_CHECK)
+    // Red 2: (2049 -> 1025, 2->2)
+    pool_2ch_hw(regs, p_main, &buf_skip, 2049U, 2U, REG_VEC_PMAX);
+    if (run_conv_layer(regs, &rng, p_main, p_next, 2049U, 2U, 1U, 0, &conv_cyc)) return 1;
+    if (run_conv_layer(regs, &rng, p_next, p_main, 2049U, 2U, 2U, -128, &conv_cyc)) return 1;
+    residual_add_hw(regs, p_main, &buf_skip, p_next, 1025U * 2U);
+    { act_tensor_t *tmp = p_main; p_main = p_next; p_next = tmp; }
+    stage_xor ^= fnv1a(p_main->bytes, 1025U * 2U);
+
+    // 8 Blue residual blocks (block 0: 1025->513 s=2; blocks 1..7: 513->513 s=1)
+    uint32_t cur_len = 1025U;
+    for (uint32_t b = 0; b < 8U; ++b) {
+        const uint32_t ds = (b == 0U) ? 2U : 1U;
+        const uint32_t next_len = (cur_len + ds - 1U) / ds;
+        pool_2ch_hw(regs, p_main, &buf_skip, cur_len, ds, REG_VEC_PMAX);
+        fill_qparams(2U, &rng);
+        preact_relu_hw(regs, p_main, p_next, cur_len, 2U);
+        if (run_conv_layer(regs, &rng, p_next, p_main, cur_len, 2U, 1U, 0, &conv_cyc)) return 1;
+        if (run_conv_layer(regs, &rng, p_main, p_next, cur_len, 2U, 1U, -128, &conv_cyc)) return 1;
+        pool_2ch_hw(regs, p_next, p_main, cur_len, ds, REG_VEC_PAVG);
+        residual_add_hw(regs, p_main, &buf_skip, p_next, next_len * 2U);
+        { act_tensor_t *tmp = p_main; p_main = p_next; p_next = tmp; }
+        cur_len = next_len;
+        stage_xor ^= fnv1a(p_main->bytes, cur_len * 2U);
+    }
+
+    // Head: PreAct ReLU + Dense(1026 -> 3)
+    fill_qparams(2U, &rng);
+    preact_relu_hw(regs, p_main, p_next, 513U, 2U);
+#else
     // Red 2: (2049 -> 1025, 2->2)
     maxpool_2ch(p_main->bytes, buf_skip.bytes, 2049U, 2U);
     if (run_conv_layer(regs, &rng, p_main, p_next, 2049U, 2U, 1U, 0, &conv_cyc)) return 1;
@@ -307,6 +444,7 @@ int main(void) {
     // Head: PreAct ReLU + Dense(1026 -> 3)
     fill_qparams(2U, &rng);
     preact_relu(p_main->bytes, p_next->bytes, 513U, 2U);
+#endif
     fill_i8(w_buf.bytes, DENSE_W, &rng);
     fill_qparams(3U, &rng);
     int8_t logits[3];

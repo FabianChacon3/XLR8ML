@@ -1,0 +1,515 @@
+S.No,Severity,Msg_ID,Message,File,Line,Language
+1,INFO,7079,Multithreading enabled for synth_design using a maximum of 4 processes.,,0,VLOG
+2,INFO,7078,Launching helper process for spawning children vivado processes,,0,VLOG
+3,INFO,7075,Helper process launched with PID 14700,,0,VLOG
+4,INFO,638,synthesizing module 'xlr8ml_nexys_top',..\..\..\..\xlr8ml_nexys_top.vhd,21,VHDL
+5,INFO,638,synthesizing module 'neorv32_vivado_ip',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\system_integration\neorv32_vivado_ip.vhd,308,VHDL
+6,INFO,638,synthesizing module 'neorv32_top',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_top.vhd,304,VHDL
+7,INFO,638,synthesizing module 'neorv32_sys_reset',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_sys.vhd,34,VHDL
+8,INFO,256,done synthesizing module 'neorv32_sys_reset' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_sys.vhd,34,VHDL
+9,INFO,638,synthesizing module 'neorv32_sys_clock',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_sys.vhd,105,VHDL
+10,INFO,256,done synthesizing module 'neorv32_sys_clock' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_sys.vhd,105,VHDL
+11,INFO,638,synthesizing module 'neorv32_core_complex',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_core_complex.vhd,107,VHDL
+12,INFO,638,synthesizing module 'neorv32_cpu',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu.vhd,106,VHDL
+13,INFO,638,synthesizing module 'neorv32_cpu_frontend',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_frontend.vhd,46,VHDL
+14,INFO,638,synthesizing module 'neorv32_prim_fifo',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_prim.vhd,43,VHDL
+15,INFO,256,done synthesizing module 'neorv32_prim_fifo' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_prim.vhd,43,VHDL
+16,INFO,256,done synthesizing module 'neorv32_cpu_frontend' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_frontend.vhd,46,VHDL
+17,INFO,638,synthesizing module 'neorv32_cpu_control',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_control.vhd,93,VHDL
+18,INFO,256,done synthesizing module 'neorv32_cpu_control' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_control.vhd,93,VHDL
+19,INFO,638,synthesizing module 'neorv32_cpu_counters',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_counters.vhd,44,VHDL
+20,INFO,638,synthesizing module 'neorv32_prim_cnt',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_prim.vhd,450,VHDL
+21,INFO,256,done synthesizing module 'neorv32_prim_cnt' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_prim.vhd,450,VHDL
+22,INFO,256,done synthesizing module 'neorv32_cpu_counters' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_counters.vhd,44,VHDL
+23,INFO,3491,module 'neorv32_cpu_regfile' declared at 'C:/Users/Fabia/AppData/Local/Temp/xlr8ml-board-3cf9fe91ce/vendor-core/neorv32/rtl/core/neorv32_cpu_regfile.vhd:27' bound to instance 'cpu_regfile_inst' of component 'neorv32_cpu_regfile',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu.vhd,407,VHDL
+24,INFO,638,synthesizing module 'neorv32_cpu_regfile',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_regfile.vhd,50,VHDL
+25,INFO,256,done synthesizing module 'neorv32_cpu_regfile' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_regfile.vhd,50,VHDL
+26,INFO,638,synthesizing module 'neorv32_cpu_alu',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_alu.vhd,62,VHDL
+27,INFO,226,default block is never used,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_alu.vhd,117,VHDL
+28,INFO,638,synthesizing module 'neorv32_cpu_alu_shifter',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_alu_shifter.vhd,39,VHDL
+29,INFO,256,done synthesizing module 'neorv32_cpu_alu_shifter' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_alu_shifter.vhd,39,VHDL
+30,INFO,638,synthesizing module 'neorv32_cpu_alu_muldiv',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_alu_muldiv.vhd,43,VHDL
+31,INFO,638,synthesizing module 'neorv32_prim_mul',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_prim.vhd,318,VHDL
+32,INFO,256,done synthesizing module 'neorv32_prim_mul' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_prim.vhd,318,VHDL
+33,INFO,256,done synthesizing module 'neorv32_cpu_alu_muldiv' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_alu_muldiv.vhd,43,VHDL
+34,INFO,256,done synthesizing module 'neorv32_cpu_alu' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_alu.vhd,62,VHDL
+35,INFO,638,synthesizing module 'neorv32_cpu_lsu',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_lsu.vhd,42,VHDL
+36,INFO,226,default block is never used,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_lsu.vhd,151,VHDL
+37,INFO,256,done synthesizing module 'neorv32_cpu_lsu' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_lsu.vhd,42,VHDL
+38,INFO,256,done synthesizing module 'neorv32_cpu' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu.vhd,106,VHDL
+39,INFO,638,synthesizing module 'neorv32_bus_switch',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_bus.vhd,35,VHDL
+40,INFO,256,done synthesizing module 'neorv32_bus_switch' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_bus.vhd,35,VHDL
+41,INFO,256,done synthesizing module 'neorv32_core_complex' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_core_complex.vhd,107,VHDL
+42,INFO,638,synthesizing module 'neorv32_bus_gateway',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_bus.vhd,292,VHDL
+43,INFO,256,done synthesizing module 'neorv32_bus_gateway' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_bus.vhd,292,VHDL
+44,INFO,3491,module 'neorv32_imem' declared at 'C:/Users/Fabia/AppData/Local/Temp/xlr8ml-board-3cf9fe91ce/vendor-core/neorv32/rtl/core/neorv32_imem.vhd:19' bound to instance 'imem_inst' of component 'neorv32_imem',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_top.vhd,825,VHDL
+45,INFO,638,synthesizing module 'neorv32_imem',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_imem.vhd,41,VHDL
+46,INFO,3491,module 'neorv32_imem_rom' declared at 'C:/Users/Fabia/AppData/Local/Temp/xlr8ml-board-3cf9fe91ce/vendor-core/neorv32/rtl/core/neorv32_imem.vhd:138' bound to instance 'imem_rom_inst' of component 'neorv32_imem_rom',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_imem.vhd,68,VHDL
+47,INFO,638,synthesizing module 'neorv32_imem_rom',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_imem.vhd,151,VHDL
+48,INFO,256,done synthesizing module 'neorv32_imem_rom' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_imem.vhd,151,VHDL
+49,INFO,256,done synthesizing module 'neorv32_imem' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_imem.vhd,41,VHDL
+50,INFO,3491,module 'neorv32_dmem' declared at 'C:/Users/Fabia/AppData/Local/Temp/xlr8ml-board-3cf9fe91ce/vendor-core/neorv32/rtl/core/neorv32_dmem.vhd:19' bound to instance 'dmem_inst' of component 'neorv32_dmem',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_top.vhd,854,VHDL
+51,INFO,638,synthesizing module 'neorv32_dmem',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_dmem.vhd,40,VHDL
+52,INFO,638,synthesizing module 'neorv32_prim_spram',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_prim.vhd,219,VHDL
+53,INFO,256,done synthesizing module 'neorv32_prim_spram' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_prim.vhd,219,VHDL
+54,INFO,256,done synthesizing module 'neorv32_dmem' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_dmem.vhd,40,VHDL
+55,INFO,638,synthesizing module 'neorv32_xbus',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_xbus.vhd,44,VHDL
+56,INFO,638,synthesizing module 'neorv32_bus_reg',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_bus.vhd,185,VHDL
+57,INFO,256,done synthesizing module 'neorv32_bus_reg' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_bus.vhd,185,VHDL
+58,INFO,256,done synthesizing module 'neorv32_xbus' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_xbus.vhd,44,VHDL
+59,INFO,638,synthesizing module 'neorv32_bus_io_switch',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_bus.vhd,585,VHDL
+60,INFO,256,done synthesizing module 'neorv32_bus_io_switch' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_bus.vhd,585,VHDL
+61,INFO,638,synthesizing module 'neorv32_uart',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_uart.vhd,45,VHDL
+62,INFO,638,synthesizing module 'neorv32_prim_fifo__parameterized0',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_prim.vhd,43,VHDL
+63,INFO,256,done synthesizing module 'neorv32_prim_fifo__parameterized0' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_prim.vhd,43,VHDL
+64,INFO,256,done synthesizing module 'neorv32_uart' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_uart.vhd,45,VHDL
+65,INFO,638,synthesizing module 'neorv32_sysinfo',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_sysinfo.vhd,69,VHDL
+66,INFO,256,done synthesizing module 'neorv32_sysinfo' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_sysinfo.vhd,69,VHDL
+67,INFO,256,done synthesizing module 'neorv32_top' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_top.vhd,304,VHDL
+68,INFO,638,synthesizing module 'xbus2axi4_bridge',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\system_integration\xbus2axi4_bridge.vhd,71,VHDL
+69,INFO,638,synthesizing module 'neorv32_prim_fifo__parameterized1',..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_prim.vhd,43,VHDL
+70,INFO,256,done synthesizing module 'neorv32_prim_fifo__parameterized1' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_prim.vhd,43,VHDL
+71,INFO,256,done synthesizing module 'xbus2axi4_bridge' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\system_integration\xbus2axi4_bridge.vhd,71,VHDL
+72,INFO,256,done synthesizing module 'neorv32_vivado_ip' (0#1),..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\system_integration\neorv32_vivado_ip.vhd,308,VHDL
+73,INFO,638,synthesizing module 'xlr8ml_axi_echo_target',..\..\..\..\xlr8ml_axi_echo_target.vhd,37,VHDL
+74,INFO,256,done synthesizing module 'xlr8ml_axi_echo_target' (0#1),..\..\..\..\xlr8ml_axi_echo_target.vhd,37,VHDL
+75,INFO,638,synthesizing module 'xlr8ml_axi_conv1d_target',..\..\..\..\xlr8ml_axi_conv1d_target.vhd,39,VHDL
+76,INFO,3491,module 'conv1d_sliding_tile' declared at 'C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_1d/conv1d_sliding_tile.sv:4' bound to instance 'array_inst' of component 'conv1d_sliding_tile',..\..\..\..\xlr8ml_axi_conv1d_target.vhd,128,VHDL
+77,INFO,6157,synthesizing module 'conv1d_sliding_tile',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,4,VLOG
+78,INFO,6155,done synthesizing module 'conv1d_sliding_tile' (0#1),..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,4,VLOG
+79,INFO,638,synthesizing module 'xlr8ml_vww_requant',..\..\..\..\..\..\experiments\axi_gemm\xlr8ml_vww_requant.vhd,24,VHDL
+80,INFO,256,done synthesizing module 'xlr8ml_vww_requant' (0#1),..\..\..\..\..\..\experiments\axi_gemm\xlr8ml_vww_requant.vhd,24,VHDL
+81,WARNING,7193,Integer conversion function is truncating input,..\..\..\..\xlr8ml_axi_conv1d_target.vhd,340,VHDL
+82,INFO,256,done synthesizing module 'xlr8ml_axi_conv1d_target' (0#1),..\..\..\..\xlr8ml_axi_conv1d_target.vhd,39,VHDL
+83,INFO,256,done synthesizing module 'xlr8ml_nexys_top' (0#1),..\..\..\..\xlr8ml_nexys_top.vhd,21,VHDL
+84,WARNING,6014,Unused sequential element ctrl_reg[if_ready] was removed.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_control.vhd,199,VHDL
+85,WARNING,6014,Unused sequential element ctrl_reg[pc_cur] was removed.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_control.vhd,199,VHDL
+86,WARNING,6014,Unused sequential element ctrl_reg[pc_nxt] was removed.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_control.vhd,199,VHDL
+87,WARNING,6014,Unused sequential element ctrl_reg[rf_rs1] was removed.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_control.vhd,199,VHDL
+88,WARNING,6014,Unused sequential element ctrl_reg[rf_rs2] was removed.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_control.vhd,199,VHDL
+89,WARNING,6014,Unused sequential element ctrl_reg[rf_rd] was removed.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_control.vhd,199,VHDL
+90,WARNING,6014,Unused sequential element ctrl_reg[lsu_mo_en] was removed.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_control.vhd,199,VHDL
+91,WARNING,6014,Unused sequential element ctrl_reg[lsu_mi_en] was removed.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_control.vhd,199,VHDL
+92,WARNING,6014,Unused sequential element ctrl_reg[lsu_priv] was removed.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_control.vhd,199,VHDL
+93,WARNING,6014,Unused sequential element ctrl_reg[csr_wdata] was removed.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_control.vhd,199,VHDL
+94,WARNING,6014,Unused sequential element ctrl_reg[cnt_event] was removed.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_control.vhd,199,VHDL
+95,WARNING,6014,Unused sequential element ctrl_reg[ir_funct3] was removed.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_control.vhd,199,VHDL
+96,WARNING,6014,Unused sequential element ctrl_reg[ir_funct12] was removed.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_control.vhd,199,VHDL
+97,WARNING,6014,Unused sequential element ctrl_reg[ir_opcode] was removed.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_control.vhd,199,VHDL
+98,WARNING,6014,Unused sequential element ctrl_reg[ir_rvc] was removed.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_control.vhd,199,VHDL
+99,WARNING,6014,Unused sequential element ctrl_reg[cpu_exec] was removed.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_control.vhd,199,VHDL
+100,WARNING,6014,Unused sequential element ctrl_reg[cpu_priv] was removed.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_control.vhd,199,VHDL
+101,WARNING,6014,Unused sequential element ctrl_reg[cpu_trap] was removed.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_control.vhd,199,VHDL
+102,WARNING,6014,Unused sequential element ctrl_reg[cpu_sync_exc] was removed.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_control.vhd,199,VHDL
+103,WARNING,6014,Unused sequential element ctrl_reg[cpu_debug] was removed.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_control.vhd,199,VHDL
+104,WARNING,6014,Unused sequential element csr_reg[mcounteren] was removed.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_control.vhd,1165,VHDL
+105,WARNING,6014,Unused sequential element csr_reg[dpc] was removed.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_control.vhd,1165,VHDL
+106,WARNING,6014,Unused sequential element csr_reg[dscratch0] was removed.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_cpu_control.vhd,1165,VHDL
+107,WARNING,3936,Found unconnected internal register 'one_reg.res_reg' and it is trimmed from '66' to '64' bits.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_prim.vhd,344,VHDL
+108,WARNING,6014,Unused sequential element wrack_reg was removed.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_imem.vhd,108,VHDL
+109,WARNING,3936,Found unconnected internal register 'rdack_reg' and it is trimmed from '2' to '1' bits.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_imem.vhd,109,VHDL
+110,WARNING,3936,Found unconnected internal register 'rdack_reg' and it is trimmed from '2' to '1' bits.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_dmem.vhd,76,VHDL
+111,WARNING,6014,Unused sequential element w_ack_reg was removed.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\system_integration\xbus2axi4_bridge.vhd,198,VHDL
+112,WARNING,7129,Port m_axi_rresp[0] in module xbus2axi4_bridge is either unconnected or has no load,,0,VLOG
+113,WARNING,7129,Port m_axi_bresp[0] in module xbus2axi4_bridge is either unconnected or has no load,,0,VLOG
+114,WARNING,7129,Port bus_req_i[meta][4] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+115,WARNING,7129,Port bus_req_i[meta][3] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+116,WARNING,7129,Port bus_req_i[meta][2] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+117,WARNING,7129,Port bus_req_i[meta][1] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+118,WARNING,7129,Port bus_req_i[meta][0] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+119,WARNING,7129,Port bus_req_i[addr][31] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+120,WARNING,7129,Port bus_req_i[addr][30] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+121,WARNING,7129,Port bus_req_i[addr][29] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+122,WARNING,7129,Port bus_req_i[addr][28] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+123,WARNING,7129,Port bus_req_i[addr][27] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+124,WARNING,7129,Port bus_req_i[addr][26] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+125,WARNING,7129,Port bus_req_i[addr][25] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+126,WARNING,7129,Port bus_req_i[addr][24] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+127,WARNING,7129,Port bus_req_i[addr][23] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+128,WARNING,7129,Port bus_req_i[addr][22] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+129,WARNING,7129,Port bus_req_i[addr][21] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+130,WARNING,7129,Port bus_req_i[addr][20] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+131,WARNING,7129,Port bus_req_i[addr][19] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+132,WARNING,7129,Port bus_req_i[addr][18] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+133,WARNING,7129,Port bus_req_i[addr][17] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+134,WARNING,7129,Port bus_req_i[addr][16] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+135,WARNING,7129,Port bus_req_i[addr][15] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+136,WARNING,7129,Port bus_req_i[addr][14] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+137,WARNING,7129,Port bus_req_i[addr][13] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+138,WARNING,7129,Port bus_req_i[addr][12] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+139,WARNING,7129,Port bus_req_i[addr][11] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+140,WARNING,7129,Port bus_req_i[addr][10] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+141,WARNING,7129,Port bus_req_i[addr][9] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+142,WARNING,7129,Port bus_req_i[addr][8] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+143,WARNING,7129,Port bus_req_i[addr][7] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+144,WARNING,7129,Port bus_req_i[addr][6] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+145,WARNING,7129,Port bus_req_i[addr][5] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+146,WARNING,7129,Port bus_req_i[addr][4] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+147,WARNING,7129,Port bus_req_i[addr][1] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+148,WARNING,7129,Port bus_req_i[addr][0] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+149,WARNING,7129,Port bus_req_i[ben][3] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+150,WARNING,7129,Port bus_req_i[ben][2] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+151,WARNING,7129,Port bus_req_i[ben][1] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+152,WARNING,7129,Port bus_req_i[ben][0] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+153,WARNING,7129,Port bus_req_i[amo] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+154,WARNING,7129,Port bus_req_i[amoop][3] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+155,WARNING,7129,Port bus_req_i[amoop][2] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+156,WARNING,7129,Port bus_req_i[amoop][1] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+157,WARNING,7129,Port bus_req_i[amoop][0] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+158,WARNING,7129,Port bus_req_i[burst] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+159,WARNING,7129,Port bus_req_i[lock] in module neorv32_sysinfo is either unconnected or has no load,,0,VLOG
+160,WARNING,7129,Port bus_req_i[meta][4] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+161,WARNING,7129,Port bus_req_i[meta][3] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+162,WARNING,7129,Port bus_req_i[meta][2] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+163,WARNING,7129,Port bus_req_i[meta][1] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+164,WARNING,7129,Port bus_req_i[meta][0] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+165,WARNING,7129,Port bus_req_i[addr][31] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+166,WARNING,7129,Port bus_req_i[addr][30] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+167,WARNING,7129,Port bus_req_i[addr][29] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+168,WARNING,7129,Port bus_req_i[addr][28] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+169,WARNING,7129,Port bus_req_i[addr][27] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+170,WARNING,7129,Port bus_req_i[addr][26] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+171,WARNING,7129,Port bus_req_i[addr][25] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+172,WARNING,7129,Port bus_req_i[addr][24] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+173,WARNING,7129,Port bus_req_i[addr][23] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+174,WARNING,7129,Port bus_req_i[addr][22] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+175,WARNING,7129,Port bus_req_i[addr][21] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+176,WARNING,7129,Port bus_req_i[addr][20] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+177,WARNING,7129,Port bus_req_i[addr][19] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+178,WARNING,7129,Port bus_req_i[addr][18] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+179,WARNING,7129,Port bus_req_i[addr][17] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+180,WARNING,7129,Port bus_req_i[addr][16] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+181,WARNING,7129,Port bus_req_i[addr][15] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+182,WARNING,7129,Port bus_req_i[addr][14] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+183,WARNING,7129,Port bus_req_i[addr][13] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+184,WARNING,7129,Port bus_req_i[addr][12] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+185,WARNING,7129,Port bus_req_i[addr][11] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+186,WARNING,7129,Port bus_req_i[addr][10] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+187,WARNING,7129,Port bus_req_i[addr][9] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+188,WARNING,7129,Port bus_req_i[addr][8] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+189,WARNING,7129,Port bus_req_i[addr][7] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+190,WARNING,7129,Port bus_req_i[addr][6] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+191,WARNING,7129,Port bus_req_i[addr][5] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+192,WARNING,7129,Port bus_req_i[addr][4] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+193,WARNING,7129,Port bus_req_i[addr][3] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+194,WARNING,7129,Port bus_req_i[addr][1] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+195,WARNING,7129,Port bus_req_i[addr][0] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+196,WARNING,7129,Port bus_req_i[data][31] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+197,WARNING,7129,Port bus_req_i[data][30] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+198,WARNING,7129,Port bus_req_i[data][29] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+199,WARNING,7129,Port bus_req_i[data][28] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+200,WARNING,7129,Port bus_req_i[data][27] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+201,WARNING,7129,Port bus_req_i[data][26] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+202,WARNING,7129,Port bus_req_i[data][25] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+203,WARNING,7129,Port bus_req_i[data][24] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+204,WARNING,7129,Port bus_req_i[data][19] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+205,WARNING,7129,Port bus_req_i[data][18] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+206,WARNING,7129,Port bus_req_i[data][17] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+207,WARNING,7129,Port bus_req_i[data][16] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+208,WARNING,7129,Port bus_req_i[ben][3] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+209,WARNING,7129,Port bus_req_i[ben][2] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+210,WARNING,7129,Port bus_req_i[ben][1] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+211,WARNING,7129,Port bus_req_i[ben][0] in module neorv32_uart is either unconnected or has no load,,0,VLOG
+212,INFO,802,inferred FSM for state register 'fetch_reg[state]' in module 'neorv32_cpu_frontend',,0,VLOG
+213,INFO,802,inferred FSM for state register 'exec_reg[state]' in module 'neorv32_cpu_control',,0,VLOG
+214,INFO,802,inferred FSM for state register 'ctrl_reg[state]' in module 'neorv32_cpu_alu_muldiv',,0,VLOG
+215,INFO,802,inferred FSM for state register 'state_reg' in module 'neorv32_bus_switch',,0,VLOG
+216,INFO,802,inferred FSM for state register 'keeper_reg[state]' in module 'neorv32_bus_gateway',,0,VLOG
+217,INFO,802,inferred FSM for state register 'state_reg' in module 'xbus2axi4_bridge',,0,VLOG
+218,WARNING,3936,Found unconnected internal register 'stored_addr_reg' and it is trimmed from '32' to '10' bits.,..\..\..\..\xlr8ml_axi_echo_target.vhd,107,VHDL
+219,INFO,802,inferred FSM for state register 'state_reg' in module 'conv1d_sliding_tile',,0,VLOG
+220,WARNING,3936,Found unconnected internal register 'high_6_reg' and it is trimmed from '32' to '31' bits.,..\..\..\..\..\..\experiments\axi_gemm\xlr8ml_vww_requant.vhd,133,VHDL
+221,WARNING,3936,Found unconnected internal register 'high_5_reg' and it is trimmed from '32' to '31' bits.,..\..\..\..\..\..\experiments\axi_gemm\xlr8ml_vww_requant.vhd,126,VHDL
+222,WARNING,3936,Found unconnected internal register 'high_4_reg' and it is trimmed from '32' to '31' bits.,..\..\..\..\..\..\experiments\axi_gemm\xlr8ml_vww_requant.vhd,122,VHDL
+223,WARNING,3936,Found unconnected internal register 'high_3_reg' and it is trimmed from '32' to '31' bits.,..\..\..\..\..\..\experiments\axi_gemm\xlr8ml_vww_requant.vhd,113,VHDL
+224,WARNING,3936,Found unconnected internal register 'stored_addr_reg' and it is trimmed from '32' to '13' bits.,..\..\..\..\xlr8ml_axi_conv1d_target.vhd,293,VHDL
+225,INFO,3354,encoded FSM with state register 'fetch_reg[state]' using encoding 'one-hot' in module 'neorv32_cpu_frontend',,0,VLOG
+226,INFO,3354,encoded FSM with state register 'exec_reg[state]' using encoding 'sequential' in module 'neorv32_cpu_control',,0,VLOG
+227,INFO,3354,encoded FSM with state register 'ctrl_reg[state]' using encoding 'one-hot' in module 'neorv32_cpu_alu_muldiv',,0,VLOG
+228,INFO,3354,encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'neorv32_bus_switch',,0,VLOG
+229,INFO,3354,encoded FSM with state register 'keeper_reg[state]' using encoding 'one-hot' in module 'neorv32_bus_gateway',,0,VLOG
+230,INFO,3354,encoded FSM with state register 'state_reg' using encoding 'one-hot' in module 'xbus2axi4_bridge',,0,VLOG
+231,INFO,3354,encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'conv1d_sliding_tile',,0,VLOG
+232,INFO,4471,merging register 'w_reg_reg[0][7:0]' into 'w_reg_reg[0][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+233,INFO,4471,merging register 'w_reg_reg[1][7:0]' into 'w_reg_reg[1][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+234,INFO,4471,merging register 'w_reg_reg[0][7:0]' into 'w_reg_reg[0][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+235,INFO,4471,merging register 'w_reg_reg[1][7:0]' into 'w_reg_reg[1][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+236,INFO,4471,merging register 'w_reg_reg[0][7:0]' into 'w_reg_reg[0][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+237,INFO,4471,merging register 'w_reg_reg[1][7:0]' into 'w_reg_reg[1][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+238,INFO,4471,merging register 'w_reg_reg[0][7:0]' into 'w_reg_reg[0][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+239,INFO,4471,merging register 'w_reg_reg[1][7:0]' into 'w_reg_reg[1][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+240,INFO,4471,merging register 'w_reg_reg[0][7:0]' into 'w_reg_reg[0][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+241,INFO,4471,merging register 'w_reg_reg[1][7:0]' into 'w_reg_reg[1][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+242,INFO,4471,merging register 'w_reg_reg[0][7:0]' into 'w_reg_reg[0][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+243,INFO,4471,merging register 'w_reg_reg[1][7:0]' into 'w_reg_reg[1][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+244,INFO,4471,merging register 'w_reg_reg[0][7:0]' into 'w_reg_reg[0][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+245,INFO,4471,merging register 'w_reg_reg[1][7:0]' into 'w_reg_reg[1][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+246,INFO,4471,merging register 'w_reg_reg[0][7:0]' into 'w_reg_reg[0][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+247,INFO,4471,merging register 'w_reg_reg[1][7:0]' into 'w_reg_reg[1][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+248,INFO,4471,merging register 'w_reg_reg[0][7:0]' into 'w_reg_reg[0][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+249,INFO,4471,merging register 'w_reg_reg[1][7:0]' into 'w_reg_reg[1][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+250,INFO,4471,merging register 'w_reg_reg[0][7:0]' into 'w_reg_reg[0][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+251,INFO,4471,merging register 'w_reg_reg[1][7:0]' into 'w_reg_reg[1][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+252,INFO,4471,merging register 'w_reg_reg[0][7:0]' into 'w_reg_reg[0][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+253,INFO,4471,merging register 'w_reg_reg[1][7:0]' into 'w_reg_reg[1][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+254,INFO,4471,merging register 'w_reg_reg[0][7:0]' into 'w_reg_reg[0][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+255,INFO,4471,merging register 'w_reg_reg[1][7:0]' into 'w_reg_reg[1][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+256,INFO,4471,merging register 'w_reg_reg[0][7:0]' into 'w_reg_reg[0][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+257,INFO,4471,merging register 'w_reg_reg[1][7:0]' into 'w_reg_reg[1][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+258,INFO,4471,merging register 'w_reg_reg[0][7:0]' into 'w_reg_reg[0][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+259,INFO,4471,merging register 'w_reg_reg[1][7:0]' into 'w_reg_reg[1][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+260,INFO,4471,merging register 'w_reg_reg[0][7:0]' into 'w_reg_reg[0][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+261,INFO,4471,merging register 'w_reg_reg[1][7:0]' into 'w_reg_reg[1][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,121,VLOG
+262,INFO,4471,merging register 'win_reg[0][7:0]' into 'win_reg[0][7:0]',..\..\..\..\..\..\experiments\afib_1d\conv1d_sliding_tile.sv,119,VLOG
+263,INFO,4471,merging register 'multiplier_1_reg[31:0]' into 'multiplier_1_reg[31:0]',..\..\..\..\..\..\experiments\axi_gemm\xlr8ml_vww_requant.vhd,93,VHDL
+264,INFO,4471,merging register 'multiplier_2_reg[31:0]' into 'multiplier_2_reg[31:0]',..\..\..\..\..\..\experiments\axi_gemm\xlr8ml_vww_requant.vhd,104,VHDL
+265,INFO,4471,merging register 'scaled_2_reg[31:0]' into 'scaled_2_reg[31:0]',..\..\..\..\..\..\experiments\axi_gemm\xlr8ml_vww_requant.vhd,103,VHDL
+266,WARNING,3917,design xlr8ml_axi_conv1d_target__GB4 has port P[2] driven by constant 0,,0,VLOG
+267,WARNING,3917,design xlr8ml_axi_conv1d_target__GB4 has port P[1] driven by constant 0,,0,VLOG
+268,WARNING,3917,design xlr8ml_axi_conv1d_target__GB4 has port P[0] driven by constant 0,,0,VLOG
+269,INFO,3886,merging instance 'requantizer/remainder_8_reg[31]' (FDE) to 'requantizer/threshold_8_reg[31]',,0,VLOG
+270,INFO,3333,propagating constant 0 across sequential element (requantizer/\threshold_8_reg[31] ),,0,VLOG
+271,INFO,5546,"ROM ""csr_valid"" won't be mapped to RAM because it is too sparse",,0,VLOG
+272,INFO,5546,"ROM ""csr[mie_msi]"" won't be mapped to RAM because it is too sparse",,0,VLOG
+273,INFO,5546,"ROM ""csr[mtvec]"" won't be mapped to RAM because it is too sparse",,0,VLOG
+274,INFO,5546,"ROM ""csr[mscratch]"" won't be mapped to RAM because it is too sparse",,0,VLOG
+275,INFO,5546,"ROM ""csr_valid"" won't be mapped to RAM because it is too sparse",,0,VLOG
+276,INFO,5546,"ROM ""csr[mie_msi]"" won't be mapped to RAM because it is too sparse",,0,VLOG
+277,INFO,5546,"ROM ""csr[mtvec]"" won't be mapped to RAM because it is too sparse",,0,VLOG
+278,INFO,5546,"ROM ""csr[mscratch]"" won't be mapped to RAM because it is too sparse",,0,VLOG
+279,INFO,12192,Not enough pipeline registers after wide multiplier. Pipeline registers present is 1. Recommended levels of pipeline registers is 4.,..\..\..\..\..\..\..\..\AppData\Local\Temp\xlr8ml-board-3cf9fe91ce\vendor-core\neorv32\rtl\core\neorv32_prim.vhd,344,VHDL
+280,WARNING,3917,design xlr8ml_nexys_top__GC0 has port m_axi_awlen[7] driven by constant 0,,0,VLOG
+281,WARNING,3917,design xlr8ml_nexys_top__GC0 has port m_axi_awlen[6] driven by constant 0,,0,VLOG
+282,WARNING,3917,design xlr8ml_nexys_top__GC0 has port m_axi_awlen[5] driven by constant 0,,0,VLOG
+283,WARNING,3917,design xlr8ml_nexys_top__GC0 has port m_axi_awlen[4] driven by constant 0,,0,VLOG
+284,WARNING,3917,design xlr8ml_nexys_top__GC0 has port m_axi_awlen[3] driven by constant 0,,0,VLOG
+285,WARNING,3917,design xlr8ml_nexys_top__GC0 has port m_axi_awlen[2] driven by constant 0,,0,VLOG
+286,WARNING,3917,design xlr8ml_nexys_top__GC0 has port m_axi_awlen[1] driven by constant 0,,0,VLOG
+287,WARNING,3917,design xlr8ml_nexys_top__GC0 has port m_axi_awlen[0] driven by constant 0,,0,VLOG
+288,WARNING,3917,design xlr8ml_nexys_top__GC0 has port m_axi_awsize[2] driven by constant 0,,0,VLOG
+289,WARNING,3917,design xlr8ml_nexys_top__GC0 has port m_axi_awsize[1] driven by constant 1,,0,VLOG
+290,WARNING,3917,design xlr8ml_nexys_top__GC0 has port m_axi_awsize[0] driven by constant 0,,0,VLOG
+291,WARNING,3917,design xlr8ml_nexys_top__GC0 has port m_axi_arlen[7] driven by constant 0,,0,VLOG
+292,WARNING,3917,design xlr8ml_nexys_top__GC0 has port m_axi_arlen[6] driven by constant 0,,0,VLOG
+293,WARNING,3917,design xlr8ml_nexys_top__GC0 has port m_axi_arlen[5] driven by constant 0,,0,VLOG
+294,WARNING,3917,design xlr8ml_nexys_top__GC0 has port m_axi_arlen[4] driven by constant 0,,0,VLOG
+295,WARNING,3917,design xlr8ml_nexys_top__GC0 has port m_axi_arlen[3] driven by constant 0,,0,VLOG
+296,WARNING,3917,design xlr8ml_nexys_top__GC0 has port m_axi_arlen[2] driven by constant 0,,0,VLOG
+297,WARNING,3917,design xlr8ml_nexys_top__GC0 has port m_axi_arlen[1] driven by constant 0,,0,VLOG
+298,WARNING,3917,design xlr8ml_nexys_top__GC0 has port m_axi_arlen[0] driven by constant 0,,0,VLOG
+299,WARNING,3917,design xlr8ml_nexys_top__GC0 has port m_axi_arsize[2] driven by constant 0,,0,VLOG
+300,WARNING,3917,design xlr8ml_nexys_top__GC0 has port m_axi_arsize[1] driven by constant 1,,0,VLOG
+301,WARNING,3917,design xlr8ml_nexys_top__GC0 has port m_axi_arsize[0] driven by constant 0,,0,VLOG
+302,INFO,3333,propagating constant 0 across sequential element (\soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst /cpu_control_inst/\exec_reg[pc2][0] ),,0,VLOG
+303,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[0] ),,0,VLOG
+304,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[1] ),,0,VLOG
+305,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[2] ),,0,VLOG
+306,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[3] ),,0,VLOG
+307,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[4] ),,0,VLOG
+308,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[5] ),,0,VLOG
+309,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[6] ),,0,VLOG
+310,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[8] ),,0,VLOG
+311,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[9] ),,0,VLOG
+312,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[10] ),,0,VLOG
+313,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[11] ),,0,VLOG
+314,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[12] ),,0,VLOG
+315,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[13] ),,0,VLOG
+316,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[14] ),,0,VLOG
+317,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[16] ),,0,VLOG
+318,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[17] ),,0,VLOG
+319,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[18] ),,0,VLOG
+320,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[19] ),,0,VLOG
+321,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[20] ),,0,VLOG
+322,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[21] ),,0,VLOG
+323,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[22] ),,0,VLOG
+324,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[24] ),,0,VLOG
+325,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[25] ),,0,VLOG
+326,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[26] ),,0,VLOG
+327,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[27] ),,0,VLOG
+328,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[28] ),,0,VLOG
+329,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[29] ),,0,VLOG
+330,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[30] ),,0,VLOG
+331,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[7] ),,0,VLOG
+332,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[15] ),,0,VLOG
+333,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[23] ),,0,VLOG
+334,INFO,3333,propagating constant 0 across sequential element (i_11/\echo_ram/rdata_reg[31] ),,0,VLOG
+335,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[1]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[3]',,0,VLOG
+336,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/ctrl_reg[pc_ret][0]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/csr_reg[mepc][1]',,0,VLOG
+337,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/csr_reg[mepc][1]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[19]',,0,VLOG
+338,INFO,3333,propagating constant 0 across sequential element (\soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst /cpu_control_inst/\csr_reg[mtvec][1] ),,0,VLOG
+339,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[3]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[4]',,0,VLOG
+340,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[4]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[5]',,0,VLOG
+341,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[5]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[6]',,0,VLOG
+342,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[6]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[7]',,0,VLOG
+343,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[7]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[8]',,0,VLOG
+344,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[8]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[9]',,0,VLOG
+345,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[9]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[10]',,0,VLOG
+346,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[10]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[11]',,0,VLOG
+347,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[11]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[12]',,0,VLOG
+348,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[12]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[13]',,0,VLOG
+349,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[13]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[14]',,0,VLOG
+350,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[14]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[15]',,0,VLOG
+351,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[15]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[16]',,0,VLOG
+352,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[16]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[17]',,0,VLOG
+353,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[17]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[18]',,0,VLOG
+354,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[18]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[19]',,0,VLOG
+355,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[19]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[20]',,0,VLOG
+356,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[20]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[21]',,0,VLOG
+357,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[21]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[22]',,0,VLOG
+358,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[22]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[23]',,0,VLOG
+359,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[23]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[24]',,0,VLOG
+360,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[24]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[25]',,0,VLOG
+361,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[25]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[26]',,0,VLOG
+362,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[26]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[27]',,0,VLOG
+363,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[27]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[28]',,0,VLOG
+364,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[28]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[29]',,0,VLOG
+365,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[29]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[30]',,0,VLOG
+366,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[30]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cnts_enabled.cpu_counters_inst/inhibit_reg[31]',,0,VLOG
+367,INFO,3333,propagating constant 0 across sequential element (\soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst /\cnts_enabled.cpu_counters_inst /\inhibit_reg[31] ),,0,VLOG
+368,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[10]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[19]',,0,VLOG
+369,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[18]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[19]',,0,VLOG
+370,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[0]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[19]',,0,VLOG
+371,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[1]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[19]',,0,VLOG
+372,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[2]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[19]',,0,VLOG
+373,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[3]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[19]',,0,VLOG
+374,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[4]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[19]',,0,VLOG
+375,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[6]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[19]',,0,VLOG
+376,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[7]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[19]',,0,VLOG
+377,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[8]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[19]',,0,VLOG
+378,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[9]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[19]',,0,VLOG
+379,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[11]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[19]',,0,VLOG
+380,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[12]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[19]',,0,VLOG
+381,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[13]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[19]',,0,VLOG
+382,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[14]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[19]',,0,VLOG
+383,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[15]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[19]',,0,VLOG
+384,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[16]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[19]',,0,VLOG
+385,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[17]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[19]',,0,VLOG
+386,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/irq_pnd_reg[19]' (FDC) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/csr_reg[mstatus_mprv]',,0,VLOG
+387,INFO,3886,merging instance 'soc/neorv32_top_inst/io_system.uart0_enabled.uart0_inst/tx_reg[state][1]' (FDC) to 'soc/neorv32_top_inst/io_system.uart0_enabled.uart0_inst/rx_reg[state][1]',,0,VLOG
+388,INFO,3333,propagating constant 0 across sequential element (\soc/neorv32_top_inst/io_system.uart0_enabled.uart0_inst/tx_reg[sync][0] ),,0,VLOG
+389,INFO,3886,merging instance 'soc/neorv32_top_inst/io_system.uart0_enabled.uart0_inst/tx_reg[sync][1]' (FDCE) to 'soc/neorv32_top_inst/io_system.uart0_enabled.uart0_inst/tx_reg[sync][0]',,0,VLOG
+390,INFO,3333,propagating constant 0 across sequential element (\soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst /cpu_control_inst/\csr_reg[mstatus_mprv] ),,0,VLOG
+391,INFO,3333,propagating constant 1 across sequential element (\soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst /cpu_control_inst/\csr_reg[prv_level] ),,0,VLOG
+392,INFO,3333,propagating constant 0 across sequential element (\echo_ram/stored_awresp_reg[0] ),,0,VLOG
+393,INFO,3333,propagating constant 0 across sequential element (\echo_ram/stored_awresp_reg[1] ),,0,VLOG
+394,INFO,3886,merging instance 'soc/neorv32_top_inst/bus_gateway_inst/keeper_reg[sel][2]' (FDCE) to 'soc/neorv32_top_inst/bus_gateway_inst/keeper_reg[lock]',,0,VLOG
+395,INFO,3333,propagating constant 0 across sequential element (\soc/neorv32_top_inst/bus_gateway_inst/keeper_reg[lock] ),,0,VLOG
+396,INFO,3333,propagating constant 0 across sequential element (\echo_ram/address_pending_reg ),,0,VLOG
+397,INFO,3886,merging instance 'soc/neorv32_top_inst/soc_generators.sys_reset_inst/sreg_ext_reg[0]' (FDC) to 'soc/neorv32_top_inst/soc_generators.sys_reset_inst/sreg_sys_reg[0]',,0,VLOG
+398,INFO,3886,merging instance 'soc/neorv32_top_inst/soc_generators.sys_reset_inst/sreg_ext_reg[1]' (FDC) to 'soc/neorv32_top_inst/soc_generators.sys_reset_inst/sreg_sys_reg[1]',,0,VLOG
+399,INFO,3886,merging instance 'soc/neorv32_top_inst/soc_generators.sys_reset_inst/sreg_ext_reg[2]' (FDC) to 'soc/neorv32_top_inst/soc_generators.sys_reset_inst/sreg_sys_reg[2]',,0,VLOG
+400,INFO,3886,merging instance 'soc/neorv32_top_inst/soc_generators.sys_reset_inst/sreg_ext_reg[3]' (FDC) to 'soc/neorv32_top_inst/soc_generators.sys_reset_inst/sreg_sys_reg[3]',,0,VLOG
+401,INFO,3886,merging instance 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/bus_switch_inst/lock_reg[0]' (FDCE) to 'soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/bus_switch_inst/lock_reg[1]',,0,VLOG
+402,INFO,3333,propagating constant 0 across sequential element (\soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/bus_switch_inst/lock_reg[1] ),,0,VLOG
+403,INFO,3333,propagating constant 0 across sequential element (\echo_ram/rresp_reg[1] ),,0,VLOG
+404,INFO,3333,propagating constant 0 across sequential element (\echo_ram/rvalid_reg ),,0,VLOG
+405,INFO,3333,propagating constant 0 across sequential element (\echo_ram/stored_addr_reg[2] ),,0,VLOG
+406,INFO,3333,propagating constant 0 across sequential element (\echo_ram/stored_addr_reg[3] ),,0,VLOG
+407,INFO,3333,propagating constant 0 across sequential element (\echo_ram/stored_addr_reg[4] ),,0,VLOG
+408,INFO,3333,propagating constant 0 across sequential element (\echo_ram/stored_addr_reg[5] ),,0,VLOG
+409,INFO,3333,propagating constant 0 across sequential element (\echo_ram/stored_addr_reg[6] ),,0,VLOG
+410,INFO,3333,propagating constant 0 across sequential element (\echo_ram/stored_addr_reg[7] ),,0,VLOG
+411,INFO,3333,propagating constant 0 across sequential element (\echo_ram/stored_addr_reg[8] ),,0,VLOG
+412,INFO,3333,propagating constant 0 across sequential element (\echo_ram/stored_addr_reg[9] ),,0,VLOG
+413,INFO,3886,merging instance 'soc/neorv32_top_inst/memory_system.xbus_enabled.xbus_inst/reg_stage_enabled.reg_stage_inst/device_req_o_reg[burst]' (FDC) to 'soc/neorv32_top_inst/memory_system.xbus_enabled.xbus_inst/reg_stage_enabled.reg_stage_inst/device_req_o_reg[lock]',,0,VLOG
+414,INFO,3333,propagating constant 0 across sequential element (\soc/neorv32_top_inst/memory_system.xbus_enabled.xbus_inst/reg_stage_enabled.reg_stage_inst/device_req_o_reg[lock] ),,0,VLOG
+415,INFO,3333,propagating constant 0 across sequential element (\soc/neorv32_top_inst/memory_system.xbus_enabled.xbus_inst/reg_stage_enabled.reg_stage_inst/device_req_o_reg[amo] ),,0,VLOG
+416,INFO,3333,propagating constant 0 across sequential element (read_echo_reg),,0,VLOG
+417,INFO,3333,propagating constant 0 across sequential element (write_echo_reg),,0,VLOG
+418,INFO,3333,propagating constant 0 across sequential element (\echo_ram/stored_wlast_reg ),,0,VLOG
+419,INFO,3333,propagating constant 0 across sequential element (\soc/neorv32_top_inst/io_system.uart0_enabled.uart0_inst/tx_reg[sync][0] ),,0,VLOG
+420,INFO,3333,propagating constant 0 across sequential element (\soc/axi4_bridge.axi4_bridge_inst/err_reg ),,0,VLOG
+421,INFO,3333,propagating constant 0 across sequential element (\echo_ram/bresp_reg[1] ),,0,VLOG
+422,INFO,3333,propagating constant 0 across sequential element (\soc/neorv32_top_inst/memory_system.xbus_enabled.xbus_inst/locked_reg ),,0,VLOG
+423,INFO,3886,merging instance 'echo_ram/data_pending_reg' (FDCE) to 'echo_ram/bvalid_reg',,0,VLOG
+424,INFO,3886,merging instance 'echo_ram/address_pending_reg' (FDCE) to 'echo_ram/bvalid_reg',,0,VLOG
+425,INFO,3333,propagating constant 0 across sequential element (\echo_ram/bvalid_reg ),,0,VLOG
+426,INFO,3333,propagating constant 1 across sequential element (\soc/axi4_bridge.axi4_bridge_inst/data_buffer_inst/memory_small.fifo_reg[0][32] ),,0,VLOG
+427,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[47]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+428,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[46]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+429,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[45]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+430,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[44]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+431,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[43]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+432,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[42]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+433,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[41]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+434,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[40]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+435,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[39]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+436,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[38]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+437,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[37]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+438,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[36]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+439,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[35]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+440,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[34]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+441,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[33]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+442,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[32]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+443,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[31]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+444,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[30]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+445,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[29]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+446,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[28]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+447,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[27]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+448,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[26]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+449,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[25]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+450,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[24]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+451,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[23]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+452,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[22]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+453,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[21]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+454,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[20]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+455,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[19]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+456,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[18]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+457,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[17]) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+458,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[47]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+459,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[46]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+460,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[45]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+461,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[44]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+462,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[43]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+463,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[42]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+464,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[41]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+465,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[40]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+466,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[39]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+467,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[38]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+468,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[37]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+469,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[36]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+470,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[35]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+471,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[34]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+472,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[33]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+473,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[32]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+474,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[31]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+475,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[30]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+476,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[29]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+477,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[28]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+478,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[27]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+479,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[26]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+480,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[25]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+481,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[24]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+482,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[23]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+483,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[22]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+484,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[21]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+485,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[20]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+486,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[19]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+487,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[18]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+488,WARNING,3332,Sequential element (cpu_alu_muldiv_enabled.cpu_alu_muldiv_inst/multiplier_core_parallel.multiplier_inst/one_reg.res_reg[17]__0) is unused and will be removed from module neorv32_cpu_alu.,,0,VLOG
+489,WARNING,7080,Parallel synthesis criteria is not met,,0,VLOG
+490,INFO,7052,The timing for the instance afib_target.conv1d/array_inst/act_ram_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.,,0,VLOG
+491,INFO,7052,The timing for the instance afib_target.conv1d/array_inst/act_ram_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.,,0,VLOG
+492,INFO,7052,The timing for the instance afib_target.conv1d/array_inst/weight_ram_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.,,0,VLOG
+493,INFO,7052,The timing for the instance soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.,,0,VLOG
+494,INFO,7052,The timing for the instance soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.,,0,VLOG
+495,INFO,7052,The timing for the instance soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[0].dmem_ram/memory_large.spram_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.,,0,VLOG
+496,INFO,7052,The timing for the instance soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[0].dmem_ram/memory_large.spram_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.,,0,VLOG
+497,INFO,7052,The timing for the instance soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[0].dmem_ram/memory_large.spram_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.,,0,VLOG
+498,INFO,7052,The timing for the instance soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[0].dmem_ram/memory_large.spram_reg_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.,,0,VLOG
+499,INFO,7052,The timing for the instance soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[1].dmem_ram/memory_large.spram_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.,,0,VLOG
+500,INFO,7052,The timing for the instance soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[1].dmem_ram/memory_large.spram_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.,,0,VLOG
+501,INFO,7052,The timing for the instance soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[1].dmem_ram/memory_large.spram_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.,,0,VLOG
+502,INFO,7052,The timing for the instance soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[1].dmem_ram/memory_large.spram_reg_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.,,0,VLOG
+503,INFO,7052,The timing for the instance soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[2].dmem_ram/memory_large.spram_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.,,0,VLOG
+504,INFO,7052,The timing for the instance soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[2].dmem_ram/memory_large.spram_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.,,0,VLOG
+505,INFO,7052,The timing for the instance soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[2].dmem_ram/memory_large.spram_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.,,0,VLOG
+506,INFO,7052,The timing for the instance soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[2].dmem_ram/memory_large.spram_reg_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.,,0,VLOG
+507,INFO,7052,The timing for the instance soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[3].dmem_ram/memory_large.spram_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.,,0,VLOG
+508,INFO,7052,The timing for the instance soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[3].dmem_ram/memory_large.spram_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.,,0,VLOG
+509,INFO,7052,The timing for the instance soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[3].dmem_ram/memory_large.spram_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.,,0,VLOG
+510,INFO,7052,The timing for the instance soc/neorv32_top_inst/memory_system.dmem_enabled.dmem_inst/dmem_ram_gen[3].dmem_ram/memory_large.spram_reg_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.,,0,VLOG
+511,INFO,7052,The timing for the instance soc/neorv32_top_inst/memory_system.imem_enabled.imem_inst/imem_rom.imem_rom_inst/rdata_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.,,0,VLOG
+512,INFO,7052,The timing for the instance soc/neorv32_top_inst/memory_system.imem_enabled.imem_inst/imem_rom.imem_rom_inst/rdata_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.,,0,VLOG
+513,INFO,7052,The timing for the instance soc/neorv32_top_inst/memory_system.imem_enabled.imem_inst/imem_rom.imem_rom_inst/rdata_reg_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.,,0,VLOG
+514,INFO,7052,The timing for the instance soc/neorv32_top_inst/memory_system.imem_enabled.imem_inst/imem_rom.imem_rom_inst/rdata_reg_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.,,0,VLOG

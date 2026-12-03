@@ -5,10 +5,14 @@ library neorv32;
 
 entity xlr8ml_nexys_top is
   generic (
-    K_DEPTH     : positive := 8;
-    PACKED_INT8 : boolean := false;
-    CONV_PACKED : boolean := false;
-    AFIB_1D     : boolean := false
+    K_DEPTH       : positive := 8;
+    PACKED_INT8   : boolean  := false;
+    CONV_PACKED   : boolean  := false;
+    AFIB_1D       : boolean  := false;
+    AFIB_LANES    : positive := 16;
+    AFIB_OUT_CH   : positive := 2;
+    AFIB_PIPE_DSP : natural  := 0;
+    AFIB_VEC_EN   : boolean  := false
   );
   port (
     clk_0         : in  std_logic;
@@ -295,6 +299,12 @@ begin
   afib_target : if AFIB_1D generate
   begin
     conv1d : entity work.xlr8ml_axi_conv1d_target
+      generic map (
+        AFIB_LANES    => AFIB_LANES,
+        AFIB_OUT_CH   => AFIB_OUT_CH,
+        AFIB_PIPE_DSP => AFIB_PIPE_DSP,
+        AFIB_VEC_EN   => AFIB_VEC_EN
+      )
       port map (
         clk => clk_0, resetn => resetn,
         awaddr   => m_awaddr,

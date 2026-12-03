@@ -1,0 +1,10 @@
+ASSIGN-1,Arithmetic overflow,+,14,conv1d_sliding_tile,conv1d_sliding_tile.sv,75
+ASSIGN-2,Mixed operands signedness,+,N/A,conv1d_sliding_tile,conv1d_sliding_tile.sv,129
+ASSIGN-6,Bit(s) not used,cin_m1,4,conv1d_sliding_tile,conv1d_sliding_tile.sv,68
+ASSIGN-6,Bit(s) not used,ring_word_mask,8,conv1d_sliding_tile,conv1d_sliding_tile.sv,70
+ASSIGN-6,Bit(s) not used,w_byte_addr,0,conv1d_sliding_tile,conv1d_sliding_tile.sv,84
+RESET-2,Missing async-reset,stored_addr_reg,N/A,xlr8ml_axi_conv1d_target,xlr8ml_axi_conv1d_target.vhd,158
+RESET-2,Missing async-reset,stored_awresp_reg,N/A,xlr8ml_axi_conv1d_target,xlr8ml_axi_conv1d_target.vhd,158
+RESET-2,Missing async-reset,stored_data_reg,N/A,xlr8ml_axi_conv1d_target,xlr8ml_axi_conv1d_target.vhd,158
+RESET-2,Missing async-reset,stored_strobe_reg,N/A,xlr8ml_axi_conv1d_target,xlr8ml_axi_conv1d_target.vhd,158
+RESET-2,Missing async-reset,stored_wlast_reg,N/A,xlr8ml_axi_conv1d_target,xlr8ml_axi_conv1d_target.vhd,158

@@ -1,0 +1,48 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.2 (win64) Build 5239630 Fri Nov 08 22:35:27 MST 2024
+| Date         : Thu Dec  3 10:49:07 2026
+| Host         : FabianCh running 64-bit major release  (build 9200)
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+RTL Linter Report
+
+Table of Contents
+-----------------
+1. Summary
+2. Expanded
+
+1. Summary
+----------
+
++----------+------------------+--------------+----------+-----------------------------------------------------------------------------+
+| Rule ID  | Severity         | # Violations | # Waived | Message Template                                                            |
++----------+------------------+--------------+----------+-----------------------------------------------------------------------------+
+| ASSIGN-1 | WARNING          | 1            | 0        | Arithmetic result not used with full precision, used bits: '(info)'         |
+| ASSIGN-2 | CRITICAL WARNING | 1            | 0        | '(rtl_name)' has different operands signedness                              |
+| ASSIGN-6 | WARNING          | 3            | 0        | Some bits in '(rtl_name)' are not read. First unread bit index is '(info)'. |
+| RESET-2  | WARNING          | 5            | 0        | Register '(rtl_name)' does not have asynchronous reset                      |
++----------+------------------+--------------+----------+-----------------------------------------------------------------------------+
+
+
+2. Expanded
+-----------
+
++----------+---------------------------+-------------------+------+--------------------------+------------------------------+-------------+
+| Rule ID  | description               | rtl_name          | info | rtl_hierarchy            | rtl_file                     | Line number |
++----------+---------------------------+-------------------+------+--------------------------+------------------------------+-------------+
+| ASSIGN-1 | Arithmetic overflow       | +                 | 14   | conv1d_sliding_tile      | conv1d_sliding_tile.sv       | 75          |
+| ASSIGN-2 | Mixed operands signedness | +                 | N/A  | conv1d_sliding_tile      | conv1d_sliding_tile.sv       | 129         |
+| ASSIGN-6 | Bit(s) not used           | cin_m1            | 4    | conv1d_sliding_tile      | conv1d_sliding_tile.sv       | 68          |
+| ASSIGN-6 | Bit(s) not used           | ring_word_mask    | 8    | conv1d_sliding_tile      | conv1d_sliding_tile.sv       | 70          |
+| ASSIGN-6 | Bit(s) not used           | w_byte_addr       | 0    | conv1d_sliding_tile      | conv1d_sliding_tile.sv       | 84          |
+| RESET-2  | Missing async-reset       | stored_addr_reg   | N/A  | xlr8ml_axi_conv1d_target | xlr8ml_axi_conv1d_target.vhd | 158         |
+| RESET-2  | Missing async-reset       | stored_awresp_reg | N/A  | xlr8ml_axi_conv1d_target | xlr8ml_axi_conv1d_target.vhd | 158         |
+| RESET-2  | Missing async-reset       | stored_data_reg   | N/A  | xlr8ml_axi_conv1d_target | xlr8ml_axi_conv1d_target.vhd | 158         |
+| RESET-2  | Missing async-reset       | stored_strobe_reg | N/A  | xlr8ml_axi_conv1d_target | xlr8ml_axi_conv1d_target.vhd | 158         |
+| RESET-2  | Missing async-reset       | stored_wlast_reg  | N/A  | xlr8ml_axi_conv1d_target | xlr8ml_axi_conv1d_target.vhd | 158         |
++----------+---------------------------+-------------------+------+--------------------------+------------------------------+-------------+
+* create_waiver can be used to apply waiver to linter violations.
+** For example, create_waiver -type LINT -id RULE_ID {-rtl_name RTL_NAME} {-rtl_hierarchy RTL_MODULE_NAME} {-rtl_file RTL_FILE_NAME}.
+
+

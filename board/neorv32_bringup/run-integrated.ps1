@@ -8,6 +8,10 @@ param(
     [switch]$PackedInt8,
     [string]$OriginalProject,
     [string]$ProjectRoot,
+    [ValidateSet(8,16,32)] [int]$AfibLanes = 16,
+    [ValidateSet(1,2)] [int]$AfibOutCh = 2,
+    [ValidateSet(0,1)] [int]$AfibPipeDsp = 0,
+    [switch]$AfibVecAccel,
     [string]$Vivado = 'C:/Xilinx/Vivado/2024.2/bin/vivado.bat',
     [string]$Image = 'sha256:b87b3f1af9ba72d9486466ea777cf4248e96e20d9dba76d67259bc185db3859c'
 )
@@ -27,12 +31,20 @@ $packed = if ($PackedInt8 -or $mode -in @('conv','afib')) { 'true' } else { 'fal
 if ($PackedInt8 -and $mode -eq 'gemm') { throw '-PackedInt8 requires the K=8 VWW, Echo, Conv or Afib build.' }
 if ($Simulate -and $mode -eq 'conv') { throw 'Use conv_dataflows/run-axi.ps1 for the full Conv XSim validation.' }
 $simUart = if ($Simulate) { 1 } else { 0 }
+$afibVecInt = if ($AfibVecAccel) { 1 } else { 0 }
+$afibVecBool = if ($AfibVecAccel) { 'true' } else { 'false' }
 $runtime = '0'
 if ($Simulate) {
     if ($mode -eq 'vww') {
         $runtime = '{0}ms' -f (2 + [Math]::Ceiling(0.9 * $Blocks))
     } elseif ($mode -eq 'afib') {
-        $runtime = '62ms'
+        if ($AfibVecAccel) {
+            $runtime = '42ms'
+        } elseif ($AfibOutCh -eq 1) {
+            $runtime = '78ms'
+        } else {
+            $runtime = '62ms'
+        }
     } elseif ($mode -eq 'echo') {
         $runtime = '8ms'
     } else {
@@ -57,7 +69,7 @@ $dockerArgs = @(
     '--mount', "type=bind,source=$PSScriptRoot,target=/board,readonly",
     '--mount', "type=bind,source=$firmwareOut,target=/out",
     '--entrypoint', '/bin/bash',
-    $Image, '-lc', 'exec bash "$@"', 'board', '/board/build-board-firmware.sh', $mode, $Optimization, "$Blocks", $Image, "$simUart", "$([int]($packed -eq 'true'))"
+    $Image, '-lc', 'exec bash "$@"', 'board', '/board/build-board-firmware.sh', $mode, $Optimization, "$Blocks", $Image, "$simUart", "$([int]($packed -eq 'true'))", "$AfibLanes", "$AfibOutCh", "$afibVecInt"
 )
 Write-Output "Build directory $scratch"
 & docker @dockerArgs
@@ -69,7 +81,7 @@ Get-FileHash -LiteralPath $imem |
 
 Push-Location -LiteralPath $scratch
 try {
-    & $Vivado -mode batch -nojournal -log vivado-integration.log -source (Join-Path $PSScriptRoot 'build-integrated.tcl') -tclargs $PSScriptRoot $project $coreSource $depth $runtime $Mapping.ToLowerInvariant() $mode $packed $imem $accelerator
+    & $Vivado -mode batch -nojournal -log vivado-integration.log -source (Join-Path $PSScriptRoot 'build-integrated.tcl') -tclargs $PSScriptRoot $project $coreSource $depth $runtime $Mapping.ToLowerInvariant() $mode $packed $imem $accelerator $AfibLanes $AfibOutCh $AfibPipeDsp $afibVecBool
     if ($LASTEXITCODE -ne 0) { throw "Vivado integration build failed in $scratch." }
     if ($Simulate) {
         $validation = @($mode, (Join-Path $scratch 'vivado-integration.log'), (Join-Path $project 'experiments/vww_axi/reference.json'), $Blocks)

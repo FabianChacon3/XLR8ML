@@ -60,4 +60,14 @@ ifeq ($(DF_PACKED_INT8),1)
 USER_FLAGS += -DDF_PACKED_INT8
 endif
 
+ifdef AFIB_LANES
+USER_FLAGS += -DAFIB_LANES=$(AFIB_LANES)
+endif
+ifdef AFIB_OUT_CH
+USER_FLAGS += -DAFIB_OUT_CH=$(AFIB_OUT_CH)
+endif
+ifdef AFIB_VEC_ACCEL
+USER_FLAGS += -DAFIB_VEC_ACCEL=$(AFIB_VEC_ACCEL)
+endif
+
 include $(NEORV32_HOME)/sw/common/common.mk

@@ -7,6 +7,9 @@ blocks=$3
 image=$4
 sim_uart=$5
 packed_int8=${6:-0}
+afib_lanes=${7:-16}
+afib_out_ch=${8:-2}
+afib_vec_accel=${9:-0}
 stage=$(mktemp -d)
 archive=/project/vendor/neorv32-6232d44c.tar.gz
 trap 'rm -rf -- "$stage"' EXIT
@@ -29,7 +32,7 @@ case "$mode" in
         ;;
     afib)
         source=/project/experiments/afib_1d/firmware_e2e
-        make_args+=("ROM_KIB=64" "RAM_KIB=64")
+        make_args+=("ROM_KIB=64" "RAM_KIB=64" "AFIB_LANES=$afib_lanes" "AFIB_OUT_CH=$afib_out_ch" "AFIB_VEC_ACCEL=$afib_vec_accel")
         ;;
     *) printf 'Firmware desconocido: %s\n' "$mode" >&2; exit 2 ;;
 esac
@@ -64,7 +67,7 @@ cp "$stage/firmware/main.elf" "$stage/firmware/main.asm" \
         sha256sum "$stage/firmware/vww_conv3x3_quant.h"
     fi
     if [[ $mode == afib ]]; then
-        printf 'rom_kib=64\nram_kib=64\n'
+        printf 'rom_kib=64\nram_kib=64\nafib_lanes=%s\nafib_out_ch=%s\nafib_vec_accel=%s\n' "$afib_lanes" "$afib_out_ch" "$afib_vec_accel"
     fi
     riscv64-unknown-elf-gcc --version
     riscv64-unknown-elf-size /out/main.elf

@@ -16,11 +16,20 @@ module xlr8ml_power_tb;
         .clk_0(clk), .resetn_0(resetn), .uart0_rxd_i_0(1'b1), .uart0_txd_o_0(uart_tx)
     );
 
+`ifdef AFIB_USE_GEMM_AWVALID
+    always @(posedge dut.gemm_awvalid) begin
+`else
     always @(posedge dut.m_awvalid) begin
+`endif
         if (resetn && !window_start) begin
 `ifdef AFIB_SAIF
+`ifdef AFIB_USE_ARADDR
+            if (dut.m_araddr[7:0] !== 8'h0c)
+                $fatal(1, "First operation should configure AFib Conv1D at offset 0x0c.");
+`else
             if (dut.m_awaddr[7:0] !== 8'h0c)
                 $fatal(1, "First operation should configure AFib Conv1D at offset 0x0c.");
+`endif
 `else
             if (dut.m_awaddr[7:0] !== 8'h10)
                 $fatal(1, "First operation should load A at offset 0x10.");

@@ -1,0 +1,2065 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.2 (win64) Build 5239630 Fri Nov 08 22:35:27 MST 2024
+| Date         : Thu Dec  3 11:01:32 2026
+| Host         : FabianCh running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type max -max_paths 30 -sort_by slack -file C:/Users/Fabia/Desktop/XLR8ML_Impl/board/neorv32_bringup/results/afib-conv1d-dsp-3cf9fe91ce/vivado_agentic_ai_reports/timing-methodology/results/soc_top30_paths.rpt
+| Design       : xlr8ml_nexys_top
+| Device       : 7a100t-csg324
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.580ns  (required time - arrival time)
+  Source:                 afib_target.conv1d/packing_reg/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            afib_target.conv1d/requantizer/multiplier_0_reg[4]/CE
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        9.144ns  (logic 0.456ns (4.987%)  route 8.688ns (95.013%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.093ns = ( 15.093 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.396ns
+    Clock Pessimism Removal (CPR):    0.267ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.793     5.396    afib_target.conv1d/clk_0_IBUF_BUFG
+    SLICE_X37Y24         FDCE                                         r  afib_target.conv1d/packing_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y24         FDCE (Prop_fdce_C_Q)         0.456     5.852 r  afib_target.conv1d/packing_reg/Q
+                         net (fo=116, routed)         8.688    14.540    afib_target.conv1d/requantizer/packing
+    SLICE_X48Y33         FDRE                                         r  afib_target.conv1d/requantizer/multiplier_0_reg[4]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.671    15.093    afib_target.conv1d/requantizer/clk_0_IBUF_BUFG
+    SLICE_X48Y33         FDRE                                         r  afib_target.conv1d/requantizer/multiplier_0_reg[4]/C
+                         clock pessimism              0.267    15.361    
+                         clock uncertainty           -0.035    15.325    
+    SLICE_X48Y33         FDRE (Setup_fdre_C_CE)      -0.205    15.120    afib_target.conv1d/requantizer/multiplier_0_reg[4]
+  -------------------------------------------------------------------
+                         required time                         15.120    
+                         arrival time                         -14.540    
+  -------------------------------------------------------------------
+                         slack                                  0.580    
+
+Slack (MET) :             0.862ns  (required time - arrival time)
+  Source:                 afib_target.conv1d/packing_reg/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            afib_target.conv1d/requantizer/valid_s_reg[0]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        9.036ns  (logic 0.456ns (5.046%)  route 8.580ns (94.954%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.036ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.092ns = ( 15.092 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.396ns
+    Clock Pessimism Removal (CPR):    0.267ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.793     5.396    afib_target.conv1d/clk_0_IBUF_BUFG
+    SLICE_X37Y24         FDCE                                         r  afib_target.conv1d/packing_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y24         FDCE (Prop_fdce_C_Q)         0.456     5.852 r  afib_target.conv1d/packing_reg/Q
+                         net (fo=116, routed)         8.580    14.432    afib_target.conv1d/requantizer/packing
+    SLICE_X46Y32         FDCE                                         r  afib_target.conv1d/requantizer/valid_s_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.670    15.092    afib_target.conv1d/requantizer/clk_0_IBUF_BUFG
+    SLICE_X46Y32         FDCE                                         r  afib_target.conv1d/requantizer/valid_s_reg[0]/C
+                         clock pessimism              0.267    15.360    
+                         clock uncertainty           -0.035    15.324    
+    SLICE_X46Y32         FDCE (Setup_fdce_C_D)       -0.031    15.293    afib_target.conv1d/requantizer/valid_s_reg[0]
+  -------------------------------------------------------------------
+                         required time                         15.293    
+                         arrival time                         -14.432    
+  -------------------------------------------------------------------
+                         slack                                  0.862    
+
+Slack (MET) :             0.920ns  (required time - arrival time)
+  Source:                 soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DIADI[29]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        8.777ns  (logic 4.698ns (53.528%)  route 4.079ns (46.472%))
+  Logic Levels:           11  (CARRY4=7 LUT3=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.027ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.971ns = ( 14.971 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.274ns
+    Clock Pessimism Removal (CPR):    0.276ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.672     5.274    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y12         RAMB36E1 (Prop_ramb36e1_CLKBWRCLK_DOBDO[7])
+                                                      2.454     7.728 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DOBDO[7]
+                         net (fo=13, routed)          1.330     9.058    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/rs2_data_o[7]
+    SLICE_X60Y60         LUT3 (Prop_lut3_I1_O)        0.150     9.208 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_10/O
+                         net (fo=3, routed)           0.825    10.033    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/cpu_alu_inst/p_0_in[7]
+    SLICE_X65Y60         LUT5 (Prop_lut5_I3_O)        0.348    10.381 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_6/O
+                         net (fo=1, routed)           0.000    10.381    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_6_n_0
+    SLICE_X65Y60         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    10.782 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.782    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][7]_i_1_n_0
+    SLICE_X65Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.896 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.896    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][11]_i_1_n_0
+    SLICE_X65Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.010 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.010    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][15]_i_1_n_0
+    SLICE_X65Y63         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.124 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.124    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][19]_i_1_n_0
+    SLICE_X65Y64         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.238 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.238    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][23]_i_1_n_0
+    SLICE_X65Y65         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.352 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][27]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.352    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][27]_i_1_n_0
+    SLICE_X65Y66         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.348    11.700 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][31]_i_2/O[1]
+                         net (fo=3, routed)           0.710    12.410    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/alu_add[29]
+    SLICE_X60Y66         LUT6 (Prop_lut6_I5_O)        0.303    12.713 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/arch_sram_async.regfile_reg_i_44/O
+                         net (fo=1, routed)           0.544    13.256    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst_n_348
+    SLICE_X60Y66         LUT6 (Prop_lut6_I3_O)        0.124    13.380 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/arch_sram_async.regfile_reg_i_8/O
+                         net (fo=1, routed)           0.671    14.051    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/rd_data_i[29]
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DIADI[29]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.549    14.971    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKARDCLK
+                         clock pessimism              0.276    15.247    
+                         clock uncertainty           -0.035    15.212    
+    RAMB36_X1Y12         RAMB36E1 (Setup_ramb36e1_CLKARDCLK_DIADI[29])
+                                                     -0.241    14.971    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg
+  -------------------------------------------------------------------
+                         required time                         14.971    
+                         arrival time                         -14.051    
+  -------------------------------------------------------------------
+                         slack                                  0.920    
+
+Slack (MET) :             1.023ns  (required time - arrival time)
+  Source:                 soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DIADI[15]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        8.673ns  (logic 4.226ns (48.725%)  route 4.447ns (51.275%))
+  Logic Levels:           7  (CARRY4=3 LUT3=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.027ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.971ns = ( 14.971 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.274ns
+    Clock Pessimism Removal (CPR):    0.276ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.672     5.274    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y12         RAMB36E1 (Prop_ramb36e1_CLKBWRCLK_DOBDO[7])
+                                                      2.454     7.728 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DOBDO[7]
+                         net (fo=13, routed)          1.330     9.058    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/rs2_data_o[7]
+    SLICE_X60Y60         LUT3 (Prop_lut3_I1_O)        0.150     9.208 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_10/O
+                         net (fo=3, routed)           0.825    10.033    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/cpu_alu_inst/p_0_in[7]
+    SLICE_X65Y60         LUT5 (Prop_lut5_I3_O)        0.348    10.381 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_6/O
+                         net (fo=1, routed)           0.000    10.381    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_6_n_0
+    SLICE_X65Y60         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    10.782 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.782    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][7]_i_1_n_0
+    SLICE_X65Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.896 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.896    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][11]_i_1_n_0
+    SLICE_X65Y62         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    11.225 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][15]_i_1/O[3]
+                         net (fo=3, routed)           0.815    12.040    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/alu_add[15]
+    SLICE_X59Y63         LUT6 (Prop_lut6_I5_O)        0.306    12.346 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/arch_sram_async.regfile_reg_i_72/O
+                         net (fo=1, routed)           0.609    12.954    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst_n_362
+    SLICE_X53Y62         LUT6 (Prop_lut6_I3_O)        0.124    13.078 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/arch_sram_async.regfile_reg_i_22/O
+                         net (fo=1, routed)           0.869    13.947    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/rd_data_i[15]
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DIADI[15]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.549    14.971    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKARDCLK
+                         clock pessimism              0.276    15.247    
+                         clock uncertainty           -0.035    15.212    
+    RAMB36_X1Y12         RAMB36E1 (Setup_ramb36e1_CLKARDCLK_DIADI[15])
+                                                     -0.241    14.971    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg
+  -------------------------------------------------------------------
+                         required time                         14.971    
+                         arrival time                         -13.947    
+  -------------------------------------------------------------------
+                         slack                                  1.023    
+
+Slack (MET) :             1.057ns  (required time - arrival time)
+  Source:                 afib_target.conv1d/packing_reg/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            afib_target.conv1d/requantizer/multiplier_0_reg[17]/CE
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        8.704ns  (logic 0.456ns (5.239%)  route 8.248ns (94.761%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.093ns = ( 15.093 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.396ns
+    Clock Pessimism Removal (CPR):    0.267ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.793     5.396    afib_target.conv1d/clk_0_IBUF_BUFG
+    SLICE_X37Y24         FDCE                                         r  afib_target.conv1d/packing_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y24         FDCE (Prop_fdce_C_Q)         0.456     5.852 r  afib_target.conv1d/packing_reg/Q
+                         net (fo=116, routed)         8.248    14.100    afib_target.conv1d/requantizer/packing
+    SLICE_X50Y35         FDRE                                         r  afib_target.conv1d/requantizer/multiplier_0_reg[17]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.671    15.093    afib_target.conv1d/requantizer/clk_0_IBUF_BUFG
+    SLICE_X50Y35         FDRE                                         r  afib_target.conv1d/requantizer/multiplier_0_reg[17]/C
+                         clock pessimism              0.267    15.361    
+                         clock uncertainty           -0.035    15.325    
+    SLICE_X50Y35         FDRE (Setup_fdre_C_CE)      -0.169    15.156    afib_target.conv1d/requantizer/multiplier_0_reg[17]
+  -------------------------------------------------------------------
+                         required time                         15.156    
+                         arrival time                         -14.100    
+  -------------------------------------------------------------------
+                         slack                                  1.057    
+
+Slack (MET) :             1.076ns  (required time - arrival time)
+  Source:                 soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DIADI[23]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        8.621ns  (logic 4.454ns (51.667%)  route 4.167ns (48.333%))
+  Logic Levels:           9  (CARRY4=5 LUT3=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.027ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.971ns = ( 14.971 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.274ns
+    Clock Pessimism Removal (CPR):    0.276ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.672     5.274    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y12         RAMB36E1 (Prop_ramb36e1_CLKBWRCLK_DOBDO[7])
+                                                      2.454     7.728 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DOBDO[7]
+                         net (fo=13, routed)          1.330     9.058    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/rs2_data_o[7]
+    SLICE_X60Y60         LUT3 (Prop_lut3_I1_O)        0.150     9.208 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_10/O
+                         net (fo=3, routed)           0.825    10.033    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/cpu_alu_inst/p_0_in[7]
+    SLICE_X65Y60         LUT5 (Prop_lut5_I3_O)        0.348    10.381 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_6/O
+                         net (fo=1, routed)           0.000    10.381    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_6_n_0
+    SLICE_X65Y60         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    10.782 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.782    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][7]_i_1_n_0
+    SLICE_X65Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.896 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.896    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][11]_i_1_n_0
+    SLICE_X65Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.010 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.010    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][15]_i_1_n_0
+    SLICE_X65Y63         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.124 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.124    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][19]_i_1_n_0
+    SLICE_X65Y64         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    11.453 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][23]_i_1/O[3]
+                         net (fo=3, routed)           0.845    12.298    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/alu_add[23]
+    SLICE_X60Y65         LUT6 (Prop_lut6_I5_O)        0.306    12.604 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/arch_sram_async.regfile_reg_i_56/O
+                         net (fo=1, routed)           0.496    13.100    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst_n_354
+    SLICE_X60Y65         LUT6 (Prop_lut6_I3_O)        0.124    13.224 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/arch_sram_async.regfile_reg_i_14/O
+                         net (fo=1, routed)           0.671    13.895    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/rd_data_i[23]
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DIADI[23]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.549    14.971    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKARDCLK
+                         clock pessimism              0.276    15.247    
+                         clock uncertainty           -0.035    15.212    
+    RAMB36_X1Y12         RAMB36E1 (Setup_ramb36e1_CLKARDCLK_DIADI[23])
+                                                     -0.241    14.971    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg
+  -------------------------------------------------------------------
+                         required time                         14.971    
+                         arrival time                         -13.895    
+  -------------------------------------------------------------------
+                         slack                                  1.076    
+
+Slack (MET) :             1.113ns  (required time - arrival time)
+  Source:                 soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DIADI[26]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        8.584ns  (logic 4.491ns (52.320%)  route 4.093ns (47.680%))
+  Logic Levels:           10  (CARRY4=6 LUT3=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.027ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.971ns = ( 14.971 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.274ns
+    Clock Pessimism Removal (CPR):    0.276ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.672     5.274    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y12         RAMB36E1 (Prop_ramb36e1_CLKBWRCLK_DOBDO[7])
+                                                      2.454     7.728 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DOBDO[7]
+                         net (fo=13, routed)          1.330     9.058    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/rs2_data_o[7]
+    SLICE_X60Y60         LUT3 (Prop_lut3_I1_O)        0.150     9.208 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_10/O
+                         net (fo=3, routed)           0.825    10.033    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/cpu_alu_inst/p_0_in[7]
+    SLICE_X65Y60         LUT5 (Prop_lut5_I3_O)        0.348    10.381 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_6/O
+                         net (fo=1, routed)           0.000    10.381    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_6_n_0
+    SLICE_X65Y60         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    10.782 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.782    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][7]_i_1_n_0
+    SLICE_X65Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.896 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.896    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][11]_i_1_n_0
+    SLICE_X65Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.010 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.010    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][15]_i_1_n_0
+    SLICE_X65Y63         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.124 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.124    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][19]_i_1_n_0
+    SLICE_X65Y64         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.238 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.238    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][23]_i_1_n_0
+    SLICE_X65Y65         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256    11.494 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][27]_i_1/O[2]
+                         net (fo=3, routed)           0.703    12.197    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/alu_add[26]
+    SLICE_X58Y66         LUT6 (Prop_lut6_I5_O)        0.302    12.499 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/arch_sram_async.regfile_reg_i_50/O
+                         net (fo=1, routed)           0.572    13.071    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst_n_351
+    SLICE_X58Y64         LUT6 (Prop_lut6_I3_O)        0.124    13.195 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/arch_sram_async.regfile_reg_i_11/O
+                         net (fo=1, routed)           0.663    13.858    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/rd_data_i[26]
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DIADI[26]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.549    14.971    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKARDCLK
+                         clock pessimism              0.276    15.247    
+                         clock uncertainty           -0.035    15.212    
+    RAMB36_X1Y12         RAMB36E1 (Setup_ramb36e1_CLKARDCLK_DIADI[26])
+                                                     -0.241    14.971    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg
+  -------------------------------------------------------------------
+                         required time                         14.971    
+                         arrival time                         -13.858    
+  -------------------------------------------------------------------
+                         slack                                  1.113    
+
+Slack (MET) :             1.131ns  (required time - arrival time)
+  Source:                 afib_target.conv1d/packing_reg/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            afib_target.conv1d/requantizer/multiplier_0_reg[18]/CE
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        8.515ns  (logic 0.456ns (5.355%)  route 8.059ns (94.645%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.114ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.086ns = ( 15.086 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.396ns
+    Clock Pessimism Removal (CPR):    0.195ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.793     5.396    afib_target.conv1d/clk_0_IBUF_BUFG
+    SLICE_X37Y24         FDCE                                         r  afib_target.conv1d/packing_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y24         FDCE (Prop_fdce_C_Q)         0.456     5.852 r  afib_target.conv1d/packing_reg/Q
+                         net (fo=116, routed)         8.059    13.911    afib_target.conv1d/requantizer/packing
+    SLICE_X52Y36         FDRE                                         r  afib_target.conv1d/requantizer/multiplier_0_reg[18]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.664    15.086    afib_target.conv1d/requantizer/clk_0_IBUF_BUFG
+    SLICE_X52Y36         FDRE                                         r  afib_target.conv1d/requantizer/multiplier_0_reg[18]/C
+                         clock pessimism              0.195    15.282    
+                         clock uncertainty           -0.035    15.246    
+    SLICE_X52Y36         FDRE (Setup_fdre_C_CE)      -0.205    15.041    afib_target.conv1d/requantizer/multiplier_0_reg[18]
+  -------------------------------------------------------------------
+                         required time                         15.041    
+                         arrival time                         -13.911    
+  -------------------------------------------------------------------
+                         slack                                  1.131    
+
+Slack (MET) :             1.158ns  (required time - arrival time)
+  Source:                 afib_target.conv1d/packing_reg/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            afib_target.conv1d/requantizer/multiplier_0_reg[3]/CE
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        8.487ns  (logic 0.456ns (5.373%)  route 8.031ns (94.627%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.115ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.085ns = ( 15.085 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.396ns
+    Clock Pessimism Removal (CPR):    0.195ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.793     5.396    afib_target.conv1d/clk_0_IBUF_BUFG
+    SLICE_X37Y24         FDCE                                         r  afib_target.conv1d/packing_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y24         FDCE (Prop_fdce_C_Q)         0.456     5.852 r  afib_target.conv1d/packing_reg/Q
+                         net (fo=116, routed)         8.031    13.882    afib_target.conv1d/requantizer/packing
+    SLICE_X55Y34         FDRE                                         r  afib_target.conv1d/requantizer/multiplier_0_reg[3]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.663    15.085    afib_target.conv1d/requantizer/clk_0_IBUF_BUFG
+    SLICE_X55Y34         FDRE                                         r  afib_target.conv1d/requantizer/multiplier_0_reg[3]/C
+                         clock pessimism              0.195    15.281    
+                         clock uncertainty           -0.035    15.245    
+    SLICE_X55Y34         FDRE (Setup_fdre_C_CE)      -0.205    15.040    afib_target.conv1d/requantizer/multiplier_0_reg[3]
+  -------------------------------------------------------------------
+                         required time                         15.040    
+                         arrival time                         -13.882    
+  -------------------------------------------------------------------
+                         slack                                  1.158    
+
+Slack (MET) :             1.174ns  (required time - arrival time)
+  Source:                 soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DIADI[30]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        8.523ns  (logic 4.605ns (54.032%)  route 3.918ns (45.968%))
+  Logic Levels:           11  (CARRY4=7 LUT3=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.027ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.971ns = ( 14.971 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.274ns
+    Clock Pessimism Removal (CPR):    0.276ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.672     5.274    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y12         RAMB36E1 (Prop_ramb36e1_CLKBWRCLK_DOBDO[7])
+                                                      2.454     7.728 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DOBDO[7]
+                         net (fo=13, routed)          1.330     9.058    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/rs2_data_o[7]
+    SLICE_X60Y60         LUT3 (Prop_lut3_I1_O)        0.150     9.208 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_10/O
+                         net (fo=3, routed)           0.825    10.033    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/cpu_alu_inst/p_0_in[7]
+    SLICE_X65Y60         LUT5 (Prop_lut5_I3_O)        0.348    10.381 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_6/O
+                         net (fo=1, routed)           0.000    10.381    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_6_n_0
+    SLICE_X65Y60         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    10.782 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.782    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][7]_i_1_n_0
+    SLICE_X65Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.896 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.896    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][11]_i_1_n_0
+    SLICE_X65Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.010 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.010    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][15]_i_1_n_0
+    SLICE_X65Y63         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.124 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.124    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][19]_i_1_n_0
+    SLICE_X65Y64         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.238 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.238    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][23]_i_1_n_0
+    SLICE_X65Y65         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.352 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][27]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.352    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][27]_i_1_n_0
+    SLICE_X65Y66         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256    11.608 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][31]_i_2/O[2]
+                         net (fo=3, routed)           0.680    12.288    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/alu_add[30]
+    SLICE_X59Y66         LUT6 (Prop_lut6_I5_O)        0.302    12.590 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/arch_sram_async.regfile_reg_i_42/O
+                         net (fo=1, routed)           0.404    12.994    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst_n_347
+    SLICE_X59Y65         LUT6 (Prop_lut6_I3_O)        0.124    13.118 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/arch_sram_async.regfile_reg_i_7/O
+                         net (fo=1, routed)           0.679    13.797    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/rd_data_i[30]
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DIADI[30]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.549    14.971    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKARDCLK
+                         clock pessimism              0.276    15.247    
+                         clock uncertainty           -0.035    15.212    
+    RAMB36_X1Y12         RAMB36E1 (Setup_ramb36e1_CLKARDCLK_DIADI[30])
+                                                     -0.241    14.971    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg
+  -------------------------------------------------------------------
+                         required time                         14.971    
+                         arrival time                         -13.797    
+  -------------------------------------------------------------------
+                         slack                                  1.174    
+
+Slack (MET) :             1.190ns  (required time - arrival time)
+  Source:                 soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DIADI[28]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        8.506ns  (logic 4.581ns (53.853%)  route 3.925ns (46.147%))
+  Logic Levels:           11  (CARRY4=7 LUT3=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.027ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.971ns = ( 14.971 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.274ns
+    Clock Pessimism Removal (CPR):    0.276ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.672     5.274    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y12         RAMB36E1 (Prop_ramb36e1_CLKBWRCLK_DOBDO[7])
+                                                      2.454     7.728 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DOBDO[7]
+                         net (fo=13, routed)          1.330     9.058    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/rs2_data_o[7]
+    SLICE_X60Y60         LUT3 (Prop_lut3_I1_O)        0.150     9.208 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_10/O
+                         net (fo=3, routed)           0.825    10.033    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/cpu_alu_inst/p_0_in[7]
+    SLICE_X65Y60         LUT5 (Prop_lut5_I3_O)        0.348    10.381 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_6/O
+                         net (fo=1, routed)           0.000    10.381    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_6_n_0
+    SLICE_X65Y60         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    10.782 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.782    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][7]_i_1_n_0
+    SLICE_X65Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.896 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.896    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][11]_i_1_n_0
+    SLICE_X65Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.010 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.010    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][15]_i_1_n_0
+    SLICE_X65Y63         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.124 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.124    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][19]_i_1_n_0
+    SLICE_X65Y64         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.238 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.238    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][23]_i_1_n_0
+    SLICE_X65Y65         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.352 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][27]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.352    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][27]_i_1_n_0
+    SLICE_X65Y66         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.235    11.587 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][31]_i_2/O[0]
+                         net (fo=3, routed)           0.551    12.138    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/alu_add[28]
+    SLICE_X61Y66         LUT6 (Prop_lut6_I5_O)        0.299    12.437 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/arch_sram_async.regfile_reg_i_46/O
+                         net (fo=1, routed)           0.436    12.873    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst_n_349
+    SLICE_X60Y66         LUT6 (Prop_lut6_I3_O)        0.124    12.997 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/arch_sram_async.regfile_reg_i_9/O
+                         net (fo=1, routed)           0.784    13.781    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/rd_data_i[28]
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DIADI[28]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.549    14.971    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKARDCLK
+                         clock pessimism              0.276    15.247    
+                         clock uncertainty           -0.035    15.212    
+    RAMB36_X1Y12         RAMB36E1 (Setup_ramb36e1_CLKARDCLK_DIADI[28])
+                                                     -0.241    14.971    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg
+  -------------------------------------------------------------------
+                         required time                         14.971    
+                         arrival time                         -13.781    
+  -------------------------------------------------------------------
+                         slack                                  1.190    
+
+Slack (MET) :             1.223ns  (required time - arrival time)
+  Source:                 soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DIADI[31]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        8.474ns  (logic 4.682ns (55.253%)  route 3.792ns (44.747%))
+  Logic Levels:           11  (CARRY4=7 LUT3=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.027ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.971ns = ( 14.971 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.274ns
+    Clock Pessimism Removal (CPR):    0.276ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.672     5.274    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y12         RAMB36E1 (Prop_ramb36e1_CLKBWRCLK_DOBDO[7])
+                                                      2.454     7.728 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DOBDO[7]
+                         net (fo=13, routed)          1.330     9.058    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/rs2_data_o[7]
+    SLICE_X60Y60         LUT3 (Prop_lut3_I1_O)        0.150     9.208 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_10/O
+                         net (fo=3, routed)           0.825    10.033    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/cpu_alu_inst/p_0_in[7]
+    SLICE_X65Y60         LUT5 (Prop_lut5_I3_O)        0.348    10.381 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_6/O
+                         net (fo=1, routed)           0.000    10.381    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_6_n_0
+    SLICE_X65Y60         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    10.782 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.782    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][7]_i_1_n_0
+    SLICE_X65Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.896 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.896    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][11]_i_1_n_0
+    SLICE_X65Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.010 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.010    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][15]_i_1_n_0
+    SLICE_X65Y63         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.124 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.124    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][19]_i_1_n_0
+    SLICE_X65Y64         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.238 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.238    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][23]_i_1_n_0
+    SLICE_X65Y65         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.352 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][27]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.352    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][27]_i_1_n_0
+    SLICE_X65Y66         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    11.681 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][31]_i_2/O[3]
+                         net (fo=3, routed)           0.569    12.250    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/alu_add[31]
+    SLICE_X58Y66         LUT6 (Prop_lut6_I5_O)        0.306    12.556 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/arch_sram_async.regfile_reg_i_40/O
+                         net (fo=1, routed)           0.491    13.047    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst_n_345
+    SLICE_X58Y64         LUT6 (Prop_lut6_I3_O)        0.124    13.171 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/arch_sram_async.regfile_reg_i_6/O
+                         net (fo=1, routed)           0.577    13.748    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/rd_data_i[31]
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DIADI[31]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.549    14.971    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKARDCLK
+                         clock pessimism              0.276    15.247    
+                         clock uncertainty           -0.035    15.212    
+    RAMB36_X1Y12         RAMB36E1 (Setup_ramb36e1_CLKARDCLK_DIADI[31])
+                                                     -0.241    14.971    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg
+  -------------------------------------------------------------------
+                         required time                         14.971    
+                         arrival time                         -13.748    
+  -------------------------------------------------------------------
+                         slack                                  1.223    
+
+Slack (MET) :             1.243ns  (required time - arrival time)
+  Source:                 soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DIADI[11]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        8.454ns  (logic 4.112ns (48.642%)  route 4.342ns (51.358%))
+  Logic Levels:           6  (CARRY4=2 LUT3=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.027ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.971ns = ( 14.971 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.274ns
+    Clock Pessimism Removal (CPR):    0.276ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.672     5.274    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y12         RAMB36E1 (Prop_ramb36e1_CLKBWRCLK_DOBDO[7])
+                                                      2.454     7.728 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DOBDO[7]
+                         net (fo=13, routed)          1.330     9.058    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/rs2_data_o[7]
+    SLICE_X60Y60         LUT3 (Prop_lut3_I1_O)        0.150     9.208 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_10/O
+                         net (fo=3, routed)           0.825    10.033    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/cpu_alu_inst/p_0_in[7]
+    SLICE_X65Y60         LUT5 (Prop_lut5_I3_O)        0.348    10.381 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_6/O
+                         net (fo=1, routed)           0.000    10.381    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_6_n_0
+    SLICE_X65Y60         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    10.782 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.782    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][7]_i_1_n_0
+    SLICE_X65Y61         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.329    11.111 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][11]_i_1/O[3]
+                         net (fo=3, routed)           1.042    12.153    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/alu_add[11]
+    SLICE_X54Y62         LUT6 (Prop_lut6_I5_O)        0.306    12.459 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/arch_sram_async.regfile_reg_i_80/O
+                         net (fo=1, routed)           0.409    12.868    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst_n_366
+    SLICE_X52Y62         LUT6 (Prop_lut6_I3_O)        0.124    12.992 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/arch_sram_async.regfile_reg_i_26/O
+                         net (fo=1, routed)           0.736    13.728    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/rd_data_i[11]
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DIADI[11]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.549    14.971    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKARDCLK
+                         clock pessimism              0.276    15.247    
+                         clock uncertainty           -0.035    15.212    
+    RAMB36_X1Y12         RAMB36E1 (Setup_ramb36e1_CLKARDCLK_DIADI[11])
+                                                     -0.241    14.971    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg
+  -------------------------------------------------------------------
+                         required time                         14.971    
+                         arrival time                         -13.728    
+  -------------------------------------------------------------------
+                         slack                                  1.243    
+
+Slack (MET) :             1.263ns  (required time - arrival time)
+  Source:                 afib_target.conv1d/packing_reg/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            afib_target.conv1d/requantizer/multiplier_0_reg[0]/CE
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        8.384ns  (logic 0.456ns (5.439%)  route 7.928ns (94.561%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.113ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.087ns = ( 15.087 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.396ns
+    Clock Pessimism Removal (CPR):    0.195ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.793     5.396    afib_target.conv1d/clk_0_IBUF_BUFG
+    SLICE_X37Y24         FDCE                                         r  afib_target.conv1d/packing_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y24         FDCE (Prop_fdce_C_Q)         0.456     5.852 r  afib_target.conv1d/packing_reg/Q
+                         net (fo=116, routed)         7.928    13.780    afib_target.conv1d/requantizer/packing
+    SLICE_X53Y37         FDRE                                         r  afib_target.conv1d/requantizer/multiplier_0_reg[0]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.665    15.087    afib_target.conv1d/requantizer/clk_0_IBUF_BUFG
+    SLICE_X53Y37         FDRE                                         r  afib_target.conv1d/requantizer/multiplier_0_reg[0]/C
+                         clock pessimism              0.195    15.283    
+                         clock uncertainty           -0.035    15.247    
+    SLICE_X53Y37         FDRE (Setup_fdre_C_CE)      -0.205    15.042    afib_target.conv1d/requantizer/multiplier_0_reg[0]
+  -------------------------------------------------------------------
+                         required time                         15.042    
+                         arrival time                         -13.780    
+  -------------------------------------------------------------------
+                         slack                                  1.263    
+
+Slack (MET) :             1.269ns  (required time - arrival time)
+  Source:                 soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DIADI[20]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        8.428ns  (logic 4.353ns (51.649%)  route 4.075ns (48.351%))
+  Logic Levels:           9  (CARRY4=5 LUT3=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.027ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.971ns = ( 14.971 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.274ns
+    Clock Pessimism Removal (CPR):    0.276ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.672     5.274    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y12         RAMB36E1 (Prop_ramb36e1_CLKBWRCLK_DOBDO[7])
+                                                      2.454     7.728 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DOBDO[7]
+                         net (fo=13, routed)          1.330     9.058    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/rs2_data_o[7]
+    SLICE_X60Y60         LUT3 (Prop_lut3_I1_O)        0.150     9.208 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_10/O
+                         net (fo=3, routed)           0.825    10.033    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/cpu_alu_inst/p_0_in[7]
+    SLICE_X65Y60         LUT5 (Prop_lut5_I3_O)        0.348    10.381 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_6/O
+                         net (fo=1, routed)           0.000    10.381    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_6_n_0
+    SLICE_X65Y60         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    10.782 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.782    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][7]_i_1_n_0
+    SLICE_X65Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.896 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.896    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][11]_i_1_n_0
+    SLICE_X65Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.010 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.010    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][15]_i_1_n_0
+    SLICE_X65Y63         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.124 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.124    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][19]_i_1_n_0
+    SLICE_X65Y64         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.235    11.359 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][23]_i_1/O[0]
+                         net (fo=3, routed)           0.906    12.265    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/alu_add[20]
+    SLICE_X54Y62         LUT6 (Prop_lut6_I5_O)        0.299    12.564 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/arch_sram_async.regfile_reg_i_62/O
+                         net (fo=1, routed)           0.291    12.855    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst_n_357
+    SLICE_X52Y62         LUT6 (Prop_lut6_I3_O)        0.124    12.979 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/arch_sram_async.regfile_reg_i_17/O
+                         net (fo=1, routed)           0.723    13.702    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/rd_data_i[20]
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DIADI[20]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.549    14.971    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKARDCLK
+                         clock pessimism              0.276    15.247    
+                         clock uncertainty           -0.035    15.212    
+    RAMB36_X1Y12         RAMB36E1 (Setup_ramb36e1_CLKARDCLK_DIADI[20])
+                                                     -0.241    14.971    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg
+  -------------------------------------------------------------------
+                         required time                         14.971    
+                         arrival time                         -13.702    
+  -------------------------------------------------------------------
+                         slack                                  1.269    
+
+Slack (MET) :             1.273ns  (required time - arrival time)
+  Source:                 soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DIADI[24]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        8.423ns  (logic 4.467ns (53.031%)  route 3.956ns (46.969%))
+  Logic Levels:           10  (CARRY4=6 LUT3=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.027ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.971ns = ( 14.971 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.274ns
+    Clock Pessimism Removal (CPR):    0.276ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.672     5.274    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y12         RAMB36E1 (Prop_ramb36e1_CLKBWRCLK_DOBDO[7])
+                                                      2.454     7.728 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DOBDO[7]
+                         net (fo=13, routed)          1.330     9.058    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/rs2_data_o[7]
+    SLICE_X60Y60         LUT3 (Prop_lut3_I1_O)        0.150     9.208 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_10/O
+                         net (fo=3, routed)           0.825    10.033    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/cpu_alu_inst/p_0_in[7]
+    SLICE_X65Y60         LUT5 (Prop_lut5_I3_O)        0.348    10.381 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_6/O
+                         net (fo=1, routed)           0.000    10.381    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_6_n_0
+    SLICE_X65Y60         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    10.782 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.782    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][7]_i_1_n_0
+    SLICE_X65Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.896 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.896    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][11]_i_1_n_0
+    SLICE_X65Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.010 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.010    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][15]_i_1_n_0
+    SLICE_X65Y63         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.124 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.124    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][19]_i_1_n_0
+    SLICE_X65Y64         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.238 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.238    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][23]_i_1_n_0
+    SLICE_X65Y65         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.235    11.473 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][27]_i_1/O[0]
+                         net (fo=3, routed)           0.671    12.144    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/alu_add[24]
+    SLICE_X61Y66         LUT6 (Prop_lut6_I5_O)        0.299    12.443 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/arch_sram_async.regfile_reg_i_54/O
+                         net (fo=1, routed)           0.403    12.846    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst_n_353
+    SLICE_X61Y66         LUT6 (Prop_lut6_I3_O)        0.124    12.970 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/arch_sram_async.regfile_reg_i_13/O
+                         net (fo=1, routed)           0.727    13.698    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/rd_data_i[24]
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DIADI[24]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.549    14.971    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKARDCLK
+                         clock pessimism              0.276    15.247    
+                         clock uncertainty           -0.035    15.212    
+    RAMB36_X1Y12         RAMB36E1 (Setup_ramb36e1_CLKARDCLK_DIADI[24])
+                                                     -0.241    14.971    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg
+  -------------------------------------------------------------------
+                         required time                         14.971    
+                         arrival time                         -13.698    
+  -------------------------------------------------------------------
+                         slack                                  1.273    
+
+Slack (MET) :             1.276ns  (required time - arrival time)
+  Source:                 soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DIADI[0]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        8.420ns  (logic 3.818ns (45.343%)  route 4.602ns (54.657%))
+  Logic Levels:           8  (CARRY4=4 LUT3=1 LUT5=2 LUT6=1)
+  Clock Path Skew:        -0.027ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.971ns = ( 14.971 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.274ns
+    Clock Pessimism Removal (CPR):    0.276ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.672     5.274    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y12         RAMB36E1 (Prop_ramb36e1_CLKBWRCLK_DOBDO[1])
+                                                      2.454     7.728 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DOBDO[1]
+                         net (fo=13, routed)          1.200     8.928    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/rs2_data_o[1]
+    SLICE_X65Y58         LUT3 (Prop_lut3_I1_O)        0.124     9.052 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/barrel_shifter.sreg[30]_i_3/O
+                         net (fo=41, routed)          0.603     9.655    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/ctrl_reg[alu_imm][4]_0[1]
+    SLICE_X60Y59         LUT6 (Prop_lut6_I5_O)        0.124     9.779 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/arch_sram_async.regfile_reg_i_270/O
+                         net (fo=1, routed)           0.471    10.250    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/arch_sram_async.regfile_reg_i_270_n_0
+    SLICE_X61Y59         CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.526    10.776 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/arch_sram_async.regfile_reg_i_258/CO[3]
+                         net (fo=1, routed)           0.000    10.776    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/arch_sram_async.regfile_reg_i_258_n_0
+    SLICE_X61Y60         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.890 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/arch_sram_async.regfile_reg_i_216/CO[3]
+                         net (fo=1, routed)           0.000    10.890    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/arch_sram_async.regfile_reg_i_216_n_0
+    SLICE_X61Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.004 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/arch_sram_async.regfile_reg_i_198/CO[3]
+                         net (fo=1, routed)           0.000    11.004    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/arch_sram_async.regfile_reg_i_198_n_0
+    SLICE_X61Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.118 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/arch_sram_async.regfile_reg_i_165/CO[3]
+                         net (fo=1, routed)           0.931    12.049    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/cpu_alu_inst/data2
+    SLICE_X54Y60         LUT5 (Prop_lut5_I0_O)        0.124    12.173 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/arch_sram_async.regfile_reg_i_101/O
+                         net (fo=1, routed)           0.501    12.675    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst_n_377
+    SLICE_X54Y58         LUT5 (Prop_lut5_I0_O)        0.124    12.799 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/arch_sram_async.regfile_reg_i_37/O
+                         net (fo=1, routed)           0.896    13.694    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/rd_data_i[0]
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DIADI[0]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.549    14.971    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKARDCLK
+                         clock pessimism              0.276    15.247    
+                         clock uncertainty           -0.035    15.212    
+    RAMB36_X1Y12         RAMB36E1 (Setup_ramb36e1_CLKARDCLK_DIADI[0])
+                                                     -0.241    14.971    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg
+  -------------------------------------------------------------------
+                         required time                         14.971    
+                         arrival time                         -13.695    
+  -------------------------------------------------------------------
+                         slack                                  1.276    
+
+Slack (MET) :             1.313ns  (required time - arrival time)
+  Source:                 afib_target.conv1d/array_inst/win_reg[20][7]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            afib_target.conv1d/array_inst/g_lane[10].g_oc[1].sum_reg[10][1]/A[10]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        4.942ns  (logic 0.580ns (11.735%)  route 4.362ns (88.265%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.224ns = ( 15.224 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.407ns
+    Clock Pessimism Removal (CPR):    0.195ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.804     5.407    afib_target.conv1d/array_inst/clk_0_IBUF_BUFG
+    SLICE_X27Y21         FDRE                                         r  afib_target.conv1d/array_inst/win_reg[20][7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X27Y21         FDRE (Prop_fdre_C_Q)         0.456     5.863 r  afib_target.conv1d/array_inst/win_reg[20][7]/Q
+                         net (fo=2, routed)           1.196     7.059    afib_target.conv1d/array_inst/win_reg[20]_120[7]
+    SLICE_X29Y18         LUT3 (Prop_lut3_I0_O)        0.124     7.183 r  afib_target.conv1d/array_inst/g_lane[10].g_oc[0].sum_reg[10][0]_i_2/O
+                         net (fo=46, routed)          3.166    10.349    afib_target.conv1d/array_inst/g_lane[10].g_oc[0].sum_reg[10][0]_i_2_n_0
+    DSP48_X2Y10          DSP48E1                                      r  afib_target.conv1d/array_inst/g_lane[10].g_oc[1].sum_reg[10][1]/A[10]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.802    15.224    afib_target.conv1d/array_inst/clk_0_IBUF_BUFG
+    DSP48_X2Y10          DSP48E1                                      r  afib_target.conv1d/array_inst/g_lane[10].g_oc[1].sum_reg[10][1]/CLK
+                         clock pessimism              0.195    15.419    
+                         clock uncertainty           -0.035    15.384    
+    DSP48_X2Y10          DSP48E1 (Setup_dsp48e1_CLK_A[10])
+                                                     -3.722    11.662    afib_target.conv1d/array_inst/g_lane[10].g_oc[1].sum_reg[10][1]
+  -------------------------------------------------------------------
+                         required time                         11.662    
+                         arrival time                         -10.349    
+  -------------------------------------------------------------------
+                         slack                                  1.313    
+
+Slack (MET) :             1.313ns  (required time - arrival time)
+  Source:                 afib_target.conv1d/array_inst/win_reg[20][7]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            afib_target.conv1d/array_inst/g_lane[10].g_oc[1].sum_reg[10][1]/A[9]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        4.942ns  (logic 0.580ns (11.735%)  route 4.362ns (88.265%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.224ns = ( 15.224 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.407ns
+    Clock Pessimism Removal (CPR):    0.195ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.804     5.407    afib_target.conv1d/array_inst/clk_0_IBUF_BUFG
+    SLICE_X27Y21         FDRE                                         r  afib_target.conv1d/array_inst/win_reg[20][7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X27Y21         FDRE (Prop_fdre_C_Q)         0.456     5.863 r  afib_target.conv1d/array_inst/win_reg[20][7]/Q
+                         net (fo=2, routed)           1.196     7.059    afib_target.conv1d/array_inst/win_reg[20]_120[7]
+    SLICE_X29Y18         LUT3 (Prop_lut3_I0_O)        0.124     7.183 r  afib_target.conv1d/array_inst/g_lane[10].g_oc[0].sum_reg[10][0]_i_2/O
+                         net (fo=46, routed)          3.166    10.349    afib_target.conv1d/array_inst/g_lane[10].g_oc[0].sum_reg[10][0]_i_2_n_0
+    DSP48_X2Y10          DSP48E1                                      r  afib_target.conv1d/array_inst/g_lane[10].g_oc[1].sum_reg[10][1]/A[9]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.802    15.224    afib_target.conv1d/array_inst/clk_0_IBUF_BUFG
+    DSP48_X2Y10          DSP48E1                                      r  afib_target.conv1d/array_inst/g_lane[10].g_oc[1].sum_reg[10][1]/CLK
+                         clock pessimism              0.195    15.419    
+                         clock uncertainty           -0.035    15.384    
+    DSP48_X2Y10          DSP48E1 (Setup_dsp48e1_CLK_A[9])
+                                                     -3.722    11.662    afib_target.conv1d/array_inst/g_lane[10].g_oc[1].sum_reg[10][1]
+  -------------------------------------------------------------------
+                         required time                         11.662    
+                         arrival time                         -10.349    
+  -------------------------------------------------------------------
+                         slack                                  1.313    
+
+Slack (MET) :             1.348ns  (required time - arrival time)
+  Source:                 soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DIADI[22]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        8.349ns  (logic 4.377ns (52.429%)  route 3.972ns (47.571%))
+  Logic Levels:           9  (CARRY4=5 LUT3=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.027ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.971ns = ( 14.971 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.274ns
+    Clock Pessimism Removal (CPR):    0.276ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.672     5.274    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y12         RAMB36E1 (Prop_ramb36e1_CLKBWRCLK_DOBDO[7])
+                                                      2.454     7.728 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DOBDO[7]
+                         net (fo=13, routed)          1.330     9.058    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/rs2_data_o[7]
+    SLICE_X60Y60         LUT3 (Prop_lut3_I1_O)        0.150     9.208 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_10/O
+                         net (fo=3, routed)           0.825    10.033    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/cpu_alu_inst/p_0_in[7]
+    SLICE_X65Y60         LUT5 (Prop_lut5_I3_O)        0.348    10.381 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_6/O
+                         net (fo=1, routed)           0.000    10.381    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_6_n_0
+    SLICE_X65Y60         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    10.782 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.782    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][7]_i_1_n_0
+    SLICE_X65Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.896 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.896    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][11]_i_1_n_0
+    SLICE_X65Y62         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.010 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.010    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][15]_i_1_n_0
+    SLICE_X65Y63         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    11.124 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    11.124    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][19]_i_1_n_0
+    SLICE_X65Y64         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256    11.380 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][23]_i_1/O[2]
+                         net (fo=3, routed)           0.573    11.953    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/alu_add[22]
+    SLICE_X60Y64         LUT6 (Prop_lut6_I5_O)        0.302    12.255 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/arch_sram_async.regfile_reg_i_58/O
+                         net (fo=1, routed)           0.572    12.828    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst_n_355
+    SLICE_X60Y62         LUT6 (Prop_lut6_I3_O)        0.124    12.952 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/arch_sram_async.regfile_reg_i_15/O
+                         net (fo=1, routed)           0.671    13.623    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/rd_data_i[22]
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DIADI[22]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.549    14.971    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKARDCLK
+                         clock pessimism              0.276    15.247    
+                         clock uncertainty           -0.035    15.212    
+    RAMB36_X1Y12         RAMB36E1 (Setup_ramb36e1_CLKARDCLK_DIADI[22])
+                                                     -0.241    14.971    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg
+  -------------------------------------------------------------------
+                         required time                         14.971    
+                         arrival time                         -13.623    
+  -------------------------------------------------------------------
+                         slack                                  1.348    
+
+Slack (MET) :             1.351ns  (required time - arrival time)
+  Source:                 soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_frontend_inst/FSM_onehot_fetch_reg[state][2]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        8.498ns  (logic 4.139ns (48.706%)  route 4.359ns (51.294%))
+  Logic Levels:           8  (CARRY4=3 LUT3=1 LUT5=2 LUT6=2)
+  Clock Path Skew:        -0.146ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.939ns = ( 14.939 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.272ns
+    Clock Pessimism Removal (CPR):    0.187ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.670     5.272    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y12         RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[3])
+                                                      2.454     7.726 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DOADO[3]
+                         net (fo=18, routed)          1.566     9.292    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/rs1_data_o[3]
+    SLICE_X58Y60         LUT6 (Prop_lut6_I0_O)        0.124     9.416 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/exc_buf[2]_i_43/O
+                         net (fo=1, routed)           0.000     9.416    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/exc_buf[2]_i_43_n_0
+    SLICE_X58Y60         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533     9.949 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/exc_buf_reg[2]_i_27/CO[3]
+                         net (fo=1, routed)           0.000     9.949    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/exc_buf_reg[2]_i_27_n_0
+    SLICE_X58Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.066 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/exc_buf_reg[2]_i_14/CO[3]
+                         net (fo=1, routed)           0.000    10.066    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/exc_buf_reg[2]_i_14_n_0
+    SLICE_X58Y62         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229    10.295 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/exc_buf_reg[2]_i_4/CO[2]
+                         net (fo=1, routed)           0.603    10.898    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/alu_cmp[0]
+    SLICE_X53Y62         LUT5 (Prop_lut5_I3_O)        0.310    11.208 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/exc_buf[2]_i_2/O
+                         net (fo=3, routed)           0.813    12.021    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/branch_taken
+    SLICE_X40Y60         LUT6 (Prop_lut6_I5_O)        0.124    12.145 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/r_pnt[1]_i_2/O
+                         net (fo=12, routed)          0.441    12.586    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_frontend_inst/prefetch_buffer[0].ipb_inst/restart
+    SLICE_X43Y59         LUT5 (Prop_lut5_I4_O)        0.124    12.710 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_frontend_inst/prefetch_buffer[0].ipb_inst/FSM_onehot_fetch[state][2]_i_3/O
+                         net (fo=2, routed)           0.936    13.646    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_frontend_inst/prefetch_buffer[0].ipb_inst/FSM_onehot_fetch[state][2]_i_3_n_0
+    SLICE_X32Y62         LUT3 (Prop_lut3_I1_O)        0.124    13.770 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_frontend_inst/prefetch_buffer[0].ipb_inst/FSM_onehot_fetch[state][2]_i_1/O
+                         net (fo=1, routed)           0.000    13.770    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_frontend_inst/prefetch_buffer[0].ipb_inst_n_26
+    SLICE_X32Y62         FDCE                                         r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_frontend_inst/FSM_onehot_fetch_reg[state][2]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.516    14.939    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_frontend_inst/clk_0_IBUF_BUFG
+    SLICE_X32Y62         FDCE                                         r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_frontend_inst/FSM_onehot_fetch_reg[state][2]/C
+                         clock pessimism              0.187    15.126    
+                         clock uncertainty           -0.035    15.090    
+    SLICE_X32Y62         FDCE (Setup_fdce_C_D)        0.031    15.121    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_frontend_inst/FSM_onehot_fetch_reg[state][2]
+  -------------------------------------------------------------------
+                         required time                         15.121    
+                         arrival time                         -13.770    
+  -------------------------------------------------------------------
+                         slack                                  1.351    
+
+Slack (MET) :             1.354ns  (required time - arrival time)
+  Source:                 afib_target.conv1d/packing_reg/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            afib_target.conv1d/requantizer/multiplier_0_reg[1]/CE
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        8.289ns  (logic 0.456ns (5.501%)  route 7.833ns (94.499%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.116ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.084ns = ( 15.084 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.396ns
+    Clock Pessimism Removal (CPR):    0.195ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.793     5.396    afib_target.conv1d/clk_0_IBUF_BUFG
+    SLICE_X37Y24         FDCE                                         r  afib_target.conv1d/packing_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y24         FDCE (Prop_fdce_C_Q)         0.456     5.852 r  afib_target.conv1d/packing_reg/Q
+                         net (fo=116, routed)         7.833    13.685    afib_target.conv1d/requantizer/packing
+    SLICE_X53Y33         FDRE                                         r  afib_target.conv1d/requantizer/multiplier_0_reg[1]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.662    15.084    afib_target.conv1d/requantizer/clk_0_IBUF_BUFG
+    SLICE_X53Y33         FDRE                                         r  afib_target.conv1d/requantizer/multiplier_0_reg[1]/C
+                         clock pessimism              0.195    15.280    
+                         clock uncertainty           -0.035    15.244    
+    SLICE_X53Y33         FDRE (Setup_fdre_C_CE)      -0.205    15.039    afib_target.conv1d/requantizer/multiplier_0_reg[1]
+  -------------------------------------------------------------------
+                         required time                         15.039    
+                         arrival time                         -13.685    
+  -------------------------------------------------------------------
+                         slack                                  1.354    
+
+Slack (MET) :             1.364ns  (required time - arrival time)
+  Source:                 afib_target.conv1d/array_inst/win_reg[20][7]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            afib_target.conv1d/array_inst/g_lane[10].g_oc[1].sum_reg[10][1]/A[20]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        4.891ns  (logic 0.580ns (11.859%)  route 4.311ns (88.141%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.224ns = ( 15.224 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.407ns
+    Clock Pessimism Removal (CPR):    0.195ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.804     5.407    afib_target.conv1d/array_inst/clk_0_IBUF_BUFG
+    SLICE_X27Y21         FDRE                                         r  afib_target.conv1d/array_inst/win_reg[20][7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X27Y21         FDRE (Prop_fdre_C_Q)         0.456     5.863 r  afib_target.conv1d/array_inst/win_reg[20][7]/Q
+                         net (fo=2, routed)           1.196     7.059    afib_target.conv1d/array_inst/win_reg[20]_120[7]
+    SLICE_X29Y18         LUT3 (Prop_lut3_I0_O)        0.124     7.183 r  afib_target.conv1d/array_inst/g_lane[10].g_oc[0].sum_reg[10][0]_i_2/O
+                         net (fo=46, routed)          3.115    10.298    afib_target.conv1d/array_inst/g_lane[10].g_oc[0].sum_reg[10][0]_i_2_n_0
+    DSP48_X2Y10          DSP48E1                                      r  afib_target.conv1d/array_inst/g_lane[10].g_oc[1].sum_reg[10][1]/A[20]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.802    15.224    afib_target.conv1d/array_inst/clk_0_IBUF_BUFG
+    DSP48_X2Y10          DSP48E1                                      r  afib_target.conv1d/array_inst/g_lane[10].g_oc[1].sum_reg[10][1]/CLK
+                         clock pessimism              0.195    15.419    
+                         clock uncertainty           -0.035    15.384    
+    DSP48_X2Y10          DSP48E1 (Setup_dsp48e1_CLK_A[20])
+                                                     -3.722    11.662    afib_target.conv1d/array_inst/g_lane[10].g_oc[1].sum_reg[10][1]
+  -------------------------------------------------------------------
+                         required time                         11.662    
+                         arrival time                         -10.298    
+  -------------------------------------------------------------------
+                         slack                                  1.364    
+
+Slack (MET) :             1.364ns  (required time - arrival time)
+  Source:                 afib_target.conv1d/array_inst/win_reg[20][7]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            afib_target.conv1d/array_inst/g_lane[10].g_oc[1].sum_reg[10][1]/A[22]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        4.891ns  (logic 0.580ns (11.859%)  route 4.311ns (88.141%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.224ns = ( 15.224 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.407ns
+    Clock Pessimism Removal (CPR):    0.195ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.804     5.407    afib_target.conv1d/array_inst/clk_0_IBUF_BUFG
+    SLICE_X27Y21         FDRE                                         r  afib_target.conv1d/array_inst/win_reg[20][7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X27Y21         FDRE (Prop_fdre_C_Q)         0.456     5.863 r  afib_target.conv1d/array_inst/win_reg[20][7]/Q
+                         net (fo=2, routed)           1.196     7.059    afib_target.conv1d/array_inst/win_reg[20]_120[7]
+    SLICE_X29Y18         LUT3 (Prop_lut3_I0_O)        0.124     7.183 r  afib_target.conv1d/array_inst/g_lane[10].g_oc[0].sum_reg[10][0]_i_2/O
+                         net (fo=46, routed)          3.115    10.298    afib_target.conv1d/array_inst/g_lane[10].g_oc[0].sum_reg[10][0]_i_2_n_0
+    DSP48_X2Y10          DSP48E1                                      r  afib_target.conv1d/array_inst/g_lane[10].g_oc[1].sum_reg[10][1]/A[22]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.802    15.224    afib_target.conv1d/array_inst/clk_0_IBUF_BUFG
+    DSP48_X2Y10          DSP48E1                                      r  afib_target.conv1d/array_inst/g_lane[10].g_oc[1].sum_reg[10][1]/CLK
+                         clock pessimism              0.195    15.419    
+                         clock uncertainty           -0.035    15.384    
+    DSP48_X2Y10          DSP48E1 (Setup_dsp48e1_CLK_A[22])
+                                                     -3.722    11.662    afib_target.conv1d/array_inst/g_lane[10].g_oc[1].sum_reg[10][1]
+  -------------------------------------------------------------------
+                         required time                         11.662    
+                         arrival time                         -10.298    
+  -------------------------------------------------------------------
+                         slack                                  1.364    
+
+Slack (MET) :             1.373ns  (required time - arrival time)
+  Source:                 afib_target.conv1d/array_inst/win_reg[20][7]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            afib_target.conv1d/array_inst/g_lane[10].g_oc[1].sum_reg[10][1]/A[11]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        4.882ns  (logic 0.580ns (11.879%)  route 4.302ns (88.121%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.224ns = ( 15.224 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.407ns
+    Clock Pessimism Removal (CPR):    0.195ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.804     5.407    afib_target.conv1d/array_inst/clk_0_IBUF_BUFG
+    SLICE_X27Y21         FDRE                                         r  afib_target.conv1d/array_inst/win_reg[20][7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X27Y21         FDRE (Prop_fdre_C_Q)         0.456     5.863 r  afib_target.conv1d/array_inst/win_reg[20][7]/Q
+                         net (fo=2, routed)           1.196     7.059    afib_target.conv1d/array_inst/win_reg[20]_120[7]
+    SLICE_X29Y18         LUT3 (Prop_lut3_I0_O)        0.124     7.183 r  afib_target.conv1d/array_inst/g_lane[10].g_oc[0].sum_reg[10][0]_i_2/O
+                         net (fo=46, routed)          3.106    10.289    afib_target.conv1d/array_inst/g_lane[10].g_oc[0].sum_reg[10][0]_i_2_n_0
+    DSP48_X2Y10          DSP48E1                                      r  afib_target.conv1d/array_inst/g_lane[10].g_oc[1].sum_reg[10][1]/A[11]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.802    15.224    afib_target.conv1d/array_inst/clk_0_IBUF_BUFG
+    DSP48_X2Y10          DSP48E1                                      r  afib_target.conv1d/array_inst/g_lane[10].g_oc[1].sum_reg[10][1]/CLK
+                         clock pessimism              0.195    15.419    
+                         clock uncertainty           -0.035    15.384    
+    DSP48_X2Y10          DSP48E1 (Setup_dsp48e1_CLK_A[11])
+                                                     -3.722    11.662    afib_target.conv1d/array_inst/g_lane[10].g_oc[1].sum_reg[10][1]
+  -------------------------------------------------------------------
+                         required time                         11.662    
+                         arrival time                         -10.289    
+  -------------------------------------------------------------------
+                         slack                                  1.373    
+
+Slack (MET) :             1.373ns  (required time - arrival time)
+  Source:                 soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DIADI[9]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        8.323ns  (logic 4.128ns (49.597%)  route 4.195ns (50.403%))
+  Logic Levels:           6  (CARRY4=2 LUT3=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.027ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.971ns = ( 14.971 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.274ns
+    Clock Pessimism Removal (CPR):    0.276ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.672     5.274    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y12         RAMB36E1 (Prop_ramb36e1_CLKBWRCLK_DOBDO[7])
+                                                      2.454     7.728 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DOBDO[7]
+                         net (fo=13, routed)          1.330     9.058    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/rs2_data_o[7]
+    SLICE_X60Y60         LUT3 (Prop_lut3_I1_O)        0.150     9.208 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_10/O
+                         net (fo=3, routed)           0.825    10.033    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/cpu_alu_inst/p_0_in[7]
+    SLICE_X65Y60         LUT5 (Prop_lut5_I3_O)        0.348    10.381 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_6/O
+                         net (fo=1, routed)           0.000    10.381    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req[addr][7]_i_6_n_0
+    SLICE_X65Y60         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    10.782 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000    10.782    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][7]_i_1_n_0
+    SLICE_X65Y61         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.348    11.130 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/req_reg[addr][11]_i_1/O[1]
+                         net (fo=3, routed)           0.864    11.993    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/alu_add[9]
+    SLICE_X55Y60         LUT6 (Prop_lut6_I5_O)        0.303    12.296 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/arch_sram_async.regfile_reg_i_84/O
+                         net (fo=1, routed)           0.436    12.733    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst_n_368
+    SLICE_X54Y60         LUT6 (Prop_lut6_I3_O)        0.124    12.857 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/arch_sram_async.regfile_reg_i_28/O
+                         net (fo=1, routed)           0.741    13.597    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/rd_data_i[9]
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DIADI[9]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.549    14.971    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKARDCLK
+                         clock pessimism              0.276    15.247    
+                         clock uncertainty           -0.035    15.212    
+    RAMB36_X1Y12         RAMB36E1 (Setup_ramb36e1_CLKARDCLK_DIADI[9])
+                                                     -0.241    14.971    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg
+  -------------------------------------------------------------------
+                         required time                         14.971    
+                         arrival time                         -13.597    
+  -------------------------------------------------------------------
+                         slack                                  1.373    
+
+Slack (MET) :             1.374ns  (required time - arrival time)
+  Source:                 soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/exec_reg[pc2][20]/CE
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        8.006ns  (logic 3.917ns (48.928%)  route 4.089ns (51.072%))
+  Logic Levels:           6  (CARRY4=3 LUT5=2 LUT6=1)
+  Clock Path Skew:        -0.155ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.930ns = ( 14.930 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.272ns
+    Clock Pessimism Removal (CPR):    0.187ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.670     5.272    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y12         RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[3])
+                                                      2.454     7.726 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DOADO[3]
+                         net (fo=18, routed)          1.566     9.292    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/rs1_data_o[3]
+    SLICE_X58Y60         LUT6 (Prop_lut6_I0_O)        0.124     9.416 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/exc_buf[2]_i_43/O
+                         net (fo=1, routed)           0.000     9.416    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/exc_buf[2]_i_43_n_0
+    SLICE_X58Y60         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533     9.949 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/exc_buf_reg[2]_i_27/CO[3]
+                         net (fo=1, routed)           0.000     9.949    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/exc_buf_reg[2]_i_27_n_0
+    SLICE_X58Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.066 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/exc_buf_reg[2]_i_14/CO[3]
+                         net (fo=1, routed)           0.000    10.066    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/exc_buf_reg[2]_i_14_n_0
+    SLICE_X58Y62         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229    10.295 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/exc_buf_reg[2]_i_4/CO[2]
+                         net (fo=1, routed)           0.603    10.898    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/alu_cmp[0]
+    SLICE_X53Y62         LUT5 (Prop_lut5_I3_O)        0.310    11.208 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/exc_buf[2]_i_2/O
+                         net (fo=3, routed)           0.945    12.154    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/branch_taken
+    SLICE_X46Y58         LUT5 (Prop_lut5_I1_O)        0.150    12.304 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/exec[pc2][31]_i_1/O
+                         net (fo=31, routed)          0.974    13.278    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/exec[pc2][31]_i_1_n_0
+    SLICE_X45Y67         FDCE                                         r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/exec_reg[pc2][20]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.507    14.930    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/clk_0_IBUF_BUFG
+    SLICE_X45Y67         FDCE                                         r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/exec_reg[pc2][20]/C
+                         clock pessimism              0.187    15.117    
+                         clock uncertainty           -0.035    15.081    
+    SLICE_X45Y67         FDCE (Setup_fdce_C_CE)      -0.429    14.652    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/exec_reg[pc2][20]
+  -------------------------------------------------------------------
+                         required time                         14.652    
+                         arrival time                         -13.278    
+  -------------------------------------------------------------------
+                         slack                                  1.374    
+
+Slack (MET) :             1.374ns  (required time - arrival time)
+  Source:                 soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/exec_reg[pc2][29]/CE
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        8.006ns  (logic 3.917ns (48.928%)  route 4.089ns (51.072%))
+  Logic Levels:           6  (CARRY4=3 LUT5=2 LUT6=1)
+  Clock Path Skew:        -0.155ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.930ns = ( 14.930 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.272ns
+    Clock Pessimism Removal (CPR):    0.187ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.670     5.272    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/clk_0_IBUF_BUFG
+    RAMB36_X1Y12         RAMB36E1                                     r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y12         RAMB36E1 (Prop_ramb36e1_CLKARDCLK_DOADO[3])
+                                                      2.454     7.726 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/arch_sram_async.regfile_reg/DOADO[3]
+                         net (fo=18, routed)          1.566     9.292    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/rs1_data_o[3]
+    SLICE_X58Y60         LUT6 (Prop_lut6_I0_O)        0.124     9.416 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/exc_buf[2]_i_43/O
+                         net (fo=1, routed)           0.000     9.416    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/exc_buf[2]_i_43_n_0
+    SLICE_X58Y60         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533     9.949 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/exc_buf_reg[2]_i_27/CO[3]
+                         net (fo=1, routed)           0.000     9.949    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/exc_buf_reg[2]_i_27_n_0
+    SLICE_X58Y61         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    10.066 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/exc_buf_reg[2]_i_14/CO[3]
+                         net (fo=1, routed)           0.000    10.066    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/exc_buf_reg[2]_i_14_n_0
+    SLICE_X58Y62         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.229    10.295 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_regfile_inst/exc_buf_reg[2]_i_4/CO[2]
+                         net (fo=1, routed)           0.603    10.898    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/alu_cmp[0]
+    SLICE_X53Y62         LUT5 (Prop_lut5_I3_O)        0.310    11.208 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/exc_buf[2]_i_2/O
+                         net (fo=3, routed)           0.945    12.154    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/branch_taken
+    SLICE_X46Y58         LUT5 (Prop_lut5_I1_O)        0.150    12.304 r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/exec[pc2][31]_i_1/O
+                         net (fo=31, routed)          0.974    13.278    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/exec[pc2][31]_i_1_n_0
+    SLICE_X45Y67         FDCE                                         r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/exec_reg[pc2][29]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.507    14.930    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/clk_0_IBUF_BUFG
+    SLICE_X45Y67         FDCE                                         r  soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/exec_reg[pc2][29]/C
+                         clock pessimism              0.187    15.117    
+                         clock uncertainty           -0.035    15.081    
+    SLICE_X45Y67         FDCE (Setup_fdce_C_CE)      -0.429    14.652    soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/exec_reg[pc2][29]
+  -------------------------------------------------------------------
+                         required time                         14.652    
+                         arrival time                         -13.278    
+  -------------------------------------------------------------------
+                         slack                                  1.374    
+
+Slack (MET) :             1.383ns  (required time - arrival time)
+  Source:                 afib_target.conv1d/packing_reg/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            afib_target.conv1d/requantizer/multiplier_0_reg[21]/CE
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        8.297ns  (logic 0.456ns (5.496%)  route 7.841ns (94.504%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.115ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.085ns = ( 15.085 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.396ns
+    Clock Pessimism Removal (CPR):    0.195ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.793     5.396    afib_target.conv1d/clk_0_IBUF_BUFG
+    SLICE_X37Y24         FDCE                                         r  afib_target.conv1d/packing_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y24         FDCE (Prop_fdce_C_Q)         0.456     5.852 r  afib_target.conv1d/packing_reg/Q
+                         net (fo=116, routed)         7.841    13.693    afib_target.conv1d/requantizer/packing
+    SLICE_X54Y34         FDRE                                         r  afib_target.conv1d/requantizer/multiplier_0_reg[21]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.663    15.085    afib_target.conv1d/requantizer/clk_0_IBUF_BUFG
+    SLICE_X54Y34         FDRE                                         r  afib_target.conv1d/requantizer/multiplier_0_reg[21]/C
+                         clock pessimism              0.195    15.281    
+                         clock uncertainty           -0.035    15.245    
+    SLICE_X54Y34         FDRE (Setup_fdre_C_CE)      -0.169    15.076    afib_target.conv1d/requantizer/multiplier_0_reg[21]
+  -------------------------------------------------------------------
+                         required time                         15.076    
+                         arrival time                         -13.693    
+  -------------------------------------------------------------------
+                         slack                                  1.383    
+
+Slack (MET) :             1.415ns  (required time - arrival time)
+  Source:                 afib_target.conv1d/array_inst/win_reg[20][7]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            afib_target.conv1d/array_inst/g_lane[10].g_oc[1].sum_reg[10][1]/A[7]
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk_pin  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk_pin rise@10.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        4.840ns  (logic 0.580ns (11.984%)  route 4.260ns (88.016%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.224ns = ( 15.224 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.407ns
+    Clock Pessimism Removal (CPR):    0.195ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000     0.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.482     1.482 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           2.025     3.506    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.602 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.804     5.407    afib_target.conv1d/array_inst/clk_0_IBUF_BUFG
+    SLICE_X27Y21         FDRE                                         r  afib_target.conv1d/array_inst/win_reg[20][7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X27Y21         FDRE (Prop_fdre_C_Q)         0.456     5.863 r  afib_target.conv1d/array_inst/win_reg[20][7]/Q
+                         net (fo=2, routed)           1.196     7.059    afib_target.conv1d/array_inst/win_reg[20]_120[7]
+    SLICE_X29Y18         LUT3 (Prop_lut3_I0_O)        0.124     7.183 r  afib_target.conv1d/array_inst/g_lane[10].g_oc[0].sum_reg[10][0]_i_2/O
+                         net (fo=46, routed)          3.064    10.247    afib_target.conv1d/array_inst/g_lane[10].g_oc[0].sum_reg[10][0]_i_2_n_0
+    DSP48_X2Y10          DSP48E1                                      r  afib_target.conv1d/array_inst/g_lane[10].g_oc[1].sum_reg[10][1]/A[7]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                     10.000    10.000 r  
+    E3                                                0.000    10.000 r  clk_0 (IN)
+                         net (fo=0)                   0.000    10.000    clk_0
+    E3                   IBUF (Prop_ibuf_I_O)         1.411    11.411 r  clk_0_IBUF_inst/O
+                         net (fo=1, routed)           1.920    13.331    clk_0_IBUF
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    13.422 r  clk_0_IBUF_BUFG_inst/O
+                         net (fo=5058, routed)        1.802    15.224    afib_target.conv1d/array_inst/clk_0_IBUF_BUFG
+    DSP48_X2Y10          DSP48E1                                      r  afib_target.conv1d/array_inst/g_lane[10].g_oc[1].sum_reg[10][1]/CLK
+                         clock pessimism              0.195    15.419    
+                         clock uncertainty           -0.035    15.384    
+    DSP48_X2Y10          DSP48E1 (Setup_dsp48e1_CLK_A[7])
+                                                     -3.722    11.662    afib_target.conv1d/array_inst/g_lane[10].g_oc[1].sum_reg[10][1]
+  -------------------------------------------------------------------
+                         required time                         11.662    
+                         arrival time                         -10.247    
+  -------------------------------------------------------------------
+                         slack                                  1.415    
+
+
+
+

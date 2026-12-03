@@ -82,12 +82,10 @@ begin
         saturate_mul(stage) <= saturate_mul(stage-1);
       end loop;
 
-      if valid_i = '1' then
-        raw_0 <= raw_i;
-        bias_0 <= bias_i;
-        multiplier_0 <= multiplier_i;
-        exponent_0 <= exponent_i;
-      end if;
+      raw_0 <= raw_i;
+      bias_0 <= bias_i;
+      multiplier_0 <= multiplier_i;
+      exponent_0 <= exponent_i;
       if valid_s(0) = '1' then
         biased_1 <= raw_0 + bias_0;
         multiplier_1 <= multiplier_0;

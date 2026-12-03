@@ -1,0 +1,46 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.2 (win64) Build 5239630 Fri Nov 08 22:35:27 MST 2024
+| Date         : Thu Dec  3 11:01:32 2026
+| Host         : FabianCh running 64-bit major release  (build 9200)
+| Command      : report_high_fanout_nets -max_nets 25 -file C:/Users/Fabia/Desktop/XLR8ML_Impl/board/neorv32_bringup/results/afib-conv1d-dsp-3cf9fe91ce/vivado_agentic_ai_reports/timing-methodology/results/soc_high_fanout.rpt
+| Design       : xlr8ml_nexys_top
+| Device       : xc7a100t
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+High Fan-out Nets Information
+
+1. Summary
+----------
+
++----------------------------------------------------------------------------------------------------------------+--------+-------------+
+| Net Name                                                                                                       | Fanout | Driver Type |
++----------------------------------------------------------------------------------------------------------------+--------+-------------+
+| afib_target.conv1d/requantizer/reset_sync_reg[1]                                                               |   1665 | LUT1        |
+| afib_target.conv1d/reset                                                                                       |   1128 | FDPE        |
+| afib_target.conv1d/array_inst/result                                                                           |   1024 | LUT5        |
+| soc/neorv32_top_inst/soc_generators.sys_reset_inst/rstn_sys                                                    |    879 | FDPE        |
+| soc/axi4_bridge.axi4_bridge_inst/Q[3]                                                                          |    445 | FDCE        |
+| soc/axi4_bridge.axi4_bridge_inst/Q[4]                                                                          |    444 | FDCE        |
+| afib_target.conv1d/array_inst/state_reg[1]                                                                     |    396 | FDRE        |
+| soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/Q[1]                      |    270 | FDCE        |
+| soc/axi4_bridge.axi4_bridge_inst/Q[2]                                                                          |    253 | FDCE        |
+| soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/Q[0]                      |    194 | FDCE        |
+| soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/ctrl[csr_addr][7]         |    181 | FDCE        |
+| afib_target.conv1d/packed_index_reg_n_0_[0]                                                                    |    152 | FDCE        |
+| afib_target.conv1d/out_group[0]                                                                                |    152 | FDCE        |
+| afib_target.conv1d/array_inst/stride2_r                                                                        |    150 | FDRE        |
+| soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/ctrl[csr_we]              |    146 | FDCE        |
+| afib_target.conv1d/out_group[1]                                                                                |    141 | FDCE        |
+| afib_target.conv1d/packed_index_reg_n_0_[2]                                                                    |    133 | FDCE        |
+| afib_target.conv1d/core_out_group_reg[0]_rep_n_0                                                               |    129 | FDCE        |
+| afib_target.conv1d/packed_index_reg[0]_rep_n_0                                                                 |    128 | FDCE        |
+| afib_target.conv1d/array_inst/prev_oob_reg_0                                                                   |    124 | FDSE        |
+| soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/exec_reg[ir][14]_rep__0_0 |    123 | FDCE        |
+| soc/neorv32_top_inst/core_complex_gen[0].core_complex_inst/cpu_inst/cpu_control_inst/exec_reg[ir][14]_rep_0    |    123 | FDCE        |
+| afib_target.conv1d/array_inst/prev_oob_reg_rep__0_n_0                                                          |    120 | FDSE        |
+| afib_target.conv1d/array_inst/prev_oob_reg_rep_n_0                                                             |    120 | FDSE        |
+| afib_target.conv1d/packing                                                                                     |    116 | FDCE        |
++----------------------------------------------------------------------------------------------------------------+--------+-------------+
+
+

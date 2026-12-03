@@ -1,0 +1,38 @@
+[AGENT UNDERSTANDING VERIFICATION CHECKLIST]
+Design Under Audit:
+  Top (Full SoC): xlr8ml_nexys_top (AFIB_1D=true, IMEM=64 KiB, DMEM=64 KiB, CPU_FAST_MUL_EN=true, CPU_FAST_SHIFT_EN=true)
+  Top (OOC Accel): xlr8ml_axi_conv1d_target (LANES=16, OUT_CH=2, RING_WORDS=256, WEIGHT_WORDS=1024)
+  Target Part: xc7a100tcsg324-1 (Speed Grade -1, Production 1.23)
+  Vivado Version: v.2024.2 (Build 5239630)
+  Clock Definition (constraints.xdc): create_clock -period 10.000 -name sys_clk_pin -waveform {0.000 5.000} [get_ports clk_0] (100.000 MHz)
+  OOC Clock Definition: create_clock -period 10.000 -name clk [get_ports clk] (100.000 MHz)
+
+Post-Route Timing Verification:
+  Full SoC: WNS = +0.580 ns (0/15858 failing), WHS = +0.054 ns (0/15858 failing), WPWS = 3.750 ns -> f_max_SoC = 106.16 MHz
+  OOC Accel: WNS = +1.171 ns (0/10902 failing), WHS = +0.098 ns (0/10902 failing), WPWS = 4.020 ns -> f_max_OOC = 113.26 MHz
+  check_timing: 0 no_clock, 0 unconstrained_internal_endpoints, 0 loops, 2 no_input_delay (resetn_0, uart0_rxd_i_0), 1 no_output_delay (uart0_txd_o_0)
+
+Methodology Violations Identified (report_methodology):
+  Full SoC (30 total):
+    - SYNTH-6 (23): RAM blocks without merged output register (2 accel: act_ram_reg, weight_ram_reg; 21 NEORV32 regfile/dmem/imem)
+    - SYNTH-10 (4): Wide 32x32 multiplier inferred in NEORV32 multiplier_core_parallel.multiplier_inst (frozen vendor IP)
+    - TIMING-18 (3): Async resetn_0, uart0_rxd_i_0, uart0_txd_o_0 lack set_input_delay/set_output_delay (or false_path for async UART/reset)
+  OOC Accel (389 total):
+    - SYNTH-6 (2): array_inst/act_ram_reg, array_inst/weight_ram_reg
+    - TIMING-18 (387): Raw AXI ports unconstrained in standalone OOC run (expected when not top-level pin-constrained)
+
+DRC Warnings Identified (report_drc - 0 Errors):
+  Full SoC (100 checks, CHECK-3 limit on REQP-1839 at 20):
+    - CFGBVS-1 (1): Missing CFGBVS/CONFIG_VOLTAGE properties on current_design
+    - DPIP-1 (30): DSP48E1 A[29:0] input not pipelined in g_lane[1..15].g_oc[0..1].sum_reg
+    - DPOP-1 (2): NEORV32 multiplier res0, res0__0 PREG=0
+    - DPOP-2 (36): 32 in conv1d array (MREG=0 on g_lane[0..15].g_oc[0..1].sum_reg) + 4 in NEORV32 multiplier
+    - PDRC-132 (1), PDRC-134 (1): SLICE_X24Y31 A6/B6 pair warning
+    - REQP-1839 (20 cap), REQP-1840 (8): Async reset/set registers driving BRAM WE/ADDR control pins
+  OOC Accel (89 checks):
+    - CFGBVS-1 (1), DPIP-1 (30), DPOP-2 (32), REQP-1839 (18 on weight_ram_reg), REQP-1840 (8 on act_ram_reg)
+
+Critical Path Root Causes for f_max Limitation:
+  1. SoC Worst Path (+0.580 ns): afib_target.conv1d/packing_reg/Q -> requantizer/multiplier_0_reg[4]/CE (0 LUTs, 8.688 ns route = 95.01% of 9.144 ns; fanout=116 CE net).
+  2. SoC CPU Bound (+0.920 ns, ~110.1 MHz): NEORV32 regfile_reg -> ALU CARRY4 chain -> regfile_reg (11 logic levels, 8.777 ns).
+  3. Accel Internal DSP Bound (OOC +1.171 ns / SoC +1.313 ns): unpipelined win_reg/stride2_r_reg -> DSP48E1/A with MREG=0, AREG=0 (DPIP-1 + DPOP-2).
