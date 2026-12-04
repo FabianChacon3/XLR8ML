@@ -1,6 +1,6 @@
 # Catálogo de lecturas de XLR8ML
 
-La [guía de inicio](00_Empezar_aqui.md) contiene el mapa de carpetas, el orden de estudio y la propuesta experimental. Este catálogo sirve para localizar las fuentes y sus fichas. La biblioteca contiene **73 PDFs físicos, 67 archivos PDF distintos por SHA-256 y 53 PDFs técnicos con ficha**.
+La [guía de inicio](00_Empezar_aqui.md) contiene el mapa de carpetas, el orden de estudio y la propuesta experimental. Este catálogo sirve para localizar las fuentes y sus fichas. La biblioteca contiene **74 PDFs físicos, 68 archivos PDF distintos por SHA-256 y 54 PDFs técnicos con ficha**.
 
 ## Documentos del proyecto
 
@@ -59,6 +59,7 @@ Core y runtimes, instrucciones personalizadas y alternativas de integración. [C
 - [Design of a neural network inference engine based on RISC-V architecture](<../03_RISCV_Integracion_y_Runtimes/Wang_RINE_RISCV_2026.pdf>) — **PDF LEÍDO**.
 - [A Survey on RISC-V-Based Machine Learning Ecosystem](<../03_RISCV_Integracion_y_Runtimes/Kalapothas_et_al_2023_Survey_RISCV_ML_Ecosystem.pdf>) — **PDF LEÍDO**.
 - [Garofalo et al. · PULP-NN](<../03_RISCV_Integracion_y_Runtimes/PULP_NN_Garofalo_et_al.pdf>) — **PDF LEÍDO**.
+- [Colombo et al. · Matching Architecture to Workload: Comparing RISC-V Parallel Accelerators for Energy-Efficient Embedded Computing](<../03_RISCV_Integracion_y_Runtimes/Colombo_et_al_2026_Matching_Architecture_to_Workload_arXiv_2611.25947v1.pdf>) — **PDF LEÍDO**.
 
 ### 04 · Optimizaciones TinyML y Modelos
 

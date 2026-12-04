@@ -1,6 +1,6 @@
 # Banco simulado de transporte AXI en NEORV32
 
-Este ensayo mide escritura y lectura de bloques por la ruta NEORV32 → XBUS → puente AXI4 → memoria de eco. Usa el puente de la revisión de NEORV32 archivada en `vendor/`. El modelo responde a transacciones de palabra de 32 bits en una ventana de 1 KiB en `0xF0000000`. El ensayo usa accesos simples, sin ráfagas.
+Este ensayo mide escritura y lectura de bloques por la ruta NEORV32 → XBUS → puente AXI4 → memoria `AXI-Echo`. Usa el puente de la revisión de NEORV32 archivada en `vendor/`. El modelo responde a transacciones de palabra de 32 bits en una ventana de 1 KiB en `0xF0000000`. El ensayo usa accesos simples, sin ráfagas.
 
 El firmware corre a 100 MHz simulados con RV32IM, 16 KiB de IMEM y 8 KiB de DMEM, sin cachés y con el registro intermedio de XBUS habilitado. El banco conserva el perfil base observado en el proyecto de Vivado para esos parámetros. La memoria AXI es un modelo del banco. La simulación prepara el protocolo y la captura de ciclos que se repetirán con la memoria del diseño físico.
 
@@ -48,4 +48,4 @@ La alternativa en Linux con GHDL y el toolchain RISC-V de IIC-OSIC-TOOLS es `bas
 
 ## Llevarlo a la Nexys
 
-Habilitar el maestro AXI4 del IP en una copia de `neorv32_TG` y conectar la memoria de eco, por ejemplo con AXI BRAM Controller. Reutilizar el mapa de direcciones y compilar el firmware con UART físico (`SIM_UART=0`). Cuando la Nexys esté disponible en febrero, verificar el arranque y repetir los mismos bloques y patrones. La comparación de ciclos entre GHDL y placa debe indicar la latencia y configuración de la memoria usada en cada caso.
+Habilitar el maestro AXI4 del IP en una copia de `neorv32_TG` y conectar la memoria `AXI-Echo`, por ejemplo con AXI BRAM Controller. Reutilizar el mapa de direcciones y compilar el firmware con UART físico (`SIM_UART=0`). Cuando la Nexys esté disponible en febrero, verificar el arranque y repetir los mismos bloques y patrones. La comparación de ciclos entre GHDL y placa debe indicar la latencia y configuración de la memoria usada en cada caso.

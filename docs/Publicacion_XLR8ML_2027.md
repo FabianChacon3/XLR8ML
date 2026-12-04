@@ -61,7 +61,7 @@ Las metas de revista son alternativas de planificación. Si primero publican en 
 | **9 abr.** | PDF y datos de envío listos y probados en EasyChair. Confirmar anonimato, longitud, referencias y fecha de cierre. |
 | **13 abr.** | Cierre oficial publicado en el portal de autores de AICAS. |
 
-El [Plan TG, §§6.3–6.6](<00_Proyecto_y_Guias/Plan TG-26-ii (1).pdf#page=13>) fija la elección del ecosistema, el RTL, la validación bit a bit y la evaluación en placa. La [guía de trabajo](00_Proyecto_y_Guias/00_Empezar_aqui.md) conserva el diseño del experimento.
+El [Plan TG, secs. 6.3–6.6](<00_Proyecto_y_Guias/Plan TG-26-ii (1).pdf#page=13>) fija la elección del ecosistema, el RTL, la validación bit a bit y la evaluación en placa. La [guía de trabajo](00_Proyecto_y_Guias/00_Empezar_aqui.md) conserva el diseño del experimento.
 
 ## Evidencia que debe sobrevivir a la revisión
 
@@ -73,6 +73,6 @@ El [Plan TG, §§6.3–6.6](<00_Proyecto_y_Guias/Plan TG-26-ii (1).pdf#page=13>)
 
 ## Cómo usar el PDF recién incorporado
 
-**Sabatini et al.** ya plantean el punto de cruce entre CPU y FPGA. En el PDF local, §§2–3 y figura 4, describen un kernel sintético sobre AMD Kria KV260, con Arm Cortex‑A53, AXI4‑Lite de control y búfer DMA. La comparación deja trazables el tamaño, la intensidad, el tiempo y el resultado verificado. Es un antecedente directo para formular la pregunta y diseñar el barrido. [PDF local](02_Fundamentos_Dataflow_y_Roofline/Sabatini_et_al_2026_Offloading_Boundaries_CPU_FPGA.pdf#page=1) · [Ficha técnica](00_Proyecto_y_Guias/02_Fichas_tecnicas.md#sabatini-et-al-2026) · [Publicación y DOI](https://www.mdpi.com/3042-9013/1/3/12)
+**Sabatini et al.** ya plantean el punto de cruce entre CPU y FPGA. En el PDF local, secs. 2–3 y figura 4, describen un kernel sintético sobre AMD Kria KV260, con Arm Cortex‑A53, AXI4‑Lite de control y búfer DMA. La comparación deja trazables el tamaño, la intensidad, el tiempo y el resultado verificado. Es un antecedente directo para formular la pregunta y diseñar el barrido. [PDF local](02_Fundamentos_Dataflow_y_Roofline/Sabatini_et_al_2026_Offloading_Boundaries_CPU_FPGA.pdf#page=1) · [Ficha técnica](00_Proyecto_y_Guias/02_Fichas_tecnicas.md#sabatini-et-al-2026) · [Publicación y DOI](https://www.mdpi.com/3042-9013/1/3/12)
 
 La versión defendible de XLR8ML es **medir cómo las decisiones de transporte cambian el punto de cruce de operadores TinyML INT8/INT32 en un SoC RISC‑V abierto sobre Artix‑7**. Mostrar qué predice un modelo simple ajustado con parte de las formas y contrastarlo con formas restantes. La red del Plan TG da contexto a los tamaños y el porcentaje acelerable. Otras redes permiten comprobar si la conclusión se sostiene con patrones de carga distintos. La región donde el acelerador pierde frente a software también es un resultado si se explica con ciclos y bytes medidos.

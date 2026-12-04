@@ -21,10 +21,10 @@ El lanzador compila en Docker la imagen de IMEM de 16 KiB. [build-integrated.tcl
 | `0xf0000000–0xf00000ff` | Registro de control, A, B y acumulados para VWW y GEMM. En la compilación GEMM K=4, el rango implementado termina en `0xf000007f`. |
 | `0xf0000100–0xf00001c3` | Parámetros de requantización, habilitados por `-PackedInt8`. En ese modo, cuatro palabras en `0xf0000080–0xf000008f` devuelven los 16 resultados INT8 de la tesela. |
 | `0xf0000000–0xf00004c3`, modo `Conv` | Franja 3×3 8×4: activaciones en `+0x010`, pesos en `+0x100`, ocho palabras INT8 en `+0x300..+0x31c` y cuantización en `+0x400..+0x4c3`. |
-| `0xf0000000–0xf0001fff`, modo `Afib` | Conv1D temporal 16×2 (`AFIB_1D=true`, IMEM/DMEM 64 KiB, `fast_mul`/`fast_shift`): registro/estado `+0x000..+0x00c`, salida INT8 `+0x300..+0x31c`, cuantización `+0x400..+0x4c3`, push de activaciones `+0x800..+0xbff`, pesos en BRAM `+0x1000..+0x1fff` (eco deshabilitado en `AFIB_1D=true`). |
-| `0xf0001000–0xf00013ff` | Memoria de eco de 1.024 bytes con habilitación de escritura por byte. El firmware de eco cambia la dirección base en su copia temporal. |
+| `0xf0000000–0xf0001fff`, modo `Afib` | Conv1D temporal 16×2 (`AFIB_1D=true`, IMEM/DMEM 64 KiB, `fast_mul`/`fast_shift`): registro/estado `+0x000..+0x00c`, salida INT8 `+0x300..+0x31c`, cuantización `+0x400..+0x4c3`, push de activaciones `+0x800..+0xbff`, pesos en BRAM `+0x1000..+0x1fff` (`AXI-Echo` deshabilitado en `AFIB_1D=true`). |
+| `0xf0001000–0xf00013ff` | Memoria `AXI-Echo` de 1.024 bytes con habilitación de escritura por byte. El firmware `AXI-Echo` cambia la dirección base en su copia temporal. |
 
-Los dos agentes AXI derivan del [eco de referencia](../../experiments/axi_echo/README.md) y del [GEMM de referencia](../../experiments/axi_gemm/README.md). El SoC conserva un solo puente XBUS–AXI4. La ruta GEMM/VWW de placa usa el mapa base de esta réplica con el arreglo OS de 4×4. El eco se sintetizó como RAM distribuida. El reporte usa tiles físicos de BRAM de 36 Kib, con cada RAMB18 contado como medio tile.
+Los dos agentes AXI derivan del banco [`AXI-Echo` de referencia](../../experiments/axi_echo/README.md) y de [`GEMM-4x4` de referencia](../../experiments/axi_gemm/README.md). El SoC conserva un solo puente XBUS–AXI4. La ruta GEMM/VWW de placa usa el mapa base de esta réplica con el arreglo OS de 4×4. `AXI-Echo` se sintetizó como RAM distribuida. El reporte usa tiles físicos de BRAM de 36 Kib, con cada RAMB18 contado como medio tile.
 
 | Implementación enrutada | LUT | FF | Tiles BRAM | DSP | WNS / WHS (ns) | Evidencia |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -34,9 +34,9 @@ Los dos agentes AXI derivan del [eco de referencia](../../experiments/axi_echo/R
 | Conv 3×3 8×4, packed INT8, DSP | 24.713 | 9.486 | 7 | 36 | +0,096 / +0,039 | [Timing](results/conv-packed-int8-dsp-25276c471e/timing-routed.rpt) · [Recursos](results/conv-packed-int8-dsp-25276c471e/utilization-routed.rpt) · [Bitstream](results/conv-packed-int8-dsp-25276c471e/xlr8ml-integrated.bit) |
 | Afib Conv1D 16×2, 64 KiB, fast MUL/SHIFT, DSP | 4.400 | 4.934 | 22,5 | 40 | +0,580 / +0,054 | [Timing](results/afib-conv1d-dsp-3cf9fe91ce/timing-routed.rpt) · [Recursos](results/afib-conv1d-dsp-3cf9fe91ce/utilization-routed.rpt) · [BRAM](results/afib-conv1d-dsp-3cf9fe91ce/ram-routed.rpt) · [Bitstream](results/afib-conv1d-dsp-3cf9fe91ce/xlr8ml-integrated.bit) |
 | GEMM, K=4, DSP | 2.768 | 2.638 | 7 | 16 | +1,156 / +0,019 | [Timing](results/gemm-dsp-d7c2037a7e/timing-routed.rpt) · [Recursos](results/gemm-dsp-d7c2037a7e/utilization-routed.rpt) · [Bitstream](results/gemm-dsp-d7c2037a7e/xlr8ml-integrated.bit) |
-| Eco, K=8, DSP | 4.197 | 3.170 | 5 | 16 | +0,835 / +0,012 | [Timing](results/echo-dsp-e0295f56e1/timing-routed.rpt) · [Recursos](results/echo-dsp-e0295f56e1/utilization-routed.rpt) · [Bitstream](results/echo-dsp-e0295f56e1/xlr8ml-integrated.bit) |
+| `AXI-Echo`, K=8, DSP | 4.197 | 3.170 | 5 | 16 | +0,835 / +0,012 | [Timing](results/echo-dsp-e0295f56e1/timing-routed.rpt) · [Recursos](results/echo-dsp-e0295f56e1/utilization-routed.rpt) · [Bitstream](results/echo-dsp-e0295f56e1/xlr8ml-integrated.bit) |
 
-El mapeo automático incumplió setup en 23 destinos. El peor camino va de `issue_phase` al acumulador del arreglo. Se reutilizó el atributo DSP probado en la [síntesis aislada de la tesela](../../experiments/kalagi_os4x4/README.md). Vivado generó los bitstreams de eco, GEMM y VWW con cero errores DRC. Las dos corridas VWW usaron revisiones distintas de la fuente del firmware durante el desarrollo. Las huellas de cada binario y de su imagen IMEM acompañan sus reportes.
+El mapeo automático incumplió setup en 23 destinos. El peor camino va de `issue_phase` al acumulador del arreglo. Se reutilizó el atributo DSP probado en la [síntesis aislada de la tesela](../../experiments/kalagi_os4x4/README.md). Vivado generó los bitstreams de `AXI-Echo`, `GEMM-4x4` y `VWW-1x1` con cero errores DRC. Las dos corridas VWW usaron revisiones distintas de la fuente del firmware durante el desarrollo. Las huellas de cada binario y de su imagen IMEM acompañan sus reportes.
 
 ## Verificación funcional del top
 
@@ -44,7 +44,7 @@ Con el mismo top de la implementación y UART rápido de simulación, Vivado XSi
 
 | Vector | Resultado |
 | --- | --- |
-| Eco de 4 a 1.024 bytes, siete repeticiones por tamaño | 42 casos exactos, 2.443 palabras en cada sentido. [Log XSim](results/xsim-echo-b4ef44e4dc/simulation.log) |
+| `AXI-Echo` de 4 a 1.024 bytes, siete repeticiones por tamaño | 42 casos exactos, 2.443 palabras en cada sentido. [Log XSim](results/xsim-echo-b4ef44e4dc/simulation.log) |
 | GEMM, K=4 | 144 acumulados INT32 exactos y 11 ciclos de arreglo por caso. [Log XSim](results/xsim-gemm-97d73c1840/simulation.log) |
 | VWW, K=8, primer bloque | 64 salidas INT8 exactas y huella `fff65272`. [Log XSim](results/xsim-vww1-952f0f6900/simulation.log) |
 | VWW, K=8, 16 bloques | 1.024 salidas INT8 exactas y huella `1060897a`. C registró 708.203 ciclos y AXI 376.015. [Log XSim](results/xsim-vww16-d581e76559/simulation.log) |
@@ -62,7 +62,7 @@ Las dos corridas de XSim usaron NEORV32 `6232d44c`, la misma capa puntual con 16
 
 La reducción de latencia fue **78,2 %**. La ruta INT8 incluye 769 ciclos y 196 B de escritura de configuración por canal. Los bytes útiles de retorno bajaron **75 %**. El total de lecturas incluye 64 sondeos de estado en la ruta INT32 y 192 en la ruta INT8. La diferencia de ciclos combina la requantización en RTL y el nuevo tráfico de retorno.
 
-Los controles comprobaron 42 casos de eco en el top con `PACKED_INT8=true` y 144 acumulados exactos de GEMM en la configuración K=4. El bitstream con UART físico contiene el firmware de 576 bloques. Vivado cerró setup y hold a 100 MHz y generó el bitstream con cero errores DRC. El cotejo integrado en XSim cubrió 16 bloques. Las 36.864 salidas de la capa completa se verificaron en el banco de operador. [Eco](results/xsim-echo-packed-int8-2dbecbc058/simulation.log) · [GEMM](results/xsim-gemm-bd7a942436/simulation.log) · [Capa completa en el banco de operador](../../experiments/vww_axi/README.md#requantización-segmentada) · [Huellas de implementación](results/vww576-packed-int8-dsp-479c7d12a9/artifacts.sha256)
+Los controles comprobaron 42 casos de `AXI-Echo` en el top con `PACKED_INT8=true` y 144 acumulados exactos de `GEMM-4x4` en la configuración K=4. El bitstream con UART físico contiene el firmware de 576 bloques. Vivado cerró setup y hold a 100 MHz y generó el bitstream con cero errores DRC. El cotejo integrado en XSim cubrió 16 bloques. Las 36.864 salidas de la capa completa se verificaron en el banco de operador. [`AXI-Echo`](results/xsim-echo-packed-int8-2dbecbc058/simulation.log) · [`GEMM-4x4`](results/xsim-gemm-bd7a942436/simulation.log) · [Capa completa en el banco de operador](../../experiments/vww_axi/README.md#requantización-segmentada) · [Huellas de implementación](results/vww576-packed-int8-dsp-479c7d12a9/artifacts.sha256)
 
 ### Convolución 3×3 8×4 con retorno INT8
 
@@ -127,14 +127,14 @@ try {
 Write-Output "Resultados en $out"
 ```
 
-En Vivado GUI, `open_checkpoint` con la ruta al `.dcp` abre el diseño enrutado. Las conexiones RTL están en el top. Para el entorno original de `D:/TG_test`, el script de esquema acepta `-tclargs 8` para VWW y eco o `-tclargs 4` para GEMM. [Top VHDL](xlr8ml_nexys_top.vhd) · [Tcl de esquema del entorno original](open-schematic.tcl)
+En Vivado GUI, `open_checkpoint` con la ruta al `.dcp` abre el diseño enrutado. Las conexiones RTL están en el top. Para el entorno original de `D:/TG_test`, el script de esquema acepta `-tclargs 8` para VWW y `AXI-Echo` o `-tclargs 4` para `GEMM-4x4`. [Top VHDL](xlr8ml_nexys_top.vhd) · [Tcl de esquema del entorno original](open-schematic.tcl)
 
 ### Programar y cotejar la placa
 
 La consulta del 30 de noviembre de 2026 encontró **cero destinos JTAG**. La programación y las mediciones con la Nexys requieren que Hardware Manager detecte la placa. [Consulta JTAG del 30](results/jtag-2026-11-30-int8.log) · [Última consulta del 29](results/jtag-2026-11-29-1335.log) · [Tcl de consulta](check-jtag.tcl)
 
 1. Confirmar el dispositivo `xc7a100t` y el banner del bitstream [de diagnóstico](neorv32_profiler_base.bit), con UART a 19200 baudios, 8N1.
-2. Ejecutar eco, GEMM y VWW en ese orden con sus bitstreams y reiniciar la CPU para cada captura. El bitstream integrado arranca el firmware directamente desde IMEM.
+2. Ejecutar `AXI-Echo`, `GEMM-4x4` y `VWW-1x1` en ese orden con sus bitstreams y reiniciar la CPU para cada captura. El bitstream integrado arranca el firmware directamente desde IMEM.
 3. Validar cada captura UART con `python .\validate-board.py echo ruta.log`, `python .\validate-board.py gemm ruta.log`, `python .\validate-board.py vww ruta.log` para 16 bloques o `python .\validate-board.py afib ruta.log` para `CNN1` fin a fin. Para el firmware INT8 de capa completa, usar `python .\validate-board.py vww ruta.log ..\..\experiments\vww_axi\reference.json 576 --packed-int8`.
 4. Guardar la captura, la huella del bitstream, la configuración del core, memoria y reloj, los ciclos brutos y la calibración vacía de firmware. Comparar los ciclos de placa con la corrida XSim del mismo top y firmware.
 

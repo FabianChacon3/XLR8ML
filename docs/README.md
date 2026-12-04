@@ -9,7 +9,7 @@ El punto de entrada técnico sigue siendo el [README raíz](../README.md). Allí
 | Ruta | Contenido |
 | --- | --- |
 | [`00_Proyecto_y_Guias/`](00_Proyecto_y_Guias/) | Guía de inicio, catálogo de lecturas, fichas técnicas, comparación NEORV32–PULPissimo y Dockerfile del entorno. |
-| [`00_Proyecto_y_Guias/Material_de_consulta/`](00_Proyecto_y_Guias/Material_de_consulta/) | `Papers.csv` con metadatos y DOI, reportes de reproducibilidad de PULPissimo v7.0.0 en la Nexys y del eco DMA de XLR8ML. |
+| [`00_Proyecto_y_Guias/Material_de_consulta/`](00_Proyecto_y_Guias/Material_de_consulta/) | `Papers.csv` con metadatos y DOI, reportes de reproducibilidad de `PULPissimo-Ref` (`v7.0.0`) en la Nexys y del `AXI-Echo` con DMA de XLR8ML. |
 | [`Publicacion_XLR8ML_2027.md`](Publicacion_XLR8ML_2027.md) | Sedes, requisitos, fechas y evidencia mínima para publicar. |
 | [`99_Archivo_Fuera_de_Alcance/`](99_Archivo_Fuera_de_Alcance/) | Material complementario y, sobre todo, el historial documental: fichas por paper, notas de análisis, bitácora, auditoría y registros de reorganización. |
 | [`BIBLIOTECA_PDFS.md`](BIBLIOTECA_PDFS.md) | Inventario de los 73 PDFs de la biblioteca original que **no** se versionan. |
@@ -31,8 +31,8 @@ El script deja los archivos en la misma estructura relativa que esperan los docu
 
 - Los **datos y resultados de los ensayos** están en el repo, no en esta carpeta: [`experiments/`](../experiments/), [`results/`](../results/) y [`board/`](../board/).
 - El procedimiento para recrear PULPissimo v7.0.0 con 24 KiB de L2 está en [`00_Proyecto_y_Guias/Material_de_consulta/PULPissimo_v7.0.0_Nexys/reproducir.md`](00_Proyecto_y_Guias/Material_de_consulta/PULPissimo_v7.0.0_Nexys/reproducir.md). Los reportes de síntesis, colocación, enrutado, temporización y utilización están en la misma carpeta y en [`l2_24k/`](00_Proyecto_y_Guias/Material_de_consulta/PULPissimo_v7.0.0_Nexys/l2_24k/).
-- La evidencia del eco DMA archivada está en [`00_Proyecto_y_Guias/Material_de_consulta/XLR8ML_DMA/`](00_Proyecto_y_Guias/Material_de_consulta/XLR8ML_DMA/).
-- La comparación que cierra el §6.3 del Plan TG está en [`00_Proyecto_y_Guias/03_Comparacion_NEORV32_PULPissimo.md`](00_Proyecto_y_Guias/03_Comparacion_NEORV32_PULPissimo.md).
+- La evidencia del `AXI-Echo` con DMA archivada está en [`00_Proyecto_y_Guias/Material_de_consulta/XLR8ML_DMA/`](00_Proyecto_y_Guias/Material_de_consulta/XLR8ML_DMA/).
+- La comparación que cierra el sec. 6.3 del Plan TG está en [`00_Proyecto_y_Guias/03_Comparacion_NEORV32_PULPissimo.md`](00_Proyecto_y_Guias/03_Comparacion_NEORV32_PULPissimo.md).
 
 ## Qué quedó fuera
 

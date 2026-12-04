@@ -1,6 +1,6 @@
 # Inventario de PDFs no versionados
 
-La biblioteca original de `TG_Lectures` contiene **73 PDFs** que suman aproximadamente **190 MB**; **67** son distintos por SHA-256. No se versionan por tamaño y derechos de autor.
+La biblioteca original de `TG_Lectures` contiene **74 PDFs** que suman aproximadamente **192 MB** (`191,98 MiB`); **68** son distintos por SHA-256. No se versionan por tamaño y derechos de autor.
 
 Los documentos de `docs/` conservan enlaces relativos a estas rutas. Para abrirlos, adjunta la biblioteca local con `.\tools\attach-pdf-library.ps1 -Source ..\TG_Lectures` desde la raíz del repositorio. El script no modifica Git y `.gitignore` excluye `docs/**/*.pdf`.
 
@@ -34,6 +34,7 @@ Las carpetas `01_` a `05_` contienen únicamente PDFs, por lo que aparecen aquí
 | `02_Fundamentos_Dataflow_y_Roofline/Zong_et_al_2026_Fused_Systolic_Array.pdf` | 1,0 |
 | `03_RISCV_Integracion_y_Runtimes/Acelerador_hardware_TFLM.pdf` | 5,4 |
 | `03_RISCV_Integracion_y_Runtimes/CFU_Playground_marco_TinyML_FPGA.pdf` | 0,7 |
+| `03_RISCV_Integracion_y_Runtimes/Colombo_et_al_2026_Matching_Architecture_to_Workload_arXiv_2611.25947v1.pdf` | 1,8 |
 | `03_RISCV_Integracion_y_Runtimes/DARKSIDE_cluster_RISC-V_edge_DNN_2022.pdf` | 5,7 |
 | `03_RISCV_Integracion_y_Runtimes/Extension_RISC-V_DNN_sparse_FPGA_2024.pdf` | 0,8 |
 | `03_RISCV_Integracion_y_Runtimes/Extensiones_RISC-V_FPGA_inferencia_edge_2025.pdf` | 0,5 |

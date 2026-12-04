@@ -1,6 +1,6 @@
 # PULPissimo v7.0.0 con 24 KiB de L2 en la Nexys
 
-La variante parte de la compilación PULPissimo de referencia y reduce solo la capacidad de L2 y sus ventanas de dirección. Conserva el CV32E40P, la FPU, los periféricos, HWPE deshabilitado y los relojes de núcleo y SoC de 10 y 5 MHz. Los 24 KiB igualan la capacidad configurada del NEORV32 base. PULPissimo usa seis bancos de RAM escribible, mientras que NEORV32 separa IMEM de 16 KiB y DMEM de 8 KiB. [Configuración de referencia](../reproducir.md) · [Comparación §6.3](../../../03_Comparacion_NEORV32_PULPissimo.md)
+La variante parte de la compilación PULPissimo de referencia y reduce solo la capacidad de L2 y sus ventanas de dirección. Conserva el CV32E40P, la FPU, los periféricos, HWPE deshabilitado y los relojes de núcleo y SoC de 10 y 5 MHz. Los 24 KiB igualan la capacidad configurada del NEORV32 base. PULPissimo usa seis bancos de RAM escribible, mientras que NEORV32 separa IMEM de 16 KiB y DMEM de 8 KiB. [Configuración de referencia](../reproducir.md) · [Comparación sec. 6.3](../../../03_Comparacion_NEORV32_PULPissimo.md)
 
 ## Ventanas de memoria
 
@@ -14,9 +14,9 @@ Cada banco tiene 1.024 palabras de 32 bits. La variante conserva las tres direcc
 
 ## Comprobación de los bancos en XSim
 
-El banco aísla `l2_ram_multi_bank` con las macros XPM que usa el destino FPGA. Escribe patrones distintos en la primera y en la última palabra de cada banco. Verifica el handshake y coteja las 12 lecturas. El log terminó con `L2_24K_PASS,6,12`. El lanzador usa `--ignore_assertions` para la aserción concurrente del modelo SRAM externo que XSim reporta como incompatible. El banco comprueba respuestas y datos mediante condiciones procedimentales. La prueba accede directamente a los puertos de memoria. La comprobación del mapa mediante firmware del SoC y la comparativa de transporte siguen en el protocolo del §6.3. [Banco](l2_24k_tb.sv) · [Log de simulación](simulation.log)
+El banco aísla `l2_ram_multi_bank` con las macros XPM que usa el destino FPGA. Escribe patrones distintos en la primera y en la última palabra de cada banco. Verifica el handshake y coteja las 12 lecturas. El log terminó con `L2_24K_PASS,6,12`. El lanzador usa `--ignore_assertions` para la aserción concurrente del modelo SRAM externo que XSim reporta como incompatible. El banco comprueba respuestas y datos mediante condiciones procedimentales. La prueba accede directamente a los puertos de memoria. La comprobación del mapa mediante firmware del SoC y la comparativa de transporte siguen en el protocolo del sec. 6.3. [Banco](l2_24k_tb.sv) · [Log de simulación](simulation.log)
 
-El banco de eco con el SoC completo compiló y elaboró en XSim 2024.2. Su ejecución quedó en 0 ps durante la inicialización, antes de que el firmware emitiera resultados. [Código y diagnóstico](../../../../../experiments/soc_echo_common/results/pulpissimo-xsim/README.md)
+El banco `AXI-Echo` con el SoC completo compiló y elaboró en XSim 2024.2. Su ejecución quedó en 0 ps durante la inicialización, antes de que el firmware emitiera resultados. [Código y diagnóstico](../../../../../experiments/soc_echo_common/results/pulpissimo-xsim/README.md)
 
 ## Resultados de Vivado
 

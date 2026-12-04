@@ -1,6 +1,6 @@
 # Viabilidad del DMA interno de NEORV32 sobre AXI
 
-La prueba verifica si el DMA de NEORV32 puede escribir palabras desde DMEM en el destino AXI y recuperarlas de vuelta a DMEM. Reutiliza el puente XBUS–AXI4 y la memoria del banco de eco en `0xF0000000`. Este resultado mide solamente el transporte de palabras en XSim. [Banco de eco](../axi_echo/README.md) · [RTL del eco](../axi_echo/xlr8ml_axi_echo.vhd)
+La prueba verifica si el DMA de NEORV32 puede escribir palabras desde DMEM en el destino AXI y recuperarlas de vuelta a DMEM. Reutiliza el puente XBUS–AXI4 y la memoria del banco `AXI-Echo` en `0xF0000000`. Este resultado mide solamente el transporte de palabras en XSim. [Banco `AXI-Echo`](../axi_echo/README.md) · [RTL `AXI-Echo`](../axi_echo/xlr8ml_axi_echo.vhd)
 
 ## Método
 
@@ -20,7 +20,7 @@ XSim verificó **diez idas y vueltas con cero discrepancias**. El monitor AXI co
 | 256 | 1.635 | 1.711 | 3.346 | 1.734 | 1.718 | 3.452 |
 | 1.024 | 6.435 | 6.703 | 13.138 | 6.214 | 6.006 | 12.220 |
 
-La copia por CPU usó menos ciclos totales a 4, 32, 64 y 256 B. El DMA usó menos ciclos a 1.024 B. Esta comparación se limita al eco simulado, a los tamaños ensayados y al protocolo de sondeo. [Ciclos y sondeos](results/dma-echo-O3-bd565e210c/summary.csv) · [Log XSim](results/dma-echo-O3-bd565e210c/simulation.log) · [Huellas del RTL](results/dma-echo-O3-bd565e210c/rtl.sha256)
+La copia por CPU usó menos ciclos totales a 4, 32, 64 y 256 B. El DMA usó menos ciclos a 1.024 B. Esta comparación se limita a `AXI-Echo` simulado, a los tamaños ensayados y al protocolo de sondeo. [Ciclos y sondeos](results/dma-echo-O3-bd565e210c/summary.csv) · [Log XSim](results/dma-echo-O3-bd565e210c/simulation.log) · [Huellas del RTL](results/dma-echo-O3-bd565e210c/rtl.sha256)
 
 ## Repetir
 
