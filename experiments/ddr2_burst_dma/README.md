@@ -10,6 +10,8 @@ flowchart LR
     CPU <-->|carga y lectura local| BRAM["Búfer BRAM de 8 KiB"]
     CTRL --> DMA["Maestro AXI4 propio"]
     BRAM <--> DMA
+    DMA -.->|Modo directo| DMEM["Scratchpad de 64 KiB"]
+    DMEM <-->|Puerto B| CONV["Conv1D"]
     DMA <-->|INCR, hasta 32 palabras| MIG["AMD MIG 7 Series 4.2"]
     MIG <-->|DDR2 x16| DDR["DDR2 de 128 MiB"]
 ```
@@ -22,14 +24,14 @@ El motor mueve palabras alineadas de 32 bits en ambos sentidos. Acepta una orden
 
 | Dirección | Uso |
 |---|---|
-| `0xE0000000` al escribir | Bit 0 arranca. Bit 1 selecciona BRAM → DDR2 si vale 1, o DDR2 → BRAM si vale 0. Bit 2 limita a una palabra por transacción para el control experimental. |
+| `0xE0000000` al escribir | Bit 0 arranca. Bit 1 selecciona BRAM → DDR2 si vale 1, o DDR2 → BRAM si vale 0. Bit 2 limita a una palabra por transacción. Bit 3 selecciona DDR2 → DMEM en la variante con el puerto directo habilitado y requiere bit 1 a cero. |
 | `0xE0000000` al leer | Bits 0 `BUSY`, 1 `DONE`, 2 `ERROR`. Una orden nueva actualiza `DONE` y `ERROR`. |
 | `0xE0000004` | Offset en bytes desde el inicio de DDR2. |
-| `0xE0000008` | Offset en bytes desde el inicio del búfer BRAM. |
+| `0xE0000008` | Offset en bytes desde el inicio del búfer BRAM. Con bit 3, offset alineado desde `0x80000000`, el inicio de DMEM. |
 | `0xE000000C` | Número de bytes de la orden, mayor que cero y múltiplo de cuatro. |
 | `0xE0002000–0xE0003FFF` | Ventana del búfer BRAM. |
 
-La CPU programa una orden con escrituras de palabra, sondea el estado y lee el búfer tras `DONE` sin `ERROR`. Mientras el motor posee la BRAM, los accesos del host al búfer y las escrituras a los registros reciben `SLVERR`. La prueba desde NEORV32 muestra cómo preparar los datos y transferirlos a DDR2 y de vuelta a otra región del búfer. [Firmware de comprobación](firmware/main.c)
+La CPU programa una orden con escrituras de palabra y sondea el estado. Tras `DONE` sin `ERROR`, los datos están en el destino indicado por la orden. Mientras el motor tiene un descriptor activo, los accesos del host al búfer y las escrituras a los registros reciben `SLVERR`. La prueba desde NEORV32 muestra cómo preparar los datos y transferirlos a DDR2 y de vuelta a otra región del búfer. [Firmware de comprobación](firmware/main.c)
 
 ## Área en Vivado 2024.2
 
@@ -73,8 +75,11 @@ El banco conserva la configuración de AFib `32×2`, `PIPE_DSP=1`, `+Vec` y el s
 | `bram` | DMEM | Entrada lista al arrancar el contador. |
 | `single` | DDR2 | DMA por palabra al búfer y copia por CPU a DMEM. |
 | `burst` | DDR2 | DMA por ráfagas al mismo búfer y la misma copia a DMEM. |
+| `direct` | DDR2 | DMA por ráfagas directo a DMEM por el puerto compartido con Conv1D. |
 
-La CPU arranca con un reloj simulado de 12.307 ps de período. En los modos DDR2, el banco detiene el reloj con la primera escritura a los registros del DMA pendiente. Calibra MIG, precarga las muestras en el modelo Micron y reanuda la CPU con `ui_clk` del mismo período. El contador `mcycle` permanece detenido durante la preparación. En la ventana medida, el firmware programa el DMA, sondea su estado y copia el bloque completo a DMEM. El banco verifica 513 palabras leídas de DDR2 y de la ventana del DMA. Terminada la copia, CPU y acelerador vuelven al reloj simulado y el banco detiene el modelo de DDR2. Conv1D ejecuta la misma red en los tres modos. El oráculo Python comprueba Red 1, los logits y las huellas de etapas fuera de la ejecución de NEORV32.
+La CPU arranca con un reloj simulado de 12.307 ps de período. En los modos DDR2, el banco detiene el reloj con la primera escritura a los registros del DMA pendiente. Calibra MIG, precarga las muestras en el modelo Micron y reanuda la CPU con `ui_clk` del mismo período. El contador `mcycle` permanece detenido durante la preparación. En la ventana medida, el firmware programa el DMA y sondea su estado. En los modos con búfer intermedio también copia el bloque a DMEM y el banco verifica 513 lecturas de esa ventana. Una vez que el bloque está en DMEM, CPU y acelerador vuelven al reloj simulado y el banco detiene el modelo de DDR2. Conv1D ejecuta la misma red en todos los modos. El oráculo Python comprueba Red 1, los logits y las huellas de etapas fuera de la ejecución de NEORV32.
+
+La comparación inicial midió los tres modos de referencia.
 
 | Entrada | Transacciones AXI de lectura DDR2 | Petición DMA (ciclos) | Carga a DMEM (ciclos) | CNN1 E2E (ciclos) | Tiempo E2E |
 |---|---:|---:|---:|---:|---:|
@@ -88,9 +93,27 @@ Las tres corridas usaron 181.245 ciclos en Conv1D y produjeron los logits `[46, 
 
 En el CNN1 medido, la entrada residente en BRAM dio la menor latencia. Cuando la entrada reside en DDR2, las ráfagas amortizan el costo de las solicitudes de lectura. El interés de DDR2 para redes mayores es su capacidad para alojar pesos y tensores que exceden la BRAM. Este ensayo sólo movió la entrada de CNN1, de modo que la ganancia con pesos y activaciones en DDR2 sigue por medir.
 
+### Carga directa al scratchpad
+
+En modo `direct`, el DMA escribe cada palabra que devuelve MIG directamente en el búfer de entrada de Conv1D en DMEM. La CPU configura el descriptor, espera `DONE` y lanza la inferencia. El banco exige **513 escrituras directas con dirección y datos exactos** y **cero lecturas de la CPU al búfer intermedio**. Se mantienen el límite de 8 KiB por descriptor y la alineación de 32 bits. El DMA rechaza los destinos que desbordan los 64 KiB de DMEM. [Motor y destino](ddr2_burst_mmio.sv) · [Firmware](../afib_scratchpad/firmware/main.c) · [Banco de pruebas](cnn1_ddr2_tb.sv)
+
+Conv1D tiene prioridad de acceso al puerto compartido. Si está ocupado, el DMA mantiene pendiente el beat de lectura hasta poder escribirlo. El firmware usa el destino sólo después de `DONE` sin error. Durante la transferencia directa, el DMA y el scratchpad usan el mismo `ui_clk`. El modo mide la carga de la entrada de CNN1 y conserva los pesos locales. Una integración con Conv1D a 100 MHz requiere validar el cruce de reloj y el enrutado del conjunto. [Multiplexor del puerto](prepare_cnn1.py)
+
+Se repitieron el control BRAM y la carga por ráfagas con copia, con el mismo firmware y período de 12.307 ps que el modo directo.
+
+| Modo | Lecturas AXI de DDR2 | Lecturas CPU del búfer | Petición DMA (ciclos) | Carga a DMEM (ciclos) | CNN1 total (ciclos) | CNN1 total |
+|---|---:|---:|---:|---:|---:|---:|
+| `bram` | 0 | 0 | 0 | 0 | 1.171.282 | 14,415 ms |
+| `burst` | 17 | 513 | 1.080 | 13.961 | 1.185.258 | 14,587 ms |
+| `direct` | 17 | 0 | 1.075 | 1.139 | 1.172.436 | 14,429 ms |
+
+La carga directa redujo **91,84 %** los ciclos de carga y **1,08 %** el tiempo total frente a `burst`, un ahorro de 12.822 ciclos (0,158 ms). Frente a la entrada ya residente en BRAM, añadió 1.154 ciclos (0,014 ms, 0,10 %). Conv1D usó 181.245 ciclos en los tres casos. El oráculo confirmó los logits `[46, 1, 1]` y `stage_xor=a8a444b4`. [BRAM](results/cnn1-b40d0afa68/status.txt) · [DDR2 con copia](results/cnn1-a1f36d655f/status.txt) · [DDR2 directo](results/cnn1-75e1bfc2ca/status.txt)
+
+En síntesis aislada del DMA, habilitar el puerto directo pasó de **337 a 435 LUT** y de **265 a 266 registros**. Ambas configuraciones conservaron las dos BRAM36 del búfer de paso y cero DSP. Estas cifras corresponden al módulo `ddr2_burst_mmio`. El Tcl del ensayo directo recibe la ruta de `experiments/ddr2_burst_dma` y genera los informes en el directorio de trabajo de Vivado. [DMA sin puerto directo](results/dma-area-f4ade97f87/dma-only-utilization.rpt) · [DMA con puerto directo](results/dma-direct-area-f13c6f22ec/utilization.rpt) · [Tcl de síntesis](results/dma-direct-area-f13c6f22ec/synth.tcl)
+
 ```powershell
 $run = '.\experiments\ddr2_burst_dma\run.ps1'
-foreach ($mode in 'bram', 'single', 'burst') {
+foreach ($mode in 'bram', 'single', 'burst', 'direct') {
     & $run -Action cnn1 -Cnn1Mode $mode
 }
 ```
