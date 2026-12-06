@@ -1,0 +1,69 @@
+#-----------------------------------------------------------
+# Vivado v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Sat Dec  5 19:36:06 2026
+# Process ID         : 15628
+# Current directory  : C:/Users/Fabia/AppData/Local/Temp/xlr8ml-audit-jtag-19ee4008ae
+# Command line       : vivado.exe -mode batch -nojournal -log check-jtag.log -source C:\Users\Fabia\Desktop\XLR8ML_Impl\board\neorv32_bringup\check-jtag.tcl
+# Log file           : C:/Users/Fabia/AppData/Local/Temp/xlr8ml-audit-jtag-19ee4008ae/check-jtag.log
+# Journal file       : 
+# Running On         : FabianCh
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen AI 7 350 w/ Radeon 860M              
+# CPU Frequency      : 1996 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16233 MB
+# Swap memory        : 22548 MB
+# Total Virtual      : 38782 MB
+# Available Virtual  : 5226 MB
+#-----------------------------------------------------------
+source {C:\Users\Fabia\Desktop\XLR8ML_Impl\board\neorv32_bringup\check-jtag.tcl}
+# open_hw_manager
+# if {[catch {connect_hw_server -url localhost:3121} message]} {
+#     puts "XLR8ML_JTAG_SERVER_ERROR=$message"
+#     close_hw_manager
+#     error "Cannot query local JTAG targets."
+# }
+INFO: [Labtools 27-2285] Connecting to hw_server url TCP:localhost:3121
+INFO: [Labtools 27-2222] Launching hw_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+****** Xilinx hw_server v2024.2
+  **** Build date : Oct 29 2024 at 10:25:41
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+
+INFO: [Labtools 27-3415] Connecting to cs_server url TCP:localhost:0
+INFO: [Labtools 27-3417] Launching cs_server...
+INFO: [Labtools 27-2221] Launch Output:
+
+
+******** Xilinx cs_server v2024.2.0
+  ****** Build date   : Oct 30 2024-13:19:07
+    **** Build number : 2024.2.1730312347
+      ** Copyright 2017-2022 Xilinx, Inc. All Rights Reserved.
+      ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+
+
+connect_hw_server: Time (s): cpu = 00:00:00 ; elapsed = 00:00:06 . Memory (MB): peak = 320.828 ; gain = 5.383
+# set targets [get_hw_targets -quiet]
+# puts "XLR8ML_JTAG_TARGETS=[llength $targets]"
+XLR8ML_JTAG_TARGETS=0
+# foreach target $targets {
+#     if {[catch {open_hw_target $target} message]} {
+#         puts "XLR8ML_JTAG_TARGET_ERROR=$message"
+#         continue
+#     }
+#     foreach device [get_hw_devices -quiet] {
+#         puts "XLR8ML_JTAG_PART=[get_property PART $device]"
+#     }
+#     close_hw_target
+# }
+# disconnect_hw_server
+# close_hw_manager
+INFO: [Common 17-206] Exiting Vivado at Sat Dec  5 19:36:18 2026...

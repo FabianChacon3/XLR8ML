@@ -33,6 +33,7 @@ El script deja los archivos en la misma estructura relativa que esperan los docu
 - El procedimiento para recrear PULPissimo v7.0.0 con 24 KiB de L2 está en [`00_Proyecto_y_Guias/Material_de_consulta/PULPissimo_v7.0.0_Nexys/reproducir.md`](00_Proyecto_y_Guias/Material_de_consulta/PULPissimo_v7.0.0_Nexys/reproducir.md). Los reportes de síntesis, colocación, enrutado, temporización y utilización están en la misma carpeta y en [`l2_24k/`](00_Proyecto_y_Guias/Material_de_consulta/PULPissimo_v7.0.0_Nexys/l2_24k/).
 - La evidencia del `AXI-Echo` con DMA archivada está en [`00_Proyecto_y_Guias/Material_de_consulta/XLR8ML_DMA/`](00_Proyecto_y_Guias/Material_de_consulta/XLR8ML_DMA/).
 - La comparación que cierra el sec. 6.3 del Plan TG está en [`00_Proyecto_y_Guias/03_Comparacion_NEORV32_PULPissimo.md`](00_Proyecto_y_Guias/03_Comparacion_NEORV32_PULPissimo.md).
+- El diagrama de nivel superior, la auditoría de las variantes y los siguientes ensayos están en la guía de arquitectura. [XLR8ML por dentro](00_Proyecto_y_Guias/04_Top_level_y_auditoria.md)
 
 ## Qué quedó fuera
 

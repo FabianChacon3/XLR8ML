@@ -4,6 +4,8 @@
 
 La tesis estudia en qué tamaños y patrones de reutilización conviene delegar operadores TinyML a un acelerador desacoplado en la Nexys A7-100T. Este README es el punto de entrada del trabajo de implementación en `C:/Users/Fabia/Desktop/XLR8ML_Impl`. La documentación y la guía de lecturas están en `docs/`. [Guía del proyecto y bibliografía](docs/00_Proyecto_y_Guias/00_Empezar_aqui.md)
 
+El diagrama de nivel superior muestra el flujo de CPU, acelerador y memoria. La auditoría reúne las comprobaciones de las variantes y los siguientes ensayos. [Diagrama y auditoría](docs/00_Proyecto_y_Guias/04_Top_level_y_auditoria.md)
+
 El flujo actual compila firmware RISC-V con IIC-OSIC-TOOLS en Docker y ejecuta el RTL mixto en Vivado XSim 2024.2 sobre Windows. NEORV32 es el ecosistema de trabajo provisional. La ruta AXI del banco original usa `Xcfu` desactivada. El ensayo comparativo de VWW activa `Xcfu` e incluye una ruta de producto punto por instrucción. La CPU usa registros mapeados en memoria a través de XBUS y el puente AXI4 para invocar el arreglo. UART reporta resultados fuera de las ventanas de medición. [Flujo de compilación, simulación y medición](experiments/axi_gemm/GUIA_FLUJO.md) · [Comparación para el sec. 6.3 del Plan TG](docs/00_Proyecto_y_Guias/03_Comparacion_NEORV32_PULPissimo.md)
 
 ## Documentación
@@ -40,6 +42,12 @@ $vivado = 'C:/Xilinx/Vivado/2024.2/bin/vivado.bat'
 Para seguir con las mediciones del proyecto, consulta los procedimientos de [flujos de datos](experiments/conv_dataflows/README.md), [transferencias por DMA](experiments/axi_dma_probe/README.md) y [Visual Wake Words](experiments/vww_axi/README.md).
 
 ### Resultados comprobados
+
+El scratchpad de AFib comparte la DMEM de doble puerto con Conv1D. Su variante, informes y procedimiento están en el experimento. [AFib con scratchpad](experiments/afib_scratchpad/README.md)
+
+El banco de [transporte DDR2 ↔ BRAM](experiments/ddr2_transport/README.md) compara copia por CPU y por DMA interno de NEORV32 con un controlador MIG y el modelo de memoria de Vivado XSim. Incluye el control con datos residentes en BRAM y deja ciclos separados por dirección, paridad y conteos AXI.
+
+El banco de DMA AXI4 por ráfagas añade un maestro propio entre un búfer BRAM y MIG. Compara ráfagas de hasta 32 palabras con transacciones de una palabra en el mismo motor y registra el área de cada bloque. [Experimento y reproducción](experiments/ddr2_burst_dma/README.md)
 
 | Ensayo | Resultado |
 | --- | --- |
