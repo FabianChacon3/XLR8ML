@@ -1,0 +1,12 @@
+﻿toolchain=Vitis Windows
+gcc_effort=-O3
+rom_kib=16
+ram_kib=64
+riscv32-xilinx-elf-gcc.exe (GCC) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+   text	   data	    bss	    dec	    hex	filename
+   7584	      0	   1028	   8612	   21a4	C:\Users\Fabia\AppData\Local\Temp\ddr2-daecd89d49\firmware\main.elf
+full_sweep=False

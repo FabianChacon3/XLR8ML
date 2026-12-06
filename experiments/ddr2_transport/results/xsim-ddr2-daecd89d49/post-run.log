@@ -1,0 +1,13 @@
+run: Time (s): cpu = 00:00:10 ; elapsed = 00:28:41 . Memory (MB): peak = 1068.992 ; gain = 0.000
+## source -notrace {../../../../imports/xsim_options.tcl}
+ERROR: [Wavedata 42-471] Note: Nothing was found for the following items: /sim_tb_top . If this is not expected, then this item might have been removed in one of the optimizations. Please elborate the design with '-deubg all' to avoid this.
+ERROR: [Common 17-39] 'add_wave' failed due to earlier errors.
+xsim: Time (s): cpu = 00:00:10 ; elapsed = 00:28:43 . Memory (MB): peak = 1068.992 ; gain = 18.613
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'ddr2_probe_tb_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for 2ms
+launch_simulation: Time (s): cpu = 00:00:11 ; elapsed = 00:29:43 . Memory (MB): peak = 1068.992 ; gain = 20.691
+# close_sim
+INFO: xsimkernel Simulation Memory Usage: 104988 KB (Peak: 104988 KB), Simulation CPU Usage: 1709171 ms
+INFO: [Simtcl 6-16] Simulation closed
+# close_project
+INFO: [Common 17-206] Exiting Vivado at Fri Dec  4 17:32:15 2026...

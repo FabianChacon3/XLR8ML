@@ -1,0 +1,171 @@
+#-----------------------------------------------------------
+# Vivado v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Fri Dec  4 20:39:03 2026
+# Process ID         : 34076
+# Current directory  : C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49
+# Command line       : vivado.exe -mode batch -nojournal -log verify-wave-fix.log -source C:\Users\Fabia\AppData\Local\Temp\ddr2-daecd89d49\verify-wave-fix.tcl
+# Log file           : C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/verify-wave-fix.log
+# Journal file       : 
+# Running On         : FabianCh
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen AI 7 350 w/ Radeon 860M              
+# CPU Frequency      : 1996 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16233 MB
+# Swap memory        : 26542 MB
+# Total Virtual      : 42776 MB
+# Available Virtual  : 9769 MB
+#-----------------------------------------------------------
+source {C:\Users\Fabia\AppData\Local\Temp\ddr2-daecd89d49\verify-wave-fix.tcl}
+# open_project [file join [pwd] example ddr2_mig_ex ddr2_mig_ex.xpr]
+Scanning sources...
+Finished scanning sources
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/Vivado/2024.2/data/ip'.
+open_project: Time (s): cpu = 00:00:04 ; elapsed = 00:00:11 . Memory (MB): peak = 343.742 ; gain = 70.129
+# set sim [get_filesets sim_1]
+# set waves [get_files -of_objects $sim -filter {NAME =~ */xsim_options.tcl}]
+# if {[llength $waves] != 1} { error "Expected the original generated waveform file" }
+# remove_files -fileset sim_1 $waves
+# set_property xsim.simulate.runtime 1us $sim
+# launch_simulation -simset sim_1 -mode behavioral
+Command: launch_simulation  -simset sim_1 -mode behavioral
+INFO: [Vivado 12-12493] Simulation top is 'ddr2_probe_tb'
+WARNING: [Vivado 12-13340] Unable to auto find GCC executables from simulator install path! (path not set)
+INFO: [Vivado 12-5698] Checking validity of IPs in the design for the 'XSim' simulator...
+INFO: [Vivado 12-5682] Launching behavioral simulation in 'C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.sim/sim_1/behav/xsim'
+INFO: [Vivado 12-13660] Precompiled IP simulation library mode is enabled (default). The design IP libraries will be referenced from the compiled library path. Please note that if the precompiled version of the library is not found from the path or the IP is in locked state, then the library source files for these IPs will be compiled locally as part of the compile order.
+INFO: [Vivado 12-4795] Using compiled simulation libraries for IPs
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from 'C:/Xilinx/Vivado/2024.2/tps/boost_1_72_0'
+INFO: [USF-XSim-7] Finding pre-compiled libraries...
+INFO: [USF-XSim-11] File 'C:/Xilinx/Vivado/2024.2/data/xsim/xsim.ini' copied to run dir:'C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-54] Inspecting design source files for 'ddr2_probe_tb' in fileset 'sim_1'...
+INFO: [SIM-utils-43] Exported 'C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.sim/sim_1/behav/xsim/xsim_run.bat'
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in 'C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.sim/sim_1/behav/xsim'
+"xvlog --incr --relax -L uvm -prj ddr2_probe_tb_vlog.prj"
+"xvhdl --incr --relax -prj ddr2_probe_tb_vhdl.prj"
+run_program: Time (s): cpu = 00:00:00 ; elapsed = 00:00:05 . Memory (MB): peak = 358.984 ; gain = 0.000
+INFO: [USF-XSim-69] 'compile' step finished in '5' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in 'C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.sim/sim_1/behav/xsim'
+"xelab --incr --debug typical --relax --mt 2 -L xil_defaultlib -L neorv32 -L uvm -L unisims_ver -L unimacro_ver -L secureip -L xpm --snapshot ddr2_probe_tb_behav xil_defaultlib.ddr2_probe_tb xil_defaultlib.glbl -log elaborate.log"
+Vivado Simulator v2024.2.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/Vivado/2024.2/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L neorv32 -L uvm -L unisims_ver -L unimacro_ver -L secureip -L xpm --snapshot ddr2_probe_tb_behav xil_defaultlib.ddr2_probe_tb xil_defaultlib.glbl -log elaborate.log 
+Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-3091] actual bit length 1 differs from formal bit length 1024 for port 'dbg_poc' [C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/ddr2_mig_mig_sim.v:1323]
+WARNING: [VRFC 10-3091] actual bit length 12 differs from formal bit length 4 for port 'pi_dqs_found_lanes' [C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_mc_phy_wrapper.v:1671]
+WARNING: [VRFC 10-3091] actual bit length 12 differs from formal bit length 4 for port 'pi_phase_locked_lanes' [C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_mc_phy_wrapper.v:1679]
+WARNING: [VRFC 10-3091] actual bit length 12 differs from formal bit length 4 for port 'pi_dqs_found_lanes' [C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_top.v:1339]
+WARNING: [VRFC 10-3091] actual bit length 2 differs from formal bit length 1 for port 'fine_adjust_lane_cnt' [C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_calib_top.v:1962]
+WARNING: [VRFC 10-5021] port 'complex_oclk_prech_req' is not connected on this instance [C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_calib_top.v:1317]
+Completed static elaboration
+INFO: [XSIM 43-4323] No Change in HDL. Linking previously generated obj files to create kernel
+run_program: Time (s): cpu = 00:00:00 ; elapsed = 00:00:14 . Memory (MB): peak = 358.984 ; gain = 0.000
+INFO: [USF-XSim-69] 'elaborate' step finished in '14' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in 'C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "ddr2_probe_tb_behav -key {Behavioral:sim_1:Functional:ddr2_probe_tb} -tclbatch {ddr2_probe_tb.tcl} -log {simulate.log}"
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 fs
+source ddr2_probe_tb.tcl
+## set curr_wave [current_wave_config]
+## if { [string length $curr_wave] == 0 } {
+##   if { [llength [get_objects]] > 0} {
+##     add_wave /
+##     set_property needs_save false [current_wave_config]
+##   } else {
+##      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+##   }
+## }
+## run 1us
+WARNING: file design.txt could not be opened
+ *** Warning: The analog data file design.txt for XADC instance ddr2_probe_tb.mig.u_ddr2_mig_mig.temp_mon_enabled.u_tempmon.xadc_supplied_temperature.XADC_inst was not found. Use the SIM_MONITOR_FILE parameter to specify the analog data file name or use the default name: design.txt.
+
+############# Write Clocks PLLE2_ADV Parameters #############
+
+nCK_PER_CLK      =       4
+CLK_PERIOD       =   10000
+CLKIN1_PERIOD    =  10.000
+DIVCLK_DIVIDE    =       1
+CLKFBOUT_MULT    =      13
+VCO_PERIOD       =   769.0
+CLKOUT0_DIVIDE_F =       2
+CLKOUT1_DIVIDE   =       4
+CLKOUT2_DIVIDE   =      64
+CLKOUT3_DIVIDE   =      16
+CLKOUT0_PERIOD   =    1538
+CLKOUT1_PERIOD   =    3076
+CLKOUT2_PERIOD   =   49216
+CLKOUT3_PERIOD   =   12304
+CLKOUT4_PERIOD   =    6152
+############################################################
+
+############# MMCME2_ADV Parameters #############
+
+MMCM_MULT_F           =          14
+MMCM_VCO_FREQ (MHz)   = 1200.000
+MMCM_VCO_PERIOD       = 833.333
+#################################################
+
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : BYTE_LANES_B0 = f BYTE_LANES_B1 = 0 DATA_CTL_B0 = 5 DATA_CTL_B1 = 0
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : HIGHEST_LANE =           4 HIGHEST_LANE_B0 =           4 HIGHEST_LANE_B1 =           0
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : HIGHEST_BANK =           1
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : FREQ_REF_PERIOD         = 1538.00 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : DDR_TCK                 = 3077 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_S2_TAPS_SIZE         = 12.02 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_CIRC_BUF_EARLY       = 1 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_CIRC_BUF_OFFSET      = 1610.30 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_CIRC_BUF_META_ZONE   = 200.00 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_STG2_FINE_INTR_DLY   = 890.73 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_STG2_COARSE_INTR_DLY = 575.97 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_STG2_INTRINSIC_DELAY = 1466.70 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_CIRC_BUF_DELAY       = 60 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_INTRINSIC_DELAY      = 1466.70 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_DELAY                = 2187.64 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_OCLK_DELAY           = 0 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : L_PHY_0_PO_FINE_DELAY   = 60 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PI_STG1_INTRINSIC_DELAY = 0.00 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PI_STG2_INTRINSIC_DELAY = 865.48 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PI_INTRINSIC_DELAY      = 865.48 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PI_MAX_STG2_DELAY       = 756.98 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PI_OFFSET               = 123.00 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PI_STG2_DELAY           = 123.00 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy :PI_STG2_DELAY_CAND       = 123.00 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : DEFAULT_RCLK_DELAY      = 10 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : RCLK_SELECT_EDGE        = 111 
+Note: [NEORV32] CPU tuning options: fast_mul_regs=1 rf_arch=sram_async 
+Time: 0 fs  Iteration: 0  Process: /ddr2_probe_tb/host/cpu/neorv32_top_inst/\core_complex_gen(0)\/core_complex_inst/cpu_inst/hello_neorv32/line__208  File: C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_cpu.vhd
+Note: [NEORV32] CPU ISA: rv32imx_zicntr_zicsr_zifencei
+Time: 0 fs  Iteration: 0  Process: /ddr2_probe_tb/host/cpu/neorv32_top_inst/\core_complex_gen(0)\/core_complex_inst/cpu_inst/hello_neorv32/line__159  File: C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_cpu.vhd
+Note: [NEORV32] BOOT_MODE_SELECT 2 - booting IMEM image
+Time: 0 fs  Iteration: 0  Process: /ddr2_probe_tb/host/cpu/neorv32_top_inst/config_checks/line__461  File: C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_top.vhd
+Warning: [NEORV32] Assuming this is a simulation.
+Time: 0 fs  Iteration: 0  Process: /ddr2_probe_tb/host/cpu/neorv32_top_inst/config_checks/line__449  File: C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_top.vhd
+Note: [NEORV32] Processor Configuration: CPU (single-core) IMEM-ROM DMEM XBUS GPIO UART0 DMA SYSINFO 
+Time: 0 fs  Iteration: 0  Process: /ddr2_probe_tb/host/cpu/neorv32_top_inst/config_checks/line__412  File: C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_top.vhd
+Note: [NEORV32] The NEORV32 RISC-V Processor (v01.13.07.03), github.com/stnolting/neorv32
+Time: 0 fs  Iteration: 0  Process: /ddr2_probe_tb/host/cpu/neorv32_top_inst/config_checks/line__403  File: C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_top.vhd
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'ddr2_probe_tb_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for 1us
+launch_simulation: Time (s): cpu = 00:00:03 ; elapsed = 00:00:31 . Memory (MB): peak = 377.906 ; gain = 34.164
+# close_sim
+INFO: [Simtcl 6-16] Simulation closed
+# close_project
+# puts DDR2_WAVE_FIX_PASS
+DDR2_WAVE_FIX_PASS
+INFO: [Common 17-206] Exiting Vivado at Fri Dec  4 20:39:58 2026...

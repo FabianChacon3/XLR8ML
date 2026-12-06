@@ -1,0 +1,777 @@
+#-----------------------------------------------------------
+# Vivado v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Fri Dec  4 17:01:37 2026
+# Process ID         : 40904
+# Current directory  : C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49
+# Command line       : vivado.exe -mode batch -nojournal -log C:\Users\Fabia\AppData\Local\Temp\ddr2-daecd89d49\simulation.log -source C:\Users\Fabia\Desktop\XLR8ML_Impl\experiments\ddr2_transport\run_xsim.tcl -tclargs C:\Users\Fabia\AppData\Local\Temp\ddr2-daecd89d49\neorv32 C:\Users\Fabia\AppData\Local\Temp\ddr2-daecd89d49\firmware\neorv32_imem_image.vhd C:\Users\Fabia\AppData\Local\Temp\ddr2-daecd89d49\ddr2-mig.prj 2ms
+# Log file           : C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/simulation.log
+# Journal file       : 
+# Running On         : FabianCh
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen AI 7 350 w/ Radeon 860M              
+# CPU Frequency      : 1996 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16233 MB
+# Swap memory        : 26542 MB
+# Total Virtual      : 42776 MB
+# Available Virtual  : 9693 MB
+#-----------------------------------------------------------
+source {C:\Users\Fabia\Desktop\XLR8ML_Impl\experiments\ddr2_transport\run_xsim.tcl}
+# if {$argc != 4} {
+#     error "Usage: vivado -mode batch -source run_xsim.tcl -tclargs <neorv32-tree> <imem-vhd> <mig-prj> <runtime>"
+# }
+# lassign $argv neo imem preset runtime
+# set here [file dirname [file normalize [info script]]]
+# set neo [file normalize $neo]
+# set imem [file normalize $imem]
+# set preset [file normalize $preset]
+# create_project ddr2_transport [file join [pwd] mig_project] -part xc7a100tcsg324-1
+# set_property target_language Verilog [current_project]
+# create_ip -name mig_7series -vendor xilinx.com -library ip -version 4.2 -module_name ddr2_mig
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/Vivado/2024.2/data/ip'.
+# set mig [get_ips ddr2_mig]
+# set_property -dict [list CONFIG.XML_INPUT_FILE $preset] $mig
+INFO: [IP_Flow 19-3484] Absolute path of file 'c:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/ddr2-mig.prj' provided. It will be converted relative to IP Instance files '../../../../../ddr2-mig.prj'
+INFO: [Device 21-403] Loading part xc7a100tcsg324-1
+# puts "DDR2_MIG_IP,[get_property IPDEF $mig],[get_property PART $mig],[get_property CONFIG.XML_INPUT_FILE $mig]"
+DDR2_MIG_IP,xilinx.com:ip:mig_7series:4.2,xc7a100tcsg324-1,../../../../../ddr2-mig.prj
+# generate_target all $mig
+INFO: [IP_Flow 19-1686] Generating 'Instantiation Template' target for IP 'ddr2_mig'...
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'ddr2_mig'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'ddr2_mig'...
+INFO: [IP_Flow 19-1686] Generating 'Implementation' target for IP 'ddr2_mig'...
+INFO: [IP_Flow 19-1686] Generating 'Change Log' target for IP 'ddr2_mig'...
+generate_target: Time (s): cpu = 00:00:17 ; elapsed = 00:00:20 . Memory (MB): peak = 924.309 ; gain = 290.246
+# open_example_project -dir [file join [pwd] example] $mig
+INFO: [IP_Flow 19-1686] Generating 'Examples' target for IP 'ddr2_mig'...
+open_example_project: Time (s): cpu = 00:00:05 ; elapsed = 00:00:18 . Memory (MB): peak = 1043.219 ; gain = 118.910
+# if {[get_property NAME [current_project]] ne "ddr2_mig_ex"} {
+#     close_project
+#     open_project [file join [pwd] example ddr2_mig_ex ddr2_mig_ex.xpr]
+# }
+Scanning sources...
+Finished scanning sources
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/Vivado/2024.2/data/ip'.
+# set core [lsearch -all -inline -not -glob [glob -directory [file join $neo rtl core] *.vhd] */neorv32_imem_image.vhd]
+# lappend core $imem
+# lappend core [file join $neo rtl system_integration xbus2axi4_bridge.vhd]
+# lappend core [file join $neo rtl system_integration neorv32_vivado_ip.vhd]
+# add_files -norecurse -fileset sim_1 $core
+# set_property library neorv32 [get_files $core]
+# set soc [file join $here ddr2_probe_soc.vhd]
+# set tb [file join $here ddr2_probe_tb.sv]
+# add_files -norecurse -fileset sim_1 [list $soc $tb]
+# set_property file_type {VHDL 2008} [get_files [concat $core [list $soc]]]
+# set_property top ddr2_probe_tb [get_filesets sim_1]
+# set_property top_lib xil_defaultlib [get_filesets sim_1]
+# set_property xsim.simulate.runtime $runtime [get_filesets sim_1]
+# update_compile_order -fileset sim_1
+# launch_simulation -simset sim_1 -mode behavioral
+Command: launch_simulation  -simset sim_1 -mode behavioral
+INFO: [Vivado 12-12493] Simulation top is 'ddr2_probe_tb'
+WARNING: [Vivado 12-13340] Unable to auto find GCC executables from simulator install path! (path not set)
+INFO: [Vivado 12-5698] Checking validity of IPs in the design for the 'XSim' simulator...
+INFO: [Vivado 12-5682] Launching behavioral simulation in 'C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.sim/sim_1/behav/xsim'
+INFO: [Vivado 12-13660] Precompiled IP simulation library mode is enabled (default). The design IP libraries will be referenced from the compiled library path. Please note that if the precompiled version of the library is not found from the path or the IP is in locked state, then the library source files for these IPs will be compiled locally as part of the compile order.
+INFO: [Vivado 12-4795] Using compiled simulation libraries for IPs
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from 'C:/Xilinx/Vivado/2024.2/tps/boost_1_72_0'
+INFO: [USF-XSim-7] Finding pre-compiled libraries...
+INFO: [USF-XSim-11] File 'C:/Xilinx/Vivado/2024.2/data/xsim/xsim.ini' copied to run dir:'C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-54] Inspecting design source files for 'ddr2_probe_tb' in fileset 'sim_1'...
+INFO: [SIM-utils-43] Exported 'C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.sim/sim_1/behav/xsim/xsim_run.bat'
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in 'C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.sim/sim_1/behav/xsim'
+"xvlog --incr --relax -L uvm -prj ddr2_probe_tb_vlog.prj"
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_axi_ctrl_addr_decode.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_axi_ctrl_addr_decode
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_axi_ctrl_read.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_axi_ctrl_read
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_axi_ctrl_reg.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_axi_ctrl_reg
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_axi_ctrl_reg_bank.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_axi_ctrl_reg_bank
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_axi_ctrl_top.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_axi_ctrl_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_axi_ctrl_write.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_axi_ctrl_write
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_axi_mc.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_axi_mc
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_axi_mc_ar_channel.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_axi_mc_ar_channel
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_axi_mc_aw_channel.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_axi_mc_aw_channel
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_axi_mc_b_channel.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_axi_mc_b_channel
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_axi_mc_cmd_arbiter.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_axi_mc_cmd_arbiter
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_axi_mc_cmd_fsm.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_axi_mc_cmd_fsm
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_axi_mc_cmd_translator.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_axi_mc_cmd_translator
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_axi_mc_fifo.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_axi_mc_fifo
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_axi_mc_incr_cmd.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_axi_mc_incr_cmd
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_axi_mc_r_channel.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_axi_mc_r_channel
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_axi_mc_simple_fifo.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_axi_mc_simple_fifo
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_axi_mc_wrap_cmd.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_axi_mc_wrap_cmd
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_axi_mc_wr_cmd_fsm.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_axi_mc_wr_cmd_fsm
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_axi_mc_w_channel.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_axi_mc_w_channel
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_ddr_axic_register_slice.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_axic_register_slice
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_ddr_axi_register_slice.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_axi_register_slice
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_ddr_axi_upsizer.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_axi_upsizer
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_ddr_a_upsizer.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_a_upsizer
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_ddr_carry_and.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_carry_and
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_ddr_carry_latch_and.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_carry_latch_and
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_ddr_carry_latch_or.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_carry_latch_or
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_ddr_carry_or.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_carry_or
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_ddr_command_fifo.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_command_fifo
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_ddr_comparator.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_comparator
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_ddr_comparator_sel.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_comparator_sel
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_ddr_comparator_sel_static.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_comparator_sel_static
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_ddr_r_upsizer.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_r_upsizer
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/axi/mig_7series_v4_2_ddr_w_upsizer.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_w_upsizer
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/clocking/mig_7series_v4_2_clk_ibuf.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_clk_ibuf
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/clocking/mig_7series_v4_2_infrastructure.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_infrastructure
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/clocking/mig_7series_v4_2_iodelay_ctrl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_iodelay_ctrl
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/clocking/mig_7series_v4_2_tempmon.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_tempmon
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/controller/mig_7series_v4_2_arb_mux.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_arb_mux
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/controller/mig_7series_v4_2_arb_row_col.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_arb_row_col
+WARNING: [VRFC 10-8332] begin/end is required for generate-for in this mode of Verilog [C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/controller/mig_7series_v4_2_arb_row_col.v:252]
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/controller/mig_7series_v4_2_arb_select.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_arb_select
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/controller/mig_7series_v4_2_bank_cntrl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_bank_cntrl
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/controller/mig_7series_v4_2_bank_common.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_bank_common
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/controller/mig_7series_v4_2_bank_compare.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_bank_compare
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/controller/mig_7series_v4_2_bank_mach.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_bank_mach
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/controller/mig_7series_v4_2_bank_queue.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_bank_queue
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/controller/mig_7series_v4_2_bank_state.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_bank_state
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/controller/mig_7series_v4_2_col_mach.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_col_mach
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/controller/mig_7series_v4_2_mc.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_mc
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/controller/mig_7series_v4_2_rank_cntrl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_rank_cntrl
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/controller/mig_7series_v4_2_rank_common.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_rank_common
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/controller/mig_7series_v4_2_rank_mach.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_rank_mach
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/controller/mig_7series_v4_2_round_robin_arb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_round_robin_arb
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/ecc/mig_7series_v4_2_ecc_buf.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ecc_buf
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/ecc/mig_7series_v4_2_ecc_dec_fix.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ecc_dec_fix
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/ecc/mig_7series_v4_2_ecc_gen.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ecc_gen
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/ecc/mig_7series_v4_2_ecc_merge_enc.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ecc_merge_enc
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/ecc/mig_7series_v4_2_fi_xor.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_fi_xor
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/ip_top/mig_7series_v4_2_memc_ui_top_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_memc_ui_top_axi
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/ip_top/mig_7series_v4_2_mem_intfc.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_mem_intfc
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_byte_group_io.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_byte_group_io
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_byte_lane.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_byte_lane
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_calib_top.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_calib_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_if_post_fifo.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_if_post_fifo
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_mc_phy.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_mc_phy
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_mc_phy_wrapper.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_mc_phy_wrapper
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_of_pre_fifo.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_of_pre_fifo
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_4lanes.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_phy_4lanes
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_ck_addr_cmd_delay.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_phy_ck_addr_cmd_delay
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_dqs_found_cal.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_phy_dqs_found_cal
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_dqs_found_cal_hr.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_phy_dqs_found_cal_hr
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_init.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_phy_init
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_ocd_cntlr.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_phy_ocd_cntlr
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_ocd_data.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_phy_ocd_data
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_ocd_edge.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_phy_ocd_edge
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_ocd_lim.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_phy_ocd_lim
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_ocd_mux.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_phy_ocd_mux
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_ocd_po_cntlr.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_phy_ocd_po_cntlr
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_ocd_samp.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_phy_ocd_samp
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_oclkdelay_cal.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_phy_oclkdelay_cal
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_prbs_rdlvl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_phy_prbs_rdlvl
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_rdlvl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_phy_rdlvl
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_tempmon.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_phy_tempmon
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_top.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_phy_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_wrcal.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_phy_wrcal
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_wrlvl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_phy_wrlvl
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_wrlvl_off_delay.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_phy_wrlvl_off_delay
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_prbs_gen.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ddr_prbs_gen
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_poc_cc.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_poc_cc
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_poc_edge_store.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_poc_edge_store
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_poc_meta.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_poc_meta
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_poc_pd.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_poc_pd
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_poc_tap_base.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_poc_tap_base
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_poc_top.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_poc_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/ui/mig_7series_v4_2_ui_cmd.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ui_cmd
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/ui/mig_7series_v4_2_ui_rd_data.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ui_rd_data
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/ui/mig_7series_v4_2_ui_top.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ui_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/ui/mig_7series_v4_2_ui_wr_data.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mig_7series_v4_2_ui_wr_data
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/ddr2_mig_mig_sim.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ddr2_mig_mig
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/ddr2_mig.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ddr2_mig
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/imports/ddr2_model.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ddr2_model
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/ddr2_transport/ddr2_probe_tb.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module ddr2_probe_tb
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl
+"xvhdl --incr --relax -prj ddr2_probe_tb_vhdl.prj"
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_package.vhd" into library neorv32
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_sys.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_sys_reset'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_sys_clock'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_prim.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_prim_fifo'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_prim_spram'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_prim_mul'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_prim_cnt'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_cpu_decompressor.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_decompressor'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_cpu_frontend.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_frontend'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_cpu_control.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_control'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_cpu_hwtrig.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_hwtrig'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_cpu_counters.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_counters'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_cpu_alu_shifter.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_shifter'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_cpu_alu_muldiv.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_muldiv'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_cpu_alu_bitmanip.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_bitmanip'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_cpu_alu_fpu.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_fpu'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_fpu_normalizer'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_fpu_f2i'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_cpu_alu_cond.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_cond'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_cpu_alu_crypto.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_crypto'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_cpu_alu.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_cpu_lsu.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_lsu'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_cpu_pmp.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_pmp'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_cpu_trace.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_trace'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_trace_simlog'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_cpu.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_cache.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cache'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_bus.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_switch'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_reg'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_gateway'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_io_switch'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_amo_rmw'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_amo_rvs'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_core_complex.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_core_complex'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_dma.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_dma'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_smc.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_smc'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_smc_mac'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_smc_phy'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_xbus.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_xbus'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_sdi.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_sdi'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_gpio.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_gpio'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_wdt.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_wdt'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_clint.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_clint'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_clint_mtimecmp'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_uart.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_uart'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_spi.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_spi'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_twi.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_twi'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_twd.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_twd'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_pwm.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_pwm'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_pwm_channel'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_trng.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_trng'
+INFO: [VRFC 10-3107] analyzing entity 'neoTRNG'
+INFO: [VRFC 10-3107] analyzing entity 'neoTRNG_cell'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_neoled.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_neoled'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_gptmr.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_gptmr'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_gptmr_slice'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_onewire.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_onewire'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_slink.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_slink'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_tracebuf.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_tracebuf'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_sysinfo.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_sysinfo'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_debug_dtm.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_debug_dtm'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_debug_auth.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_debug_auth'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_debug_dm.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_debug_dm'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_top.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_top'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/system_integration/xbus2axi4_bridge.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'xbus2axi4_bridge'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/system_integration/neorv32_vivado_ip.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_vivado_ip'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/ddr2_transport/ddr2_probe_soc.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'ddr2_probe_soc'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_bootrom_image.vhd" into library neorv32
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_bootrom.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bootrom'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_cache_ram.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cache_ram'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_cfs.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cfs'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_cpu_alu_cfu.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_cfu'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_cpu_regfile.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_regfile'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_dmem.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_dmem'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/firmware/neorv32_imem_image.vhd" into library neorv32
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_imem.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_imem'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_imem_rom'
+run_program: Time (s): cpu = 00:00:00 ; elapsed = 00:00:21 . Memory (MB): peak = 1050.379 ; gain = 0.000
+INFO: [USF-XSim-69] 'compile' step finished in '21' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in 'C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.sim/sim_1/behav/xsim'
+"xelab --incr --debug typical --relax --mt 2 -L xil_defaultlib -L neorv32 -L uvm -L unisims_ver -L unimacro_ver -L secureip -L xpm --snapshot ddr2_probe_tb_behav xil_defaultlib.ddr2_probe_tb xil_defaultlib.glbl -log elaborate.log"
+Vivado Simulator v2024.2.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/Vivado/2024.2/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L neorv32 -L uvm -L unisims_ver -L unimacro_ver -L secureip -L xpm --snapshot ddr2_probe_tb_behav xil_defaultlib.ddr2_probe_tb xil_defaultlib.glbl -log elaborate.log 
+Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-3091] actual bit length 1 differs from formal bit length 1024 for port 'dbg_poc' [C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/ddr2_mig_mig_sim.v:1323]
+WARNING: [VRFC 10-3091] actual bit length 12 differs from formal bit length 4 for port 'pi_dqs_found_lanes' [C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_mc_phy_wrapper.v:1671]
+WARNING: [VRFC 10-3091] actual bit length 12 differs from formal bit length 4 for port 'pi_phase_locked_lanes' [C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_mc_phy_wrapper.v:1679]
+WARNING: [VRFC 10-3091] actual bit length 12 differs from formal bit length 4 for port 'pi_dqs_found_lanes' [C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_top.v:1339]
+WARNING: [VRFC 10-3091] actual bit length 2 differs from formal bit length 1 for port 'fine_adjust_lane_cnt' [C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_calib_top.v:1962]
+WARNING: [VRFC 10-5021] port 'complex_oclk_prech_req' is not connected on this instance [C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_calib_top.v:1317]
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1fs
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package neorv32.neorv32_package
+Compiling package neorv32.neorv32_imem_image
+Compiling architecture neorv32_prim_fifo_rtl of entity neorv32.neorv32_prim_fifo [\neorv32_prim_fifo(awidth=0,dwid...]
+Compiling architecture xbus2axi4_bridge_rtl of entity neorv32.xbus2axi4_bridge [\xbus2axi4_bridge(burst_en=false...]
+Compiling architecture neorv32_sys_reset_rtl of entity neorv32.neorv32_sys_reset [neorv32_sys_reset_default]
+Compiling architecture neorv32_sys_clock_rtl of entity neorv32.neorv32_sys_clock [neorv32_sys_clock_default]
+Compiling architecture neorv32_prim_cnt_rtl of entity neorv32.neorv32_prim_cnt [\neorv32_prim_cnt(cwidth=64)\]
+Compiling architecture neorv32_cpu_counters_rtl of entity neorv32.neorv32_cpu_counters [\neorv32_cpu_counters(zicntr_en=...]
+Compiling architecture neorv32_prim_fifo_rtl of entity neorv32.neorv32_prim_fifo [\neorv32_prim_fifo(awidth=1,dwid...]
+Compiling architecture neorv32_cpu_frontend_rtl of entity neorv32.neorv32_cpu_frontend [\neorv32_cpu_frontend(hart_id=0,...]
+Compiling architecture neorv32_cpu_control_rtl of entity neorv32.neorv32_cpu_control [\neorv32_cpu_control(hart_id=0,v...]
+Compiling architecture neorv32_cpu_regfile_rtl of entity neorv32.neorv32_cpu_regfile [\neorv32_cpu_regfile(awidth=5,ar...]
+Compiling architecture neorv32_cpu_alu_muldiv_rtl of entity neorv32.neorv32_cpu_alu_muldiv [\neorv32_cpu_alu_muldiv(fast_mul...]
+Compiling architecture neorv32_cpu_alu_shifter_rtl of entity neorv32.neorv32_cpu_alu_shifter [\neorv32_cpu_alu_shifter(fast_sh...]
+Compiling architecture neorv32_cpu_alu_rtl of entity neorv32.neorv32_cpu_alu [\neorv32_cpu_alu(riscv_isa_m=tru...]
+Compiling architecture neorv32_cpu_lsu_rtl of entity neorv32.neorv32_cpu_lsu [\neorv32_cpu_lsu(hart_id=0,amo_e...]
+Compiling architecture neorv32_cpu_rtl of entity neorv32.neorv32_cpu [\neorv32_cpu(debug_park_addr="11...]
+Compiling architecture neorv32_bus_switch_rtl of entity neorv32.neorv32_bus_switch [\neorv32_bus_switch(b_read_only=...]
+Compiling architecture neorv32_core_complex_rtl of entity neorv32.neorv32_core_complex [\neorv32_core_complex(debug_park...]
+Compiling architecture neorv32_prim_fifo_rtl of entity neorv32.neorv32_prim_fifo [\neorv32_prim_fifo(awidth=2,dwid...]
+Compiling architecture neorv32_dma_rtl of entity neorv32.neorv32_dma [neorv32_dma_default]
+Compiling architecture neorv32_bus_switch_rtl of entity neorv32.neorv32_bus_switch [neorv32_bus_switch_default]
+Compiling architecture neorv32_imem_rom_rtl of entity neorv32.neorv32_imem_rom [\neorv32_imem_rom(awidth=14,outr...]
+Compiling architecture neorv32_imem_rtl of entity neorv32.neorv32_imem [\neorv32_imem(awidth=14,initrom=...]
+Compiling architecture neorv32_prim_spram_rtl of entity neorv32.neorv32_prim_spram [\neorv32_prim_spram(awidth=14,dw...]
+Compiling architecture neorv32_dmem_rtl of entity neorv32.neorv32_dmem [\neorv32_dmem(awidth=16,outreg=f...]
+Compiling architecture neorv32_bus_reg_rtl of entity neorv32.neorv32_bus_reg [neorv32_bus_reg_default]
+Compiling architecture neorv32_xbus_rtl of entity neorv32.neorv32_xbus [\neorv32_xbus(regstage_en=true)\]
+Compiling architecture neorv32_gpio_rtl of entity neorv32.neorv32_gpio [\neorv32_gpio(gpio_num=32,gpio_d...]
+Compiling architecture neorv32_prim_fifo_rtl of entity neorv32.neorv32_prim_fifo [\neorv32_prim_fifo(awidth=0,dwid...]
+Compiling architecture neorv32_uart_rtl of entity neorv32.neorv32_uart [\neorv32_uart(uart_rx_fifo=1,uar...]
+Compiling architecture neorv32_bus_io_switch_rtl of entity neorv32.neorv32_bus_io_switch [\neorv32_bus_io_switch(dev_size=...]
+Compiling architecture neorv32_sysinfo_rtl of entity neorv32.neorv32_sysinfo [\neorv32_sysinfo(bus_tmo_int=16,...]
+Compiling architecture neorv32_bus_gateway_rtl of entity neorv32.neorv32_bus_gateway [\neorv32_bus_gateway(a_en=true,a...]
+Compiling architecture neorv32_top_rtl of entity neorv32.neorv32_top [\neorv32_top(clock_frequency=812...]
+Compiling architecture neorv32_vivado_ip_rtl of entity neorv32.neorv32_vivado_ip [\neorv32_vivado_ip(clock_frequen...]
+Compiling architecture rtl of entity xil_defaultlib.ddr2_probe_soc [ddr2_probe_soc_default]
+Compiling module unisims_ver.IDELAYCTRL_default
+Compiling module xil_defaultlib.mig_7series_v4_2_iodelay_ctrl(IO...
+Compiling module unisims_ver.IBUF(IBUF_LOW_PWR="FALSE")
+Compiling module unisims_ver.IBUFG(IBUF_LOW_PWR="FALSE")
+Compiling module xil_defaultlib.mig_7series_v4_2_clk_ibuf(SYSCLK...
+Compiling module unisims_ver.XADC(INIT_40=16'b01000000000000,...
+Compiling module xil_defaultlib.mig_7series_v4_2_tempmon_default
+Compiling module unisims_ver.PLLE2_ADV(CLKFBOUT_MULT=13,CLKIN...
+Compiling module unisims_ver.BUFG
+Compiling module unisims_ver.BUFH
+Compiling module unisims_ver.MMCME2_ADV(BANDWIDTH="HIGH",CLKF...
+Compiling module xil_defaultlib.mig_7series_v4_2_infrastructure(...
+Compiling module unisims_ver.SRLC32E_default
+Compiling module xil_defaultlib.mig_7series_v4_2_rank_cntrl(DQRD...
+Compiling module xil_defaultlib.mig_7series_v4_2_round_robin_arb...
+Compiling module xil_defaultlib.mig_7series_v4_2_round_robin_arb...
+Compiling module xil_defaultlib.mig_7series_v4_2_rank_common(DRA...
+Compiling module xil_defaultlib.mig_7series_v4_2_rank_mach(CS_WI...
+Compiling module xil_defaultlib.mig_7series_v4_2_bank_compare(CO...
+Compiling module xil_defaultlib.mig_7series_v4_2_bank_state(CWL=...
+Compiling module xil_defaultlib.mig_7series_v4_2_bank_queue(ORDE...
+Compiling module xil_defaultlib.mig_7series_v4_2_bank_cntrl(COL_...
+Compiling module xil_defaultlib.mig_7series_v4_2_bank_state(CWL=...
+Compiling module xil_defaultlib.mig_7series_v4_2_bank_queue(ORDE...
+Compiling module xil_defaultlib.mig_7series_v4_2_bank_cntrl(COL_...
+Compiling module xil_defaultlib.mig_7series_v4_2_bank_state(CWL=...
+Compiling module xil_defaultlib.mig_7series_v4_2_bank_queue(ORDE...
+Compiling module xil_defaultlib.mig_7series_v4_2_bank_cntrl(COL_...
+Compiling module xil_defaultlib.mig_7series_v4_2_bank_state(CWL=...
+Compiling module xil_defaultlib.mig_7series_v4_2_bank_queue(ORDE...
+Compiling module xil_defaultlib.mig_7series_v4_2_bank_cntrl(COL_...
+Compiling module xil_defaultlib.mig_7series_v4_2_bank_common(LOW...
+Compiling module xil_defaultlib.mig_7series_v4_2_round_robin_arb...
+Compiling module xil_defaultlib.mig_7series_v4_2_arb_row_col(CWL...
+Compiling module xil_defaultlib.mig_7series_v4_2_arb_select(CS_W...
+Compiling module xil_defaultlib.mig_7series_v4_2_arb_mux(CS_WIDT...
+Compiling module xil_defaultlib.mig_7series_v4_2_bank_mach(COL_W...
+Compiling module unisims_ver.RAM32M
+Compiling module xil_defaultlib.mig_7series_v4_2_col_mach(COL_WI...
+Compiling module xil_defaultlib.mig_7series_v4_2_mc(COL_WIDTH=10...
+Compiling module unisims_ver.OBUF
+Compiling module unisims_ver.OBUFT
+Compiling module unisims_ver.IOBUF_INTERMDISABLE(IBUF_LOW_PWR...
+Compiling module unisims_ver.IOBUFDS_INTERMDISABLE(DQS_BIAS="...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_of_pre_fifo...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_of_pre_fifo...
+Compiling module unisims_ver.BUFIO
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_if_post_fif...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_of_pre_fifo...
+Compiling module unisims_ver.PHASER_IN_PHY(BURST_MODE="TRUE",...
+Compiling module unisims_ver.PHASER_OUT_PHY(CLKOUT_DIV=2,DATA...
+Compiling module unisims_ver.IN_FIFO
+Compiling module unisims_ver.OUT_FIFO
+Compiling module unisims_ver.ISERDESE2(INTERFACE_TYPE="MEMORY...
+Compiling module unisims_ver.IDELAYE2(HIGH_PERFORMANCE_MODE="...
+Compiling module unisims_ver.OSERDESE2(INIT_OQ=1'b1,INIT_TQ=1...
+Compiling module unisims_ver.OSERDESE2(INIT_OQ=1'b1,INIT_TQ=1...
+Compiling module unisims_ver.ODDR(DDR_CLK_EDGE="SAME_EDGE")
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_byte_group_...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_byte_lane(P...
+Compiling module unisims_ver.PHASER_OUT_PHY(FINE_DELAY=60,MEM...
+Compiling module unisims_ver.OUT_FIFO(ARRAY_MODE="ARRAY_MODE_...
+Compiling module unisims_ver.OSERDESE2(DATA_RATE_OQ="SDR",DAT...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_byte_group_...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_byte_lane(A...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_byte_group_...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_byte_lane(A...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_byte_group_...
+Compiling module unisims_ver.OBUFDS
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_byte_lane(A...
+Compiling module unisims_ver.PHY_CONTROL(AO_TOGGLE=1,BURST_MO...
+Compiling module unisims_ver.PHASER_REF
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_phy_4lanes(...
+WARNING: [VRFC 10-8809] cannot index into scalar type parameter/localparam 'PRESENT_DATA_A' [C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_4lanes.v:709]
+WARNING: [VRFC 10-8809] cannot index into scalar type parameter/localparam 'PRESENT_DATA_B' [C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_4lanes.v:708]
+WARNING: [VRFC 10-8809] cannot index into scalar type parameter/localparam 'PRESENT_DATA_C' [C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_4lanes.v:707]
+WARNING: [VRFC 10-8809] cannot index into scalar type parameter/localparam 'PRESENT_DATA_D' [C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.gen/sources_1/ip/ddr2_mig/ddr2_mig/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_4lanes.v:706]
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_mc_phy(DATA...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_mc_phy_wrap...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_prbs_gen(DQ...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_phy_init(tC...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_phy_wrcal(n...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_phy_wrlvl_o...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_phy_dqs_fou...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_phy_rdlvl(n...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_phy_tempmon...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_calib_top(n...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_phy_top(DDR...
+Compiling module xil_defaultlib.mig_7series_v4_2_mem_intfc(PAYLO...
+Compiling module xil_defaultlib.mig_7series_v4_2_ui_cmd(ADDR_WID...
+Compiling module xil_defaultlib.mig_7series_v4_2_ui_wr_data(APP_...
+Compiling module xil_defaultlib.mig_7series_v4_2_ui_rd_data(APP_...
+Compiling module xil_defaultlib.mig_7series_v4_2_ui_top(APP_DATA...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_axic_regist...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_axic_regist...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_axic_regist...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_axic_regist...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_axi_registe...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_axic_regist...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_axic_regist...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_axic_regist...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_axic_regist...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_axi_registe...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_axic_regist...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_axic_regist...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_axic_regist...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_axi_registe...
+Compiling module unisims_ver.MUXCY
+Compiling module unisims_ver.XORCY
+Compiling module unisims_ver.AND2B1L
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_carry_latch...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_carry_and(C...
+Compiling module unisims_ver.OR2L
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_carry_latch...
+Compiling module unisims_ver.FDRE_default
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_command_fif...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_a_upsizer(C...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_comparator_...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_carry_or(C_...
+Compiling module unisims_ver.LUT6_2
+Compiling module unisims_ver.LUT4(INIT=16'b1100110011001010)
+Compiling module unisims_ver.LUT6
+Compiling module unisims_ver.FDSE_default
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_comparator_...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_comparator_...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_w_upsizer(C...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_r_upsizer(C...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_axi_upsizer...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_axic_regist...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_axic_regist...
+Compiling module xil_defaultlib.mig_7series_v4_2_ddr_axi_registe...
+Compiling module xil_defaultlib.mig_7series_v4_2_axi_mc_incr_cmd...
+Compiling module xil_defaultlib.mig_7series_v4_2_axi_mc_wrap_cmd...
+Compiling module xil_defaultlib.mig_7series_v4_2_axi_mc_cmd_tran...
+Compiling module xil_defaultlib.mig_7series_v4_2_axi_mc_wr_cmd_f...
+Compiling module xil_defaultlib.mig_7series_v4_2_axi_mc_aw_chann...
+Compiling module xil_defaultlib.mig_7series_v4_2_axi_mc_w_channe...
+Compiling module xil_defaultlib.mig_7series_v4_2_axi_mc_fifo(C_W...
+Compiling module xil_defaultlib.mig_7series_v4_2_axi_mc_b_channe...
+Compiling module xil_defaultlib.mig_7series_v4_2_axi_mc_incr_cmd...
+Compiling module xil_defaultlib.mig_7series_v4_2_axi_mc_wrap_cmd...
+Compiling module xil_defaultlib.mig_7series_v4_2_axi_mc_cmd_tran...
+Compiling module xil_defaultlib.mig_7series_v4_2_axi_mc_cmd_fsm(...
+Compiling module xil_defaultlib.mig_7series_v4_2_axi_mc_ar_chann...
+Compiling module xil_defaultlib.mig_7series_v4_2_axi_mc_fifo(C_W...
+Compiling module xil_defaultlib.mig_7series_v4_2_axi_mc_fifo(C_W...
+Compiling module xil_defaultlib.mig_7series_v4_2_axi_mc_r_channe...
+Compiling module xil_defaultlib.mig_7series_v4_2_axi_mc_cmd_arbi...
+Compiling module xil_defaultlib.mig_7series_v4_2_axi_mc(C_FAMILY...
+Compiling module xil_defaultlib.mig_7series_v4_2_memc_ui_top_axi...
+Compiling module xil_defaultlib.ddr2_mig_mig_default
+Compiling module xil_defaultlib.ddr2_mig
+Compiling module xil_defaultlib.ddr2_model(DEBUG=0)
+Compiling module xil_defaultlib.ddr2_probe_tb
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot ddr2_probe_tb_behav
+run_program: Time (s): cpu = 00:00:00 ; elapsed = 00:00:35 . Memory (MB): peak = 1050.379 ; gain = 0.000
+INFO: [USF-XSim-69] 'elaborate' step finished in '36' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in 'C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/example/ddr2_mig_ex/ddr2_mig_ex.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "ddr2_probe_tb_behav -key {Behavioral:sim_1:Functional:ddr2_probe_tb} -tclbatch {ddr2_probe_tb.tcl} -log {simulate.log}"
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 fs
+source ddr2_probe_tb.tcl
+## set curr_wave [current_wave_config]
+## if { [string length $curr_wave] == 0 } {
+##   if { [llength [get_objects]] > 0} {
+##     add_wave /
+##     set_property needs_save false [current_wave_config]
+##   } else {
+##      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+##   }
+## }
+## run 2ms
+WARNING: file design.txt could not be opened
+ *** Warning: The analog data file design.txt for XADC instance ddr2_probe_tb.mig.u_ddr2_mig_mig.temp_mon_enabled.u_tempmon.xadc_supplied_temperature.XADC_inst was not found. Use the SIM_MONITOR_FILE parameter to specify the analog data file name or use the default name: design.txt.
+
+############# Write Clocks PLLE2_ADV Parameters #############
+
+nCK_PER_CLK      =       4
+CLK_PERIOD       =   10000
+CLKIN1_PERIOD    =  10.000
+DIVCLK_DIVIDE    =       1
+CLKFBOUT_MULT    =      13
+VCO_PERIOD       =   769.0
+CLKOUT0_DIVIDE_F =       2
+CLKOUT1_DIVIDE   =       4
+CLKOUT2_DIVIDE   =      64
+CLKOUT3_DIVIDE   =      16
+CLKOUT0_PERIOD   =    1538
+CLKOUT1_PERIOD   =    3076
+CLKOUT2_PERIOD   =   49216
+CLKOUT3_PERIOD   =   12304
+CLKOUT4_PERIOD   =    6152
+############################################################
+
+############# MMCME2_ADV Parameters #############
+
+MMCM_MULT_F           =          14
+MMCM_VCO_FREQ (MHz)   = 1200.000
+MMCM_VCO_PERIOD       = 833.333
+#################################################
+
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : BYTE_LANES_B0 = f BYTE_LANES_B1 = 0 DATA_CTL_B0 = 5 DATA_CTL_B1 = 0
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : HIGHEST_LANE =           4 HIGHEST_LANE_B0 =           4 HIGHEST_LANE_B1 =           0
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : HIGHEST_BANK =           1
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : FREQ_REF_PERIOD         = 1538.00 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : DDR_TCK                 = 3077 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_S2_TAPS_SIZE         = 12.02 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_CIRC_BUF_EARLY       = 1 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_CIRC_BUF_OFFSET      = 1610.30 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_CIRC_BUF_META_ZONE   = 200.00 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_STG2_FINE_INTR_DLY   = 890.73 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_STG2_COARSE_INTR_DLY = 575.97 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_STG2_INTRINSIC_DELAY = 1466.70 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_CIRC_BUF_DELAY       = 60 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_INTRINSIC_DELAY      = 1466.70 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_DELAY                = 2187.64 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_OCLK_DELAY           = 0 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : L_PHY_0_PO_FINE_DELAY   = 60 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PI_STG1_INTRINSIC_DELAY = 0.00 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PI_STG2_INTRINSIC_DELAY = 865.48 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PI_INTRINSIC_DELAY      = 865.48 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PI_MAX_STG2_DELAY       = 756.98 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PI_OFFSET               = 123.00 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PI_STG2_DELAY           = 123.00 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy :PI_STG2_DELAY_CAND       = 123.00 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : DEFAULT_RCLK_DELAY      = 10 
+ddr2_probe_tb.mig.u_ddr2_mig_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : RCLK_SELECT_EDGE        = 111 
+Note: [NEORV32] CPU tuning options: fast_mul_regs=1 rf_arch=sram_async 
+Time: 0 fs  Iteration: 0  Process: /ddr2_probe_tb/host/cpu/neorv32_top_inst/\core_complex_gen(0)\/core_complex_inst/cpu_inst/hello_neorv32/line__208  File: C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_cpu.vhd
+Note: [NEORV32] CPU ISA: rv32imx_zicntr_zicsr_zifencei
+Time: 0 fs  Iteration: 0  Process: /ddr2_probe_tb/host/cpu/neorv32_top_inst/\core_complex_gen(0)\/core_complex_inst/cpu_inst/hello_neorv32/line__159  File: C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_cpu.vhd
+Note: [NEORV32] BOOT_MODE_SELECT 2 - booting IMEM image
+Time: 0 fs  Iteration: 0  Process: /ddr2_probe_tb/host/cpu/neorv32_top_inst/config_checks/line__461  File: C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_top.vhd
+Warning: [NEORV32] Assuming this is a simulation.
+Time: 0 fs  Iteration: 0  Process: /ddr2_probe_tb/host/cpu/neorv32_top_inst/config_checks/line__449  File: C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_top.vhd
+Note: [NEORV32] Processor Configuration: CPU (single-core) IMEM-ROM DMEM XBUS GPIO UART0 DMA SYSINFO 
+Time: 0 fs  Iteration: 0  Process: /ddr2_probe_tb/host/cpu/neorv32_top_inst/config_checks/line__412  File: C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_top.vhd
+Note: [NEORV32] The NEORV32 RISC-V Processor (v01.13.07.03), github.com/stnolting/neorv32
+Time: 0 fs  Iteration: 0  Process: /ddr2_probe_tb/host/cpu/neorv32_top_inst/config_checks/line__403  File: C:/Users/Fabia/AppData/Local/Temp/ddr2-daecd89d49/neorv32/rtl/core/neorv32_top.vhd
+ddr2_probe_tb.memory.cmd_task: at time 2259308.0 ps WARNING: 200 us is required before CKE goes active.
+PHY_INIT: Memory Initialization completed at 27630867.0 ps
+PHY_INIT: Phaser_In Phase Locked at 31200098.0 ps
+PHY_INIT: Phaser_In DQSFOUND completed at 58867791.0 ps
+PHY_INIT: Read Leveling Stage 1 completed at 95938560.0 ps
+PHY_INIT : PRBS/PER_BIT calibration completed at 95938560.0 ps
+PHY_INIT : COMPLEX OCLKDELAY calibration completed at 95938560.0 ps
+DDR2_MIG_CALIBRATED,100529229
+DDR2_UI_PERIOD_PS,12307
+DDR2_RESULT,4,0,0,0,60,48,8,0,0,0,0,0
+DDR2_RESULT,4,0,0,1,292,301,8,1,1,98,122,0
+DDR2_RESULT,4,0,1,0,68,76,8,0,0,0,0,0
+DDR2_RESULT,4,0,1,1,300,330,8,1,1,106,122,0
+DDR2_RESULT,64,0,0,0,375,363,8,0,0,0,0,0
+DDR2_RESULT,64,0,0,1,530,539,8,5,5,336,360,0
+DDR2_RESULT,64,0,1,0,503,804,8,0,0,0,0,0
+DDR2_RESULT,64,0,1,1,701,1021,8,6,6,507,815,0
+DDR2_RESULT,256,0,0,0,1383,1371,8,0,0,0,0,0
+DDR2_RESULT,256,0,0,1,1250,1259,8,17,17,1056,1080,0
+DDR2_RESULT,256,0,1,0,1897,3180,8,0,0,0,0,0
+DDR2_RESULT,256,0,1,1,1981,3267,8,22,22,1787,3060,0
+DDR2_RESULT,4,1,0,1,292,301,8,1,1,98,122,0
+DDR2_RESULT,4,1,0,0,60,48,8,0,0,0,0,0
+DDR2_RESULT,4,1,1,1,300,330,8,1,1,106,122,0
+DDR2_RESULT,4,1,1,0,68,76,8,0,0,0,0,0
+DDR2_RESULT,64,1,0,1,530,539,8,5,5,336,360,0
+DDR2_RESULT,64,1,0,0,375,363,8,0,0,0,0,0
+DDR2_RESULT,64,1,1,1,701,1021,8,6,6,507,815,0
+DDR2_RESULT,64,1,1,0,503,809,8,0,0,0,0,0
+DDR2_RESULT,256,1,0,1,1250,1259,8,17,17,1056,1080,0
+DDR2_RESULT,256,1,0,0,1383,1371,8,0,0,0,0,0
+DDR2_RESULT,256,1,1,1,1981,3285,8,22,22,1787,3078,0
+DDR2_RESULT,256,1,1,0,1899,3159,8,0,0,0,0,0
+END_DDR2_TRANSPORT
+DDR2_AXI_COUNTS,324,324,324,324,324
+DDR2_TRANSPORT_PASS
+$finish called at time : 1621858460 ps : File "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/ddr2_transport/ddr2_probe_tb.sv" Line 129
