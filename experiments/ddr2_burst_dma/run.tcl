@@ -65,7 +65,7 @@ if {$action eq "cnn1"} {
     set_property XPM_LIBRARIES XPM_MEMORY [current_project]
     set sim_top cnn1_ddr2_tb
     set runtime 50ms
-    if {$cnn1_mode ni {0 1 2}} { error "Invalid CNN1 mode: $cnn1_mode" }
+    if {$cnn1_mode ni {0 1 2 3}} { error "Invalid CNN1 mode: $cnn1_mode" }
     set_property verilog_define CNN1_MODE=$cnn1_mode $sim
 
     set soc [list $staged_top [file join $scratchpad xlr8ml_axi_conv1d_target.vhd] \

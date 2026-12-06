@@ -43,7 +43,7 @@ module ddr2_burst_tb;
     bit s_bready = 1, s_rready = 1;
 `endif
 
-    ddr2_burst_top dut (.*);
+    ddr2_burst_top dut (.dmem_ready(1'b1), .dmem_we(), .dmem_addr(), .dmem_wdata(), .*);
 
     ddr2_model #(.DEBUG(0)) memory (
         .ck(ddr_ck_p), .ck_n(ddr_ck_n), .cke(ddr_cke), .cs_n(ddr_cs_n),

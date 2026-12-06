@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [ValidateSet('sim', 'cpu', 'cnn1', 'mig-area', 'dma-area', 'link-area')][string]$Action = 'sim',
-    [ValidateSet('bram', 'single', 'burst')][string]$Cnn1Mode = 'burst',
+    [ValidateSet('bram', 'single', 'burst', 'direct')][string]$Cnn1Mode = 'burst',
     [string]$Vivado = 'C:/Xilinx/Vivado/2024.2/bin/vivado.bat',
     [string]$VitisRoot = 'C:/Xilinx/Vitis/2024.2',
     [string]$MigPreset
@@ -36,7 +36,7 @@ if ($Action -ne 'dma-area') {
 
 $log = Join-Path $scratch 'vivado.log'
 $arguments = @($Action, $preset)
-$modeNumber = @{ bram = 0; single = 1; burst = 2 }[$Cnn1Mode]
+$modeNumber = @{ bram = 0; single = 1; burst = 2; direct = 3 }[$Cnn1Mode]
 if ($Action -in 'cpu', 'cnn1') {
     $repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
     $archive = Join-Path $repo 'vendor/neorv32-6232d44c.tar.gz'
@@ -112,7 +112,7 @@ if ($Action -eq 'sim') {
     & python -B (Join-Path $PSScriptRoot 'validate_cnn1.py') $log
     if ($LASTEXITCODE -ne 0) { throw "CNN1 oracle validation failed. Check $log" }
     New-Item -ItemType Directory -Path $result | Out-Null
-    $transcript -match '^(AFIB_E2E_RESULT|CNN1_DDR_INPUT|CNN1_DDR_FETCHED|CNN1_DDR_PASS),' |
+    $transcript -match '^(AFIB_E2E_RESULT|CNN1_DDR_INPUT|CNN1_DDR_FETCHED|CNN1_DDR_DIRECT_WRITES|CNN1_DDR_PASS),' |
         Set-Content -LiteralPath (Join-Path $result 'status.txt') -Encoding ascii
     Copy-Item -LiteralPath (Join-Path $firmware 'compiler.txt') -Destination $result
 } elseif ($Action -eq 'cpu') {

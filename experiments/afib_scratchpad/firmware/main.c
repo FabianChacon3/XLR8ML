@@ -152,20 +152,25 @@ static __attribute__((noinline, noclone)) void copy_words(
 }
 
 #ifdef AFIB_DDR2_CNN1
-static int input_from_ddr2(uint32_t single_beat, uint32_t *request_cycles) {
+static int input_from_ddr2(uint32_t mode, uint32_t *request_cycles) {
     volatile uint32_t *const dma = (volatile uint32_t *)(uintptr_t)UINT32_C(0xe0000000);
     const volatile uint32_t *const staging = (const volatile uint32_t *)(uintptr_t)UINT32_C(0xe0003000);
+    const uint32_t direct = mode == 3U;
     const uint32_t t_request = cycle();
     dma[1] = 0x2000;
-    dma[2] = 0x1000;
+    dma[2] = direct ? (uint32_t)(uintptr_t)&buf0 - UINT32_C(0x80000000) : 0x1000;
     dma[3] = INPUT_WORDS * sizeof(uint32_t);
-    dma[0] = 1U | (single_beat << 2);
+    dma[0] = 1U | ((mode == 1U) << 2) | (direct << 3);
     uint32_t status, remaining = 16384;
     do {
         status = dma[0];
     } while ((status & 1U) && --remaining);
     *request_cycles = cycle() - t_request;
     if (status != 2U) return 1;
+    if (direct) {
+        __asm__ volatile ("fence" ::: "memory");
+        return 0;
+    }
     for (uint32_t i = 0; i < INPUT_WORDS; ++i) {
         buf0.words[i] = staging[i];
     }
@@ -440,7 +445,7 @@ int main(void) {
     const uint32_t t_start = cycle();
 #ifdef AFIB_DDR2_CNN1
     if (input_mode) {
-        if (input_from_ddr2(input_mode == 1U, &input_request_cycles)) {
+        if (input_from_ddr2(input_mode, &input_request_cycles)) {
             LOG("AFIB_E2E_ERROR,DDR2_INPUT\n");
             return 1;
         }

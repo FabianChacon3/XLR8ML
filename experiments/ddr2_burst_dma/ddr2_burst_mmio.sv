@@ -1,5 +1,7 @@
 // 32-bit, single-beat AXI host for DMA registers and an 8 KiB staging BRAM.
-module ddr2_burst_mmio (
+module ddr2_burst_mmio #(
+    parameter bit ENABLE_DMEM_WRITE = 0
+) (
     input  logic clk, resetn,
     input  logic [31:0] s_awaddr, s_araddr, s_wdata,
     input  logic [7:0] s_awlen, s_arlen,
@@ -9,6 +11,11 @@ module ddr2_burst_mmio (
     output logic s_awready, s_arready, s_wready, s_bvalid, s_rvalid, s_rlast,
     output logic [1:0] s_bresp, s_rresp,
     output logic [31:0] s_rdata,
+
+    input  logic dmem_ready,
+    output logic dmem_we,
+    output logic [13:0] dmem_addr,
+    output logic [31:0] dmem_wdata,
 
     output logic [26:0] awaddr, araddr,
     output logic [7:0] awlen, arlen,
@@ -39,11 +46,18 @@ module ddr2_burst_mmio (
     logic ram_en, ram_we;
     logic [10:0] ram_addr;
     logic [31:0] ram_wdata, ram_rdata;
+    logic direct_active;
 
     wire submit = aw_pending && w_pending;
     wire valid_store = submit && host_write_address_valid && host_write_data_valid && !busy;
+    wire direct_request = ENABLE_DMEM_WRITE && host_data[3];
     wire start = valid_store && host_address == 32'he0000000 &&
-                 host_data[0] && host_data[31:3] == 0;
+                 host_data[0] && host_data[31:4] == 0 && (!host_data[3] || ENABLE_DMEM_WRITE);
+    // In direct mode the engine addresses the block from zero. Validate the
+    // destination separately before adding its offset in the 64 KiB DMEM.
+    wire invalid_direct = direct_request && (host_data[1] ||
+        bram_byte_offset[31:16] != 0 || bram_byte_offset[1:0] != 0 ||
+        ({1'b0, bram_byte_offset[15:0]} + {3'd0, byte_count[13:0]} > 17'd65536));
     wire cpu_write = valid_store && is_bram(host_address);
     wire cpu_read = s_arvalid && s_arready && is_bram(s_araddr) &&
                     is_word(s_araddr, s_arlen, s_arsize) && !busy;
@@ -52,11 +66,16 @@ module ddr2_burst_mmio (
     assign s_wready  = resetn && !w_pending && !s_bvalid;
     assign s_arready = resetn && !s_rvalid && !read_pending && !cpu_write;
     assign s_rlast = s_rvalid;
+    assign dmem_we = resetn && direct_active && ram_we;
+    assign dmem_addr = direct_active ? bram_byte_offset[15:2] + {3'd0, ram_addr} : 14'd0;
+    assign dmem_wdata = direct_active ? ram_wdata : 32'd0;
 
     ddr2_burst_master engine (
         .clk, .resetn, .start, .to_ddr(host_data[1]), .single_beat(host_data[2]),
-        .ddr_byte_address, .bram_byte_offset, .byte_count, .busy, .done, .error,
+        .ddr_byte_address, .bram_byte_offset(direct_request ? 32'd0 : bram_byte_offset),
+        .byte_count(invalid_direct ? 32'd0 : byte_count), .busy, .done, .error,
         .ram_en, .ram_we, .ram_addr, .ram_wdata, .ram_rdata,
+        .ram_write_ready(!direct_active || dmem_ready),
         .awaddr, .araddr, .awlen, .arlen, .awvalid, .arvalid, .awready, .arready,
         .wdata, .wvalid, .wlast, .wready, .bresp, .rresp, .bvalid, .rvalid, .rlast,
         .bready, .rready, .rdata
@@ -64,8 +83,8 @@ module ddr2_burst_mmio (
 
     // CPU and DMA have exclusive ownership while a descriptor is active.
     (* ram_style = "block" *) logic [31:0] bram [0:2047];
-    wire memory_enable = ram_en || cpu_read || cpu_write;
-    wire memory_write = ram_we || cpu_write;
+    wire memory_enable = (ram_en && !direct_active) || cpu_read || cpu_write;
+    wire memory_write = (ram_we && !direct_active) || cpu_write;
     wire [10:0] memory_index = busy ? ram_addr :
                                cpu_write ? host_address[12:2] : s_araddr[12:2];
     wire [31:0] memory_data = busy ? ram_wdata : host_data;
@@ -85,6 +104,7 @@ module ddr2_burst_mmio (
             host_data <= 0;
             host_write_address_valid <= 0;
             host_write_data_valid <= 0;
+            direct_active <= 0;
             ddr_byte_address <= 0;
             bram_byte_offset <= 0;
             byte_count <= 0;
@@ -94,6 +114,7 @@ module ddr2_burst_mmio (
             s_rresp <= OKAY;
             s_rdata <= 0;
         end else begin
+            if (start) direct_active <= direct_request;
             if (s_awvalid && s_awready) begin
                 aw_pending <= 1;
                 host_address <= s_awaddr;

@@ -9,6 +9,7 @@ module ddr2_burst_master (
     output logic [10:0] ram_addr,
     output logic [31:0] ram_wdata,
     input  logic [31:0] ram_rdata,
+    input  logic        ram_write_ready,
 
     output logic [26:0] awaddr, araddr,
     output logic [7:0]  awlen, arlen,
@@ -55,9 +56,10 @@ module ddr2_burst_master (
     assign wdata = ram_rdata;
     assign wlast = wvalid && (beats_left == 1);
     assign bready = (state == WRITE_RESPONSE);
-    assign rready = (state == READ_DATA || state == READ_DRAIN);
+    assign rready = state == READ_DRAIN || (state == READ_DATA && (error || ram_write_ready));
+    wire read_beat = state == READ_DATA && rvalid && rready;
 
-    assign ram_we = (state == READ_DATA && rvalid && rresp == 0 && !error);
+    assign ram_we = read_beat && rresp == 0 && !error && rlast == (beats_left == 1);
     assign ram_en = (state == WRITE_FETCH) || ram_we;
     assign ram_addr = local_word;
     assign ram_wdata = rdata;
@@ -75,7 +77,7 @@ module ddr2_burst_master (
             error <= 0;
         end else begin
             // Each accepted data beat consumes exactly one address in both memories.
-            if ((state == READ_DATA && rvalid) || (wvalid && wready)) begin
+            if (read_beat || (wvalid && wready)) begin
                 local_word <= local_word + 11'd1;
                 ddr_addr <= ddr_addr + 27'd4;
                 words_left <= words_left - 12'd1;
@@ -100,7 +102,7 @@ module ddr2_burst_master (
                     state <= direction ? WRITE_ADDRESS : READ_ADDRESS;
                 end
                 READ_ADDRESS: if (arready) state <= READ_DATA;
-                READ_DATA: if (rvalid) begin
+                READ_DATA: if (read_beat) begin
                     if (rresp != 0 || rlast != (beats_left == 1)) error <= 1;
                     if (rlast) state <= CHUNK_DONE;
                     else if (beats_left == 1) state <= READ_DRAIN;

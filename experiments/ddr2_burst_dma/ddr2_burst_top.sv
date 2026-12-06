@@ -1,5 +1,7 @@
 // Dedicated DMA path to the Nexys A7 DDR2 pins. The host AXI port runs on ui_clk.
-module ddr2_burst_top (
+module ddr2_burst_top #(
+    parameter bit ENABLE_DMEM_WRITE = 0
+) (
     input  wire sys_clk, ref_clk, sys_resetn,
     output wire ui_clk, ui_reset, calibrated,
     output wire [12:0] ddr_addr,
@@ -16,7 +18,12 @@ module ddr2_burst_top (
     input  logic s_awvalid, s_arvalid, s_wvalid, s_wlast, s_bready, s_rready,
     output logic s_awready, s_arready, s_wready, s_bvalid, s_rvalid, s_rlast,
     output logic [1:0] s_bresp, s_rresp,
-    output logic [31:0] s_rdata
+    output logic [31:0] s_rdata,
+
+    input  wire dmem_ready,
+    output wire dmem_we,
+    output wire [13:0] dmem_addr,
+    output wire [31:0] dmem_wdata
 );
     wire axi_resetn = !ui_reset;
     wire [26:0] awaddr, araddr;
@@ -26,13 +33,14 @@ module ddr2_burst_top (
     wire awvalid, awready, arvalid, arready, wvalid, wready, wlast;
     wire bvalid, bready, rvalid, rready, rlast;
 
-    ddr2_burst_mmio dma (
+    ddr2_burst_mmio #(.ENABLE_DMEM_WRITE(ENABLE_DMEM_WRITE)) dma (
         .clk(ui_clk), .resetn(axi_resetn && calibrated),
         .s_awaddr, .s_araddr, .s_wdata, .s_awlen, .s_arlen,
         .s_awsize, .s_arsize, .s_wstrb, .s_awvalid, .s_arvalid,
         .s_wvalid, .s_wlast, .s_bready, .s_rready, .s_awready,
         .s_arready, .s_wready, .s_bvalid, .s_rvalid, .s_rlast,
         .s_bresp, .s_rresp, .s_rdata,
+        .dmem_ready, .dmem_we, .dmem_addr, .dmem_wdata,
         .awaddr, .araddr, .awlen, .arlen, .awvalid, .arvalid, .awready, .arready,
         .wdata, .wvalid, .wlast, .wready, .bresp, .rresp, .bvalid, .rvalid, .rlast,
         .bready, .rready, .rdata

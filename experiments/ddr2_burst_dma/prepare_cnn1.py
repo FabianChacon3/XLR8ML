@@ -25,8 +25,20 @@ for channel in ("aw", "ar", "w", "r", "b"):
         output = (channel in ("aw", "ar", "w")) == (handshake == "valid")
         ports.append((signal, "out" if output else "in", 1, f"echo_{signal}"))
 
-outer = "    mode_i : in std_logic_vector(1 downto 0);\n    gpio_o : out std_logic_vector(31 downto 0);\n"
-wiring = ""
+outer = """    mode_i : in std_logic_vector(1 downto 0);
+    gpio_o : out std_logic_vector(31 downto 0);
+    dmem_ready_o : out std_logic;
+    dmem_we_i : in std_logic;
+    dmem_addr_i : in std_logic_vector(13 downto 0);
+    dmem_wdata_i : in std_logic_vector(31 downto 0);
+"""
+wiring = """  -- Conv1D has priority. The DMA holds its beat while port B is in use.
+  dmem_ready_o <= not spad_en;
+  shared_spad_en <= spad_en or dmem_we_i;
+  shared_spad_addr <= dmem_addr_i when dmem_we_i = '1' else spad_addr;
+  shared_spad_wstrb <= "1111" when dmem_we_i = '1' else spad_wstrb;
+  shared_spad_wdata <= dmem_wdata_i when dmem_we_i = '1' else spad_wdata;
+"""
 for name, direction, width, inner in ports:
     signal_type = "std_logic" if width == 1 else f"std_logic_vector({width - 1} downto 0)"
     outer += f"    ddr_{name} : {direction} {signal_type};\n"
@@ -34,6 +46,13 @@ for name, direction, width, inner in ports:
     wiring += f"  {left} <= {right};\n"
 
 top = replace_once(top, "  port (\n", "  port (\n" + outer)
+top = replace_once(top, "  signal spad_en : std_logic;", """  signal spad_en, shared_spad_en : std_logic;
+  signal shared_spad_addr : std_logic_vector(13 downto 0);
+  signal shared_spad_wstrb : std_logic_vector(3 downto 0);
+  signal shared_spad_wdata : std_logic_vector(31 downto 0);""")
+for port in ("en", "addr", "wstrb", "wdata"):
+    pin = f"spad_{port}_i"
+    top = replace_once(top, f"{pin:<13}=> spad_{port},", f"{pin:<13}=> shared_spad_{port},")
 for before, after in [
     ("AFIB_1D       : boolean  := false", "AFIB_1D       : boolean  := true"),
     ("AFIB_LANES    : positive := 16", "AFIB_LANES    : positive := 32"),
