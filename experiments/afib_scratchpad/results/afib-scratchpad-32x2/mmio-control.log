@@ -1,0 +1,387 @@
+#-----------------------------------------------------------
+# Vivado v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Fri Dec  4 15:50:16 2026
+# Process ID         : 47320
+# Current directory  : C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0
+# Command line       : vivado.exe -mode batch -nojournal -log simulation.log -source C:\Users\Fabia\Desktop\XLR8ML_Impl\board\neorv32_bringup\build-integrated.tcl -tclargs C:\Users\Fabia\Desktop\XLR8ML_Impl\board\neorv32_bringup C:\Users\Fabia\Desktop\XLR8ML_Impl vendored 8 42ms dsp afib true C:\Users\Fabia\Desktop\XLR8ML_Impl\.Xil\spad-validate\fw0\firmware\neorv32_imem_image.vhd conv1d 32 2 1 true false
+# Log file           : C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/simulation.log
+# Journal file       : 
+# Running On         : FabianCh
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen AI 7 350 w/ Radeon 860M              
+# CPU Frequency      : 1996 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16233 MB
+# Swap memory        : 26542 MB
+# Total Virtual      : 42776 MB
+# Available Virtual  : 11719 MB
+#-----------------------------------------------------------
+source {C:\Users\Fabia\Desktop\XLR8ML_Impl\board\neorv32_bringup\build-integrated.tcl}
+# if {$argc < 7 || $argc > 15} {
+#     error "usage: build-integrated.tcl board_dir project_root vendored|packaged_ip depth simulation_runtime mapping firmware ?packed_int8? ?imem_image? ?accelerator? ?afib_lanes? ?afib_out_ch? ?afib_pipe_dsp? ?afib_vec_en? ?afib_scratchpad?"
+# }
+# lassign $argv board_dir project_root core_source depth simulation_runtime mapping firmware packed imem_image accelerator afib_lanes afib_out_ch afib_pipe_dsp afib_vec_en afib_scratchpad
+# if {$accelerator eq ""} { set accelerator gemm }
+# if {$accelerator ni {gemm conv conv1d}} { error "Accelerator must be gemm, conv, or conv1d" }
+# if {$afib_lanes eq ""} { set afib_lanes 16 }
+# if {$afib_out_ch eq ""} { set afib_out_ch 2 }
+# if {$afib_pipe_dsp eq ""} { set afib_pipe_dsp 0 }
+# if {$afib_vec_en eq ""} { set afib_vec_en false }
+# if {$afib_scratchpad eq ""} { set afib_scratchpad false }
+# if {$afib_scratchpad ni {true false} || ($afib_scratchpad &&
+#     ($core_source ne "vendored" || $accelerator ne "conv1d" || $firmware ne "afib" || $afib_out_ch != 2))} {
+#     error "AFib scratchpad requires the vendored core, Conv1D firmware, and two output channels."
+# }
+# if {$depth ni {4 8}} { error "Reduction depth must be 4 or 8" }
+# if {$packed eq ""} { set packed false }
+# if {$packed ni {true false} || ($packed && $depth != 8)} {
+#     error "PACKED_INT8 requires a boolean and K_DEPTH=8 when enabled."
+# }
+# set board_dir [file normalize $board_dir]
+# set project_root [file normalize $project_root]
+# set board_top [file join $board_dir xlr8ml_nexys_top.vhd]
+# if {$core_source eq "vendored"} {
+#     if {$imem_image eq ""} { error "The vendored build requires a compiled IMEM image." }
+#     set extract_dir [file join [pwd] vendor-core]
+#     file mkdir $extract_dir
+#     exec tar.exe -xzf [file join $project_root vendor neorv32-6232d44c.tar.gz] -C $extract_dir
+#     set rtl [file join $extract_dir neorv32 rtl]
+#     set integration [file join $rtl system_integration]
+#     set core_sources [glob -directory [file join $rtl core] *.vhd]
+#     lappend core_sources [file join $integration neorv32_vivado_ip.vhd] [file join $integration xbus2axi4_bridge.vhd]
+#     if {$afib_scratchpad} {
+#         set staged_top [file join $extract_dir xlr8ml_nexys_top.vhd]
+#         exec python -B [file join $board_dir prepare-scratchpad.py] $rtl $board_top $staged_top
+#         set board_top $staged_top
+#         lappend core_sources [file join $board_dir xlr8ml_shared_dmem.vhd]
+#     }
+# } else {
+#     set core_sources [glob -directory [file join [file normalize $core_source] src neorv32] *.vhd]
+# }
+# if {$imem_image ne ""} {
+#     set imem_image [file normalize $imem_image]
+#     if {![file isfile $imem_image]} { error "Missing compiled IMEM image: $imem_image" }
+#     set selected [list]
+#     foreach source $core_sources {
+#         if {[file tail $source] ne "neorv32_imem_image.vhd"} { lappend selected $source }
+#     }
+#     set core_sources [concat $selected [list $imem_image]]
+# }
+# set conv_packed [expr {$accelerator eq "conv" ? "true" : "false"}]
+# set afib_1d [expr {$accelerator eq "conv1d" ? "true" : "false"}]
+# set generics [list K_DEPTH=$depth PACKED_INT8=$packed CONV_PACKED=$conv_packed AFIB_1D=$afib_1d AFIB_LANES=$afib_lanes AFIB_OUT_CH=$afib_out_ch AFIB_PIPE_DSP=$afib_pipe_dsp AFIB_VEC_EN=$afib_vec_en AFIB_SCRATCHPAD=$afib_scratchpad]
+# if {$simulation_runtime eq "0"} {
+#     create_project -in_memory xlr8ml_integrated -part xc7a100tcsg324-1
+# } else {
+#     create_project xlr8ml_integrated [file join [pwd] vivado] -part xc7a100tcsg324-1
+# }
+# set_property target_language VHDL [current_project]
+# set_property simulator_language Mixed [current_project]
+# if {$afib_scratchpad} { set_property XPM_LIBRARIES XPM_MEMORY [current_project] }
+# set_param general.maxThreads 4
+# add_files -norecurse $core_sources
+# set_property library neorv32 [get_files $core_sources]
+# add_files -norecurse [list \
+#     [file join $board_dir xlr8ml_axi_echo_target.vhd] \
+#     [file join $board_dir xlr8ml_axi_gemm_target.vhd] \
+#     [file join $board_dir xlr8ml_axi_conv_target.vhd] \
+#     [file join $board_dir xlr8ml_axi_conv1d_target.vhd] \
+#     $board_top \
+#     [file join $project_root experiments axi_gemm xlr8ml_vww_requant.vhd] \
+#     [file join $project_root experiments conv_dataflows conv_dataflow_tile.sv] \
+#     [file join $project_root experiments afib_1d conv1d_sliding_tile.sv] \
+#     [file join $project_root experiments kalagi_os4x4 systolic4x4_os.sv]]
+# set_property file_type {VHDL 2008} [get_files -filter {FILE_TYPE == VHDL}]
+# add_files -fileset constrs_1 -norecurse [file join $board_dir nexys.xdc]
+# set_property top xlr8ml_nexys_top [get_filesets sources_1]
+# set_property generic $generics [get_filesets sources_1]
+# update_compile_order -fileset sources_1
+# if {$simulation_runtime ne "0"} {
+#     set sim [get_filesets sim_1]
+#     set bench [file join $board_dir xlr8ml_board_tb.vhd]
+#     add_files -fileset $sim -norecurse $bench
+#     set_property file_type {VHDL 2008} [get_files $bench]
+#     set_property top xlr8ml_board_tb $sim
+#     set_property top_lib xil_defaultlib $sim
+#     set_property generic $generics $sim
+#     set_property xsim.simulate.runtime $simulation_runtime $sim
+#     update_compile_order -fileset $sim
+#     launch_simulation -simset sim_1 -mode behavioral
+#     close_sim
+#     close_project
+#     return
+# }
+Command: launch_simulation  -simset sim_1 -mode behavioral
+INFO: [Vivado 12-12493] Simulation top is 'xlr8ml_board_tb'
+WARNING: [Vivado 12-13340] Unable to auto find GCC executables from simulator install path! (path not set)
+INFO: [Vivado 12-5682] Launching behavioral simulation in 'C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vivado/xlr8ml_integrated.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from 'C:/Xilinx/Vivado/2024.2/tps/boost_1_72_0'
+INFO: [SIM-utils-54] Inspecting design source files for 'xlr8ml_board_tb' in fileset 'sim_1'...
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in 'C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vivado/xlr8ml_integrated.sim/sim_1/behav/xsim'
+"xvlog --incr --relax -L uvm -prj xlr8ml_board_tb_vlog.prj"
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_1d/conv1d_sliding_tile.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module conv1d_sliding_tile
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/conv_dataflows/conv_dataflow_tile.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module conv_dataflow_tile
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/kalagi_os4x4/systolic4x4_os.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module systolic4x4_os
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vivado/xlr8ml_integrated.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl
+"xvhdl --incr --relax -prj xlr8ml_board_tb_vhdl.prj"
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_package.vhd" into library neorv32
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_bootrom_image.vhd" into library neorv32
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_bootrom.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bootrom'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_bus.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_switch'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_reg'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_gateway'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_io_switch'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_amo_rmw'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_amo_rvs'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_cache.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cache'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_prim.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_prim_fifo'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_prim_spram'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_prim_mul'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_prim_cnt'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_cache_ram.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cache_ram'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_cfs.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cfs'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_clint.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_clint'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_clint_mtimecmp'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_cpu_decompressor.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_decompressor'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_cpu_frontend.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_frontend'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_cpu_control.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_control'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_cpu_hwtrig.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_hwtrig'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_cpu_counters.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_counters'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_cpu_alu_shifter.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_shifter'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_cpu_alu_muldiv.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_muldiv'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_cpu_alu_bitmanip.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_bitmanip'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_cpu_alu_fpu.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_fpu'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_fpu_normalizer'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_fpu_f2i'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_cpu_alu_cond.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_cond'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_cpu_alu_crypto.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_crypto'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_cpu_alu.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_cpu_lsu.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_lsu'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_cpu_pmp.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_pmp'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_cpu_trace.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_trace'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_trace_simlog'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_cpu.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_core_complex.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_core_complex'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_cpu_alu_cfu.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_cfu'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_cpu_regfile.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_regfile'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_debug_auth.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_debug_auth'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_debug_dm.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_debug_dm'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_debug_dtm.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_debug_dtm'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_dma.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_dma'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_dmem.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_dmem'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_gpio.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_gpio'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_gptmr.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_gptmr'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_gptmr_slice'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/fw0/firmware/neorv32_imem_image.vhd" into library neorv32
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_imem.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_imem'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_imem_rom'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_neoled.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_neoled'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_onewire.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_onewire'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_pwm.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_pwm'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_pwm_channel'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_sdi.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_sdi'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_slink.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_slink'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_smc.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_smc'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_smc_mac'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_smc_phy'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_spi.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_spi'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_sys.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_sys_reset'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_sys_clock'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_sysinfo.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_sysinfo'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_xbus.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_xbus'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_wdt.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_wdt'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_uart.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_uart'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_twi.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_twi'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_twd.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_twd'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_trng.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_trng'
+INFO: [VRFC 10-3107] analyzing entity 'neoTRNG'
+INFO: [VRFC 10-3107] analyzing entity 'neoTRNG_cell'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_tracebuf.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_tracebuf'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_top.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_top'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/system_integration/xbus2axi4_bridge.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'xbus2axi4_bridge'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/system_integration/neorv32_vivado_ip.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_vivado_ip'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/axi_gemm/xlr8ml_vww_requant.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'xlr8ml_vww_requant'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/board/neorv32_bringup/xlr8ml_axi_conv1d_target.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'xlr8ml_axi_conv1d_target'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/board/neorv32_bringup/xlr8ml_axi_conv_target.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'xlr8ml_axi_conv_target'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/board/neorv32_bringup/xlr8ml_axi_echo_target.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'xlr8ml_axi_echo_target'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/board/neorv32_bringup/xlr8ml_axi_gemm_target.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'xlr8ml_axi_gemm_target'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/board/neorv32_bringup/xlr8ml_nexys_top.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'xlr8ml_nexys_top'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/board/neorv32_bringup/xlr8ml_board_tb.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'xlr8ml_board_tb'
+run_program: Time (s): cpu = 00:00:00 ; elapsed = 00:00:10 . Memory (MB): peak = 319.379 ; gain = 0.000
+INFO: [USF-XSim-69] 'compile' step finished in '10' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in 'C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vivado/xlr8ml_integrated.sim/sim_1/behav/xsim'
+"xelab --incr --debug typical --relax --mt 4 -generic_top "K_DEPTH=8" -generic_top "PACKED_INT8=true" -generic_top "CONV_PACKED=false" -generic_top "AFIB_1D=true" -generic_top "AFIB_LANES=32" -generic_top "AFIB_OUT_CH=2" -generic_top "AFIB_PIPE_DSP=1" -generic_top "AFIB_VEC_EN=true" -generic_top "AFIB_SCRATCHPAD=false" -L xil_defaultlib -L neorv32 -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot xlr8ml_board_tb_behav xil_defaultlib.xlr8ml_board_tb xil_defaultlib.glbl -log elaborate.log"
+Vivado Simulator v2024.2.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/Vivado/2024.2/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 4 -generic_top K_DEPTH=8 -generic_top PACKED_INT8=true -generic_top CONV_PACKED=false -generic_top AFIB_1D=true -generic_top AFIB_LANES=32 -generic_top AFIB_OUT_CH=2 -generic_top AFIB_PIPE_DSP=1 -generic_top AFIB_VEC_EN=true -generic_top AFIB_SCRATCHPAD=false -L xil_defaultlib -L neorv32 -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot xlr8ml_board_tb_behav xil_defaultlib.xlr8ml_board_tb xil_defaultlib.glbl -log elaborate.log 
+Using 4 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-3532] module 'glbl' does not have a parameter named 'k_depth' to override [C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vivado/xlr8ml_integrated.sim/sim_1/behav/xsim/glbl.v:6]
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package neorv32.neorv32_package
+Compiling package neorv32.neorv32_imem_image
+Compiling package vl.vl_types
+Compiling module xil_defaultlib.glbl
+Compiling module xil_defaultlib.conv1d_sliding_tile(LANES=32,OUT...
+Compiling architecture rtl of entity xil_defaultlib.xlr8ml_vww_requant [\xlr8ml_vww_requant(index_width=...]
+Compiling architecture model of entity xil_defaultlib.xlr8ml_axi_conv1d_target [\xlr8ml_axi_conv1d_target(afib_l...]
+Compiling architecture neorv32_prim_fifo_rtl of entity neorv32.neorv32_prim_fifo [\neorv32_prim_fifo(awidth=0,dwid...]
+Compiling architecture xbus2axi4_bridge_rtl of entity neorv32.xbus2axi4_bridge [\xbus2axi4_bridge(burst_en=false...]
+Compiling architecture neorv32_sys_reset_rtl of entity neorv32.neorv32_sys_reset [neorv32_sys_reset_default]
+Compiling architecture neorv32_sys_clock_rtl of entity neorv32.neorv32_sys_clock [neorv32_sys_clock_default]
+Compiling architecture neorv32_prim_cnt_rtl of entity neorv32.neorv32_prim_cnt [\neorv32_prim_cnt(cwidth=64)\]
+Compiling architecture neorv32_cpu_counters_rtl of entity neorv32.neorv32_cpu_counters [\neorv32_cpu_counters(zicntr_en=...]
+Compiling architecture neorv32_prim_fifo_rtl of entity neorv32.neorv32_prim_fifo [\neorv32_prim_fifo(awidth=1,dwid...]
+Compiling architecture neorv32_cpu_frontend_rtl of entity neorv32.neorv32_cpu_frontend [\neorv32_cpu_frontend(hart_id=0,...]
+Compiling architecture neorv32_cpu_control_rtl of entity neorv32.neorv32_cpu_control [\neorv32_cpu_control(hart_id=0,v...]
+Compiling architecture neorv32_cpu_regfile_rtl of entity neorv32.neorv32_cpu_regfile [\neorv32_cpu_regfile(awidth=5,ar...]
+Compiling architecture neorv32_prim_mul_rtl of entity neorv32.neorv32_prim_mul [\neorv32_prim_mul(dwidth=32)\]
+Compiling architecture neorv32_cpu_alu_muldiv_rtl of entity neorv32.neorv32_cpu_alu_muldiv [\neorv32_cpu_alu_muldiv(fast_mul...]
+Compiling architecture neorv32_cpu_alu_shifter_rtl of entity neorv32.neorv32_cpu_alu_shifter [\neorv32_cpu_alu_shifter(fast_sh...]
+Compiling architecture neorv32_cpu_alu_rtl of entity neorv32.neorv32_cpu_alu [\neorv32_cpu_alu(riscv_isa_m=tru...]
+Compiling architecture neorv32_cpu_lsu_rtl of entity neorv32.neorv32_cpu_lsu [\neorv32_cpu_lsu(hart_id=0,amo_e...]
+Compiling architecture neorv32_cpu_rtl of entity neorv32.neorv32_cpu [\neorv32_cpu(debug_park_addr="11...]
+Compiling architecture neorv32_bus_switch_rtl of entity neorv32.neorv32_bus_switch [\neorv32_bus_switch(b_read_only=...]
+Compiling architecture neorv32_core_complex_rtl of entity neorv32.neorv32_core_complex [\neorv32_core_complex(debug_park...]
+Compiling architecture neorv32_imem_rom_rtl of entity neorv32.neorv32_imem_rom [\neorv32_imem_rom(awidth=16,outr...]
+Compiling architecture neorv32_imem_rtl of entity neorv32.neorv32_imem [\neorv32_imem(awidth=16,initrom=...]
+Compiling architecture neorv32_prim_spram_rtl of entity neorv32.neorv32_prim_spram [\neorv32_prim_spram(awidth=14,dw...]
+Compiling architecture neorv32_dmem_rtl of entity neorv32.neorv32_dmem [\neorv32_dmem(awidth=16,outreg=f...]
+Compiling architecture neorv32_bus_reg_rtl of entity neorv32.neorv32_bus_reg [neorv32_bus_reg_default]
+Compiling architecture neorv32_xbus_rtl of entity neorv32.neorv32_xbus [\neorv32_xbus(regstage_en=true)\]
+Compiling architecture neorv32_prim_fifo_rtl of entity neorv32.neorv32_prim_fifo [\neorv32_prim_fifo(awidth=0,dwid...]
+Compiling architecture neorv32_uart_rtl of entity neorv32.neorv32_uart [\neorv32_uart(uart_rx_fifo=1,uar...]
+Compiling architecture neorv32_bus_io_switch_rtl of entity neorv32.neorv32_bus_io_switch [\neorv32_bus_io_switch(dev_size=...]
+Compiling architecture neorv32_sysinfo_rtl of entity neorv32.neorv32_sysinfo [\neorv32_sysinfo(bus_tmo_int=16,...]
+Compiling architecture neorv32_bus_gateway_rtl of entity neorv32.neorv32_bus_gateway [\neorv32_bus_gateway(a_en=true,a...]
+Compiling architecture neorv32_top_rtl of entity neorv32.neorv32_top [\neorv32_top(clock_frequency=100...]
+Compiling architecture neorv32_vivado_ip_rtl of entity neorv32.neorv32_vivado_ip [\neorv32_vivado_ip(boot_mode_sel...]
+Compiling architecture rtl of entity xil_defaultlib.xlr8ml_axi_echo_target [xlr8ml_axi_echo_target_default]
+Compiling architecture rtl of entity xil_defaultlib.xlr8ml_nexys_top [\xlr8ml_nexys_top(packed_int8=tr...]
+Compiling architecture sim of entity xil_defaultlib.xlr8ml_board_tb
+Built simulation snapshot xlr8ml_board_tb_behav
+run_program: Time (s): cpu = 00:00:00 ; elapsed = 00:00:14 . Memory (MB): peak = 319.379 ; gain = 0.000
+INFO: [USF-XSim-69] 'elaborate' step finished in '14' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in 'C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vivado/xlr8ml_integrated.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "xlr8ml_board_tb_behav -key {Behavioral:sim_1:Functional:xlr8ml_board_tb} -tclbatch {xlr8ml_board_tb.tcl} -log {simulate.log}"
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 ps
+source xlr8ml_board_tb.tcl
+## set curr_wave [current_wave_config]
+## if { [string length $curr_wave] == 0 } {
+##   if { [llength [get_objects]] > 0} {
+##     add_wave /
+##     set_property needs_save false [current_wave_config]
+##   } else {
+##      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+##   }
+## }
+## run 42ms
+Note: [NEORV32] CPU tuning options: fast_mul fast_mul_regs=1 fast_shift rf_arch=sram_async 
+Time: 0 ps  Iteration: 0  Process: /xlr8ml_board_tb/dut/soc/neorv32_top_inst/\core_complex_gen(0)\/core_complex_inst/cpu_inst/hello_neorv32/line__208  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_cpu.vhd
+Note: [NEORV32] CPU ISA: rv32imx_zicntr_zicsr_zifencei_zkt
+Time: 0 ps  Iteration: 0  Process: /xlr8ml_board_tb/dut/soc/neorv32_top_inst/\core_complex_gen(0)\/core_complex_inst/cpu_inst/hello_neorv32/line__159  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_cpu.vhd
+Note: [NEORV32] BOOT_MODE_SELECT 2 - booting IMEM image
+Time: 0 ps  Iteration: 0  Process: /xlr8ml_board_tb/dut/soc/neorv32_top_inst/config_checks/line__461  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_top.vhd
+Warning: [NEORV32] Assuming this is a simulation.
+Time: 0 ps  Iteration: 0  Process: /xlr8ml_board_tb/dut/soc/neorv32_top_inst/config_checks/line__449  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_top.vhd
+Note: [NEORV32] Processor Configuration: CPU (single-core) IMEM-ROM DMEM XBUS UART0 SYSINFO 
+Time: 0 ps  Iteration: 0  Process: /xlr8ml_board_tb/dut/soc/neorv32_top_inst/config_checks/line__412  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_top.vhd
+Note: [NEORV32] The NEORV32 RISC-V Processor (v01.13.07.03), github.com/stnolting/neorv32
+Time: 0 ps  Iteration: 0  Process: /xlr8ml_board_tb/dut/soc/neorv32_top_inst/config_checks/line__403  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/.Xil/spad-validate/xsim0/vendor-core/neorv32/rtl/core/neorv32_top.vhd
+AFIB_E2E_RED1,1845562,56152,1173665653,1173665653
+AFIB_E2E_RESULT,1599428,526901,1072527,46,1,1,2079136771,2829337780
+END_AFIB_E2E
+run: Time (s): cpu = 00:00:10 ; elapsed = 00:07:31 . Memory (MB): peak = 334.879 ; gain = 0.000
+xsim: Time (s): cpu = 00:00:10 ; elapsed = 00:07:32 . Memory (MB): peak = 334.879 ; gain = 15.500
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'xlr8ml_board_tb_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for 42ms
+launch_simulation: Time (s): cpu = 00:00:10 ; elapsed = 00:07:59 . Memory (MB): peak = 334.879 ; gain = 21.867
+INFO: xsimkernel Simulation Memory Usage: 42372 KB (Peak: 42372 KB), Simulation CPU Usage: 439968 ms
+INFO: [Simtcl 6-16] Simulation closed
+INFO: [Common 17-206] Exiting Vivado at Fri Dec  4 15:58:41 2026...
