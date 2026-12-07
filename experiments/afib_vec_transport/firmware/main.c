@@ -46,6 +46,11 @@ enum {
     REG_VEC_PMAX   = 0x10c / 4,
     REG_VEC_PAVG   = 0x110 / 4,
     REG_VEC_PREACT = 0x114 / 4,
+    REG_VDMEM_SRC_A  = 0x120 / 4,
+    REG_VDMEM_SRC_B  = 0x124 / 4,
+    REG_VDMEM_DST    = 0x128 / 4,
+    REG_VDMEM_CTRL   = 0x12c / 4,
+    REG_VDMEM_CYCLES = 0x130 / 4,
     REG_RES    = 0x300 / 4,
     REG_QBIAS  = 0x400 / 4,
     REG_QMULT  = 0x440 / 4,
@@ -342,6 +347,60 @@ static int conv1d_hw(volatile uint32_t *regs, const act_tensor_t *in, act_tensor
 #endif
 
 #if !defined(AFIB_HOST_CHECK)
+#if AFIB_VEC_ACCEL == 2
+static void vdmem_exec(volatile uint32_t *regs, const act_tensor_t *src_a,
+                       const act_tensor_t *src_b, act_tensor_t *dst, uint32_t ctrl) {
+    const uint32_t setup0 = cycle();
+    __asm__ volatile ("fence" ::: "memory");
+    PROF_WRITE(regs[REG_VDMEM_SRC_A], (uint32_t)(uintptr_t)src_a);
+    if (src_b) {
+        PROF_WRITE(regs[REG_VDMEM_SRC_B], (uint32_t)(uintptr_t)src_b);
+    }
+    PROF_WRITE(regs[REG_VDMEM_DST], (uint32_t)(uintptr_t)dst);
+    prof.setup += cycle() - setup0;
+    const uint32_t wait0 = cycle();
+    PROF_WRITE(regs[REG_VDMEM_CTRL], ctrl);
+    uint32_t polls = 0, status = 0;
+    do {
+        status = PROF_READ(regs[REG_VDMEM_CTRL]);
+        ++polls;
+        ++prof.polls;
+    } while ((status & 1U) == 0U && polls < MAX_POLLS);
+    prof.core += PROF_READ(regs[REG_VDMEM_CYCLES]);
+    __asm__ volatile ("fence" ::: "memory");
+    prof.move_out_wait += cycle() - wait0;
+}
+
+static void preact_relu_dmem(volatile uint32_t *regs, const act_tensor_t *in,
+                             act_tensor_t *out, uint32_t len, uint32_t ch) {
+    profile_reset();
+    const uint32_t setup0 = cycle();
+    for (uint32_t c = 0; c < ch; ++c) {
+        PROF_WRITE(regs[REG_QBIAS + c], (uint32_t)q_bias[c]);
+        PROF_WRITE(regs[REG_QMULT + c], (uint32_t)q_mult[c]);
+        PROF_WRITE(regs[REG_QSHIFT + c], (uint32_t)(-(int32_t)q_shift[c]));
+    }
+    PROF_WRITE(regs[REG_QGLOB], UINT32_C(0x007f0000));
+    prof.setup += cycle() - setup0;
+    const uint32_t ctrl = 0U | ((ch == 1U) << 3) | ((len * ch) << 8);
+    vdmem_exec(regs, in, 0, out, ctrl);
+}
+
+static void pool_2ch_dmem(volatile uint32_t *regs, const act_tensor_t *in,
+                          act_tensor_t *out, uint32_t len_in, uint32_t stride, uint32_t reg_out) {
+    profile_reset();
+    const uint32_t op = (reg_out == REG_VEC_PAVG) ? 3U : 2U;
+    const uint32_t ctrl = op | ((stride == 2U) << 3) | (len_in << 8);
+    vdmem_exec(regs, in, 0, out, ctrl);
+}
+
+static void residual_add_dmem(volatile uint32_t *regs, const act_tensor_t *a,
+                              const act_tensor_t *b, act_tensor_t *out, uint32_t count) {
+    profile_reset();
+    const uint32_t ctrl = 1U | (count << 8);
+    vdmem_exec(regs, a, b, out, ctrl);
+}
+#else
 static void preact_relu_hw(volatile uint32_t *regs, const act_tensor_t *in, act_tensor_t *out, uint32_t len, uint32_t ch) {
     profile_reset();
     const uint32_t setup0 = cycle();
@@ -445,6 +504,7 @@ static void residual_add_hw(volatile uint32_t *regs, const act_tensor_t *a, cons
     }
 }
 #endif
+#endif
 
 static void preact_relu(const int8_t *in, int8_t *out, uint32_t len, uint32_t ch) {
     for (uint32_t pos = 0; pos < len; ++pos) {
@@ -510,7 +570,9 @@ static void run_preact(volatile uint32_t *regs, const act_tensor_t *in, act_tens
                        uint32_t len, uint32_t ch) {
     profile_reset();
     const uint32_t t0 = cycle();
-#if AFIB_VEC_ACCEL
+#if AFIB_VEC_ACCEL == 2
+    preact_relu_dmem(regs, in, out, len, ch);
+#elif AFIB_VEC_ACCEL == 1
     preact_relu_hw(regs, in, out, len, ch);
 #else
     preact_relu(in->bytes, out->bytes, len, ch);
@@ -535,7 +597,9 @@ static void run_pool(volatile uint32_t *regs, const act_tensor_t *in, act_tensor
     const uint32_t len_out = (len_in + stride - 1U) / stride;
     profile_reset();
     const uint32_t t0 = cycle();
-#if AFIB_VEC_ACCEL
+#if AFIB_VEC_ACCEL == 2
+    pool_2ch_dmem(regs, in, out, len_in, stride, reg_out);
+#elif AFIB_VEC_ACCEL == 1
     pool_2ch_hw(regs, in, out, len_in, stride, reg_out);
 #else
     if (is_avg) avgpool_2ch(in->bytes, out->bytes, len_in, stride);
@@ -561,7 +625,9 @@ static void run_residual(volatile uint32_t *regs, const act_tensor_t *a, const a
     const uint32_t count = len * ch;
     profile_reset();
     const uint32_t t0 = cycle();
-#if AFIB_VEC_ACCEL
+#if AFIB_VEC_ACCEL == 2
+    residual_add_dmem(regs, a, b, out, count);
+#elif AFIB_VEC_ACCEL == 1
     residual_add_hw(regs, a, b, out, count);
 #else
     residual_add(a->bytes, b->bytes, out->bytes, count);
@@ -644,6 +710,7 @@ int main(void) {
     LOG("AFIB_CNN4_ADD4,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u\n",
         cnn4->total, cnn4->p.setup, cnn4->p.move_in, cnn4->p.move_out_wait,
         cnn4->other, cnn4->p.mmio_r, cnn4->p.mmio_w, cnn4->hash, cnn4->errors, verify_cycles);
+    LOG("AFIB_CNN4_EXTRA,%u,%u\n", cnn4->p.core, cnn4->p.polls);
     LOG("AFIB_MMIO_SW,%u,%u,%u,%u\n", total_mmio_r, total_mmio_w, verify_mmio_r, verify_mmio_w);
     LOG("END_AFIB_CNN4\n");
     return cnn4->errors != 0U;

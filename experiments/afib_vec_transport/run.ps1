@@ -1,8 +1,9 @@
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)][ValidateSet('cpu', 'mmio')][string]$Variant,
+    [Parameter(Mandatory)][ValidateSet('cpu', 'mmio', 'dmem')][string]$Variant,
     [ValidateSet('CNN1', 'CNN4')][string]$Workload = 'CNN1',
     [switch]$Simulate,
+    [switch]$Lint,
     [string]$OutputDir,
     [string]$Vivado = 'C:/Xilinx/Vivado/2024.2/bin/vivado.bat',
     [string]$VitisRoot = 'C:/Xilinx/Vitis/2024.2'
@@ -21,7 +22,7 @@ $OutputDir = (Resolve-Path -LiteralPath $OutputDir).Path
 Write-Output "Work in $work"
 Write-Output "Results in $OutputDir"
 
-$vecAccel = if ($Variant -eq 'mmio') { 1 } else { 0 }
+$vecAccel = switch ($Variant) { 'dmem' { 2 } 'mmio' { 1 } default { 0 } }
 $cflags = '-DAFIB_SCRATCHPAD=1 -DAFIB_VERIFY_ALT=1'
 if ($Workload -eq 'CNN4') { $cflags += ' -DAFIB_CNN4_ONLY=1' }
 $options = @('ROM_KIB=64', 'AFIB_LANES=32', 'AFIB_OUT_CH=2',
@@ -42,7 +43,7 @@ $rtl = Join-Path $work 'neorv32/rtl'
 if ($LASTEXITCODE -ne 0) { throw 'Could not stage the scratchpad SoC.' }
 
 $log = Join-Path $work 'vivado.log'
-$mode = if ($Simulate) { 'sim' } else { 'implement' }
+$mode = if ($Lint) { 'lint' } elseif ($Simulate) { 'sim' } else { 'implement' }
 $runtime = if ($Workload -eq 'CNN4') { '10ms' } else { '115ms' }
 Push-Location -LiteralPath $work
 try {
@@ -51,17 +52,24 @@ try {
 } finally {
     Pop-Location
 }
-$logName = if ($Simulate) { 'simulation.log' } else { 'implementation.log' }
+$logName = if ($Lint) { 'lint.log' } elseif ($Simulate) { 'simulation.log' } else { 'implementation.log' }
 if (Test-Path -LiteralPath $log) {
     Copy-Item -LiteralPath $log -Destination (Join-Path $OutputDir $logName) -Force
 }
 Get-ChildItem -LiteralPath $work -File -ErrorAction SilentlyContinue |
-    Where-Object { $_.Extension -in '.rpt', '.bit', '.txt' } |
+    Where-Object { $_.Extension -in '.rpt', '.bit', '.txt', '.json' } |
     Copy-Item -Destination $OutputDir -Force
 if ($vivadoExit -ne 0) { throw "Vivado failed. Check $OutputDir/$logName" }
 if ($Simulate) {
     & python -B (Join-Path $PSScriptRoot 'validate.py') (Join-Path $OutputDir $logName) --variant $Variant --workload $Workload
     if ($LASTEXITCODE -ne 0) { throw "CNN1 validation failed. Check $OutputDir/$logName" }
+}
+if ($Lint) {
+    $lintParser = 'C:\Users\Fabia\.claude\skills\vivado-rtl-lint\parse_lint_report.py'
+    $lintRpt = Join-Path $OutputDir 'lint.rpt'
+    if ((Test-Path -LiteralPath $lintParser) -and (Test-Path -LiteralPath $lintRpt)) {
+        & python -B $lintParser $lintRpt | Set-Content -LiteralPath (Join-Path $OutputDir 'lint-summary.txt') -Encoding utf8
+    }
 }
 
 $commit = & git -C $repo rev-parse HEAD

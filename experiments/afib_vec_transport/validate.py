@@ -44,6 +44,8 @@ def validate_cnn4(args, text):
         raise SystemExit(f"CNN4 MMIO mismatch: SW R/W={sw_r}/{sw_w}, RTL R/W={rtl_r}/{rtl_w}")
     if (reads + verify_r != sw_r) or (writes + verify_w != sw_w):
         raise SystemExit("CNN4 chosen/verification MMIO split does not reconcile")
+    extra = re.findall(r"^AFIB_CNN4_EXTRA,(\d+),(\d+)\s*$", text, re.M)
+    core_c, polls_c = map(int, extra[0]) if extra else (0, 0)
     csv_path = args.csv or args.log.parent / "cycles.csv"
     with csv_path.open("w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=CSV_FIELDS)
@@ -52,8 +54,8 @@ def validate_cnn4(args, text):
             "workload": "CNN4", "scope": "operator", "variant": args.variant,
             "operation": "residual_add", "index": 4, "length": 65, "channels": 16, "stride": 1,
             "total_cycles": total, "setup_cycles": setup, "move_in_cycles": move_in,
-            "move_out_wait_compute_cycles": move_out, "core_cycles": 0, "other_cycles": other,
-            "mmio_reads": reads, "mmio_writes": writes, "polls": 0,
+            "move_out_wait_compute_cycles": move_out, "core_cycles": core_c, "other_cycles": other,
+            "mmio_reads": reads, "mmio_writes": writes, "polls": polls_c,
             "hash": f"{hash_value:08x}", "parity_errors": errors,
         })
     print(f"AFIB_VEC_VALIDATION PASS CNN4 operator=residual_add[65,16] parity=0 hash={hash_value:08x}")
@@ -62,7 +64,7 @@ def validate_cnn4(args, text):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("log", type=Path)
-    parser.add_argument("--variant", required=True, choices=("cpu", "mmio"))
+    parser.add_argument("--variant", required=True, choices=("cpu", "mmio", "dmem"))
     parser.add_argument("--workload", default="CNN1", choices=("CNN1", "CNN4"))
     parser.add_argument("--csv", type=Path)
     args = parser.parse_args()

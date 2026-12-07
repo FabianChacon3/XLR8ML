@@ -57,6 +57,11 @@ if {$mode eq "sim"} {
     return
 }
 
+if {$mode eq "lint"} {
+    synth_design -lint -top xlr8ml_nexys_top -part $part -generic $generics -verilog_define XLR8ML_FORCE_DSP -file lint.rpt
+    close_project
+    return
+}
 
 synth_design -top xlr8ml_nexys_top -part $part -generic $generics -verilog_define XLR8ML_FORCE_DSP
 report_utilization -file utilization-synth.rpt
@@ -68,6 +73,8 @@ report_utilization -hierarchical -hierarchical_depth 3 -file utilization-hierarc
 report_ram_utilization -file ram-routed.rpt
 report_timing_summary -file timing-routed.rpt
 report_route_status -file route-status.rpt
+report_drc -file drc-routed.rpt
+report_methodology -file methodology-routed.rpt
 set setup [get_property SLACK [get_timing_paths -delay_type max -max_paths 1]]
 set hold [get_property SLACK [get_timing_paths -delay_type min -max_paths 1]]
 if {$setup eq "" || $hold eq "" || $setup < 0 || $hold < 0} {

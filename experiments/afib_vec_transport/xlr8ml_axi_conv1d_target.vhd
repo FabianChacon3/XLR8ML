@@ -154,6 +154,28 @@ architecture model of xlr8ml_axi_conv1d_target is
     return res;
   end function;
 
+  function pool2_hw(is_avg : std_logic; h0, h1 : std_logic_vector(15 downto 0)) return std_logic_vector is
+  begin
+    if is_avg = '1' then
+      return avg2_hw(h0, h1);
+    end if;
+    return max2_hw(h0, h1);
+  end function;
+
+  function tail_wstrb(rem_bytes : natural) return std_logic_vector is
+  begin
+    if rem_bytes >= 4 then
+      return "1111";
+    elsif rem_bytes = 3 then
+      return "0111";
+    elsif rem_bytes = 2 then
+      return "0011";
+    elsif rem_bytes = 1 then
+      return "0001";
+    end if;
+    return "0000";
+  end function;
+
   constant index_width_c : positive := log2_ceil(result_count_c);
   constant ring_words_c  : positive := select_ring_words(AFIB_LANES);
 
@@ -229,6 +251,32 @@ architecture model of xlr8ml_axi_conv1d_target is
   signal vec_preact_byte : signed(7 downto 0);
   signal vec_preact_raw  : signed(31 downto 0);
 
+  -- Optional DMEM-backed +Vec engine (active when AFIB_VEC_EN=true and AFIB_SCRATCHPAD=true)
+  type vd_state_t is (
+    VD_IDLE,
+    VD_RES_RD_A, VD_RES_RD_B, VD_RES_S1, VD_RES_S2, VD_RES_WR,
+    VD_PA_PRIME, VD_PA_PRIME2, VD_PA_RUN,
+    VD_P2_RD0, VD_P2_CAP0, VD_P2_CAP1, VD_P2_WR,
+    VD_P1_PRIME, VD_P1_PRIME2, VD_P1_STEP, VD_P1_CAP, VD_P1_WR
+  );
+  signal vd_state : vd_state_t;
+  signal vd_busy, vd_done, vd_flag : std_logic;
+  signal vd_op : std_logic_vector(1 downto 0);
+  signal vd_src_a_base, vd_src_b_base, vd_dst_base : unsigned(13 downto 0);
+  signal vd_src_a, vd_src_b, vd_dst : unsigned(13 downto 0);
+  signal vd_rem : natural range 0 to 65535;
+  signal vd_wdata_r : std_logic_vector(31 downto 0);
+  signal vd_wstrb_r : std_logic_vector(3 downto 0);
+  signal vd_pa_active, vd_pa_push, vd_pa_rd_pending, vd_pa_wr_pending, vd_pa_last_wr : std_logic;
+  signal vd_pa_in_rem, vd_pa_out_rem : natural range 0 to 65535;
+  signal vd_pa_words_to_read : natural range 0 to 16384;
+  signal vd_pa_next_word, vd_pa_out_buf : std_logic_vector(31 downto 0);
+  signal vd_running_cycles, vd_cycles : unsigned(31 downto 0);
+  signal vd_spad_en : std_logic;
+  signal vd_spad_addr : std_logic_vector(13 downto 0);
+  signal vd_spad_wstrb : std_logic_vector(3 downto 0);
+  signal vd_pa_do_read : std_logic;
+
   signal operation_active, done_sticky, counting : std_logic;
   signal ring_push : std_logic;
   signal act_data : std_logic_vector(31 downto 0);
@@ -267,13 +315,56 @@ begin
   act_data <= spad_rdata_i when AFIB_SCRATCHPAD else core_wdata;
   ring_push <= spad_read_pending when AFIB_SCRATCHPAD else act_push;
 
+  vd_pa_do_read <= '1' when (AFIB_VEC_EN and AFIB_SCRATCHPAD and vd_state = VD_PA_RUN and
+                             vd_pa_push = '1' and vec_preact_idx = "00" and vd_pa_words_to_read > 0) else '0';
+
+  vd_spad_mux : process(vd_state, vd_src_a, vd_src_b, vd_dst, vd_wstrb_r, vd_rem, vd_pa_do_read, vd_pa_wr_pending)
+  begin
+    vd_spad_en    <= '0';
+    vd_spad_addr  <= std_logic_vector(vd_src_a);
+    vd_spad_wstrb <= "0000";
+    case vd_state is
+      when VD_RES_RD_A | VD_PA_PRIME | VD_P2_RD0 | VD_P1_PRIME =>
+        vd_spad_en   <= '1';
+        vd_spad_addr <= std_logic_vector(vd_src_a);
+      when VD_RES_RD_B =>
+        vd_spad_en   <= '1';
+        vd_spad_addr <= std_logic_vector(vd_src_b);
+      when VD_RES_WR | VD_P2_WR | VD_P1_WR =>
+        vd_spad_en    <= '1';
+        vd_spad_addr  <= std_logic_vector(vd_dst);
+        vd_spad_wstrb <= vd_wstrb_r;
+      when VD_P2_CAP0 | VD_P1_STEP =>
+        if vd_rem >= 3 then
+          vd_spad_en   <= '1';
+          vd_spad_addr <= std_logic_vector(vd_src_a);
+        end if;
+      when VD_PA_RUN =>
+        if vd_pa_do_read = '1' then
+          vd_spad_en   <= '1';
+          vd_spad_addr <= std_logic_vector(vd_src_a);
+        elsif vd_pa_wr_pending = '1' then
+          vd_spad_en    <= '1';
+          vd_spad_addr  <= std_logic_vector(vd_dst);
+          vd_spad_wstrb <= vd_wstrb_r;
+        end if;
+      when others =>
+        null;
+    end case;
+  end process;
+
   scratchpad_port : if AFIB_SCRATCHPAD generate
-    spad_en_o <= '1' when resetn = '1' and (spad_inputs /= 0 or spad_writing = '1') else '0';
-    spad_addr_o <= std_logic_vector(spad_output_next(13 downto 0)) when spad_writing = '1' else
-                   std_logic_vector(spad_input_next(13 downto 0));
-    spad_wstrb_o <= "0000" when spad_writing = '0' else
+    spad_en_o    <= '0' when resetn = '0' else
+                    vd_spad_en when (AFIB_VEC_EN and vd_busy = '1') else
+                    '1' when (spad_inputs /= 0 or spad_writing = '1') else '0';
+    spad_addr_o  <= vd_spad_addr when (AFIB_VEC_EN and vd_busy = '1') else
+                    std_logic_vector(spad_output_next(13 downto 0)) when spad_writing = '1' else
+                    std_logic_vector(spad_input_next(13 downto 0));
+    spad_wstrb_o <= vd_spad_wstrb when (AFIB_VEC_EN and vd_busy = '1') else
+                    "0000" when spad_writing = '0' else
                     "0011" when spad_outputs = 1 else "1111";
-    spad_wdata_o <= packed_c(32 * spad_output_word + 31 downto 32 * spad_output_word);
+    spad_wdata_o <= vd_wdata_r when (AFIB_VEC_EN and vd_busy = '1') else
+                    packed_c(32 * spad_output_word + 31 downto 32 * spad_output_word);
   end generate;
 
   array_inst : conv1d_sliding_tile
@@ -305,12 +396,14 @@ begin
                      signed(vec_preact_in_r(31 downto 24));
   vec_preact_raw  <= shift_left(resize(vec_preact_byte, 32), 4);
 
-  channel <= to_integer(vec_preact_idx(0 downto 0)) when (AFIB_VEC_EN and vec_preact_active = '1') else
+  channel <= 0 when (AFIB_VEC_EN and AFIB_SCRATCHPAD and vd_pa_active = '1' and vd_flag = '1') else
+             to_integer(vec_preact_idx(0 downto 0)) when (AFIB_VEC_EN and (vec_preact_active = '1' or (AFIB_SCRATCHPAD and vd_pa_active = '1'))) else
              to_integer(unsigned(core_out_group)) when AFIB_OUT_CH = 1 else
              to_integer(unsigned(core_out_group)) * 2 + to_integer(packed_index(0 downto 0));
-  requant_valid_i <= vec_preact_push when (AFIB_VEC_EN and vec_preact_active = '1') else packing;
-  requant_index_i <= resize(vec_preact_idx, index_width_c) when (AFIB_VEC_EN and vec_preact_active = '1') else packed_index;
-  requant_raw_i   <= vec_preact_raw when (AFIB_VEC_EN and vec_preact_active = '1') else result_words(to_integer(packed_index));
+  requant_valid_i <= vd_pa_push when (AFIB_VEC_EN and AFIB_SCRATCHPAD and vd_pa_active = '1') else
+                     vec_preact_push when (AFIB_VEC_EN and vec_preact_active = '1') else packing;
+  requant_index_i <= resize(vec_preact_idx, index_width_c) when (AFIB_VEC_EN and (vec_preact_active = '1' or (AFIB_SCRATCHPAD and vd_pa_active = '1'))) else packed_index;
+  requant_raw_i   <= vec_preact_raw when (AFIB_VEC_EN and (vec_preact_active = '1' or (AFIB_SCRATCHPAD and vd_pa_active = '1'))) else result_words(to_integer(packed_index));
 
   requantizer : entity work.xlr8ml_vww_requant
     generic map (INDEX_WIDTH => index_width_c)
@@ -333,6 +426,9 @@ begin
     variable vec_out_next : std_logic_vector(31 downto 0);
     variable preact_done_now : boolean;
     variable input_words, output_steps : natural;
+    variable vd_op_v : natural range 0 to 7;
+    variable vd_cnt_v, vd_in_words_v, vd_out_words_v, vd_len_out_v : natural;
+    variable pa_out_v : std_logic_vector(31 downto 0);
   begin
     if rising_edge(clk) then
       if resetn = '0' then
@@ -408,6 +504,32 @@ begin
         vec_preact_push         <= '0';
         vec_preact_read_pending <= '0';
         vec_preact_idx          <= (others => '0');
+        vd_state                <= VD_IDLE;
+        vd_busy                 <= '0';
+        vd_done                 <= '0';
+        vd_flag                 <= '0';
+        vd_op                   <= (others => '0');
+        vd_src_a_base           <= (others => '0');
+        vd_src_b_base           <= (others => '0');
+        vd_dst_base             <= (others => '0');
+        vd_src_a                <= (others => '0');
+        vd_src_b                <= (others => '0');
+        vd_dst                  <= (others => '0');
+        vd_rem                  <= 0;
+        vd_wdata_r              <= (others => '0');
+        vd_wstrb_r              <= (others => '0');
+        vd_pa_active            <= '0';
+        vd_pa_push              <= '0';
+        vd_pa_rd_pending        <= '0';
+        vd_pa_wr_pending        <= '0';
+        vd_pa_last_wr           <= '0';
+        vd_pa_in_rem            <= 0;
+        vd_pa_out_rem           <= 0;
+        vd_pa_words_to_read     <= 0;
+        vd_pa_next_word         <= (others => '0');
+        vd_pa_out_buf           <= (others => '0');
+        vd_running_cycles       <= (others => '0');
+        vd_cycles               <= (others => '0');
       else
         core_reset <= '0';
         core_start <= '0';
@@ -444,6 +566,188 @@ begin
         if AFIB_VEC_EN and vec_resadd_pipe = '1' then
           vec_resadd_r <= vec_resadd_stage2(vec_prod_r);
           vec_resadd_pipe <= '0';
+        end if;
+
+        if AFIB_VEC_EN and AFIB_SCRATCHPAD and vd_busy = '1' then
+          vd_running_cycles <= vd_running_cycles + 1;
+          case vd_state is
+            when VD_RES_RD_A =>
+              vd_src_a <= vd_src_a + 1;
+              vd_state <= VD_RES_RD_B;
+            when VD_RES_RD_B =>
+              vec_a_r  <= spad_rdata_i;
+              vd_src_b <= vd_src_b + 1;
+              vd_state <= VD_RES_S1;
+            when VD_RES_S1 =>
+              vec_prod_r <= vec_resadd_stage1(vec_a_r, spad_rdata_i);
+              vd_state   <= VD_RES_S2;
+            when VD_RES_S2 =>
+              vd_wdata_r <= vec_resadd_stage2(vec_prod_r);
+              vd_wstrb_r <= tail_wstrb(vd_rem);
+              vd_state   <= VD_RES_WR;
+            when VD_RES_WR =>
+              vd_dst <= vd_dst + 1;
+              if vd_rem <= 4 then
+                vd_rem    <= 0;
+                vd_busy   <= '0';
+                vd_done   <= '1';
+                vd_cycles <= vd_running_cycles + 1;
+                vd_state  <= VD_IDLE;
+              else
+                vd_rem   <= vd_rem - 4;
+                vd_state <= VD_RES_RD_A;
+              end if;
+
+            when VD_PA_PRIME =>
+              vd_src_a <= vd_src_a + 1;
+              vd_pa_words_to_read <= vd_pa_words_to_read - 1;
+              vd_state <= VD_PA_PRIME2;
+            when VD_PA_PRIME2 =>
+              vec_preact_in_r  <= spad_rdata_i;
+              vec_preact_idx   <= "00";
+              vd_pa_push       <= '1';
+              vd_pa_rd_pending <= '0';
+              vd_state         <= VD_PA_RUN;
+            when VD_PA_RUN =>
+              if vd_pa_rd_pending = '1' then
+                vd_pa_next_word  <= spad_rdata_i;
+                vd_pa_rd_pending <= '0';
+              end if;
+              if vd_pa_do_read = '1' then
+                vd_src_a <= vd_src_a + 1;
+                vd_pa_words_to_read <= vd_pa_words_to_read - 1;
+                vd_pa_rd_pending <= '1';
+              elsif vd_pa_wr_pending = '1' then
+                vd_dst <= vd_dst + 1;
+                vd_pa_wr_pending <= '0';
+                if vd_pa_last_wr = '1' then
+                  vd_pa_last_wr <= '0';
+                  vd_pa_active  <= '0';
+                  vd_busy       <= '0';
+                  vd_done       <= '1';
+                  vd_cycles     <= vd_running_cycles + 1;
+                  vd_state      <= VD_IDLE;
+                end if;
+              end if;
+              if vd_pa_push = '1' then
+                if vd_pa_in_rem = 1 then
+                  vd_pa_in_rem <= 0;
+                  vd_pa_push   <= '0';
+                else
+                  vd_pa_in_rem <= vd_pa_in_rem - 1;
+                  if vec_preact_idx = "11" then
+                    vec_preact_idx  <= "00";
+                    vec_preact_in_r <= vd_pa_next_word;
+                  else
+                    vec_preact_idx <= vec_preact_idx + 1;
+                  end if;
+                end if;
+              end if;
+              if requant_valid = '1' then
+                pa_out_v := vd_pa_out_buf;
+                byte_lsb := to_integer(requant_index(1 downto 0)) * 8;
+                pa_out_v(byte_lsb + 7 downto byte_lsb) := std_logic_vector(requant_value);
+                vd_pa_out_buf <= pa_out_v;
+                vd_pa_out_rem <= vd_pa_out_rem - 1;
+                if requant_index(1 downto 0) = "11" or vd_pa_out_rem = 1 then
+                  vd_wdata_r <= pa_out_v;
+                  case requant_index(1 downto 0) is
+                    when "00"   => vd_wstrb_r <= "0001";
+                    when "01"   => vd_wstrb_r <= "0011";
+                    when "10"   => vd_wstrb_r <= "0111";
+                    when others => vd_wstrb_r <= "1111";
+                  end case;
+                  vd_pa_wr_pending <= '1';
+                  if vd_pa_out_rem = 1 then
+                    vd_pa_last_wr <= '1';
+                  end if;
+                end if;
+              end if;
+
+            when VD_P2_RD0 =>
+              vd_src_a <= vd_src_a + 1;
+              vd_state <= VD_P2_CAP0;
+            when VD_P2_CAP0 =>
+              if vd_rem >= 3 then
+                vd_src_a <= vd_src_a + 1;
+                vd_wdata_r(15 downto 0) <= pool2_hw(vd_op(0), spad_rdata_i(15 downto 0), spad_rdata_i(31 downto 16));
+                vd_state <= VD_P2_CAP1;
+              else
+                if vd_rem = 1 then
+                  vd_wdata_r(15 downto 0) <= spad_rdata_i(15 downto 0);
+                else
+                  vd_wdata_r(15 downto 0) <= pool2_hw(vd_op(0), spad_rdata_i(15 downto 0), spad_rdata_i(31 downto 16));
+                end if;
+                vd_wdata_r(31 downto 16) <= (others => '0');
+                vd_wstrb_r <= "0011";
+                vd_state   <= VD_P2_WR;
+              end if;
+            when VD_P2_CAP1 =>
+              if vd_rem = 3 then
+                vd_wdata_r(31 downto 16) <= spad_rdata_i(15 downto 0);
+              else
+                vd_wdata_r(31 downto 16) <= pool2_hw(vd_op(0), spad_rdata_i(15 downto 0), spad_rdata_i(31 downto 16));
+              end if;
+              vd_wstrb_r <= "1111";
+              vd_state   <= VD_P2_WR;
+            when VD_P2_WR =>
+              vd_dst <= vd_dst + 1;
+              if vd_rem <= 4 then
+                vd_rem    <= 0;
+                vd_busy   <= '0';
+                vd_done   <= '1';
+                vd_cycles <= vd_running_cycles + 1;
+                vd_state  <= VD_IDLE;
+              else
+                vd_rem   <= vd_rem - 4;
+                vd_state <= VD_P2_RD0;
+              end if;
+
+            when VD_P1_PRIME =>
+              vd_src_a <= vd_src_a + 1;
+              vd_state <= VD_P1_PRIME2;
+            when VD_P1_PRIME2 =>
+              pool_prev_r <= spad_rdata_i;
+              vd_state    <= VD_P1_STEP;
+            when VD_P1_STEP =>
+              if vd_rem >= 3 then
+                vd_src_a <= vd_src_a + 1;
+                vd_wdata_r(15 downto 0) <= pool2_hw(vd_op(0), pool_prev_r(15 downto 0), pool_prev_r(31 downto 16));
+                vd_state <= VD_P1_CAP;
+              else
+                if vd_rem = 1 then
+                  vd_wdata_r(15 downto 0)  <= pool_prev_r(15 downto 0);
+                  vd_wdata_r(31 downto 16) <= (others => '0');
+                  vd_wstrb_r <= "0011";
+                else
+                  vd_wdata_r(15 downto 0)  <= pool2_hw(vd_op(0), pool_prev_r(15 downto 0), pool_prev_r(31 downto 16));
+                  vd_wdata_r(31 downto 16) <= pool_prev_r(31 downto 16);
+                  vd_wstrb_r <= "1111";
+                end if;
+                vd_state <= VD_P1_WR;
+              end if;
+            when VD_P1_CAP =>
+              vd_wdata_r(31 downto 16) <= pool2_hw(vd_op(0), pool_prev_r(31 downto 16), spad_rdata_i(15 downto 0));
+              pool_prev_r <= spad_rdata_i;
+              vd_wstrb_r  <= "1111";
+              vd_state    <= VD_P1_WR;
+            when VD_P1_WR =>
+              vd_dst <= vd_dst + 1;
+              if vd_rem <= 2 then
+                vd_rem    <= 0;
+                vd_busy   <= '0';
+                vd_done   <= '1';
+                vd_cycles <= vd_running_cycles + 1;
+                vd_state  <= VD_IDLE;
+              else
+                vd_rem   <= vd_rem - 2;
+                vd_state <= VD_P1_STEP;
+              end if;
+
+            when others =>
+              vd_busy  <= '0';
+              vd_state <= VD_IDLE;
+          end case;
         end if;
 
         if core_start = '1' and core_busy = '0' then
@@ -545,6 +849,11 @@ begin
                 rvalid <= '1';
                 read_count_o <= read_count_o + 1;
               end if;
+            elsif AFIB_VEC_EN and AFIB_SCRATCHPAD and offset = 16#12c# then
+              rdata(0) <= vd_done;
+              rdata(1) <= vd_busy;
+            elsif AFIB_VEC_EN and AFIB_SCRATCHPAD and offset = 16#130# and vd_done = '1' then
+              rdata <= std_logic_vector(vd_cycles);
             elsif offset >= 16#300# and offset < 16#300# + 4 * result_count_c and done_sticky = '1' then
               if requant_en_r = '1' then
                 if offset < 16#300# + result_count_c then
@@ -589,7 +898,7 @@ begin
           access_response := stored_awresp;
           if access_response = okay_c then
             offset := to_integer(unsigned(stored_addr(12 downto 0)));
-            if stored_wlast /= '1' or operation_active = '1' or vec_preact_active = '1' or core_reset = '1' then
+            if stored_wlast /= '1' or operation_active = '1' or vec_preact_active = '1' or vd_busy = '1' or core_reset = '1' then
               access_response := slverr_c;
             elsif stored_strobe /= "1111" and offset /= 16#000# then
               access_response := slverr_c;
@@ -669,6 +978,70 @@ begin
               vec_preact_active <= '1';
               vec_preact_push   <= '1';
               vec_preact_idx    <= "00";
+            elsif AFIB_VEC_EN and AFIB_SCRATCHPAD and (offset = 16#120# or offset = 16#124# or offset = 16#128#) then
+              if stored_data(31 downto 16) /= x"8000" or stored_data(1 downto 0) /= "00" then
+                access_response := slverr_c;
+              elsif offset = 16#120# then
+                vd_src_a_base <= unsigned(stored_data(15 downto 2));
+              elsif offset = 16#124# then
+                vd_src_b_base <= unsigned(stored_data(15 downto 2));
+              else
+                vd_dst_base <= unsigned(stored_data(15 downto 2));
+              end if;
+            elsif AFIB_VEC_EN and AFIB_SCRATCHPAD and offset = 16#12c# then
+              vd_op_v  := to_integer(unsigned(stored_data(2 downto 0)));
+              vd_cnt_v := to_integer(unsigned(stored_data(23 downto 8)));
+              if vd_op_v > 3 or vd_cnt_v = 0 or (vd_op_v >= 2 and vd_cnt_v > 32767) then
+                access_response := slverr_c;
+              else
+                if vd_op_v <= 1 then
+                  vd_in_words_v  := (vd_cnt_v + 3) / 4;
+                  vd_out_words_v := vd_in_words_v;
+                else
+                  vd_in_words_v := (vd_cnt_v + 1) / 2;
+                  if stored_data(3) = '1' then
+                    vd_len_out_v := (vd_cnt_v + 1) / 2;
+                  else
+                    vd_len_out_v := vd_cnt_v;
+                  end if;
+                  vd_out_words_v := (vd_len_out_v + 1) / 2;
+                end if;
+                if to_integer(vd_src_a_base) + vd_in_words_v > 16384 or
+                   to_integer(vd_dst_base) + vd_out_words_v > 16384 or
+                   (vd_op_v = 1 and to_integer(vd_src_b_base) + vd_in_words_v > 16384) then
+                  access_response := slverr_c;
+                else
+                  vd_src_a          <= vd_src_a_base;
+                  vd_src_b          <= vd_src_b_base;
+                  vd_dst            <= vd_dst_base;
+                  vd_op             <= stored_data(1 downto 0);
+                  vd_flag           <= stored_data(3);
+                  vd_busy           <= '1';
+                  vd_done           <= '0';
+                  vd_running_cycles <= (others => '0');
+                  if vd_op_v = 0 then
+                    vd_pa_active        <= '1';
+                    vd_pa_push          <= '0';
+                    vd_pa_rd_pending    <= '0';
+                    vd_pa_wr_pending    <= '0';
+                    vd_pa_last_wr       <= '0';
+                    vd_pa_in_rem        <= vd_cnt_v;
+                    vd_pa_out_rem       <= vd_cnt_v;
+                    vd_pa_words_to_read <= vd_in_words_v;
+                    vd_pa_out_buf       <= (others => '0');
+                    vd_state            <= VD_PA_PRIME;
+                  elsif vd_op_v = 1 then
+                    vd_rem   <= vd_cnt_v;
+                    vd_state <= VD_RES_RD_A;
+                  elsif stored_data(3) = '1' then
+                    vd_rem   <= vd_cnt_v;
+                    vd_state <= VD_P2_RD0;
+                  else
+                    vd_rem   <= vd_cnt_v;
+                    vd_state <= VD_P1_PRIME;
+                  end if;
+                end if;
+              end if;
             elsif offset >= 16#400# and offset < 16#440# then
               quant_bias((offset - 16#400#) / 4) <= signed(stored_data);
             elsif offset >= 16#440# and offset < 16#480# then
