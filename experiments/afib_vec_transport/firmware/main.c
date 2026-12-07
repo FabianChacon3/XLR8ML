@@ -685,6 +685,171 @@ static int run_conv_layer(
     return 0;
 }
 
+#if (defined(AFIB_MINIMAL_BENCH) || defined(AFIB_SWEEP_BENCH)) && !defined(AFIB_HOST_CHECK)
+static __attribute__((noinline, noclone)) void copy_words_min(
+    volatile uint32_t *dst, const uint32_t *src, uint32_t words) {
+    for (uint32_t i = 0; i < words; ++i)
+        dst[i] = src[i];
+}
+
+static int conv1d_hw_min(volatile uint32_t *regs, const act_tensor_t *in, act_tensor_t *out,
+                         uint32_t len_in, uint32_t c_in, uint32_t c_out, uint32_t stride, int32_t clamp_min) {
+    const uint32_t len_out = (len_in + stride - 1U) / stride;
+    const uint32_t w_words = (KERNEL * c_in * c_out + 3U) >> 2;
+    const uint32_t cin_l2 = c_in == 1U ? 0U : 1U;
+    regs[REG_SHAPE] = cin_l2 | (1U << 3) | ((stride == 2U) << 6) | ((KERNEL - 1U) << 8) | (len_in << 12);
+    for (uint32_t c = 0; c < c_out; ++c) {
+        regs[REG_QBIAS + c] = (uint32_t)q_bias[c];
+        regs[REG_QMULT + c] = (uint32_t)q_mult[c];
+        regs[REG_QSHIFT + c] = (uint32_t)(-(int32_t)q_shift[c]);
+    }
+    regs[REG_QGLOB] = (uint32_t)(uint8_t)0 | ((uint32_t)(uint8_t)(int8_t)clamp_min << 8) | (UINT32_C(127) << 16);
+    copy_words_min(regs + REG_WEIGHT, w_buf.words, w_words);
+    __asm__ volatile ("fence" ::: "memory");
+    regs[REG_SPAD_IN] = (uint32_t)(uintptr_t)in;
+    regs[REG_SPAD_OUT] = (uint32_t)(uintptr_t)out;
+
+    uint32_t pushed_steps = 0;
+    for (uint32_t out_pos = 0; out_pos < len_out; out_pos += LANES) {
+        uint32_t need_end = (out_pos + LANES - 1U) * stride - PAD_LEFT + KERNEL;
+        if (need_end > len_in) need_end = len_in;
+        uint32_t input_words = 0;
+        if (pushed_steps < need_end) {
+            const uint32_t need_words = (need_end * c_in + 3U) >> 2;
+            const uint32_t start_word = (pushed_steps * c_in) >> 2;
+            input_words = need_words - start_word;
+            pushed_steps = (need_words << 2) / c_in;
+        }
+        const uint32_t valid = len_out - out_pos < LANES ? len_out - out_pos : LANES;
+        regs[REG_START] = 1U | (1U << 1) | (1U << 2) | (out_pos << 8) | (input_words << 20) | (valid << 26);
+        uint32_t polls = 0, status = 0;
+        do {
+            status = regs[REG_STATUS];
+            ++polls;
+        } while ((status & 1U) == 0U && polls < MAX_POLLS);
+        if ((status & 1U) == 0U) return 1;
+    }
+    __asm__ volatile ("fence" ::: "memory");
+    return 0;
+}
+
+static void preact_relu_mmio_min(volatile uint32_t *regs, const act_tensor_t *in, act_tensor_t *out, uint32_t len, uint32_t ch) {
+    if (ch == 1U) {
+        for (uint32_t c = 0; c < 2U; ++c) {
+            regs[REG_QBIAS + c] = (uint32_t)q_bias[0];
+            regs[REG_QMULT + c] = (uint32_t)q_mult[0];
+            regs[REG_QSHIFT + c] = (uint32_t)(-(int32_t)q_shift[0]);
+        }
+    } else {
+        for (uint32_t c = 0; c < ch; ++c) {
+            regs[REG_QBIAS + c] = (uint32_t)q_bias[c];
+            regs[REG_QMULT + c] = (uint32_t)q_mult[c];
+            regs[REG_QSHIFT + c] = (uint32_t)(-(int32_t)q_shift[c]);
+        }
+    }
+    regs[REG_QGLOB] = UINT32_C(0x007f0000);
+    const uint32_t total_bytes = len * ch;
+    const uint32_t full_words = total_bytes >> 2;
+    for (uint32_t w = 0; w < full_words; ++w) {
+        regs[REG_VEC_PREACT] = in->words[w];
+        out->words[w] = regs[REG_VEC_PREACT];
+    }
+    const uint32_t rem = total_bytes & 3U;
+    if (rem) {
+        regs[REG_VEC_PREACT] = in->words[full_words];
+        const uint32_t v = regs[REG_VEC_PREACT];
+        for (uint32_t b = 0; b < rem; ++b)
+            out->bytes[(full_words << 2) + b] = (int8_t)(v >> (8U * b));
+    }
+}
+
+static void pool_2ch_mmio_min(volatile uint32_t *regs, const act_tensor_t *in, act_tensor_t *out,
+                              uint32_t len_in, uint32_t stride, uint32_t reg_out) {
+    const uint32_t len_out = (len_in + stride - 1U) / stride;
+    if (stride == 2U) {
+        regs[REG_VEC_PCFG] = 1U;
+        const uint32_t full_words = (len_in >> 2);
+        for (uint32_t ow = 0; ow < full_words; ++ow) {
+            regs[REG_VEC_PMAX] = in->words[2U * ow];
+            regs[REG_VEC_PMAX] = in->words[2U * ow + 1U];
+            out->words[ow] = regs[reg_out];
+        }
+        if (len_in & 1U) {
+            out->bytes[(len_out - 1U) * 2U]      = in->bytes[(len_in - 1U) * 2U];
+            out->bytes[(len_out - 1U) * 2U + 1U] = in->bytes[(len_in - 1U) * 2U + 1U];
+        }
+    } else {
+        regs[REG_VEC_PCFG] = 0U;
+        regs[REG_VEC_PMAX] = in->words[0];
+        const uint32_t pairs_w = len_in >> 1;
+        for (uint32_t k = 1U; k <= pairs_w; ++k) {
+            regs[REG_VEC_PMAX] = in->words[k];
+            out->words[k - 1U] = regs[reg_out];
+        }
+        out->bytes[(len_in - 1U) * 2U]      = in->bytes[(len_in - 1U) * 2U];
+        out->bytes[(len_in - 1U) * 2U + 1U] = in->bytes[(len_in - 1U) * 2U + 1U];
+    }
+}
+
+static void residual_add_mmio_min(volatile uint32_t *regs, const act_tensor_t *a, const act_tensor_t *b,
+                                  act_tensor_t *out, uint32_t count) {
+    const uint32_t full_words = count >> 2;
+    for (uint32_t w = 0; w < full_words; ++w) {
+        regs[REG_VEC_A] = a->words[w];
+        regs[REG_VEC_B] = b->words[w];
+        out->words[w] = regs[REG_VEC_B];
+    }
+    const uint32_t rem = count & 3U;
+    if (rem) {
+        regs[REG_VEC_A] = a->words[full_words];
+        regs[REG_VEC_B] = b->words[full_words];
+        const uint32_t v = regs[REG_VEC_B];
+        for (uint32_t k = 0; k < rem; ++k)
+            out->bytes[(full_words << 2) + k] = (int8_t)(v >> (8U * k));
+    }
+}
+
+static uint32_t vdmem_exec_min(volatile uint32_t *regs, const act_tensor_t *src_a,
+                               const act_tensor_t *src_b, act_tensor_t *dst, uint32_t ctrl) {
+    __asm__ volatile ("fence" ::: "memory");
+    regs[REG_VDMEM_SRC_A] = (uint32_t)(uintptr_t)src_a;
+    if (src_b) {
+        regs[REG_VDMEM_SRC_B] = (uint32_t)(uintptr_t)src_b;
+    }
+    regs[REG_VDMEM_DST] = (uint32_t)(uintptr_t)dst;
+    regs[REG_VDMEM_CTRL] = ctrl;
+    uint32_t polls = 0, status = 0;
+    do {
+        status = regs[REG_VDMEM_CTRL];
+        ++polls;
+    } while ((status & 1U) == 0U && polls < MAX_POLLS);
+    __asm__ volatile ("fence" ::: "memory");
+    return polls;
+}
+
+static uint32_t preact_relu_dmem_min(volatile uint32_t *regs, const act_tensor_t *in,
+                                     act_tensor_t *out, uint32_t len, uint32_t ch) {
+    for (uint32_t c = 0; c < ch; ++c) {
+        regs[REG_QBIAS + c] = (uint32_t)q_bias[c];
+        regs[REG_QMULT + c] = (uint32_t)q_mult[c];
+        regs[REG_QSHIFT + c] = (uint32_t)(-(int32_t)q_shift[c]);
+    }
+    regs[REG_QGLOB] = UINT32_C(0x007f0000);
+    return vdmem_exec_min(regs, in, 0, out, 0U | ((ch == 1U) << 3) | ((len * ch) << 8));
+}
+
+static uint32_t pool_2ch_dmem_min(volatile uint32_t *regs, const act_tensor_t *in,
+                                  act_tensor_t *out, uint32_t len_in, uint32_t stride, uint32_t reg_out) {
+    const uint32_t op = (reg_out == REG_VEC_PAVG) ? 3U : 2U;
+    return vdmem_exec_min(regs, in, 0, out, op | ((stride == 2U) << 3) | (len_in << 8));
+}
+
+static uint32_t residual_add_dmem_min(volatile uint32_t *regs, const act_tensor_t *a,
+                                      const act_tensor_t *b, act_tensor_t *out, uint32_t count) {
+    return vdmem_exec_min(regs, a, b, out, 1U | (count << 8));
+}
+#endif
+
 #ifdef AFIB_HOST_CHECK
 #include <stdio.h>
 #define LOG(...) printf(__VA_ARGS__)
@@ -714,6 +879,214 @@ int main(void) {
     LOG("AFIB_MMIO_SW,%u,%u,%u,%u\n", total_mmio_r, total_mmio_w, verify_mmio_r, verify_mmio_w);
     LOG("END_AFIB_CNN4\n");
     return cnn4->errors != 0U;
+#elif defined(AFIB_MINIMAL_BENCH) && !defined(AFIB_HOST_CHECK)
+    uint32_t rng = UINT32_C(0x20261201);
+    fill_i8(buf0.bytes, 2049U, &rng);
+    act_tensor_t *p_main = &buf0;
+    act_tensor_t *p_next = &buf1;
+    int8_t logits[3];
+
+    const uint32_t t_start = cycle();
+    // Red 1: (2049, 1 -> 2, s=1, ReLU)
+    fill_i8(w_buf.bytes, KERNEL * 1U * 2U, &rng);
+    fill_qparams(2U, &rng);
+#ifdef AFIB_C_PURE
+    conv1d_sw(p_main->bytes, w_buf.bytes, p_next->bytes, 2049U, 1U, 2U, 1U, 0);
+#else
+    if (conv1d_hw_min(regs, p_main, p_next, 2049U, 1U, 2U, 1U, 0)) { LOG("AFIB_MIN_ERROR,RED1\n"); return 1; }
+#endif
+    p_main = &buf1; p_next = &buf0;
+
+    // Red 2: (2049 -> 1025, 2->2)
+#if defined(AFIB_C_PURE) || (AFIB_VEC_ACCEL == 0)
+    maxpool_2ch(p_main->bytes, buf_skip.bytes, 2049U, 2U);
+#elif AFIB_VEC_ACCEL == 1
+    pool_2ch_mmio_min(regs, p_main, &buf_skip, 2049U, 2U, REG_VEC_PMAX);
+#else
+    pool_2ch_dmem_min(regs, p_main, &buf_skip, 2049U, 2U, REG_VEC_PMAX);
+#endif
+    fill_i8(w_buf.bytes, KERNEL * 2U * 2U, &rng);
+    fill_qparams(2U, &rng);
+#ifdef AFIB_C_PURE
+    conv1d_sw(p_main->bytes, w_buf.bytes, p_next->bytes, 2049U, 2U, 2U, 1U, 0);
+#else
+    if (conv1d_hw_min(regs, p_main, p_next, 2049U, 2U, 2U, 1U, 0)) return 1;
+#endif
+    fill_i8(w_buf.bytes, KERNEL * 2U * 2U, &rng);
+    fill_qparams(2U, &rng);
+#ifdef AFIB_C_PURE
+    conv1d_sw(p_next->bytes, w_buf.bytes, p_main->bytes, 2049U, 2U, 2U, 2U, -128);
+#else
+    if (conv1d_hw_min(regs, p_next, p_main, 2049U, 2U, 2U, 2U, -128)) return 1;
+#endif
+#if defined(AFIB_C_PURE) || (AFIB_VEC_ACCEL == 0)
+    residual_add(p_main->bytes, buf_skip.bytes, p_next->bytes, 1025U * 2U);
+#elif AFIB_VEC_ACCEL == 1
+    residual_add_mmio_min(regs, p_main, &buf_skip, p_next, 1025U * 2U);
+#else
+    residual_add_dmem_min(regs, p_main, &buf_skip, p_next, 1025U * 2U);
+#endif
+    { act_tensor_t *tmp = p_main; p_main = p_next; p_next = tmp; }
+
+    // 8 Blue residual blocks
+    uint32_t cur_len = 1025U;
+    for (uint32_t b = 0; b < 8U; ++b) {
+        const uint32_t ds = (b == 0U) ? 2U : 1U;
+        const uint32_t next_len = (cur_len + ds - 1U) / ds;
+#if defined(AFIB_C_PURE) || (AFIB_VEC_ACCEL == 0)
+        maxpool_2ch(p_main->bytes, buf_skip.bytes, cur_len, ds);
+#elif AFIB_VEC_ACCEL == 1
+        pool_2ch_mmio_min(regs, p_main, &buf_skip, cur_len, ds, REG_VEC_PMAX);
+#else
+        pool_2ch_dmem_min(regs, p_main, &buf_skip, cur_len, ds, REG_VEC_PMAX);
+#endif
+        fill_qparams(2U, &rng);
+#if defined(AFIB_C_PURE) || (AFIB_VEC_ACCEL == 0)
+        preact_relu(p_main->bytes, p_next->bytes, cur_len, 2U);
+#elif AFIB_VEC_ACCEL == 1
+        preact_relu_mmio_min(regs, p_main, p_next, cur_len, 2U);
+#else
+        preact_relu_dmem_min(regs, p_main, p_next, cur_len, 2U);
+#endif
+        fill_i8(w_buf.bytes, KERNEL * 2U * 2U, &rng);
+        fill_qparams(2U, &rng);
+#ifdef AFIB_C_PURE
+        conv1d_sw(p_next->bytes, w_buf.bytes, p_main->bytes, cur_len, 2U, 2U, 1U, 0);
+#else
+        if (conv1d_hw_min(regs, p_next, p_main, cur_len, 2U, 2U, 1U, 0)) return 1;
+#endif
+        fill_i8(w_buf.bytes, KERNEL * 2U * 2U, &rng);
+        fill_qparams(2U, &rng);
+#ifdef AFIB_C_PURE
+        conv1d_sw(p_main->bytes, w_buf.bytes, p_next->bytes, cur_len, 2U, 2U, 1U, -128);
+#else
+        if (conv1d_hw_min(regs, p_main, p_next, cur_len, 2U, 2U, 1U, -128)) return 1;
+#endif
+#if defined(AFIB_C_PURE) || (AFIB_VEC_ACCEL == 0)
+        avgpool_2ch(p_next->bytes, p_main->bytes, cur_len, ds);
+#elif AFIB_VEC_ACCEL == 1
+        pool_2ch_mmio_min(regs, p_next, p_main, cur_len, ds, REG_VEC_PAVG);
+#else
+        pool_2ch_dmem_min(regs, p_next, p_main, cur_len, ds, REG_VEC_PAVG);
+#endif
+#if defined(AFIB_C_PURE) || (AFIB_VEC_ACCEL == 0)
+        residual_add(p_main->bytes, buf_skip.bytes, p_next->bytes, next_len * 2U);
+#elif AFIB_VEC_ACCEL == 1
+        residual_add_mmio_min(regs, p_main, &buf_skip, p_next, next_len * 2U);
+#else
+        residual_add_dmem_min(regs, p_main, &buf_skip, p_next, next_len * 2U);
+#endif
+        { act_tensor_t *tmp = p_main; p_main = p_next; p_next = tmp; }
+        cur_len = next_len;
+    }
+
+    // Head: PreAct ReLU + Dense(1026 -> 3)
+    fill_qparams(2U, &rng);
+#if defined(AFIB_C_PURE) || (AFIB_VEC_ACCEL == 0)
+    preact_relu(p_main->bytes, p_next->bytes, 513U, 2U);
+#elif AFIB_VEC_ACCEL == 1
+    preact_relu_mmio_min(regs, p_main, p_next, 513U, 2U);
+#else
+    preact_relu_dmem_min(regs, p_main, p_next, 513U, 2U);
+#endif
+    fill_i8(w_buf.bytes, DENSE_W, &rng);
+    fill_qparams(3U, &rng);
+    dense_3(p_next->bytes, w_buf.bytes, logits, 1026U);
+    const uint32_t t_end = cycle();
+
+    const uint32_t total_cycles = t_end - t_start;
+    const uint32_t h_final = fnv1a(logits, 3U);
+    LOG("AFIB_MIN_RESULT,%u,%d,%d,%d,%u\n",
+        total_cycles, (int)logits[0], (int)logits[1], (int)logits[2], h_final);
+    LOG("END_AFIB_MIN\n");
+    return 0;
+#elif defined(AFIB_SWEEP_BENCH) && !defined(AFIB_HOST_CHECK)
+    typedef struct { uint32_t len, ch; } shape_t;
+    static const shape_t res_shapes[] = {
+        {1,1}, {2,1}, {3,1}, {4,1},
+        {1,2}, {2,2}, {3,2}, {4,2}, {6,2}, {8,2}, {12,2}, {16,2},
+        {24,2}, {32,2}, {64,2}, {128,2}, {256,2}, {513,2}, {1025,2},
+        {1,16}, {2,16}, {4,16}, {16,16}, {65,16}
+    };
+    static const shape_t pa_shapes[] = {
+        {1,1}, {2,1}, {4,1}, {8,1}, {16,1}, {32,1}, {64,1},
+        {1,2}, {2,2}, {3,2}, {4,2}, {6,2}, {8,2}, {12,2}, {16,2},
+        {24,2}, {32,2}, {64,2}, {128,2}, {256,2}, {513,2}, {1025,2}
+    };
+    uint32_t rng = UINT32_C(0x20261202);
+    uint32_t exp_r = 0, exp_w = 0, total_err = 0;
+
+    for (uint32_t i = 0; i < sizeof(res_shapes) / sizeof(res_shapes[0]); ++i) {
+        const uint32_t len = res_shapes[i].len, ch = res_shapes[i].ch;
+        const uint32_t n = len * ch;
+        const uint32_t words = (n + 3U) >> 2;
+        uint32_t local_rng = (len == 65U && ch == 16U) ? UINT32_C(0x73000004) : rng;
+        fill_i8(buf0.bytes, n, &local_rng);
+        fill_i8(buf1.bytes, n, &local_rng);
+        if (!(len == 65U && ch == 16U)) rng = local_rng;
+
+        uint32_t t0 = cycle();
+        residual_add(buf0.bytes, buf1.bytes, buf_skip.bytes, n);
+        const uint32_t c_cpu = cycle() - t0;
+
+        t0 = cycle();
+        residual_add_mmio_min(regs, &buf0, &buf1, &buf_verify, n);
+        const uint32_t c_mmio = cycle() - t0;
+        const uint32_t err_mmio = bytes_diff(buf_verify.bytes, buf_skip.bytes, n);
+
+        t0 = cycle();
+        const uint32_t polls = residual_add_dmem_min(regs, &buf0, &buf1, &buf_verify, n);
+        const uint32_t c_dmem = cycle() - t0;
+        const uint32_t core_dmem = regs[REG_VDMEM_CYCLES];
+        const uint32_t err_dmem = bytes_diff(buf_verify.bytes, buf_skip.bytes, n);
+        const uint32_t h = fnv1a(buf_skip.bytes, n);
+
+        const uint32_t mmio_r = words, mmio_w = 2U * words;
+        const uint32_t dmem_r = polls, dmem_w = 4U;
+        exp_r += mmio_r + dmem_r + 1U;
+        exp_w += mmio_w + dmem_w;
+        total_err += err_mmio + err_dmem;
+        LOG("AFIB_SWEEP,residual_add,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u\n",
+            len, ch, n, c_cpu, c_mmio, c_dmem, core_dmem,
+            mmio_r, mmio_w, dmem_r, dmem_w, err_mmio, err_dmem, h);
+    }
+
+    for (uint32_t i = 0; i < sizeof(pa_shapes) / sizeof(pa_shapes[0]); ++i) {
+        const uint32_t len = pa_shapes[i].len, ch = pa_shapes[i].ch;
+        const uint32_t n = len * ch;
+        const uint32_t words = (n + 3U) >> 2;
+        fill_i8(buf0.bytes, n, &rng);
+        fill_qparams(ch, &rng);
+
+        uint32_t t0 = cycle();
+        preact_relu(buf0.bytes, buf_skip.bytes, len, ch);
+        const uint32_t c_cpu = cycle() - t0;
+
+        t0 = cycle();
+        preact_relu_mmio_min(regs, &buf0, &buf_verify, len, ch);
+        const uint32_t c_mmio = cycle() - t0;
+        const uint32_t err_mmio = bytes_diff(buf_verify.bytes, buf_skip.bytes, n);
+
+        t0 = cycle();
+        const uint32_t polls = preact_relu_dmem_min(regs, &buf0, &buf_verify, len, ch);
+        const uint32_t c_dmem = cycle() - t0;
+        const uint32_t core_dmem = regs[REG_VDMEM_CYCLES];
+        const uint32_t err_dmem = bytes_diff(buf_verify.bytes, buf_skip.bytes, n);
+        const uint32_t h = fnv1a(buf_skip.bytes, n);
+
+        const uint32_t mmio_r = words, mmio_w = 7U + words;
+        const uint32_t dmem_r = polls, dmem_w = (3U * ch + 1U) + 3U;
+        exp_r += mmio_r + dmem_r + 1U;
+        exp_w += mmio_w + dmem_w;
+        total_err += err_mmio + err_dmem;
+        LOG("AFIB_SWEEP,preact_relu,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u\n",
+            len, ch, n, c_cpu, c_mmio, c_dmem, core_dmem,
+            mmio_r, mmio_w, dmem_r, dmem_w, err_mmio, err_dmem, h);
+    }
+
+    LOG("AFIB_SWEEP_TOTAL,%u,%u,%u\n", exp_r, exp_w, total_err);
+    LOG("END_AFIB_SWEEP\n");
+    return total_err != 0U;
 #else
     uint32_t rng = UINT32_C(0x20261201);
 #ifdef AFIB_DDR2_CNN1

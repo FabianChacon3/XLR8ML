@@ -1,7 +1,11 @@
 # Run inside the work directory prepared by run.ps1.
 set mode [lindex $argv 0]
 set runtime [lindex $argv 1]
-if {$runtime eq ""} { set runtime 90ms }
+set report_ms [lindex $argv 2]
+if {$runtime eq ""} { set runtime 115ms }
+if {$report_ms eq ""} {
+    if {$runtime eq "10ms"} { set report_ms 9 } else { set report_ms 114 }
+}
 set here [file dirname [file normalize [info script]]]
 set root [file normalize [file join $here ../..]]
 set board [file join $root board neorv32_bringup]
@@ -48,7 +52,7 @@ if {$mode eq "sim"} {
     set_property file_type {VHDL 2008} [get_files $bench]
     set_property top xlr8ml_board_tb $sim
     set_property top_lib xil_defaultlib $sim
-    set_property generic $generics $sim
+    set_property generic [concat $generics [list "REPORT_MS=$report_ms"]] $sim
     set_property xsim.simulate.runtime $runtime $sim
     update_compile_order -fileset $sim
     launch_simulation -simset sim_1 -mode behavioral

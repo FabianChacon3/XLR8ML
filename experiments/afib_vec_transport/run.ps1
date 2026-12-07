@@ -1,8 +1,9 @@
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)][ValidateSet('cpu', 'mmio', 'dmem')][string]$Variant,
-    [ValidateSet('CNN1', 'CNN4')][string]$Workload = 'CNN1',
+    [Parameter(Mandatory)][ValidateSet('c_pure', 'cpu', 'mmio', 'dmem')][string]$Variant,
+    [ValidateSet('CNN1', 'CNN4', 'SWEEP')][string]$Workload = 'CNN1',
     [switch]$Simulate,
+    [switch]$Minimal,
     [switch]$Lint,
     [string]$OutputDir,
     [string]$Vivado = 'C:/Xilinx/Vivado/2024.2/bin/vivado.bat',
@@ -23,8 +24,16 @@ Write-Output "Work in $work"
 Write-Output "Results in $OutputDir"
 
 $vecAccel = switch ($Variant) { 'dmem' { 2 } 'mmio' { 1 } default { 0 } }
-$cflags = '-DAFIB_SCRATCHPAD=1 -DAFIB_VERIFY_ALT=1'
-if ($Workload -eq 'CNN4') { $cflags += ' -DAFIB_CNN4_ONLY=1' }
+$cflags = '-DAFIB_SCRATCHPAD=1'
+if ($Workload -eq 'SWEEP') {
+    $cflags += ' -DAFIB_SWEEP_BENCH=1'
+} elseif ($Minimal) {
+    $cflags += ' -DAFIB_MINIMAL_BENCH=1'
+    if ($Variant -eq 'c_pure') { $cflags += ' -DAFIB_C_PURE=1' }
+} else {
+    $cflags += ' -DAFIB_VERIFY_ALT=1'
+    if ($Workload -eq 'CNN4') { $cflags += ' -DAFIB_CNN4_ONLY=1' }
+}
 $options = @('ROM_KIB=64', 'AFIB_LANES=32', 'AFIB_OUT_CH=2',
     "AFIB_VEC_ACCEL=$vecAccel", "CFLAGS=$cflags")
 & (Join-Path $repo 'experiments/axi_gemm/firmware/build-vitis.ps1') -WorkDir $work `
@@ -44,10 +53,23 @@ if ($LASTEXITCODE -ne 0) { throw 'Could not stage the scratchpad SoC.' }
 
 $log = Join-Path $work 'vivado.log'
 $mode = if ($Lint) { 'lint' } elseif ($Simulate) { 'sim' } else { 'implement' }
-$runtime = if ($Workload -eq 'CNN4') { '10ms' } else { '115ms' }
+if ($Workload -eq 'SWEEP') {
+    $runtime = '38ms'; $reportMs = 37
+} elseif ($Workload -eq 'CNN4') {
+    $runtime = '10ms'; $reportMs = 9
+} elseif ($Minimal) {
+    switch ($Variant) {
+        'dmem'   { $runtime = '8ms';   $reportMs = 7 }
+        'mmio'   { $runtime = '18ms';  $reportMs = 17 }
+        'cpu'    { $runtime = '35ms';  $reportMs = 34 }
+        'c_pure' { $runtime = '300ms'; $reportMs = 299 }
+    }
+} else {
+    $runtime = '115ms'; $reportMs = 114
+}
 Push-Location -LiteralPath $work
 try {
-    & $Vivado -mode batch -nojournal -log $log -source (Join-Path $PSScriptRoot 'build.tcl') -tclargs $mode $runtime
+    & $Vivado -mode batch -nojournal -log $log -source (Join-Path $PSScriptRoot 'build.tcl') -tclargs $mode $runtime $reportMs
     $vivadoExit = $LASTEXITCODE
 } finally {
     Pop-Location
@@ -61,8 +83,10 @@ Get-ChildItem -LiteralPath $work -File -ErrorAction SilentlyContinue |
     Copy-Item -Destination $OutputDir -Force
 if ($vivadoExit -ne 0) { throw "Vivado failed. Check $OutputDir/$logName" }
 if ($Simulate) {
-    & python -B (Join-Path $PSScriptRoot 'validate.py') (Join-Path $OutputDir $logName) --variant $Variant --workload $Workload
-    if ($LASTEXITCODE -ne 0) { throw "CNN1 validation failed. Check $OutputDir/$logName" }
+    $valArgs = @((Join-Path $OutputDir $logName), '--variant', $Variant, '--workload', $Workload)
+    if ($Minimal) { $valArgs += '--minimal' }
+    & python -B (Join-Path $PSScriptRoot 'validate.py') @valArgs
+    if ($LASTEXITCODE -ne 0) { throw "Validation failed. Check $OutputDir/$logName" }
 }
 if ($Lint) {
     $lintParser = 'C:\Users\Fabia\.claude\skills\vivado-rtl-lint\parse_lint_report.py'
@@ -74,12 +98,15 @@ if ($Lint) {
 
 $commit = & git -C $repo rev-parse HEAD
 $status = (& git -C $repo status --porcelain) -join "`n"
-$seed = if ($Workload -eq 'CNN4') { '0x73000004' } else { '0x20261201' }
+$seed = if ($Workload -eq 'CNN4') { '0x73000004' } elseif ($Workload -eq 'SWEEP') { '0x20261202+0x73000004' } else { '0x20261201' }
 @(
     "commit=$commit"
     "variant=$Variant"
     "workload=$Workload"
+    "minimal=$($Minimal.IsPresent)"
     "mode=$mode"
+    "runtime=$runtime"
+    "report_ms=$reportMs"
     "clock_hz=100000000"
     "seed=$seed"
     "vivado=$Vivado"

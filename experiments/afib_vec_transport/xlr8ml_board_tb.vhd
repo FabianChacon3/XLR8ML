@@ -11,7 +11,8 @@ entity xlr8ml_board_tb is
     AFIB_OUT_CH   : positive := 2;
     AFIB_PIPE_DSP : natural  := 0;
     AFIB_VEC_EN   : boolean  := false;
-    AFIB_SCRATCHPAD : boolean := false
+    AFIB_SCRATCHPAD : boolean := false;
+    REPORT_MS     : positive := 114
   );
 end entity;
 
@@ -37,9 +38,7 @@ begin
 
   report_counters : process
   begin
-    wait for 9 ms;
-    report "AFIB_RTL_COUNTS," & natural'image(<<signal dut.c1d_writes : natural>>) & "," & natural'image(<<signal dut.c1d_reads : natural>>);
-    wait for 105 ms;
+    wait for REPORT_MS * 1 ms;
     report "AFIB_RTL_COUNTS," & natural'image(<<signal dut.c1d_writes : natural>>) & "," & natural'image(<<signal dut.c1d_reads : natural>>);
     wait;
   end process;

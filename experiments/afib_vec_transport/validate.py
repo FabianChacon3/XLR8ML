@@ -61,16 +61,108 @@ def validate_cnn4(args, text):
     print(f"AFIB_VEC_VALIDATION PASS CNN4 operator=residual_add[65,16] parity=0 hash={hash_value:08x}")
 
 
+def validate_minimal(args, text):
+    if "AFIB_MIN_ERROR" in text or "NEORV32-RTE-PANIC" in text or "END_AFIB_MIN" not in text:
+        raise SystemExit("Minimal CNN1 log incomplete or errored")
+    rows = re.findall(r"^AFIB_MIN_RESULT,(\d+),(-?\d+),(-?\d+),(-?\d+),(\d+)\s*$", text, re.M)
+    rtl_mmio = re.findall(r"^(?:Note:\s*)?AFIB_RTL_COUNTS,\s*(\d+),\s*(\d+)\s*$", text, re.M)
+    if len(rows) != 1 or not rtl_mmio:
+        raise SystemExit("Missing minimal CNN1 result or RTL MMIO counts")
+    total, l0, l1, l2, h_final = map(int, rows[0])
+    rtl_w, rtl_r = map(int, rtl_mmio[-1])
+    _, exp_logits, exp_hfinal, _ = validate_e2e.run_oracle()
+    if ([l0, l1, l2], h_final) != (exp_logits, exp_hfinal):
+        raise SystemExit(
+            f"Minimal CNN1 oracle mismatch: got logits={[l0,l1,l2]} h={h_final}, "
+            f"expected logits={exp_logits} h={exp_hfinal}"
+        )
+    exp_writes = {"c_pure": 0, "cpu": 953, "mmio": 14386, "dmem": 1130}[args.variant]
+    if rtl_w != exp_writes:
+        raise SystemExit(f"Minimal CNN1 RTL write mismatch for {args.variant}: got {rtl_w}, expected {exp_writes}")
+    if args.variant == "c_pure" and rtl_r != 0:
+        raise SystemExit(f"Expected 0 RTL reads for c_pure, got {rtl_r}")
+    csv_path = args.csv or args.log.parent / "minimal.csv"
+    with csv_path.open("w", newline="", encoding="utf-8") as fh:
+        fields = ["workload", "mode", "variant", "total_cycles", "latency_ms_100mhz",
+                  "rtl_mmio_reads", "rtl_mmio_writes", "logits", "hash_final"]
+        writer = csv.DictWriter(fh, fieldnames=fields)
+        writer.writeheader()
+        writer.writerow({
+            "workload": "CNN1", "mode": "minimal", "variant": args.variant,
+            "total_cycles": total, "latency_ms_100mhz": f"{total / 100_000:.3f}",
+            "rtl_mmio_reads": rtl_r, "rtl_mmio_writes": rtl_w,
+            "logits": f"[{l0},{l1},{l2}]", "hash_final": f"{h_final:08x}",
+        })
+    print(
+        f"AFIB_MIN_VALIDATION PASS variant={args.variant} cycles={total} "
+        f"({total/100_000:.2f} ms @ 100MHz) logits={[l0,l1,l2]} h={h_final:08x} "
+        f"RTL_R/W={rtl_r}/{rtl_w} csv={csv_path}"
+    )
+
+
+def validate_sweep(args, text):
+    if "NEORV32-RTE-PANIC" in text or "END_AFIB_SWEEP" not in text:
+        raise SystemExit("Sweep log incomplete or errored")
+    rows = re.findall(
+        r"^AFIB_SWEEP,(residual_add|preact_relu),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+),(\d+)\s*$",
+        text, re.M,
+    )
+    totals = re.findall(r"^AFIB_SWEEP_TOTAL,(\d+),(\d+),(\d+)\s*$", text, re.M)
+    rtl_mmio = re.findall(r"^(?:Note:\s*)?AFIB_RTL_COUNTS,\s*(\d+),\s*(\d+)\s*$", text, re.M)
+    if len(rows) != 46 or len(totals) != 1 or not rtl_mmio:
+        raise SystemExit(f"Incomplete sweep: rows={len(rows)}, totals={len(totals)}, rtl={len(rtl_mmio)}")
+    exp_r, exp_w, total_err = map(int, totals[0])
+    rtl_w, rtl_r = map(int, rtl_mmio[-1])
+    if total_err != 0:
+        raise SystemExit(f"Sweep parity errors: {total_err}")
+    if (exp_r, exp_w) != (rtl_r, rtl_w):
+        raise SystemExit(f"Sweep MMIO mismatch: expected R/W={exp_r}/{exp_w}, RTL R/W={rtl_r}/{rtl_w}")
+    csv_path = args.csv or args.log.parent / "sweep.csv"
+    fields = [
+        "operation", "length", "channels", "bytes",
+        "cpu_cycles", "mmio_cycles", "dmem_cycles", "dmem_core_cycles",
+        "mmio_reads", "mmio_writes", "dmem_reads", "dmem_writes",
+        "mmio_parity_errors", "dmem_parity_errors", "hash", "winner",
+    ]
+    with csv_path.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, fieldnames=fields)
+        writer.writeheader()
+        for r in rows:
+            op = r[0]
+            length, ch, nbytes, c_cpu, c_mmio, c_dmem, c_core, mr, mw, dr, dw, em, ed, h = map(int, r[1:])
+            if em != 0 or ed != 0:
+                raise SystemExit(f"Parity error on {op}({length},{ch}): mmio={em} dmem={ed}")
+            if op == "residual_add" and length == 65 and ch == 16 and h != 0x0AF3B3CD:
+                raise SystemExit(f"CNN4 residual_add hash mismatch in sweep: {h:08x}")
+            best = min((c_cpu, "cpu"), (c_mmio, "mmio"), (c_dmem, "dmem"))[1]
+            writer.writerow({
+                "operation": op, "length": length, "channels": ch, "bytes": nbytes,
+                "cpu_cycles": c_cpu, "mmio_cycles": c_mmio, "dmem_cycles": c_dmem,
+                "dmem_core_cycles": c_core, "mmio_reads": mr, "mmio_writes": mw,
+                "dmem_reads": dr, "dmem_writes": dw,
+                "mmio_parity_errors": em, "dmem_parity_errors": ed,
+                "hash": f"{h:08x}", "winner": best,
+            })
+    print(f"AFIB_SWEEP_VALIDATION PASS points={len(rows)} parity=0 RTL_R/W={rtl_r}/{rtl_w} csv={csv_path}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("log", type=Path)
-    parser.add_argument("--variant", required=True, choices=("cpu", "mmio", "dmem"))
-    parser.add_argument("--workload", default="CNN1", choices=("CNN1", "CNN4"))
+    parser.add_argument("--variant", required=True, choices=("c_pure", "cpu", "mmio", "dmem"))
+    parser.add_argument("--workload", default="CNN1", choices=("CNN1", "CNN4", "SWEEP"))
+    parser.add_argument("--minimal", action="store_true")
     parser.add_argument("--csv", type=Path)
     args = parser.parse_args()
     text = args.log.read_text(encoding="utf-8", errors="replace")
+    if args.workload == "SWEEP":
+        validate_sweep(args, text)
+        return
     if args.workload == "CNN4":
         validate_cnn4(args, text)
+        return
+    if args.minimal:
+        validate_minimal(args, text)
         return
     validate_e2e.validate_log(args.log)
 
