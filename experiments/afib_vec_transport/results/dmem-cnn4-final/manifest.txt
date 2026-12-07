@@ -1,0 +1,11 @@
+commit=df154d7f767c6c4bb552c24f8e8075fa987b731f
+variant=dmem
+workload=CNN4
+mode=sim
+clock_hz=100000000
+seed=0x73000004
+vivado=C:/Xilinx/Vivado/2024.2/bin/vivado.bat
+vitis_root=C:/Xilinx/Vitis/2024.2
+work=C:\Users\Fabia\AppData\Local\Temp\afib-vec-dmem-bd440b03c1
+cflags=-O3 -DAFIB_SCRATCHPAD=1 -DAFIB_VERIFY_ALT=1 -DAFIB_CNN4_ONLY=1
+git_status=?? experiments/afib_vec_transport/

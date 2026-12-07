@@ -1,0 +1,2 @@
+workload,scope,variant,operation,index,length,channels,stride,total_cycles,setup_cycles,move_in_cycles,move_out_wait_compute_cycles,core_cycles,other_cycles,mmio_reads,mmio_writes,polls,hash,parity_errors
+CNN4,operator,dmem,residual_add,4,65,16,1,1556,72,0,1412,1300,72,57,4,56,0af3b3cd,0

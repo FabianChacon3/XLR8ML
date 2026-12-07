@@ -1,0 +1,435 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.2 (win64) Build 5239630 Fri Nov 08 22:35:27 MST 2024
+| Date         : Mon Dec  7 15:36:46 2026
+| Host         : FabianCh running 64-bit major release  (build 9200)
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+RTL Linter Report
+
+Table of Contents
+-----------------
+1. Summary
+2. Expanded
+
+1. Summary
+----------
+
++-----------+------------------+--------------+----------+-----------------------------------------------------------------------------------------------------+
+| Rule ID   | Severity         | # Violations | # Waived | Message Template                                                                                    |
++-----------+------------------+--------------+----------+-----------------------------------------------------------------------------------------------------+
+| ASSIGN-5  | WARNING          | 1            | 0        | Some bits in '(rtl_name)' are not set. First unset bit index is '(info)'.                           |
+| ASSIGN-6  | WARNING          | 154          | 0        | T1: Some bits in '(rtl_name)' are not read. First unread bit index is '(info)'.                     |
+|           |                  |              |          | T2: (info) signal(s) within '(rtl_name)' have unread bits, switch to verbose mode for more details. |
+| ASSIGN-10 | WARNING          | 230          | 0        | Some bits in IO '(rtl_name)' are not read. First unread bit index is '(info)'.                      |
+| QOR-1     | WARNING          | 1            | 0        | Arithmetic operators '(rtl_name)' not mergeable. Negative impact on QoR                             |
+| INFER-4   | CRITICAL WARNING | 1            | 0        | Combinatorial loop detected on '(rtl_name)' at bit  '(info)'                                        |
+| RESET-2   | WARNING          | 5            | 0        | Register '(rtl_name)' does not have asynchronous reset                                              |
+| RESET-3   | CRITICAL WARNING | 1            | 0        | Register '(rtl_name)' has enable driven by synchronous reset                                        |
++-----------+------------------+--------------+----------+-----------------------------------------------------------------------------------------------------+
+
+
+2. Expanded
+-----------
+
++---------------+-----------------------------------+---------------------------------+------+--------------------------+------------------------------+-------------+
+| Rule ID       | description                       | rtl_name                        | info | rtl_hierarchy            | rtl_file                     | Line number |
++---------------+-----------------------------------+---------------------------------+------+--------------------------+------------------------------+-------------+
+| ASSIGN-6 (T1) | Bit(s) not used                   | cin_m1_w                        | 4    | conv1d_sliding_tile      | conv1d_sliding_tile.sv       | 75          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | ring_mask_ext                   | 9    | conv1d_sliding_tile      | conv1d_sliding_tile.sv       | 78          |
+| QOR-1         | Unmergeable operator              | +                               | N/A  | conv1d_sliding_tile      | conv1d_sliding_tile.sv       | 84          |
+| ASSIGN-6 (T2) | Bit(s) not used                   | dev_rsp                         | 90   | neorv32_bus_io_switch    | neorv32_bus.vhd              | 624         |
+| ASSIGN-6 (T2) | Bit(s) not used                   | port_rsp                        | 3    | neorv32_bus_gateway      | neorv32_bus.vhd              | 351         |
+| ASSIGN-10     | IO bit(s) not read                | b_req_i[data]                   | 0    | neorv32_bus_switch       | neorv32_bus.vhd              | 28          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | cpu_d_fence                     | 0    | neorv32_core_complex     | neorv32_core_complex.vhd     | 109         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | cpu_i_fence                     | 0    | neorv32_core_complex     | neorv32_core_complex.vhd     | 109         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | dcache_sync                     | 0    | neorv32_core_complex     | neorv32_core_complex.vhd     | 109         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | icache_sync                     | 0    | neorv32_core_complex     | neorv32_core_complex.vhd     | 109         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | if_pmp_addr                     | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 128         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | if_pmp_priv                     | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 129         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | trace[cmd32]                    | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 146         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | trace[compr]                    | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 146         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | trace[csr_addr]                 | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 146         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | trace[csr_rdata]                | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 146         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | trace[csr_wdata]                | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 146         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | trace[debug]                    | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 146         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | trace[delta]                    | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 146         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | trace[halt]                     | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 146         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | trace[insn]                     | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 146         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | trace[intr]                     | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 146         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | trace[ixl]                      | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 146         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | trace[mem_addr]                 | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 146         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | trace[mem_rdata]                | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 146         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | trace[mem_rmask]                | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 146         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | trace[mem_wdata]                | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 146         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | trace[mem_wmask]                | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 146         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | trace[mode]                     | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 146         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | trace[order]                    | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 146         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | trace[pc_rdata]                 | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 146         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | trace[pc_wdata]                 | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 146         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | trace[rd_addr]                  | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 146         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | trace[rd_wdata]                 | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 146         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | trace[rs1_addr]                 | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 146         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | trace[rs1_rdata]                | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 146         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | trace[rs2_addr]                 | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 146         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | trace[rs2_rdata]                | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 146         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | trace[trap]                     | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 146         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | trace[valid]                    | 0    | neorv32_cpu              | neorv32_cpu.vhd              | 146         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | cfu_busy                        | 0    | neorv32_cpu_alu          | neorv32_cpu_alu.vhd          | 89          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | cfu_done                        | 0    | neorv32_cpu_alu          | neorv32_cpu_alu.vhd          | 89          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | cfu_inst                        | 0    | neorv32_cpu_alu          | neorv32_cpu_alu.vhd          | 88          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | cfu_res                         | 0    | neorv32_cpu_alu          | neorv32_cpu_alu.vhd          | 90          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | fpu_csr_en                      | 0    | neorv32_cpu_alu          | neorv32_cpu_alu.vhd          | 89          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | fpu_csr_rd                      | 0    | neorv32_cpu_alu          | neorv32_cpu_alu.vhd          | 90          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | fpu_csr_we                      | 0    | neorv32_cpu_alu          | neorv32_cpu_alu.vhd          | 89          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | mul_add                         | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 96          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_cp_cfu]              | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_cp_fpu]              | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_imm]                 | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_op]                  | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_opa_mux]             | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_opb_mux]             | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_sub]                 | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_unsigned]            | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[cnt_event]               | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[cpu_debug]               | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[cpu_exec]                | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[cpu_priv]                | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[cpu_sync_exc]            | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[csr_addr]                | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[csr_re]                  | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[csr_wdata]               | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[csr_we]                  | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[if_fence]                | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[if_ready]                | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[if_reset]                | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[ir_funct12]              | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[ir_opcode]               | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[ir_rvc]                  | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_fence]               | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_mi_en]               | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_mo_en]               | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_priv]                | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_rd]                  | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_req]                 | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_wr]                  | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[pc_cur]                  | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[pc_nxt]                  | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[pc_ret]                  | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[rf_rd]                   | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[rf_rs1]                  | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[rf_rs2]                  | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[rf_wb_en]                | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[rf_zero]                 | 0    | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 33          |
+| RESET-3       | Enable contains synchronous reset | divider_core_serial.div_quo_reg | N/A  | neorv32_cpu_alu_muldiv   | neorv32_cpu_alu_muldiv.vhd   | 243         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | busy                            | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 45          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | cnt                             | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 46          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | done                            | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 45          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_cp_cfu]              | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_cp_fpu]              | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_imm]                 | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_op]                  | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_opa_mux]             | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_opb_mux]             | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_sub]                 | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_unsigned]            | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[cnt_event]               | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[cpu_debug]               | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[cpu_exec]                | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[cpu_priv]                | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[cpu_sync_exc]            | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[cpu_trap]                | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[csr_addr]                | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[csr_re]                  | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[csr_wdata]               | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[csr_we]                  | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[if_fence]                | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[if_ready]                | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[if_reset]                | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[ir_funct12]              | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[ir_opcode]               | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[ir_rvc]                  | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_fence]               | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_mi_en]               | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_mo_en]               | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_priv]                | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_rd]                  | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_req]                 | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_wr]                  | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[pc_cur]                  | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[pc_nxt]                  | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[pc_ret]                  | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[rf_rd]                   | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[rf_rs1]                  | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[rf_rs2]                  | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[rf_wb_en]                | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[rf_zero]                 | 0    | neorv32_cpu_alu_shifter  | neorv32_cpu_alu_shifter.vhd  | 29          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | ctrl[cnt_event]                 | 0    | neorv32_cpu_control      | neorv32_cpu_control.vhd      | 107         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | ctrl[cpu_debug]                 | 0    | neorv32_cpu_control      | neorv32_cpu_control.vhd      | 107         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | ctrl[cpu_exec]                  | 0    | neorv32_cpu_control      | neorv32_cpu_control.vhd      | 107         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | ctrl[cpu_priv]                  | 0    | neorv32_cpu_control      | neorv32_cpu_control.vhd      | 107         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | ctrl[cpu_sync_exc]              | 0    | neorv32_cpu_control      | neorv32_cpu_control.vhd      | 107         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | ctrl[cpu_trap]                  | 0    | neorv32_cpu_control      | neorv32_cpu_control.vhd      | 107         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | ctrl[csr_wdata]                 | 0    | neorv32_cpu_control      | neorv32_cpu_control.vhd      | 107         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | ctrl[if_ready]                  | 0    | neorv32_cpu_control      | neorv32_cpu_control.vhd      | 107         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | ctrl[ir_funct12]                | 0    | neorv32_cpu_control      | neorv32_cpu_control.vhd      | 107         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | ctrl[ir_funct3]                 | 0    | neorv32_cpu_control      | neorv32_cpu_control.vhd      | 107         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | ctrl[ir_opcode]                 | 0    | neorv32_cpu_control      | neorv32_cpu_control.vhd      | 107         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | ctrl[ir_rvc]                    | 0    | neorv32_cpu_control      | neorv32_cpu_control.vhd      | 107         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | ctrl[lsu_mi_en]                 | 0    | neorv32_cpu_control      | neorv32_cpu_control.vhd      | 107         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | ctrl[lsu_mo_en]                 | 0    | neorv32_cpu_control      | neorv32_cpu_control.vhd      | 107         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | ctrl[lsu_priv]                  | 0    | neorv32_cpu_control      | neorv32_cpu_control.vhd      | 107         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | ctrl[pc_cur]                    | 0    | neorv32_cpu_control      | neorv32_cpu_control.vhd      | 107         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | ctrl[pc_nxt]                    | 0    | neorv32_cpu_control      | neorv32_cpu_control.vhd      | 107         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | ctrl[pc_ret]                    | 0    | neorv32_cpu_control      | neorv32_cpu_control.vhd      | 107         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | ctrl[rf_rd]                     | 0    | neorv32_cpu_control      | neorv32_cpu_control.vhd      | 107         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | ctrl[rf_rs1]                    | 0    | neorv32_cpu_control      | neorv32_cpu_control.vhd      | 107         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | ctrl[rf_rs2]                    | 0    | neorv32_cpu_control      | neorv32_cpu_control.vhd      | 107         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | epc                             | 0    | neorv32_cpu_control      | neorv32_cpu_control.vhd      | 123         |
+| ASSIGN-10     | IO bit(s) not read                | alu_add_i                       | 0    | neorv32_cpu_control      | neorv32_cpu_control.vhd      | 78          |
+| ASSIGN-10     | IO bit(s) not read                | irq_dbg_i                       | 0    | neorv32_cpu_control      | neorv32_cpu_control.vhd      | 83          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | cfg_re                          | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 50          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | cfg_we                          | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 50          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | cnt_re                          | 3    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 50          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | cnt_we[1]                       | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 48          |
+| ASSIGN-6 (T2) | Bit(s) not used                   | hpmcnt_rd                       | 29   | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 60          |
+| ASSIGN-6 (T2) | Bit(s) not used                   | hpmevent_rd                     | 29   | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 59          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | pmf_acc                         | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 49          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | pmf_cy                          | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 54          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | pmf_ir                          | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 54          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_cp_alu]              | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_cp_cfu]              | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_cp_fpu]              | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_imm]                 | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_op]                  | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_opa_mux]             | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_opb_mux]             | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_sub]                 | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_unsigned]            | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[cpu_exec]                | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[cpu_priv]                | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[cpu_sync_exc]            | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[cpu_trap]                | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[if_fence]                | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[if_ready]                | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[if_reset]                | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[ir_funct12]              | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[ir_funct3]               | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[ir_opcode]               | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[ir_rvc]                  | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_fence]               | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_mi_en]               | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_mo_en]               | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_priv]                | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_rd]                  | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_req]                 | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_wr]                  | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[pc_cur]                  | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[pc_nxt]                  | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[pc_ret]                  | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[rf_rd]                   | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[rf_rs1]                  | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[rf_rs2]                  | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[rf_wb_en]                | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[rf_zero]                 | 0    | neorv32_cpu_counters     | neorv32_cpu_counters.vhd     | 36          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | align_clr                       | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 70          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | align_q                         | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 70          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | align_set                       | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 70          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | cmd16                           | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 72          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | cmd32                           | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 73          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | ipb_avail                       | 1    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 67          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | ipb_rdata[1]                    | 16   | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 65          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | issue_valid                     | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 71          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_cp_alu]              | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_cp_cfu]              | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_cp_fpu]              | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_imm]                 | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_op]                  | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_opa_mux]             | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_opb_mux]             | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_sub]                 | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_unsigned]            | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[cnt_event]               | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[cpu_exec]                | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[cpu_sync_exc]            | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[cpu_trap]                | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[csr_addr]                | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[csr_re]                  | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[csr_wdata]               | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[csr_we]                  | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[if_fence]                | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[ir_funct12]              | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[ir_funct3]               | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[ir_opcode]               | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[ir_rvc]                  | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_fence]               | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_mi_en]               | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_mo_en]               | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_priv]                | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_rd]                  | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_req]                 | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_wr]                  | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[pc_cur]                  | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[pc_ret]                  | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[rf_rd]                   | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[rf_rs1]                  | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[rf_rs2]                  | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[rf_wb_en]                | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[rf_zero]                 | 0    | neorv32_cpu_frontend     | neorv32_cpu_frontend.vhd     | 33          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | req[amo]                        | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 44          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | req[amoop]                      | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 44          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | req[burst]                      | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 44          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | req[lock]                       | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 44          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_cp_alu]              | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_cp_cfu]              | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_cp_fpu]              | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_imm]                 | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_op]                  | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_opa_mux]             | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_opb_mux]             | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_sub]                 | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[alu_unsigned]            | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[cnt_event]               | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[cpu_exec]                | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[cpu_priv]                | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[cpu_sync_exc]            | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[cpu_trap]                | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[csr_addr]                | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[csr_re]                  | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[csr_wdata]               | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[csr_we]                  | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[if_fence]                | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[if_ready]                | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[if_reset]                | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[ir_funct12]              | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[ir_opcode]               | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[ir_rvc]                  | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[lsu_fence]               | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[pc_cur]                  | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[pc_nxt]                  | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[pc_ret]                  | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[rf_rd]                   | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[rf_rs1]                  | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[rf_rs2]                  | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[rf_wb_en]                | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-10     | IO bit(s) not read                | ctrl_i[rf_zero]                 | 0    | neorv32_cpu_lsu          | neorv32_cpu_lsu.vhd          | 27          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | onehot                          | 0    | neorv32_cpu_regfile      | neorv32_cpu_regfile.vhd      | 56          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | rf_we                           | 0    | neorv32_cpu_regfile      | neorv32_cpu_regfile.vhd      | 53          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | wdata                           | 0    | neorv32_cpu_regfile      | neorv32_cpu_regfile.vhd      | 55          |
+| ASSIGN-10     | IO bit(s) not read                | rstn_i                          | 0    | neorv32_cpu_regfile      | neorv32_cpu_regfile.vhd      | 35          |
+| ASSIGN-10     | IO bit(s) not read                | zero_i                          | 0    | neorv32_cpu_regfile      | neorv32_cpu_regfile.vhd      | 36          |
+| ASSIGN-5      | Bit(s) not assigned               | en                              | 0    | neorv32_imem             | neorv32_imem.vhd             | 58          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | rdack                           | 1    | neorv32_imem             | neorv32_imem.vhd             | 61          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | wrack                           | 0    | neorv32_imem             | neorv32_imem.vhd             | 60          |
+| ASSIGN-10     | IO bit(s) not read                | addr_i                          | 0    | neorv32_imem_rom         | neorv32_imem.vhd             | 146         |
+| ASSIGN-10     | IO bit(s) not read                | req_ben_i                       | 0    | neorv32_imem             | neorv32_imem.vhd             | 31          |
+| ASSIGN-10     | IO bit(s) not read                | req_data_i                      | 0    | neorv32_imem             | neorv32_imem.vhd             | 30          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | inc_hi                          | 32   | neorv32_prim_cnt         | neorv32_prim.vhd             | 454         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | res                             | 64   | neorv32_prim_mul         | neorv32_prim.vhd             | 321         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | en                              | 3    | neorv32_sys_clock        | neorv32_sys.vhd              | 107         |
+| ASSIGN-10     | IO bit(s) not read                | bus_req_i[addr]                 | 0    | neorv32_sysinfo          | neorv32_sysinfo.vhd          | 64          |
+| ASSIGN-10     | IO bit(s) not read                | bus_req_i[amo]                  | 0    | neorv32_sysinfo          | neorv32_sysinfo.vhd          | 64          |
+| ASSIGN-10     | IO bit(s) not read                | bus_req_i[amoop]                | 0    | neorv32_sysinfo          | neorv32_sysinfo.vhd          | 64          |
+| ASSIGN-10     | IO bit(s) not read                | bus_req_i[ben]                  | 0    | neorv32_sysinfo          | neorv32_sysinfo.vhd          | 64          |
+| ASSIGN-10     | IO bit(s) not read                | bus_req_i[burst]                | 0    | neorv32_sysinfo          | neorv32_sysinfo.vhd          | 64          |
+| ASSIGN-10     | IO bit(s) not read                | bus_req_i[lock]                 | 0    | neorv32_sysinfo          | neorv32_sysinfo.vhd          | 64          |
+| ASSIGN-10     | IO bit(s) not read                | bus_req_i[meta]                 | 0    | neorv32_sysinfo          | neorv32_sysinfo.vhd          | 64          |
+| ASSIGN-6 (T2) | Bit(s) not used                   | cpu_trace                       | 28   | neorv32_top              | neorv32_top.vhd              | 360         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | dma_req[addr]                   | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | dma_req[amo]                    | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | dma_req[amoop]                  | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | dma_req[ben]                    | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | dma_req[burst]                  | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | dma_req[data]                   | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | dma_req[lock]                   | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | dma_req[meta]                   | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | dma_req[rw]                     | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | dma_req[stb]                    | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | dma_rsp[ack]                    | 0    | neorv32_top              | neorv32_top.vhd              | 370         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | dma_rsp[data]                   | 0    | neorv32_top              | neorv32_top.vhd              | 370         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | dma_rsp[err]                    | 0    | neorv32_top              | neorv32_top.vhd              | 370         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | dmem_req[amo]                   | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | dmem_req[amoop]                 | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | dmem_req[burst]                 | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | dmem_req[lock]                  | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | dmem_req[meta]                  | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | dmi_req[addr]                   | 0    | neorv32_top              | neorv32_top.vhd              | 351         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | dmi_req[data]                   | 0    | neorv32_top              | neorv32_top.vhd              | 351         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | dmi_req[op]                     | 0    | neorv32_top              | neorv32_top.vhd              | 351         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | dmi_rsp[ack]                    | 0    | neorv32_top              | neorv32_top.vhd              | 352         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | dmi_rsp[data]                   | 0    | neorv32_top              | neorv32_top.vhd              | 352         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | imem_req[amo]                   | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | imem_req[amoop]                 | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | imem_req[burst]                 | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | imem_req[lock]                  | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | imem_req[meta]                  | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T2) | Bit(s) not used                   | iodev_req                       | 200  | neorv32_top              | neorv32_top.vhd              | 381         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | mtime_lo                        | 0    | neorv32_top              | neorv32_top.vhd              | 396         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | rstn_ext                        | 0    | neorv32_top              | neorv32_top.vhd              | 345         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | smc_req[addr]                   | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | smc_req[amo]                    | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | smc_req[amoop]                  | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | smc_req[ben]                    | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | smc_req[burst]                  | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | smc_req[data]                   | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | smc_req[lock]                   | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | smc_req[meta]                   | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | smc_req[rw]                     | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | smc_req[stb]                    | 0    | neorv32_top              | neorv32_top.vhd              | 369         |
+| ASSIGN-10     | IO bit(s) not read                | cfs_in_i                        | 0    | neorv32_top              | neorv32_top.vhd              | 293         |
+| ASSIGN-10     | IO bit(s) not read                | dmi_req_addr_i                  | 0    | neorv32_top              | neorv32_top.vhd              | 204         |
+| ASSIGN-10     | IO bit(s) not read                | dmi_req_data_i                  | 0    | neorv32_top              | neorv32_top.vhd              | 205         |
+| ASSIGN-10     | IO bit(s) not read                | dmi_req_op_i                    | 0    | neorv32_top              | neorv32_top.vhd              | 203         |
+| ASSIGN-10     | IO bit(s) not read                | gpio_i                          | 0    | neorv32_top              | neorv32_top.vhd              | 248         |
+| ASSIGN-10     | IO bit(s) not read                | jtag_tck_i                      | 0    | neorv32_top              | neorv32_top.vhd              | 210         |
+| ASSIGN-10     | IO bit(s) not read                | jtag_tms_i                      | 0    | neorv32_top              | neorv32_top.vhd              | 213         |
+| ASSIGN-10     | IO bit(s) not read                | onewire_i                       | 0    | neorv32_top              | neorv32_top.vhd              | 286         |
+| ASSIGN-10     | IO bit(s) not read                | sdi_clk_i                       | 0    | neorv32_top              | neorv32_top.vhd              | 269         |
+| ASSIGN-10     | IO bit(s) not read                | sdi_csn_i                       | 0    | neorv32_top              | neorv32_top.vhd              | 272         |
+| ASSIGN-10     | IO bit(s) not read                | sdi_dat_i                       | 0    | neorv32_top              | neorv32_top.vhd              | 271         |
+| ASSIGN-10     | IO bit(s) not read                | slink_rx_dat_i                  | 0    | neorv32_top              | neorv32_top.vhd              | 236         |
+| ASSIGN-10     | IO bit(s) not read                | slink_rx_lst_i                  | 0    | neorv32_top              | neorv32_top.vhd              | 238         |
+| ASSIGN-10     | IO bit(s) not read                | slink_rx_val_i                  | 0    | neorv32_top              | neorv32_top.vhd              | 237         |
+| ASSIGN-10     | IO bit(s) not read                | slink_tx_rdy_i                  | 0    | neorv32_top              | neorv32_top.vhd              | 243         |
+| ASSIGN-10     | IO bit(s) not read                | smc_sdi_i                       | 0    | neorv32_top              | neorv32_top.vhd              | 220         |
+| ASSIGN-10     | IO bit(s) not read                | spi_dat_i                       | 0    | neorv32_top              | neorv32_top.vhd              | 265         |
+| ASSIGN-10     | IO bit(s) not read                | twd_scl_i                       | 0    | neorv32_top              | neorv32_top.vhd              | 283         |
+| ASSIGN-10     | IO bit(s) not read                | twd_sda_i                       | 0    | neorv32_top              | neorv32_top.vhd              | 281         |
+| ASSIGN-10     | IO bit(s) not read                | twi_scl_i                       | 0    | neorv32_top              | neorv32_top.vhd              | 277         |
+| ASSIGN-10     | IO bit(s) not read                | twi_sda_i                       | 0    | neorv32_top              | neorv32_top.vhd              | 275         |
+| ASSIGN-10     | IO bit(s) not read                | uart1_ctsn_i                    | 0    | neorv32_top              | neorv32_top.vhd              | 260         |
+| ASSIGN-10     | IO bit(s) not read                | uart1_rxd_i                     | 0    | neorv32_top              | neorv32_top.vhd              | 258         |
+| ASSIGN-10     | IO bit(s) not read                | bus_req_i[addr]                 | 0    | neorv32_uart             | neorv32_uart.vhd             | 34          |
+| ASSIGN-10     | IO bit(s) not read                | bus_req_i[amo]                  | 0    | neorv32_uart             | neorv32_uart.vhd             | 34          |
+| ASSIGN-10     | IO bit(s) not read                | bus_req_i[amoop]                | 0    | neorv32_uart             | neorv32_uart.vhd             | 34          |
+| ASSIGN-10     | IO bit(s) not read                | bus_req_i[ben]                  | 0    | neorv32_uart             | neorv32_uart.vhd             | 34          |
+| ASSIGN-10     | IO bit(s) not read                | bus_req_i[burst]                | 0    | neorv32_uart             | neorv32_uart.vhd             | 34          |
+| ASSIGN-10     | IO bit(s) not read                | bus_req_i[data]                 | 16   | neorv32_uart             | neorv32_uart.vhd             | 34          |
+| ASSIGN-10     | IO bit(s) not read                | bus_req_i[lock]                 | 0    | neorv32_uart             | neorv32_uart.vhd             | 34          |
+| ASSIGN-10     | IO bit(s) not read                | bus_req_i[meta]                 | 0    | neorv32_uart             | neorv32_uart.vhd             | 34          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | gpio_dir_o_aux                  | 1    | neorv32_vivado_ip        | neorv32_vivado_ip.vhd        | 343         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | gpio_o_aux                      | 1    | neorv32_vivado_ip        | neorv32_vivado_ip.vhd        | 343         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | pwm_o_aux                       | 1    | neorv32_vivado_ip        | neorv32_vivado_ip.vhd        | 343         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | bus_req[amoop]                  | 0    | neorv32_xbus             | neorv32_xbus.vhd             | 46          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | bus_req[meta]                   | 2    | neorv32_xbus             | neorv32_xbus.vhd             | 46          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | burst                           | 0    | xbus2axi4_bridge         | xbus2axi4_bridge.vhd         | 103         |
+| ASSIGN-6 (T1) | Bit(s) not used                   | w_ack                           | 0    | xbus2axi4_bridge         | xbus2axi4_bridge.vhd         | 103         |
+| ASSIGN-10     | IO bit(s) not read                | m_axi_bresp                     | 0    | xbus2axi4_bridge         | xbus2axi4_bridge.vhd         | 65          |
+| ASSIGN-10     | IO bit(s) not read                | m_axi_rresp                     | 0    | xbus2axi4_bridge         | xbus2axi4_bridge.vhd         | 60          |
+| INFER-4       | Combination loop on signal/bit    | fifo[wdata]                     | 0    | xbus2axi4_bridge         | xbus2axi4_bridge.vhd         | 98          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | act_push                        | 0    | xlr8ml_axi_conv1d_target | xlr8ml_axi_conv1d_target.vhd | 213         |
+| RESET-2       | Missing async-reset               | stored_addr_reg                 | N/A  | xlr8ml_axi_echo_target   | xlr8ml_axi_echo_target.vhd   | 74          |
+| RESET-2       | Missing async-reset               | stored_awresp_reg               | N/A  | xlr8ml_axi_echo_target   | xlr8ml_axi_echo_target.vhd   | 74          |
+| RESET-2       | Missing async-reset               | stored_data_reg                 | N/A  | xlr8ml_axi_echo_target   | xlr8ml_axi_echo_target.vhd   | 74          |
+| RESET-2       | Missing async-reset               | stored_strobe_reg               | N/A  | xlr8ml_axi_echo_target   | xlr8ml_axi_echo_target.vhd   | 74          |
+| RESET-2       | Missing async-reset               | stored_wlast_reg                | N/A  | xlr8ml_axi_echo_target   | xlr8ml_axi_echo_target.vhd   | 74          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | c1d_reads                       | 0    | xlr8ml_nexys_top         | xlr8ml_nexys_top.vhd         | 76          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | c1d_writes                      | 0    | xlr8ml_nexys_top         | xlr8ml_nexys_top.vhd         | 76          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | echo_arready                    | 0    | xlr8ml_nexys_top         | xlr8ml_nexys_top.vhd         | 55          |
+| ASSIGN-6 (T1) | Bit(s) not used                   | echo_awready                    | 0    | xlr8ml_nexys_top         | xlr8ml_nexys_top.vhd         | 51          |
+| ASSIGN-10     | IO bit(s) not read                | req_addr_i                      | 0    | xlr8ml_shared_dmem       | xlr8ml_shared_dmem.vhd       | 14          |
++---------------+-----------------------------------+---------------------------------+------+--------------------------+------------------------------+-------------+
+* create_waiver can be used to apply waiver to linter violations.
+** For example, create_waiver -type LINT -id RULE_ID {-rtl_name RTL_NAME} {-rtl_hierarchy RTL_MODULE_NAME} {-rtl_file RTL_FILE_NAME}.
+
+

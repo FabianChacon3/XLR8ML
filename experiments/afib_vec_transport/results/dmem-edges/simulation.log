@@ -1,0 +1,32 @@
+#-----------------------------------------------------------
+# xsim v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Mon Dec  7 15:34:38 2026
+# Process ID         : 10064
+# Current directory  : C:/Users/Fabia/AppData/Local/Temp/vec-dmem-edges-9e21243d
+# Command line       : xsim.exe -log C:\Users\Fabia\Desktop\XLR8ML_Impl_afib_vec_transport\experiments\afib_vec_transport\results\dmem-edges\simulation.log -mode tcl -source {xsim.dir/tb_edges/xsim_script.tcl}
+# Log file           : C:/Users/Fabia/Desktop/XLR8ML_Impl_afib_vec_transport/experiments/afib_vec_transport/results/dmem-edges/simulation.log
+# Journal file       : C:/Users/Fabia/AppData/Local/Temp/vec-dmem-edges-9e21243d\xsim.jou
+# Running On         : FabianCh
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen AI 7 350 w/ Radeon 860M              
+# CPU Frequency      : 1996 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16233 MB
+# Swap memory        : 23622 MB
+# Total Virtual      : 39856 MB
+# Available Virtual  : 15068 MB
+#-----------------------------------------------------------
+source xsim.dir/tb_edges/xsim_script.tcl
+# xsim {tb_edges} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+Note: VEC_DMEM_EDGES_PASS,83,1024
+Time: 59785 ns  Iteration: 0  Process: /tb_vec_dmem_edges/stim  File: C:/Users/Fabia/Desktop/XLR8ML_Impl_afib_vec_transport/experiments/afib_vec_transport/tb_vec_dmem_edges.vhd
+$stop called at time : 59785 ns : File "C:\Xilinx\Vivado\2024.2\data/ip/xpm/xpm_memory/hdl/xpm_memory.sv" Line 2653
+exit
+INFO: [Common 17-206] Exiting xsim at Mon Dec  7 15:34:40 2026...

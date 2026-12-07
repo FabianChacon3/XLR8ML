@@ -1,0 +1,12 @@
+commit=df154d7f767c6c4bb552c24f8e8075fa987b731f
+variant=mmio
+window=historical_afib_scratchpad
+clock_hz=100000000
+seed=0x20261201
+vivado=C:/Xilinx/Vivado/2024.2/bin/vivado.bat
+vitis_root=C:/Xilinx/Vitis/2024.2
+compiler_flags=-O3 -DAFIB_SCRATCHPAD=1
+source_command=./experiments/afib_scratchpad/run.ps1 -Simulate
+result=AFIB_E2E_RESULT,1253126,181245,1071881,46,1,1,2079136771,2829337780
+validation=CNN1 E2E exact match vs Python oracle
+note=La ventana histórica incluye huellas intermedias y solo excluye la verificación SW de Red1.

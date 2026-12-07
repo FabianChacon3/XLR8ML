@@ -1,0 +1,267 @@
+#-----------------------------------------------------------
+# Vivado v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Mon Dec  7 12:58:08 2026
+# Process ID         : 12796
+# Current directory  : C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9
+# Command line       : vivado.exe -mode batch -nojournal -log C:\Users\Fabia\AppData\Local\Temp\opencode\afib-vec-runs\afib-vec-mmio-303c0ea8b9\vivado.log -source C:\Users\Fabia\Desktop\XLR8ML_Impl_afib_vec_transport\experiments\afib_vec_transport\build.tcl -tclargs sim
+# Log file           : C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/vivado.log
+# Journal file       : 
+# Running On         : FabianCh
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen AI 7 350 w/ Radeon 860M              
+# CPU Frequency      : 1996 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16233 MB
+# Swap memory        : 23622 MB
+# Total Virtual      : 39856 MB
+# Available Virtual  : 13206 MB
+#-----------------------------------------------------------
+source {C:\Users\Fabia\Desktop\XLR8ML_Impl_afib_vec_transport\experiments\afib_vec_transport\build.tcl}
+# set mode [lindex $argv 0]
+# set here [file dirname [file normalize [info script]]]
+# set root [file normalize [file join $here ../..]]
+# set board [file join $root board neorv32_bringup]
+# set rtl [file join [pwd] neorv32 rtl]
+# set core [lsearch -all -inline -not -glob [glob -directory [file join $rtl core] *.vhd] */neorv32_imem_image.vhd]
+# lappend core [file join [pwd] firmware neorv32_imem_image.vhd]
+# lappend core [file join $rtl system_integration neorv32_vivado_ip.vhd]
+# lappend core [file join $rtl system_integration xbus2axi4_bridge.vhd]
+# lappend core [file join $here xlr8ml_shared_dmem.vhd]
+# set part xc7a100tcsg324-1
+# set generics {K_DEPTH=8 PACKED_INT8=true CONV_PACKED=false AFIB_1D=true AFIB_LANES=32 AFIB_OUT_CH=2 AFIB_PIPE_DSP=1 AFIB_VEC_EN=true AFIB_SCRATCHPAD=true}
+# if {$mode eq "sim"} {
+#     create_project afib_scratchpad [file join [pwd] vivado] -part $part
+# } else {
+#     create_project -in_memory afib_scratchpad -part $part
+# }
+INFO: [ProjectBase 1-489] The host OS only allows 260 characters in a normal path. The project is stored in a path with more than 80 characters. If you experience issues with IP, Block Designs, or files not being found, please consider moving the project to a location with a shorter path. Alternately consider using the OS subst command to map part of the path to a drive letter.
+Current project path is 'C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/vivado'
+# set_property target_language VHDL [current_project]
+# set_property simulator_language Mixed [current_project]
+# set_property XPM_LIBRARIES XPM_MEMORY [current_project]
+# set_param general.maxThreads 4
+# add_files -norecurse $core
+# set_property library neorv32 [get_files $core]
+# add_files -norecurse [list \
+#     [file join $board xlr8ml_axi_echo_target.vhd] \
+#     [file join $board xlr8ml_axi_gemm_target.vhd] \
+#     [file join $board xlr8ml_axi_conv_target.vhd] \
+#     [file join $here xlr8ml_axi_conv1d_target.vhd] \
+#     [file join [pwd] xlr8ml_nexys_top.vhd] \
+#     [file join $root experiments axi_gemm xlr8ml_vww_requant.vhd] \
+#     [file join $root experiments conv_dataflows conv_dataflow_tile.sv] \
+#     [file join $root experiments afib_1d conv1d_sliding_tile.sv] \
+#     [file join $root experiments kalagi_os4x4 systolic4x4_os.sv]]
+# set_property file_type {VHDL 2008} [get_files -filter {FILE_TYPE == VHDL}]
+# add_files -norecurse -fileset constrs_1 [file join $board nexys.xdc]
+# set_property top xlr8ml_nexys_top [get_filesets sources_1]
+# set_property generic $generics [get_filesets sources_1]
+# update_compile_order -fileset sources_1
+# if {$mode eq "sim"} {
+#     set sim [get_filesets sim_1]
+#     set bench [file join $here xlr8ml_board_tb.vhd]
+#     add_files -norecurse -fileset $sim $bench
+#     set_property file_type {VHDL 2008} [get_files $bench]
+#     set_property top xlr8ml_board_tb $sim
+#     set_property top_lib xil_defaultlib $sim
+#     set_property generic $generics $sim
+#     set_property xsim.simulate.runtime 90ms $sim
+#     update_compile_order -fileset $sim
+#     launch_simulation -simset sim_1 -mode behavioral
+#     close_sim
+#     close_project
+#     return
+# }
+Command: launch_simulation  -simset sim_1 -mode behavioral
+INFO: [Vivado 12-12493] Simulation top is 'xlr8ml_board_tb'
+WARNING: [Vivado 12-13340] Unable to auto find GCC executables from simulator install path! (path not set)
+INFO: [Vivado 12-5682] Launching behavioral simulation in 'C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/vivado/afib_scratchpad.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from 'C:/Xilinx/Vivado/2024.2/tps/boost_1_72_0'
+INFO: [USF-XSim-7] Finding pre-compiled libraries...
+INFO: [USF-XSim-11] File 'C:/Xilinx/Vivado/2024.2/data/xsim/xsim.ini' copied to run dir:'C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/vivado/afib_scratchpad.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-54] Inspecting design source files for 'xlr8ml_board_tb' in fileset 'sim_1'...
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+error reading package index file C:/Xilinx/Vivado/2024.2/tps/tcl/tcllib1.11.1/multiplexer/pkgIndex.tcl: couldn't read file "C:/Xilinx/Vivado/2024.2/tps/tcl/tcllib1.11.1/multiplexer/pkgIndex.tcl": no such file or directory
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in 'C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/vivado/afib_scratchpad.sim/sim_1/behav/xsim'
+"xvlog --incr --relax -L uvm -prj xlr8ml_board_tb_vlog.prj"
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Fabia/Desktop/XLR8ML_Impl_afib_vec_transport/experiments/afib_1d/conv1d_sliding_tile.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module conv1d_sliding_tile
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Fabia/Desktop/XLR8ML_Impl_afib_vec_transport/experiments/conv_dataflows/conv_dataflow_tile.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module conv_dataflow_tile
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Fabia/Desktop/XLR8ML_Impl_afib_vec_transport/experiments/kalagi_os4x4/systolic4x4_os.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module systolic4x4_os
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/vivado/afib_scratchpad.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl
+"xvhdl --incr --relax -prj xlr8ml_board_tb_vhdl.prj"
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_package.vhd" into library neorv32
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_bootrom_image.vhd" into library neorv32
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_bootrom.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bootrom'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_bus.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_switch'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_reg'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_gateway'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_io_switch'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_amo_rmw'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_amo_rvs'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_cache.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cache'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_prim.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_prim_fifo'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_prim_spram'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_prim_mul'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_prim_cnt'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_cache_ram.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cache_ram'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_cfs.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cfs'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_clint.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_clint'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_clint_mtimecmp'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_cpu_decompressor.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_decompressor'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_cpu_frontend.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_frontend'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_cpu_control.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_control'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_cpu_hwtrig.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_hwtrig'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_cpu_counters.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_counters'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_cpu_alu_shifter.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_shifter'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_cpu_alu_muldiv.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_muldiv'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_cpu_alu_bitmanip.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_bitmanip'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_cpu_alu_fpu.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_fpu'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_fpu_normalizer'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_fpu_f2i'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_cpu_alu_cond.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_cond'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_cpu_alu_crypto.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_crypto'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_cpu_alu.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_cpu_lsu.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_lsu'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_cpu_pmp.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_pmp'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_cpu_trace.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_trace'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_trace_simlog'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_cpu.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_core_complex.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_core_complex'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_cpu_alu_cfu.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_cfu'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_cpu_regfile.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_regfile'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_debug_auth.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_debug_auth'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_debug_dm.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_debug_dm'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_debug_dtm.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_debug_dtm'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_dma.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_dma'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_gpio.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_gpio'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_gptmr.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_gptmr'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_gptmr_slice'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/firmware/neorv32_imem_image.vhd" into library neorv32
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_imem.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_imem'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_imem_rom'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_neoled.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_neoled'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_onewire.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_onewire'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_pwm.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_pwm'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_pwm_channel'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_sdi.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_sdi'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_slink.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_slink'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_smc.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_smc'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_smc_mac'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_smc_phy'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_spi.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_spi'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_sys.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_sys_reset'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_sys_clock'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_sysinfo.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_sysinfo'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl_afib_vec_transport/experiments/afib_vec_transport/xlr8ml_shared_dmem.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'xlr8ml_shared_dmem'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_xbus.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_xbus'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_wdt.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_wdt'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_uart.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_uart'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_twi.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_twi'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_twd.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_twd'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_trng.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_trng'
+INFO: [VRFC 10-3107] analyzing entity 'neoTRNG'
+INFO: [VRFC 10-3107] analyzing entity 'neoTRNG_cell'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_tracebuf.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_tracebuf'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/core/neorv32_top.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_top'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/system_integration/xbus2axi4_bridge.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'xbus2axi4_bridge'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/neorv32/rtl/system_integration/neorv32_vivado_ip.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_vivado_ip'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl_afib_vec_transport/experiments/axi_gemm/xlr8ml_vww_requant.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'xlr8ml_vww_requant'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl_afib_vec_transport/experiments/afib_vec_transport/xlr8ml_axi_conv1d_target.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'xlr8ml_axi_conv1d_target'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl_afib_vec_transport/board/neorv32_bringup/xlr8ml_axi_conv_target.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'xlr8ml_axi_conv_target'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl_afib_vec_transport/board/neorv32_bringup/xlr8ml_axi_echo_target.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'xlr8ml_axi_echo_target'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl_afib_vec_transport/board/neorv32_bringup/xlr8ml_axi_gemm_target.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'xlr8ml_axi_gemm_target'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/xlr8ml_nexys_top.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'xlr8ml_nexys_top'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl_afib_vec_transport/experiments/afib_vec_transport/xlr8ml_board_tb.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'xlr8ml_board_tb'
+ERROR: [VRFC 10-874] illegal selected name prefix [C:/Users/Fabia/Desktop/XLR8ML_Impl_afib_vec_transport/experiments/afib_vec_transport/xlr8ml_board_tb.vhd:41]
+ERROR: [VRFC 10-2942] 'dut' is illegal in an expression [C:/Users/Fabia/Desktop/XLR8ML_Impl_afib_vec_transport/experiments/afib_vec_transport/xlr8ml_board_tb.vhd:41]
+ERROR: [VRFC 10-9458] unit 'sim' is ignored due to previous errors [C:/Users/Fabia/Desktop/XLR8ML_Impl_afib_vec_transport/experiments/afib_vec_transport/xlr8ml_board_tb.vhd:18]
+INFO: [VRFC 10-8704] VHDL file 'C:/Users/Fabia/Desktop/XLR8ML_Impl_afib_vec_transport/experiments/afib_vec_transport/xlr8ml_board_tb.vhd' is ignored due to errors
+run_program: Time (s): cpu = 00:00:00 ; elapsed = 00:00:11 . Memory (MB): peak = 320.148 ; gain = 0.000
+INFO: [USF-XSim-69] 'compile' step finished in '11' seconds
+INFO: [USF-XSim-99] Step results log file:'C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/vivado/afib_scratchpad.sim/sim_1/behav/xsim/xvhdl.log'
+ERROR: [USF-XSim-62] 'compile' step failed with error(s). Please check the Tcl console output or 'C:/Users/Fabia/AppData/Local/Temp/opencode/afib-vec-runs/afib-vec-mmio-303c0ea8b9/vivado/afib_scratchpad.sim/sim_1/behav/xsim/xvhdl.log' file for more information.
+ERROR: [Vivado 12-4473] Detected error while running simulation. Please correct the issue and retry this operation.
+launch_simulation: Time (s): cpu = 00:00:01 ; elapsed = 00:00:15 . Memory (MB): peak = 320.148 ; gain = 6.277
+ERROR: [Common 17-39] 'launch_simulation' failed due to earlier errors.
+
+    while executing
+"launch_simulation -simset sim_1 -mode behavioral"
+    invoked from within
+"if {$mode eq "sim"} {
+    set sim [get_filesets sim_1]
+    set bench [file join $here xlr8ml_board_tb.vhd]
+    add_files -norecurse -fileset $sim $ben..."
+    (file "C:\Users\Fabia\Desktop\XLR8ML_Impl_afib_vec_transport\experiments\afib_vec_transport\build.tcl" line 42)
+INFO: [Common 17-206] Exiting Vivado at Mon Dec  7 12:58:36 2026...

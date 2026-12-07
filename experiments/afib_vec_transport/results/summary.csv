@@ -1,0 +1,8 @@
+workload,scope,variant,total_cycles,latency_ms_100mhz,conv1d_cycles,non_conv_cycles,vec_total_cycles,vec_setup_cycles,vec_move_in_cycles,vec_move_out_wait_cycles,vec_core_cycles,vec_other_cycles,dense_cycles,other_e2e_cycles,chosen_mmio_reads,chosen_mmio_writes,vec_mmio_reads,vec_mmio_writes,vec_polls,parity_errors,result_dir
+CNN1,e2e_clean_window,cpu,2927600,29.276,232275,2695325,2465133,0,0,0,0,2465133,83428,146764,3286,953,0,0,0,0,cpu-final
+CNN1,e2e_clean_window,mmio,1769755,17.698,232275,1537480,1308408,2368,464013,390182,0,451845,83428,145644,13032,14386,9746,13433,0,0,mmio-final
+CNN1,e2e_clean_window,dmem,513539,5.135,232275,281264,50182,4526,0,42034,38151,3622,83428,147654,4969,1130,1683,177,1648,0,dmem-final
+CNN1,e2e_historical_window,mmio_historical,1253126,12.531,181245,1071881,,,,,,,,,,,,,,0,mmio-historical
+CNN4,operator_residual_add_65x16,cpu,104551,1.046,0,104551,104551,0,0,0,0,104551,0,0,0,0,0,0,0,0,cpu-cnn4-final
+CNN4,operator_residual_add_65x16,mmio,37231,0.372,0,37231,37231,0,14820,10400,0,12011,0,0,260,520,260,520,0,0,mmio-cnn4-final
+CNN4,operator_residual_add_65x16,dmem,1556,0.016,0,1556,1556,72,0,1412,1300,72,0,0,57,4,57,4,56,0,dmem-cnn4-final
