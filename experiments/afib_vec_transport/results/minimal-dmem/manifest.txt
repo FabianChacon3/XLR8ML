@@ -1,0 +1,21 @@
+commit=40a8ca0c28183395350d246e2d57fd6dbd145410
+variant=dmem
+workload=CNN1
+minimal=True
+mode=sim
+runtime=8ms
+report_ms=7
+clock_hz=100000000
+seed=0x20261201
+vivado=C:/Xilinx/Vivado/2024.2/bin/vivado.bat
+vitis_root=C:/Xilinx/Vitis/2024.2
+work=C:\Users\Fabia\AppData\Local\Temp\afib-vec-dmem-e5e46e5d5e
+cflags=-O3 -DAFIB_SCRATCHPAD=1 -DAFIB_MINIMAL_BENCH=1
+git_status= M experiments/afib_vec_transport/build.tcl
+ M experiments/afib_vec_transport/firmware/main.c
+ M experiments/afib_vec_transport/run.ps1
+ M experiments/afib_vec_transport/validate.py
+ M experiments/afib_vec_transport/xlr8ml_board_tb.vhd
+?? experiments/afib_vec_transport/results/minimal-dmem/
+?? experiments/afib_vec_transport/results/minimal-mmio/
+?? experiments/afib_vec_transport/results/sweep-crossover/

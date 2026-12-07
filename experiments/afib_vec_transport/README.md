@@ -162,3 +162,9 @@ Desde la raíz del worktree con Vivado/Vitis 2024.2, Git para Windows y Python e
 .\experiments\afib_vec_transport\run.ps1 -Variant dmem -Lint -OutputDir .\experiments\afib_vec_transport\results\dmem-lint
 .\experiments\afib_vec_transport\run.ps1 -Variant dmem       -OutputDir .\experiments\afib_vec_transport\results\dmem-impl
 ```
+
+---
+
+## 9. Estudio de seguimiento: medición mínima de CNN1, punto de cruce y siguiente cuello de botella
+
+Los resultados sin instrumentación por palabra (4 casos: `c_pure`, A, B y C con dos lecturas de `mcycle`), el barrido aislado de 46 puntos de `residual_add` y `preact_relu` con su gráfica de cruce, y el diagnóstico del siguiente cuello de botella de la Variante C se documentan en **[README_MINIMAL_SWEEP.md](README_MINIMAL_SWEEP.md)** y se consolidan en **[results/minimal-summary.csv](results/minimal-summary.csv)** y **[results/sweep-crossover/sweep.csv](results/sweep-crossover/sweep.csv)**.

@@ -1,0 +1,5 @@
+variant,minimal_cycles,minimal_latency_ms_100mhz,speedup_vs_c_pure,speedup_vs_cpu,speedup_vs_mmio,rtl_mmio_reads,rtl_mmio_writes,archived_instrumented_cycles,delta_vs_archived_cycles,delta_vs_archived_pct,logits,hash_final,evidence_dir
+c_pure,20896376,208.964,1.00,0.14,0.04,0,0,,,,"[46,1,1]",7bed1c03,minimal-c-pure
+cpu,2840988,28.410,7.36,1.00,0.29,5521,953,2927600,-86612,-2.96,"[46,1,1]",7bed1c03,minimal-cpu
+mmio,829961,8.300,25.18,3.42,1.00,15267,14386,1769755,-939794,-53.10,"[46,1,1]",7bed1c03,minimal-mmio
+dmem,394370,3.944,52.99,7.20,2.10,7355,1130,513539,-119169,-23.21,"[46,1,1]",7bed1c03,minimal-dmem
