@@ -1,29 +1,16 @@
 # Informe Técnico — Experimento `axi_echo`
 
-## 0. Paper de referencia
+## 0. Propósito del experimento en el entorno de trabajo
 
-**Paper:** *Hardware coprocessor integration with NEORV32: characterization for efficient implementation of RISC-V-based AI SoCs* — Unai Sainz-Estebanez, Unai Martinez-Corral, Koldo Basterretxea. IEEE DCIS 2024. DOI: 10.1109/DCIS62603.2024.10769177.
+`axi_echo` no está basado en un paper académico. Es un **banco de pruebas de desarrollo** utilizado para validar y caracterizar el entorno de trabajo del proyecto XLR8ML:
 
-**¿Qué hace el paper?** Caracteriza cuatro formas de acoplar coprocesadores a NEORV32: XBUS (Wishbone/AXI4-Lite, memory-mapped), SLINK (AXI4-Stream), CFS (Custom Functions Subsystem, 64 registros MMIO) y CFU (Custom Function Unit, instrucciones personalizadas). Mide latencia y throughput de cada modo usando el CSR `mcycle` en simulación (VUnit/GHDL) y en SoC completo (Complex). Los resultados clave:
+- Verificar que la cadena de herramientas (Docker + imagen IIC-OSIC-TOOLS + toolchain RISC-V GCC) compila correctamente el firmware NEORV32.
+- Verificar que el simulador RTL (GHDL dentro de Docker, o Vivado XSim para variantes) ejecuta correctamente el banco de pruebas.
+- Verificar que el puente `xbus2axi4_bridge` entre el bus XBUS de NEORV32 y AXI4 funciona correctamente.
+- Verificar que el modelo de memoria de eco VHDL (`xlr8ml_axi_echo.vhd`) responde correctamente a transacciones AXI4 de una palabra.
+- Establecer una **línea base de costo de interfaz AXI** para NEORV32: medir cuántos ciclos tarda el firmware en escribir y leer bloques de distintos tamaños a través del puente XBUS–AXI4, validando que cada palabra escrita se lee correctamente de vuelta.
 
-| Modo | Latencia (ciclos, SoC complejo) | Throughput (dato/ciclo) |
-|------|--------------------------------|-------------------------|
-| XBUS | 16 (buffered/pipelined)        | 1/5                     |
-| SLINK | 45 (Complex) / 6 (VC)         | 1/20 (Complex)          |
-| CFU  | 8–13                           | 1/2                     |
-| CFS  | 11–37                          | 1/15                    |
-
-El paper concluye que CFU ofrece la menor latencia para coprocesadores de baja latencia interna, mientras que XBUS ofrece el mejor throughput para coprocesadores bufferizados. La medición se hace con `mcycle` (CSR 0xB00), restando 1 ciclo por el overhead de lectura del CSR.
-
-**¿Qué hace este experimento?** `axi_echo` es un banco de pruebas simulado que mide el transporte de bloques de datos por la ruta NEORV32 → XBUS → puente AXI4 → memoria de eco (target VHDL). Esencialmente replica el modo **XBUS** del paper de Sainz-Estebanez, pero extendido a bloques de múltiples bytes (barrido de 4 a 1.024 bytes) en lugar de transferencias de una sola palabra, y usando **AXI4** (no Wishbone/AXI4-Lite puro) sobre el puente `xbus2axi4_bridge`.
-
-**¿Qué cambia respecto al paper?**
-
-1. **Granularidad de transferencia:** El paper mide transacciones de una sola palabra (send/receive de 32 bits). Este experimento mide bloques de 4, 16, 32, 64, 256 y 1.024 bytes, con 7 repeticiones por tamaño (42 corridas total).
-2. **Protocolo bus:** El paper usa XBUS sobre Wishbone/AXI4-Lite. Este experimento usa un puente `xbus2axi4_bridge` que expone AXI4 con transacciones de una palabra (sin ráfagas/bursts).
-3. **Memoria de eco:** El paper usa aceleradores de prueba genéricos (buffered/pipelined/unbuffered). Aquí la memoria de eco es un modelo VHDL (`xlr8ml_axi_echo.vhd`) que responde a direcciones en `0xF0000000` y cuenta escrituras/lecturas AXI completadas.
-4. **Herramienta de simulación:** El paper usa GHDL/VUnit con FLOS tools. Este experimento se ejecutó con GHDL dentro de Docker (imagen IIC-OSIC-TOOLS).
-5. **Objetivo:** El paper compara modos de acoplamiento para decidir el mejor para coprocesadores IA. Este experimento establece la **línea base de costo de interfaz AXI** para NEORV32, como referencia para otros caminos de transporte (DMA, CFU, arreglos sistólicos).
+Este banco sirve como referencia para otros caminos de transporte (DMA, CFU, arreglos sistólicos) y para el análisis de punto de cruce entre ejecución por software y por periférico. Los resultados medidos aquí se reutilizan como tasas de referencia en otros experimentos (por ejemplo, el modelo de tráfico de `kalagi_os4x4` usa las tasas de `AXI-Echo`).
 
 ## 1. Qué es el experimento
 
@@ -76,6 +63,6 @@ El núcleo accede a la memoria de eco mediante el puente empaquetado de NEORV32.
 
 El **costo del puente XBUS–AXI4 y el protocolo de handshake por palabra** domina el transporte. Cada transferencia implica handshake de dirección (`AW`/`AR`), datos (`W`/`R`) y respuesta (`B`/`R`), más el bucle de firmware para empaquetar/deseñar palabras. No hay ráfagas (bursts), por lo que cada palabra incurre en el overhead completo del protocolo AXI. Para lotes contiguos grandes, este overhead por palabra es el limitante principal; una variante con DMA serializado (`axi_dma_probe`) mejora solo para tamaños ≥ 1024 bytes.
 
-## 7. Referencia bibliográfica
+## 7. Uso como banco de validación de entorno
 
-- Sainz-Estebanez, U., Martinez-Corral, U., & Basterretxea, K. (2024). *Hardware coprocessor integration with NEORV32: characterization for efficient implementation of RISC-V-based AI SoCs*. IEEE 39th Conference on Design of Circuits and Integrated Systems (DCIS). https://doi.org/10.1109/DCIS62603.2024.10769177
+Este experimento se ejecuta para validar que el entorno de desarrollo funciona correctamente antes de lanzar experimentos más complejos (`axi_gemm`, `conv_dataflows`, `kalagi_os4x4`, `vww_axi`, `vww_tile`). Si `axi_echo` no pasa sus 42 corridas con cero discrepancias, el entorno no está listo para los experimentos restantes.
