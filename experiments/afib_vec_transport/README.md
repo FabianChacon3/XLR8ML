@@ -10,6 +10,15 @@ Todas las variantes comparten el mismo motor Conv1D con scratchpad en DMEM de do
 
 > **Alcance de la evidencia:** los conteos de ciclos y transacciones provienen de simulación conductual en **Vivado XSim 2024.2** a 100 MHz; la ocupación y el cierre temporal provienen de síntesis, ubicación y enrutado (**P&R**) estático en **Vivado 2024.2** para `xc7a100tcsg324-1`. **No hay validación física en placa Nexys A7-100T** (no se dispone de tarjeta física; queda pendiente en laboratorio).
 
+### Índice rápido de documentación y pruebas
+
+| Documento / Evidencia | Qué contiene | Enlace |
+|---|---|---|
+| **Este README (Secciones 1–8)** | Control histórico, CNN1 instrumentado (A/B/C), contraste CNN4, bordes RTL (`dmem-edges`), Vivado lint/P&R/DRC/metodología (`dmem-lint`, `dmem-impl`), VWW/DS-CNN y logs diagnósticos | [README.md](README.md) · [summary.csv](results/summary.csv) |
+| **Estudio de seguimiento (medición mínima + cruce + cuello de botella)** | CNN1 mínimo sin contadores SW (4 casos: `c_pure`, A, B, C), barrido de punto de cruce de 46 puntos (`residual_add` y `preact_relu`), gráfica y análisis Conv1D/Dense | [README_MINIMAL_SWEEP.md](README_MINIMAL_SWEEP.md) · [minimal-summary.csv](results/minimal-summary.csv) · [sweep.csv](results/sweep-crossover/sweep.csv) |
+| **Pruebas de bordes RTL** | 83 casos / 1.024 B (`wstrb` colas 1–3 B, canarios `0xA5`, rechazos `SLVERR`) | [tb_vec_dmem_edges.vhd](tb_vec_dmem_edges.vhd) · [Log](results/dmem-edges/simulation.log) |
+| **Scripts de ejecución y validación** | Reproducción completa en XSim/Vivado 2024.2, oráculo Python y gráfica | [run.ps1](run.ps1) · [validate.py](validate.py) · [plot_crossover.py](plot_crossover.py) |
+
 ---
 
 ## 1. Control histórico B (ventana separada)
