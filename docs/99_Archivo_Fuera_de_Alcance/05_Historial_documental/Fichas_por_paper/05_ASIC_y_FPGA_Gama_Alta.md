@@ -1,12 +1,14 @@
 # Fichas de ASIC y FPGAs de referencia para XLR8ML
 
+> Documento histórico. Conserva el estado de su redacción original. Para retomar el trabajo, consulta la [guía de referencia](../../../00_Proyecto_y_Guias/00_Empezar_aqui.md) y el [índice del historial](../README.md).
+
 Los localizadores usan el número de página desde la primera página del PDF. Las métricas de nodo, tecnología de memoria y alcance de medición se conservan con su plataforma original.
 
 ## TinyForge y memorias a medida
 
 ### Giordano, Doshi, Lu y Murmann, ACM ASPLOS 2024
 
-*TinyForge: A Design Space Exploration to Advance Energy and Silicon Area Trade-offs in tinyML Compute Architectures with Custom Latch Arrays*. Congreso revisado por pares. [PDF](../../../05_Referencia_ASIC_y_FPGA_Gama_Alta/TinyForge_exploracion_diseno_TinyML.pdf)
+*TinyForge: A Design Space Exploration to Advance Energy and Silicon Area Trade-offs in tinyML Compute Architectures with Custom Latch Arrays*. Congreso revisado por pares. [PDF](../../../../../TG_Lectures/05_Referencia_ASIC_y_FPGA_Gama_Alta/TinyForge_exploracion_diseno_TinyML.pdf)
 
 - **Plataforma.** Análisis pos-síntesis con PDK CMOS de 28 nm (pp. 2 y 4, §§1 y 3). El artículo distingue validación en silicio del macro CLA de los puntos de diseño modelados. LUT, FF, BRAM, DSP y Fmax de un sistema FPGA equivalente: No reportado en el PDF.
 - **Microarquitectura.** Compara SRAM, *synthesized latch arrays* (SLA) y *custom latch arrays* (CLA), con cómputo digital convencional y cómputo digital en memoria. Explora arreglos combinacionales, sistólicos e híbridos, y memoria central o distribuida cerca del PE. El optimizador usa la distribución por capa para seleccionar datos residentes, tiling y tamaños de memoria (§3, pp. 4–7). La arquitectura admite distintos anchos de bits; §3.2, p. 5, discute el ejemplo 4b/4b. Aritmética bit-exact con semántica TFLM: No reportado en el PDF.
@@ -16,7 +18,7 @@ Los localizadores usan el número de página desde la primera página del PDF. L
 
 ### Lin, Huang, Oh, Wang y Seok, IEEE JSSC 2024
 
-*iMCU: A 28-nm Digital In-Memory Computing-Based Microcontroller Unit for TinyML*. Artículo revisado por pares. DOI 10.1109/JSSC.2024.3362274. [PDF](../../../05_Referencia_ASIC_y_FPGA_Gama_Alta/iMCU_computo_en_memoria_TinyML_2024.pdf)
+*iMCU: A 28-nm Digital In-Memory Computing-Based Microcontroller Unit for TinyML*. Artículo revisado por pares. DOI 10.1109/JSSC.2024.3362274. [PDF](../../../../../TG_Lectures/05_Referencia_ASIC_y_FPGA_Gama_Alta/iMCU_computo_en_memoria_TinyML_2024.pdf)
 
 - **Plataforma.** Prototipo en CMOS de 28 nm y área física de 2,73 mm² (p. 8, §V, fig. 16). El diseño selecciona 25 MHz para el host y 200 MHz para el acelerador (p. 7, §IV). Los límites de FPGA y sus métricas LUT/FF/BRAM/DSP: No reportado en el PDF.
 - **Microarquitectura.** Macros de SRAM con cómputo digital local, buffers y unidades de acumulación, y superposición de transferencias con cómputo (§§III–IV, pp. 3–7). El objetivo es reducir tráfico al nivel de mover operandos junto a la memoria y ajustar la asignación de tiles al macro.
@@ -26,7 +28,7 @@ Los localizadores usan el número de página desde la primera página del PDF. L
 
 ### Yang y Sze, IEEE IEDM 2019
 
-*Design Considerations for Efficient Deep Neural Networks on Processing-in-Memory Accelerators*. Artículo de congreso técnico. Estado explícito de revisión de esta copia: No reportado en el PDF. [PDF](../../../05_Referencia_ASIC_y_FPGA_Gama_Alta/Consideraciones_DNN_procesamiento_en_memoria.pdf)
+*Design Considerations for Efficient Deep Neural Networks on Processing-in-Memory Accelerators*. Artículo de congreso técnico. Estado explícito de revisión de esta copia: No reportado en el PDF. [PDF](../../../../../TG_Lectures/05_Referencia_ASIC_y_FPGA_Gama_Alta/Consideraciones_DNN_procesamiento_en_memoria.pdf)
 
 - **Arquitectura.** Análisis de *processing in memory* con macro para producto matriz–vector. Estudia cómo utilizar los arrays, guardar pesos y cuantizar entradas considerando el costo de movimiento de las activaciones y los efectos de dispositivo (pp. 2–4, §§II–III).
 - **Evaluación e integración.** Experimentos con modelos de clasificación ImageNet y variaciones de ruido y ancho de bit (p. 1, resumen, y p. 3, figs. 7–8). Fmax, área de un chip propio, ocupación FPGA, host, bus, runtime, RTL y latencia de inferencia TFLM: No reportado en el PDF.
@@ -36,7 +38,7 @@ Los localizadores usan el número de página desde la primera página del PDF. L
 
 ### Krishna et al., IEEE Internet of Things Journal 2024
 
-*RAMAN: A Reconfigurable and Sparse tinyML Accelerator for Inference on Edge*. Artículo revisado por pares. La portada identifica a Adithya Krishna, Srikanth Rohit Nudurupati, D. G. Chandana, Pritesh Dwivedi, André van Schaik, Mahesh Mehendale y Chetan Singh Thakur. [PDF](../../../04_Optimizaciones_TinyML_y_Modelos/RAMAN_acelerador_sparse_TinyML_2024.pdf)
+*RAMAN: A Reconfigurable and Sparse tinyML Accelerator for Inference on Edge*. Artículo revisado por pares. La portada identifica a Adithya Krishna, Srikanth Rohit Nudurupati, D. G. Chandana, Pritesh Dwivedi, André van Schaik, Mahesh Mehendale y Chetan Singh Thakur. [PDF](../../../../../TG_Lectures/04_Optimizaciones_TinyML_y_Modelos/RAMAN_acelerador_sparse_TinyML_2024.pdf)
 
 - **Plataforma.** Efinix Ti60, reloj evaluado 75 MHz, 37,2 k LUT y 8,6 k registros (pp. 1, 10–11 y 14, §§IV–V). La tabla II, p. 10, reporta 52.261 celdas XLR, 61 DSP y 168/118 bloques de memoria Efinix según se ejecute MobileNetV1†/DS-CNN†. Los LUT son de 4 entradas (p. 12). Los tipos de bloque son propios de Efinix. Fmax y área de un ASIC RAMAN: No reportado en el PDF.
 - **Microarquitectura.** Arreglo de 3 × 4 PEs con 48 MAC, red reconfigurable, GLB-MEM, cachés de parámetros y activaciones, registros de psums y módulo de posprocesamiento (§III, pp. 4–10, y §V, p. 14). El mapa de activaciones no nulas controla *gating* en DW y salto de ejecución en PW, junto con compresión de pesos y poda balanceada. Usa organización de datos distinta según conv, DW, PW y FC, y programas generados con teselado y planificación en SRAM. Sistema con DRAM, o im2col explícito: No reportado en el PDF.
@@ -48,7 +50,7 @@ Los localizadores usan el número de página desde la primera página del PDF. L
 
 ### Kamaleldin, Aouinti y Göhringer, IEEE Transactions on Computers 2026
 
-*ProCon-V: A Programmable Tightly Coupled Convolution Accelerator Based on RISC-V Custom Instructions for Edge Devices*. Artículo revisado por pares. [PDF](../../../05_Referencia_ASIC_y_FPGA_Gama_Alta/Kamaleldin_et_al_2026_ProCon-V.pdf)
+*ProCon-V: A Programmable Tightly Coupled Convolution Accelerator Based on RISC-V Custom Instructions for Edge Devices*. Artículo revisado por pares. [PDF](../../../../../TG_Lectures/05_Referencia_ASIC_y_FPGA_Gama_Alta/Kamaleldin_et_al_2026_ProCon-V.pdf)
 
 - **Plataforma.** Virtex UltraScale+ XCVU9P. Núcleo a 150 MHz y acelerador a 300 MHz (p. 10, §V-A). El SoC utiliza 28.522 LUT, 20.835 FF, 248 URAM y 313 DSP y el *compute tile*, 26.909 LUT, 19.744 FF, 105 URAM y 313 DSP (p. 10, tabla II). URAM y BRAM36 tienen distinta capacidad y puertos. Fmax y BRAM36 del mismo diseño: No reportado en el PDF.
 - **Microarquitectura.** Arreglo sistólico WS con *scratchpads* de pesos, entradas y sumas parciales. El generador de direcciones im2col alimenta el array y los bloques posteriores acumulan a través de canales. El diseño configura pesos por grupos, retiene psums intermedias y usa dos dominios de reloj (§III, pp. 5–9). Cada PE usa multiplicación INT8 por INT8 y resultado parcial firmado de 16 bits. El banco de 32 bits almacena dos psums de 16 bits, no una sola INT32 (pp. 8–9, figs. 7–8). Rounding, saturación y paridad TFLM: No reportado en el PDF.
@@ -60,7 +62,7 @@ Los localizadores usan el número de página desde la primera página del PDF. L
 
 ### Bosio, Minnella, Urso, Casu, Lavagno, Lazarescu y Pasini, IEEE TCAD 2025
 
-*NN2FPGA: Optimizing CNN Inference on FPGAs With Binary Integer Programming*. Artículo revisado por pares. La edición local corresponde a mayo de 2025, DOI 10.1109/TCAD.2024.3507570. [PDF](../../../05_Referencia_ASIC_y_FPGA_Gama_Alta/NN2FPGA_optimizacion_CNN_FPGA_2025.pdf)
+*NN2FPGA: Optimizing CNN Inference on FPGAs With Binary Integer Programming*. Artículo revisado por pares. La edición local corresponde a mayo de 2025, DOI 10.1109/TCAD.2024.3507570. [PDF](../../../../../TG_Lectures/05_Referencia_ASIC_y_FPGA_Gama_Alta/NN2FPGA_optimizacion_CNN_FPGA_2025.pdf)
 
 - **Plataforma.** Kria KV260, Ultra96-v2 y ZCU102 (pp. 10–11, §V). MobileNetV2 de 8 bits en ZCU102 ocupa 139,4 kLUT, 162,8 kFF, 1.797 DSP, 912 BRAM y 0 URAM después de place and route (p. 10, tabla VII). Opera a 214 MHz (p. 10, tabla VI). Los kernels fuera de contexto se sintetizan a 300 MHz (p. 10, tabla V). Fmax del sistema: No reportado en el PDF.
 - **Microarquitectura.** Compila redes a aceleradores estáticos *streaming* con HLS, convoluciones desenrolladas y buffers especializados para conexiones residuales. El problema de programación entera balancea throughput por capa y disponibilidad de recursos. Los buffers de sincronización, la partición y el empaquetamiento buscan reducir presión de memoria (pp. 3–10, §§III–V).
@@ -70,7 +72,7 @@ Los localizadores usan el número de página desde la primera página del PDF. L
 
 ### Coutinho y Oliveira, SBMO/IEEE MTT-S IMOC 2025
 
-*FPGA-Based Dataflow Neural Network Accelerators for Intelligent Edge Signal Processing*. Artículo de congreso. Estado explícito de revisión de la copia: No reportado en el PDF. [PDF](../../../05_Referencia_ASIC_y_FPGA_Gama_Alta/Dataflow_FPGA_senales_edge.pdf)
+*FPGA-Based Dataflow Neural Network Accelerators for Intelligent Edge Signal Processing*. Artículo de congreso. Estado explícito de revisión de la copia: No reportado en el PDF. [PDF](../../../../../TG_Lectures/05_Referencia_ASIC_y_FPGA_Gama_Alta/Dataflow_FPGA_senales_edge.pdf)
 
 - **Plataforma.** Zynq UltraScale+ MPSoC ZCU102 (§III, p. 4). El proyecto integrado reporta 85.891 LUT, 18.717 FF, 6 BRAM y 342 DSP, opera a 100 MHz y publica máximo de 103 MHz (p. 5, tablas II–III).
 - **Microarquitectura y aritmética.** Pipeline dataflow sintetizado a partir de modelos Simulink con HDL Coder. Elige precisiones según error y compara FP32 con implementaciones de punto fijo (pp. 2–4, §§II–III). Recuantización affine TFLM INT8/INT32, nombre de un tiling de RS/OS/WS y host RISC-V: No reportado en el PDF.

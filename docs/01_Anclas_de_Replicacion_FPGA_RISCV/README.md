@@ -1,9 +1,11 @@
 # Anclas de replicación FPGA/RISC-V
 
-Esta carpeta contiene únicamente PDFs de la biblioteca original. No se versionan por tamaño y derechos de autor. Consulta el inventario y las fichas en [`../BIBLIOTECA_PDFS.md`](../BIBLIOTECA_PDFS.md) y [`../00_Proyecto_y_Guias/02_Fichas_tecnicas.md`](../00_Proyecto_y_Guias/02_Fichas_tecnicas.md).
+Kalagi, Sainz, Galetakis, SynapticCore-X y comparadores de integración en FPGA.
 
-Para abrir los enlaces de los documentos, adjunta la biblioteca local:
+- [Papers de este grupo en el catálogo](../00_Proyecto_y_Guias/01_Catalogo_de_lecturas.md#01--anclas-de-replicacion-fpga-riscv).
+- [Fichas técnicas y páginas de evidencia](../00_Proyecto_y_Guias/02_Fichas_tecnicas.md#anclas-de-replicación).
+- [Abrir la carpeta local de PDFs](../../../TG_Lectures/01_Anclas_de_Replicacion_FPGA_RISCV/).
+- [Inventario completo y disposición local](../BIBLIOTECA_PDFS.md).
+- [Volver al índice documental](../README.md).
 
-```powershell
-.\tools\attach-pdf-library.ps1 -Source ..\TG_Lectures
-```
+Esta carpeta del repositorio contiene el índice. Los PDFs se abren directamente desde la biblioteca hermana `TG_Lectures`; no hace falta adjuntarlos a `docs/`.

@@ -1,5 +1,7 @@
 # Bitácora de Estudio y Guía Técnica del Estado del Arte — Proyecto XLR8ML
 
+> Documento histórico. Conserva el estado de su redacción original. Para retomar el trabajo, consulta la [guía de referencia](../../../00_Proyecto_y_Guias/00_Empezar_aqui.md) y el [índice del historial](../README.md).
+
 **Plataforma fija:** Digilent Nexys A7-100T (FPGA AMD/Xilinx Artix-7 XC7A100T: 63,400 LUTs, 126,800 FFs, 240 DSP48E1, 4,860 kb $\approx$ 607.5 KB de BRAM, DDR2 externa opcional).  
 **Ecosistema objetivo:** RISC-V (NEORV32 o PULPissimo) sin modificar el *pipeline* interno del procesador; acelerador integrado como periférico/coprocesador por bus (AXI4-Lite, Wishbone/XBUS o DMA).  
 **Aritmética:** Pesos y activaciones INT8 con acumuladores INT32 y validación *bit-exact* frente a software puro sobre el mismo core RISC-V.

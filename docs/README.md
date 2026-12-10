@@ -1,42 +1,59 @@
 # Documentación del proyecto XLR8ML
 
-Esta carpeta reúne la documentación de proyecto que antes vivía fuera del repositorio, en `TG_Lectures`. La instantánea se tomó en diciembre de 2026 y conserva guías, fichas, reportes de reproducibilidad e historial. El objetivo es que el repositorio sea autocontenido para revisión y para que otra persona pueda retomar el trabajo sin depender de una carpeta local.
+Esta carpeta es la referencia documental de XLR8ML. Reúne las guías, la bibliografía comentada y los reportes técnicos. El [README del repositorio](../README.md) presenta la implementación y sus resultados; aquí se explica el contexto y cómo comprobar las fuentes.
 
-El punto de entrada técnico sigue siendo el [README raíz](../README.md). Allí están los resultados medidos, los experimentos y las instrucciones de compilación. Esta carpeta aporta el contexto, la bibliografía comentada y la evidencia de los reportes que no son código.
+## Por dónde empezar
 
-## Qué contiene
+| Orden | Documento | Para qué abrirlo |
+| --- | --- | --- |
+| 1 | [Empezar aquí](00_Proyecto_y_Guias/00_Empezar_aqui.md) | Pregunta de la tesis, nomenclatura, evolución y ruta de estudio. |
+| 2 | [Arquitectura y auditoría técnica](00_Proyecto_y_Guias/04_Top_level_y_auditoria.md) | Diagrama del sistema, variantes y límites de la evidencia disponible. |
+| 3 | [Catálogo de lecturas](00_Proyecto_y_Guias/01_Catalogo_de_lecturas.md) | Encontrar un paper, su PDF y su ficha. |
+| 4 | [Fichas técnicas](00_Proyecto_y_Guias/02_Fichas_tecnicas.md) | Verificar cifras, páginas, plataformas y reproducibilidad de los artículos. |
+| 5 | [Comparación NEORV32–PULPissimo](00_Proyecto_y_Guias/03_Comparacion_NEORV32_PULPissimo.md) | Decisión de plataforma y ensayo común del sec. 6.3 del Plan TG. |
+| 6 | [Plan de publicación 2027](Publicacion_XLR8ML_2027.md) | Consultar el plan fechado y sus fuentes; confirmar plazos en la convocatoria antes de enviar. |
+
+Para las mediciones posteriores de transporte de `ECG-AFib`, sigue el [experimento AFib +Vec](../experiments/afib_vec_transport/README.md) y su [barrido mínimo CNN1](../experiments/afib_vec_transport/README_MINIMAL_SWEEP.md). Los README de cada banco describen sus propias condiciones; una cifra histórica no sustituye una comparación con el mismo firmware, reloj y caso.
+
+## Mapa documental
 
 | Ruta | Contenido |
 | --- | --- |
-| [`00_Proyecto_y_Guias/`](00_Proyecto_y_Guias/) | Guía de inicio, catálogo de lecturas, fichas técnicas, comparación NEORV32–PULPissimo y Dockerfile del entorno. |
-| [`00_Proyecto_y_Guias/Material_de_consulta/`](00_Proyecto_y_Guias/Material_de_consulta/) | `Papers.csv` con metadatos y DOI, reportes de reproducibilidad de `PULPissimo-Ref` (`v7.0.0`) en la Nexys y del `AXI-Echo` con DMA de XLR8ML. |
-| [`Publicacion_XLR8ML_2027.md`](Publicacion_XLR8ML_2027.md) | Sedes, requisitos, fechas y evidencia mínima para publicar. |
-| [`99_Archivo_Fuera_de_Alcance/`](99_Archivo_Fuera_de_Alcance/) | Material complementario y, sobre todo, el historial documental: fichas por paper, notas de análisis, bitácora, auditoría y registros de reorganización. |
-| [`BIBLIOTECA_PDFS.md`](BIBLIOTECA_PDFS.md) | Inventario de los 73 PDFs de la biblioteca original que **no** se versionan. |
+| [`00_Proyecto_y_Guias/`](00_Proyecto_y_Guias/) | Guías de proyecto, Dockerfile y material de consulta. |
+| [`01_Anclas_de_Replicacion_FPGA_RISCV/`](01_Anclas_de_Replicacion_FPGA_RISCV/README.md) | Índice de las anclas de implementación y comparación en FPGA. |
+| [`02_Fundamentos_Dataflow_y_Roofline/`](02_Fundamentos_Dataflow_y_Roofline/README.md) | Índice de reutilización, flujos de datos y límites de cómputo/memoria. |
+| [`03_RISCV_Integracion_y_Runtimes/`](03_RISCV_Integracion_y_Runtimes/README.md) | Índice de integración, instrucciones y runtimes RISC-V. |
+| [`04_Optimizaciones_TinyML_y_Modelos/`](04_Optimizaciones_TinyML_y_Modelos/README.md) | Índice de cuantización, optimizaciones y cargas de validación. |
+| [`05_Referencia_ASIC_y_FPGA_Gama_Alta/`](05_Referencia_ASIC_y_FPGA_Gama_Alta/README.md) | Índice de arquitecturas de otras escalas. |
+| [`00_Proyecto_y_Guias/Material_de_consulta/`](00_Proyecto_y_Guias/Material_de_consulta/) | Metadatos en `Papers.csv`, reportes de PULPissimo y evidencia archivada de AXI-Echo con DMA. |
+| [`99_Archivo_Fuera_de_Alcance/`](99_Archivo_Fuera_de_Alcance/README.md) | Material complementario, [notas de estudio y fichas por grupo](99_Archivo_Fuera_de_Alcance/05_Historial_documental/README.md). |
+| [Biblioteca de PDFs](BIBLIOTECA_PDFS.md) | Inventario enlazado de los 74 PDFs locales, 68 distintos por SHA-256. |
 
-## Política sobre los PDFs
+Los prefijos `00`, `01`…`05` y `99` indican guía, grupos temáticos y archivo; no representan el orden de ejecución de los experimentos. Las carpetas temáticas de `docs/` contienen índices. Los PDFs permanecen en la biblioteca hermana.
 
-Los PDFs no se incluyen en Git por dos razones: pesan cerca de **190 MB** (73 archivos, 67 únicos por SHA-256) y varios son artículos con derechos de autor. Los enlaces del catálogo y de las fichas apuntan a rutas relativas dentro de `docs/`, de modo que funcionan si se adjunta una copia local de la biblioteca.
+## Abrir la biblioteca local
 
-Si tienes acceso a la carpeta `TG_Lectures`, adjunta los PDFs sin agregarlos a Git:
+Conserva ambas carpetas bajo el mismo directorio padre:
 
-```powershell
-# Desde la raíz del repositorio. Crea enlaces duros (o copias si no es posible).
-.\tools\attach-pdf-library.ps1 -Source ..\TG_Lectures
+```text
+carpeta_de_trabajo/
+├── XLR8ML_Impl/       # este repositorio; también puede llamarse XLR8ML
+│   ├── README.md
+│   └── docs/
+└── TG_Lectures/       # biblioteca con su estructura original
+    ├── 00_Proyecto_y_Guias/
+    ├── 01_Anclas_de_Replicacion_FPGA_RISCV/
+    └── ...
 ```
 
-El script deja los archivos en la misma estructura relativa que esperan los documentos. `.gitignore` excluye `docs/**/*.pdf`, así que `git status` no los mostrará. Para saber qué falta o qué se puede solicitar, consulta [`BIBLIOTECA_PDFS.md`](BIBLIOTECA_PDFS.md). Los metadatos bibliográficos y los DOI están en [`Papers.csv`](00_Proyecto_y_Guias/Material_de_consulta/Busqueda_y_contexto/Papers.csv).
+Los enlaces a papers usan rutas relativas a `../TG_Lectures/`, calculadas desde cada documento. No requieren copiar PDFs a `docs/` ni ejecutar `attach-pdf-library.ps1`. Los espacios y paréntesis de los destinos se codifican como `%20`, `%28` y `%29`; los nombres físicos se conservan.
 
-## Reproducibilidad y datos
+Abre los Markdown con un visor local que permita acceder a archivos fuera del repositorio. **GitHub no puede abrir tu biblioteca local**; para consultar un artículo en línea, usa los DOI o repositorios públicos de las fichas y los [metadatos bibliográficos](00_Proyecto_y_Guias/Material_de_consulta/Busqueda_y_contexto/Papers.csv). Algunas aplicaciones restringen los enlaces fuera de la carpeta abierta.
 
-- Los **datos y resultados de los ensayos** están en el repo, no en esta carpeta: [`experiments/`](../experiments/), [`results/`](../results/) y [`board/`](../board/).
-- El procedimiento para recrear PULPissimo v7.0.0 con 24 KiB de L2 está en [`00_Proyecto_y_Guias/Material_de_consulta/PULPissimo_v7.0.0_Nexys/reproducir.md`](00_Proyecto_y_Guias/Material_de_consulta/PULPissimo_v7.0.0_Nexys/reproducir.md). Los reportes de síntesis, colocación, enrutado, temporización y utilización están en la misma carpeta y en [`l2_24k/`](00_Proyecto_y_Guias/Material_de_consulta/PULPissimo_v7.0.0_Nexys/l2_24k/).
-- La evidencia del `AXI-Echo` con DMA archivada está en [`00_Proyecto_y_Guias/Material_de_consulta/XLR8ML_DMA/`](00_Proyecto_y_Guias/Material_de_consulta/XLR8ML_DMA/).
-- La comparación que cierra el sec. 6.3 del Plan TG está en [`00_Proyecto_y_Guias/03_Comparacion_NEORV32_PULPissimo.md`](00_Proyecto_y_Guias/03_Comparacion_NEORV32_PULPissimo.md).
-- El diagrama de nivel superior, la auditoría de las variantes y los siguientes ensayos están en la guía de arquitectura. [XLR8ML por dentro](00_Proyecto_y_Guias/04_Top_level_y_auditoria.md)
+`TG_Lectures` contiene los PDFs. Las guías, fichas, metadatos bibliográficos y reportes se consultan en `XLR8ML_Impl/docs/`. Los PDFs permanecen fuera de Git; el catálogo y las fichas permiten localizar sus fuentes públicas.
 
-## Qué quedó fuera
+## Reproducibilidad y mantenimiento
 
-- Todos los archivos `.pdf` de `TG_Lectures`.
-- La copia del clon upstream `Neorv32/` de `TG_Lectures`; el repositorio ya usa la copia versionada en [`vendor/`](../vendor/).
-- Archivos temporales vacíos de Vivado en la raíz de `TG_Lectures` (`xelab.log`, `xvlog.log`, etc.).
+- Los bancos y sus datos están en [`experiments/`](../experiments/), [`results/`](../results/) y [`board/`](../board/neorv32_bringup/README.md).
+- La reproducción de PULPissimo v7.0.0 está en [reproducir.md](00_Proyecto_y_Guias/Material_de_consulta/PULPissimo_v7.0.0_Nexys/reproducir.md) y [la variante de 24 KiB](00_Proyecto_y_Guias/Material_de_consulta/PULPissimo_v7.0.0_Nexys/l2_24k/README.md).
+- La evidencia archivada de DMA está en [`XLR8ML_DMA/`](00_Proyecto_y_Guias/Material_de_consulta/XLR8ML_DMA/).

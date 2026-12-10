@@ -1,10 +1,12 @@
 # Fichas de optimizaciones TinyML y modelos
 
+> Documento histórico. Conserva el estado de su redacción original. Para retomar el trabajo, consulta la [guía de referencia](../../../00_Proyecto_y_Guias/00_Empezar_aqui.md) y el [índice del historial](../README.md).
+
 Las páginas se cuentan desde la primera hoja de cada PDF local. Cada cifra conserva la unidad y el alcance de su fuente. Las recomendaciones para XLR8ML se identifican en el veredicto de cada ficha. La ficha de RAMAN se encuentra en el [grupo de referencias ASIC y FPGA](05_ASIC_y_FPGA_Gama_Alta.md).
 
 ## Shanker y Teo, Integer Intelligence (2026)
 
-**Identidad.** Manjusha Shanker y Tee Hui Teo. *Integer Intelligence: A Reproducible Path from Training to FPGA*. *Electronics*, artículo de revista arbitrada. P. 1. [PDF local](../../../04_Optimizaciones_TinyML_y_Modelos/Shanker_Teo_2026_Integer_Intelligence.pdf) · [DOI 10.3390/electronics15051117](https://doi.org/10.3390/electronics15051117)
+**Identidad.** Manjusha Shanker y Tee Hui Teo. *Integer Intelligence: A Reproducible Path from Training to FPGA*. *Electronics*, artículo de revista arbitrada. P. 1. [PDF local](../../../../../TG_Lectures/04_Optimizaciones_TinyML_y_Modelos/Shanker_Teo_2026_Integer_Intelligence.pdf) · [DOI 10.3390/electronics15051117](https://doi.org/10.3390/electronics15051117)
 
 **Plataforma y recursos.** Cmod A7, Artix-7 XC7A35T. MMCM desde reloj de 12 MHz hacia reloj de sistema cercano a 100 MHz (§3.4.1, p. 16). La Figura 14, p. 17, muestra barras de LUT, FF, BRAM y DSP sin etiquetas exactas. Conteos exactos, unidad BRAM y Fmax exacta figuran como **No reportado en el PDF**. Los 100 MHz son la frecuencia de trabajo descrita.
 
@@ -20,7 +22,7 @@ Las páginas se cuentan desde la primera hoja de cada PDF local. Cada cifra cons
 
 ## Cao et al., HMSA (2025)
 
-**Identidad.** Yongxiang Cao, Hongxu Jiang, Huiyong Li, Yu Tang, Dongcheng Shi y Guocheng Zhao. *HMSA: High-Performance Heterogeneous Mixed-Precision CNN Systolic Array Accelerator on FPGA*. *ACM Transactions on Embedded Computing Systems*, revista arbitrada. P. 1. [PDF local](../../../04_Optimizaciones_TinyML_y_Modelos/HMSA_precision_mixta_FPGA_2025.pdf) · [DOI 10.1145/3759458](https://doi.org/10.1145/3759458)
+**Identidad.** Yongxiang Cao, Hongxu Jiang, Huiyong Li, Yu Tang, Dongcheng Shi y Guocheng Zhao. *HMSA: High-Performance Heterogeneous Mixed-Precision CNN Systolic Array Accelerator on FPGA*. *ACM Transactions on Embedded Computing Systems*, revista arbitrada. P. 1. [PDF local](../../../../../TG_Lectures/04_Optimizaciones_TinyML_y_Modelos/HMSA_precision_mixta_FPGA_2025.pdf) · [DOI 10.1145/3759458](https://doi.org/10.1145/3759458)
 
 **Plataforma y recursos.** Xilinx VC709 con Virtex-7 XC7VX690T, RTL Verilog en Vivado (§5.1, p. 18). Tabla 4, p. 24, reporta 200 MHz de operación, 363 k LUT, 340 k FF, 3.328 DSP y 1.280 BRAM en las filas propias para VGG16 y ResNet50. Tipo exacto de BRAM en el conteo y Fmax independiente figuran como **No reportado en el PDF**.
 
@@ -36,7 +38,7 @@ Las páginas se cuentan desde la primera hoja de cada PDF local. Cada cifra cons
 
 ## Xu et al., CMSA (2021)
 
-**Identidad.** Rui Xu, Sheng Ma, Yaohua Wang, Xinhai Chen y Yang Guo. *Configurable Multi-directional Systolic Array Architecture for Convolutional Neural Networks*. *ACM Transactions on Architecture and Code Optimization*, revista arbitrada. P. 1. [PDF local](../../../04_Optimizaciones_TinyML_y_Modelos/CMSA_array_sistolico_multidireccional_CNN.pdf) · [DOI 10.1145/3460776](https://doi.org/10.1145/3460776)
+**Identidad.** Rui Xu, Sheng Ma, Yaohua Wang, Xinhai Chen y Yang Guo. *Configurable Multi-directional Systolic Array Architecture for Convolutional Neural Networks*. *ACM Transactions on Architecture and Code Optimization*, revista arbitrada. P. 1. [PDF local](../../../../../TG_Lectures/04_Optimizaciones_TinyML_y_Modelos/CMSA_array_sistolico_multidireccional_CNN.pdf) · [DOI 10.1145/3460776](https://doi.org/10.1145/3460776)
 
 **Plataforma y recursos.** Simulación ciclo a ciclo con SCALE-Sim y síntesis del RTL en biblioteca comercial de 65 nm con Synopsys Design Compiler (§5.1, p. 18). En la comparación de throughput se fija 500 MHz para ambos arrays (§5.2, p. 19). La comparación de área da un aumento promedio del 3,4% (§5.2, p. 19). Fmax medida, ocupación FPGA, área absoluta tabulada y potencia en placa figuran como **No reportado en el PDF**.
 
@@ -50,7 +52,7 @@ Las páginas se cuentan desde la primera hoja de cada PDF local. Cada cifra cons
 
 ## Fajardo et al., CNN para fibrilación auricular (2025)
 
-**Identidad.** Carlos A. Fajardo, Andrés S. Parra y Tania Castellanos-Parada. *Lightweight Deep Learning for Atrial Fibrillation Detection: Efficient Models for Wearable Devices*. *Ingeniería e Investigación*, artículo de revista arbitrada. P. 1. [PDF local](../../../04_Optimizaciones_TinyML_y_Modelos/Deteccion_fibrilacion_atrial_modelos_ligeros_2025.pdf) · [DOI 10.15446/ing.investig.114530](https://doi.org/10.15446/ing.investig.114530)
+**Identidad.** Carlos A. Fajardo, Andrés S. Parra y Tania Castellanos-Parada. *Lightweight Deep Learning for Atrial Fibrillation Detection: Efficient Models for Wearable Devices*. *Ingeniería e Investigación*, artículo de revista arbitrada. P. 1. [PDF local](../../../../../TG_Lectures/04_Optimizaciones_TinyML_y_Modelos/Deteccion_fibrilacion_atrial_modelos_ligeros_2025.pdf) · [DOI 10.15446/ing.investig.114530](https://doi.org/10.15446/ing.investig.114530)
 
 **Plataforma y recursos.** Teensy 4.1 con ARM Cortex-M7, 8 MB flash y 1 MB RAM, §«Hardware deployment», p. 5. La Tabla 3, p. 6, presenta mediciones a 150 MHz y 600 MHz. FPGA, LUT/FF/BRAM/DSP, área ASIC y Fmax de acelerador figuran como **No reportado en el PDF**.
 
@@ -73,7 +75,7 @@ El F1 y el tamaño se extraen de la Tabla 2, p. 5. Los parámetros, MFLOPs, RAM 
 
 ## Ng et al., precisión mixta con MAC bit-serial (2024)
 
-**Identidad.** Wei Soon Ng, Wang Ling Goh y Yuan Gao. *High Accuracy and Low Latency Mixed Precision Neural Network Acceleration for TinyML Applications on Resource-Constrained FPGAs*. IEEE International Symposium on Circuits and Systems, congreso arbitrado. P. 1. [PDF local](../../../04_Optimizaciones_TinyML_y_Modelos/Precision_mixta_TinyML_FPGA_2024.pdf) · [DOI 10.1109/ISCAS58744.2024.10558440](https://doi.org/10.1109/ISCAS58744.2024.10558440)
+**Identidad.** Wei Soon Ng, Wang Ling Goh y Yuan Gao. *High Accuracy and Low Latency Mixed Precision Neural Network Acceleration for TinyML Applications on Resource-Constrained FPGAs*. IEEE International Symposium on Circuits and Systems, congreso arbitrado. P. 1. [PDF local](../../../../../TG_Lectures/04_Optimizaciones_TinyML_y_Modelos/Precision_mixta_TinyML_FPGA_2024.pdf) · [DOI 10.1109/ISCAS58744.2024.10558440](https://doi.org/10.1109/ISCAS58744.2024.10558440)
 
 **Plataforma.** Digilent Arty A7-35T, XC7A35T. Síntesis e implementación en Vivado 2022.1, §IV, p. 4. Configuración propia con 16 k LUT y 20,5 BRAM de 36 kb, Tabla III, p. 4. FF, DSP y Fmax figuran como **No reportado en el PDF**.
 
@@ -85,7 +87,7 @@ El F1 y el tamaño se extraen de la Tabla 2, p. 5. Los parámetros, MFLOPs, RAM 
 
 ## Dai et al., HWSA (2025)
 
-**Identidad.** Xuejing Dai, Jinze Zhang, Zhongfeng Wang y Jun Lin. *HWSA: A High-Ratio Weight Sparse Accelerator for Efficient CNN Inference*. *IEEE Transactions on Circuits and Systems I: Regular Papers*, revista arbitrada. P. 1. [PDF local](../../../04_Optimizaciones_TinyML_y_Modelos/HWSA_sparsity_pesos_CNN_2025.pdf) · [DOI 10.1109/TCSI.2025.3541582](https://doi.org/10.1109/TCSI.2025.3541582)
+**Identidad.** Xuejing Dai, Jinze Zhang, Zhongfeng Wang y Jun Lin. *HWSA: A High-Ratio Weight Sparse Accelerator for Efficient CNN Inference*. *IEEE Transactions on Circuits and Systems I: Regular Papers*, revista arbitrada. P. 1. [PDF local](../../../../../TG_Lectures/04_Optimizaciones_TinyML_y_Modelos/HWSA_sparsity_pesos_CNN_2025.pdf) · [DOI 10.1109/TCSI.2025.3541582](https://doi.org/10.1109/TCSI.2025.3541582)
 
 **Plataforma.** Virtex UltraScale+ XCVU9P, proceso de 16 nm, reloj de 200 MHz, 1.088 DSP, 239 k de lógica y 1.009,5 BRAM (Tabla V, p. 13). La tabla usa la columna *Logic utilization* y la unidad genérica *BRAM*. Conteo identificado estrictamente como LUT, FF, unidad explícita del BRAM y Fmax independiente figuran como **No reportado en el PDF**.
 
@@ -97,7 +99,7 @@ El F1 y el tamaño se extraen de la Tabla 2, p. 5. Los parámetros, MFLOPs, RAM 
 
 ## Heo et al., Sparse Periodic Systolic Dataflow (2022)
 
-**Identidad.** Jung Hwan Heo, Arash Fayyazi, Amirhossein Esmaili y Massoud Pedram. *Sparse Periodic Systolic Dataflow for Lowering Latency and Power Dissipation of Convolutional Neural Network Accelerators*. ACM/IEEE ISLPED, congreso arbitrado. P. 1. [PDF local](../../../04_Optimizaciones_TinyML_y_Modelos/Sparse_Periodic_Systolic_Dataflow_2022.pdf) · [DOI 10.1145/3531437.3539715](https://doi.org/10.1145/3531437.3539715)
+**Identidad.** Jung Hwan Heo, Arash Fayyazi, Amirhossein Esmaili y Massoud Pedram. *Sparse Periodic Systolic Dataflow for Lowering Latency and Power Dissipation of Convolutional Neural Network Accelerators*. ACM/IEEE ISLPED, congreso arbitrado. P. 1. [PDF local](../../../../../TG_Lectures/04_Optimizaciones_TinyML_y_Modelos/Sparse_Periodic_Systolic_Dataflow_2022.pdf) · [DOI 10.1145/3531437.3539715](https://doi.org/10.1145/3531437.3539715)
 
 **Plataforma.** AWS EC2 F1 con Virtex UltraScale+ Xilinx VU9P, Vivado HLS 2019.1 (§7.1, p. 5). 342 MHz, 115.290 LUT, 1.038 DSP48E y 512 BRAM18 con SPS, frente a 2.942 BRAM18 del acelerador denso con los mismos LUT y DSP (Tabla 2, p. 6). FF y Fmax independiente figuran como **No reportado en el PDF**.
 
@@ -107,7 +109,7 @@ El F1 y el tamaño se extraen de la Tabla 2, p. 5. Los parámetros, MFLOPs, RAM 
 
 ## Mentzos et al., R2T-Tiny (2025)
 
-**Identidad.** Georgios Mentzos, Valentin Alexander Frey, Konstantinos Balaskas, Georgios Zervakis y Jörg Henkel. *R2T-Tiny: Runtime-Reconfigurable Throughput-Optimized TinyML for Hybrid Inference Acceleration on FPGA SoCs*. IEEE/ACM ICCAD, congreso arbitrado. P. 1. [PDF local](../../../04_Optimizaciones_TinyML_y_Modelos/R2T_TinyML_aceleracion_reconfigurable_FPGA_SoC.pdf) · [DOI 10.1109/ICCAD66269.2025.11240939](https://doi.org/10.1109/ICCAD66269.2025.11240939)
+**Identidad.** Georgios Mentzos, Valentin Alexander Frey, Konstantinos Balaskas, Georgios Zervakis y Jörg Henkel. *R2T-Tiny: Runtime-Reconfigurable Throughput-Optimized TinyML for Hybrid Inference Acceleration on FPGA SoCs*. IEEE/ACM ICCAD, congreso arbitrado. P. 1. [PDF local](../../../../../TG_Lectures/04_Optimizaciones_TinyML_y_Modelos/R2T_TinyML_aceleracion_reconfigurable_FPGA_SoC.pdf) · [DOI 10.1109/ICCAD66269.2025.11240939](https://doi.org/10.1109/ICCAD66269.2025.11240939)
 
 **Plataforma.** PYNQ-Z2 con región de lógica reconfigurable, Vivado 2019.2. La instancia de ZyCap para reconfiguración ocupa 806 FF y 620 LUT, y reporta 382 MB/s de reconfiguración (§IV-A, p. 7). Ocupación total tabulada de cada diseño final, Fmax, área y potencia figuran como **No reportado en el PDF**.
 
@@ -119,7 +121,7 @@ El F1 y el tamaño se extraen de la Tabla 2, p. 5. Los parámetros, MFLOPs, RAM 
 
 ## Thejaswini et al., FHA y AFHA (2025)
 
-**Identidad.** Thejaswini P., Gautham Suresh, V. Chiraag y Sukumar Nandi. *Approximate CNN Hardware Accelerators for Resource Constrained Devices*. *IEEE Access*, artículo arbitrado. P. 1. [PDF local](../../../04_Optimizaciones_TinyML_y_Modelos/CNN_aproximadas_ASIC_2025.pdf) · [DOI 10.1109/ACCESS.2025.3529668](https://doi.org/10.1109/ACCESS.2025.3529668)
+**Identidad.** Thejaswini P., Gautham Suresh, V. Chiraag y Sukumar Nandi. *Approximate CNN Hardware Accelerators for Resource Constrained Devices*. *IEEE Access*, artículo arbitrado. P. 1. [PDF local](../../../../../TG_Lectures/04_Optimizaciones_TinyML_y_Modelos/CNN_aproximadas_ASIC_2025.pdf) · [DOI 10.1109/ACCESS.2025.3529668](https://doi.org/10.1109/ACCESS.2025.3529668)
 
 **Plataforma y evaluación.** Síntesis RTL Verilog con Cadence Genus y biblioteca TSMC de 90 nm (§IV, p. 8). Para AFHA entera de 8 bits, Tabla 3, p. 9, reporta 634.716,93 µm², 15,17 mW y 9,14 ms. §IV, p. 9, reporta 64,74% de exactitud en esa configuración. Los resultados provienen de un AlexNet compacto y su referencia software FHA de 32 bits sobre una plataforma Intel/Nvidia (§IV, pp. 7–9). El encabezado de energía de la Tabla 3 usa pJ y requiere aclarar las unidades frente a los valores de tiempo y potencia de la misma fila. FPGA, LUT/FF/BRAM/DSP, Fmax y medición SAIF en placa figuran como **No reportado en el PDF**.
 
@@ -130,7 +132,7 @@ El F1 y el tamaño se extraen de la Tabla 2, p. 5. Los parámetros, MFLOPs, RAM 
 
 ## Kim et al., TinyCES (2023)
 
-**Identidad.** Eunchan Kim, Jaehyuk Kim, Juyoung Park, Haneul Ko y Yeunwoong Kyung. *TinyML-Based Classification in an ECG Monitoring Embedded System*. *Computers, Materials & Continua*, artículo arbitrado. P. 1. [PDF local](../../../04_Optimizaciones_TinyML_y_Modelos/Clasificacion_TinyML_ECG_embebido_2023.pdf) · [DOI 10.32604/cmc.2023.031663](https://doi.org/10.32604/cmc.2023.031663)
+**Identidad.** Eunchan Kim, Jaehyuk Kim, Juyoung Park, Haneul Ko y Yeunwoong Kyung. *TinyML-Based Classification in an ECG Monitoring Embedded System*. *Computers, Materials & Continua*, artículo arbitrado. P. 1. [PDF local](../../../../../TG_Lectures/04_Optimizaciones_TinyML_y_Modelos/Clasificacion_TinyML_ECG_embebido_2023.pdf) · [DOI 10.32604/cmc.2023.031663](https://doi.org/10.32604/cmc.2023.031663)
 
 **Plataforma, cómputo e integración.** Arduino Nano 33 BLE Sense, ARM Cortex-M4, TensorFlow Lite for Microcontrollers y despliegue como arreglo C++ de 27.246 bytes (§3.4, p. 9). CNN binaria en Keras/TensorFlow sobre segmentos de ECG. El vector temporal se representa como tensor de altura unitaria y se procesa por Conv2D, max pooling y capas densas (§3.3, pp. 7–8 y Figura 4). PE, dataflow, tiling, im2col, formato fijo completo, recuantización, RISC-V, bus, RTL abierto, ciclo de reloj, Fmax, LUT/FF/BRAM/DSP y potencia figuran como **No reportado en el PDF**.
 
@@ -138,7 +140,7 @@ El F1 y el tamaño se extraen de la Tabla 2, p. 5. Los parámetros, MFLOPs, RAM 
 
 ## Howard et al., MobileNets (2017)
 
-**Identidad.** Andrew G. Howard, Menglong Zhu, Bo Chen, Dmitry Kalenichenko, Weijun Wang, Tobias Weyand, Marco Andreetto y Hartwig Adam. *MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications*. Preprint arXiv:1704.04861v1, la edición local no acredita revisión por pares (p. 1). [PDF local](../../../04_Optimizaciones_TinyML_y_Modelos/MobileNets_CNN_moviles_eficientes.pdf) · [arXiv](https://arxiv.org/abs/1704.04861)
+**Identidad.** Andrew G. Howard, Menglong Zhu, Bo Chen, Dmitry Kalenichenko, Weijun Wang, Tobias Weyand, Marco Andreetto y Hartwig Adam. *MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications*. Preprint arXiv:1704.04861v1, la edición local no acredita revisión por pares (p. 1). [PDF local](../../../../../TG_Lectures/04_Optimizaciones_TinyML_y_Modelos/MobileNets_CNN_moviles_eficientes.pdf) · [arXiv](https://arxiv.org/abs/1704.04861)
 
 **Arquitectura.** Separa extracción espacial depthwise por canal y mezcla pointwise. Ancho y resolución se escalan para crear modelos con distintos presupuestos. Figura 2, §§3.1–3.3, pp. 2–4. Plataforma FPGA, PE, tiling hardware, im2col, BRAM, acumuladores INT32 y regla de recuantización para este modelo, integración RISC-V y RTL figuran como **No reportado en el PDF**.
 
@@ -146,7 +148,7 @@ El F1 y el tamaño se extraen de la Tabla 2, p. 5. Los parámetros, MFLOPs, RAM 
 
 ## Shuvo et al., revisión de aceleración edge (2023)
 
-**Identidad.** Md. Maruf Hossain Shuvo, Syed Kamrul Islam, Jianlin Cheng y Bashir I. Morshed. *Efficient Acceleration of Deep Learning Inference on Resource-Constrained Edge Devices: A Review*. *Proceedings of the IEEE*, revista arbitrada. Publicado en línea en 2022 y en número de enero de 2023, pp. 1–2. [PDF local](../../../04_Optimizaciones_TinyML_y_Modelos/Revision_aceleracion_inferencia_edge.pdf) · [DOI 10.1109/JPROC.2022.3226481](https://doi.org/10.1109/JPROC.2022.3226481)
+**Identidad.** Md. Maruf Hossain Shuvo, Syed Kamrul Islam, Jianlin Cheng y Bashir I. Morshed. *Efficient Acceleration of Deep Learning Inference on Resource-Constrained Edge Devices: A Review*. *Proceedings of the IEEE*, revista arbitrada. Publicado en línea en 2022 y en número de enero de 2023, pp. 1–2. [PDF local](../../../../../TG_Lectures/04_Optimizaciones_TinyML_y_Modelos/Revision_aceleracion_inferencia_edge.pdf) · [DOI 10.1109/JPROC.2022.3226481](https://doi.org/10.1109/JPROC.2022.3226481)
 
 **Plataforma, arquitectura e integración.** Revisión de algoritmos, cuantización, poda, codiseño y aceleradores. El resumen y la introducción separan los costes de comunicación, memoria y cómputo y ubican los dominios de aplicación (pp. 1–4). La Tabla 7, p. 32, compila SoCs de trabajos citados. Una plataforma propia, PE, dataflow, jerarquía, anchos de operación, recuantización, bus, runtime y RTL de un acelerador de los autores figuran como **No reportado en el PDF**.
 
@@ -154,7 +156,7 @@ El F1 y el tamaño se extraen de la Tabla 2, p. 5. Los parámetros, MFLOPs, RAM 
 
 ## Ray, revisión de TinyML (2022)
 
-**Identidad.** Partha Pratim Ray. *A review on TinyML: State-of-the-art and prospects*. *Journal of King Saud University – Computer and Information Sciences*, revista arbitrada. El PDF corresponde al volumen de 2022 con publicación en línea en 2021 (p. 1). [PDF local](../../../04_Optimizaciones_TinyML_y_Modelos/Revision_estado_y_perspectivas_TinyML_2022.pdf) · [DOI 10.1016/j.jksuci.2021.11.019](https://doi.org/10.1016/j.jksuci.2021.11.019)
+**Identidad.** Partha Pratim Ray. *A review on TinyML: State-of-the-art and prospects*. *Journal of King Saud University – Computer and Information Sciences*, revista arbitrada. El PDF corresponde al volumen de 2022 con publicación en línea en 2021 (p. 1). [PDF local](../../../../../TG_Lectures/04_Optimizaciones_TinyML_y_Modelos/Revision_estado_y_perspectivas_TinyML_2022.pdf) · [DOI 10.1016/j.jksuci.2021.11.019](https://doi.org/10.1016/j.jksuci.2021.11.019)
 
 **Plataforma, arquitectura e integración.** Revisión de dispositivos y bibliotecas, técnicas como cuantización y poda y marcos de TinyML (§§2–5, pp. 2–23). Un diseño propio en un FPGA o nodo, PE, dataflow, im2col, jerarquía implementada, datapath de recuantización, core, interfaz, compilador y RTL figuran como **No reportado en el PDF**.
 
@@ -162,7 +164,7 @@ El F1 y el tamaño se extraen de la Tabla 2, p. 5. Los parámetros, MFLOPs, RAM 
 
 ## Lin et al., Tiny Machine Learning Progress and Futures (2023)
 
-**Identidad.** Ji Lin, Ligeng Zhu, Wei-Ming Chen, Wei-Chen Wang y Song Han. *Tiny Machine Learning: Progress and Futures*. *IEEE Circuits and Systems Magazine*, artículo de revisión (p. 1). Procedimiento de arbitraje específico de esta edición figuran como **No reportado en el PDF**. [PDF local](../../../04_Optimizaciones_TinyML_y_Modelos/TinyML_avances_y_futuro_2023.pdf) · [DOI 10.1109/MCAS.2023.3302182](https://doi.org/10.1109/MCAS.2023.3302182)
+**Identidad.** Ji Lin, Ligeng Zhu, Wei-Ming Chen, Wei-Chen Wang y Song Han. *Tiny Machine Learning: Progress and Futures*. *IEEE Circuits and Systems Magazine*, artículo de revisión (p. 1). Procedimiento de arbitraje específico de esta edición figuran como **No reportado en el PDF**. [PDF local](../../../../../TG_Lectures/04_Optimizaciones_TinyML_y_Modelos/TinyML_avances_y_futuro_2023.pdf) · [DOI 10.1109/MCAS.2023.3302182](https://doi.org/10.1109/MCAS.2023.3302182)
 
 **Plataforma y arquitectura.** Revisión y discusión de MCUNet, TinyNAS y TinyEngine. TinyEngine especializa kernels y planificación de memoria. Su inferencia por parches reduce activaciones pico en capas iniciales, con intercambio entre memoria y cómputo (§§III–IV, pp. 10–15). Se discuten firmware y runtimes para MCU. Diseño FPGA propio, LUT/FF/BRAM/DSP, PE RTL, nodo ASIC, Fmax, recuantización bit a bit para un acelerador RISC-V y puerto MMIO/DMA figuran como **No reportado en el PDF**.
 

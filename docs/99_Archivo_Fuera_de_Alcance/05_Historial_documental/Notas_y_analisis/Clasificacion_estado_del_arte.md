@@ -1,4 +1,6 @@
 # Tabla Maestra de Clasificación de Literatura y Guía de Indagación Técnica
+
+> Documento histórico. Conserva el estado de su redacción original. Para retomar el trabajo, consulta la [guía de referencia](../../../00_Proyecto_y_Guias/00_Empezar_aqui.md) y el [índice del historial](../README.md).
 ## Proyecto XLR8ML — Co-diseño hardware/software para inferencias TinyML sobre RISC-V
 
 ### Criterio de clasificación
@@ -15,6 +17,7 @@ La columna **Nivel de Acople / Integración** usa las cuatro categorías solicit
 > ¿Por qué el movimiento de datos puede dominar el costo de una inferencia DNN y cómo transforma la elección del dataflow la arquitectura del acelerador?
 
 Este eje debe ser leído primero porque proporciona el vocabulario y el modelo mental necesario para interpretar prácticamente todos los demás artículos. Eyeriss establece el fundamento del *row-stationary*, mientras que el tutorial de Sze permite generalizar la discusión y los trabajos posteriores muestran que el problema continúa siendo de diseño activo. 
+
 | Artículo / Referencia | Nivel de Acople / Integración | Rol en la Tesis (XLR8ML) | Preguntas / Métricas Clave a Extraer del PDF |
 |---|---|---|---|
 | **Eyeriss: A Spatial Architecture for Energy-Efficient Dataflow for CNNs** — Chen, Emer & Sze (2016) | **Standalone/ASIC** | **Fundamento arquitectónico principal.** Introduce el *row-stationary (RS)* y convierte la reutilización de datos en una decisión explícita de arquitectura. Para XLR8ML es la base para justificar por qué el profiling debe observar no solo operaciones, sino también movimiento y reutilización de datos. | 1. ¿Cómo distribuye RS pesos, activaciones y partial sums entre PE, RF y memoria global? 2. ¿Qué reutilización local obtiene cada tipo de dato? 3. ¿Cómo cuantifica Eyeriss el costo energético de comunicación vs. cómputo? 4. ¿Qué métricas usa para demostrar la ventaja: energía/inferencia, throughput, acceso a DRAM, utilización de PE? |

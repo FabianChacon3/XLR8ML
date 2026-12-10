@@ -1,9 +1,11 @@
 # Optimizaciones TinyML y modelos
 
-Esta carpeta contiene únicamente PDFs de la biblioteca original. No se versionan por tamaño y derechos de autor. Consulta el inventario y las fichas en [`../BIBLIOTECA_PDFS.md`](../BIBLIOTECA_PDFS.md) y [`../00_Proyecto_y_Guias/02_Fichas_tecnicas.md`](../00_Proyecto_y_Guias/02_Fichas_tecnicas.md).
+Cuantización, precisión mixta, sparsity, MobileNets y cargas ECG-AFib.
 
-Para abrir los enlaces de los documentos, adjunta la biblioteca local:
+- [Papers de este grupo en el catálogo](../00_Proyecto_y_Guias/01_Catalogo_de_lecturas.md#04--optimizaciones-tinyml-y-modelos).
+- [Fichas técnicas y páginas de evidencia](../00_Proyecto_y_Guias/02_Fichas_tecnicas.md#optimizaciones-y-modelos).
+- [Abrir la carpeta local de PDFs](../../../TG_Lectures/04_Optimizaciones_TinyML_y_Modelos/).
+- [Inventario completo y disposición local](../BIBLIOTECA_PDFS.md).
+- [Volver al índice documental](../README.md).
 
-```powershell
-.\tools\attach-pdf-library.ps1 -Source ..\TG_Lectures
-```
+Esta carpeta del repositorio contiene el índice. Los PDFs se abren directamente desde la biblioteca hermana `TG_Lectures`; no hace falta adjuntarlos a `docs/`.

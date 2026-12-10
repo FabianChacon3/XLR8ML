@@ -58,7 +58,7 @@ La repetición en XSim 2024.2 reprodujo el CSV original de OS, WS y RS byte por 
 Cada franja escribe 240 B de activaciones y 288 B de pesos y lee 128 B de acumulados INT32. Con DMA separado se emiten dos trabajos de escritura y uno de lectura. Cada ventana incluye limpiar el estado anterior, configurar el descriptor, arrancar y sondear hasta `DONE`. La medición de arranque y espera del arreglo incluye sus 73 ciclos internos, verificados por el monitor RTL. La lectura termina cuando los acumulados ya están en DMEM. El monitor cuenta también 4 B de arranque y 16 B de sondeo por franja. Las escrituras de configuración del DMA ocurren en la E/S de NEORV32, fuera de la ventana AXI del operador.
 
 | Ruta, cuatro franjas | Empaquetar en DMEM | Carga de A | Carga de B | Arranque y espera | Cálculo, incluido en la espera | Leer y guardar | Total con operandos listos | Total con empaquetado |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | CPU, empaquetado y carga en el mismo bucle | — | 13.268 | 15.892 | 412 | 292 | 3.140 | — | 32.712 |
 | CPU, búferes preempaquetados | 6.773 | 6.072 | 7.244 | 412 | 292 | 3.140 | 16.868 | 23.641 |
 | DMA, búferes preempaquetados | 6.773 | 6.496 | 7.564 | 412 | 292 | 3.980 | 18.452 | 25.225 |

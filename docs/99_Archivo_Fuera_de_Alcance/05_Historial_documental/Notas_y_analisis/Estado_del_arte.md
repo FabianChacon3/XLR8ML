@@ -1,5 +1,7 @@
 # Papers a revisar:
 
+> Documento histórico. Conserva el estado de su redacción original. Para retomar el trabajo, consulta la [guía de referencia](../../../00_Proyecto_y_Guias/00_Empezar_aqui.md) y el [índice del historial](../README.md).
+
 ## Fabian: 
 - Eyeriss: An Energy-Efficient Reconfigurable Accelerator for Deep Convolutional Neural Networks  (65)
 > 10.1109/jssc.2016.2616357
@@ -22,11 +24,11 @@
 
 ### Lectura Opcional
 
-- [Efficient Processing of Deep Neural Networks: A Tutorial and Survey](../../../02_Fundamentos_Dataflow_y_Roofline/Tutorial_procesamiento_eficiente_DNN_2017.pdf)
+- [Efficient Processing of Deep Neural Networks: A Tutorial and Survey](../../../../../TG_Lectures/02_Fundamentos_Dataflow_y_Roofline/Tutorial_procesamiento_eficiente_DNN_2017.pdf)
 > arXiv:1703.09039
 - Dataflow-Reconfigurable CNN Accelerator Design [PENDIENTE PDF — solo metadatos]
 > 10.1109/MM.2026.3671071
-- [HWSA: A High-Ratio Weight Sparse Accelerator for Efficient CNN Inference](../../../04_Optimizaciones_TinyML_y_Modelos/HWSA_sparsity_pesos_CNN_2025.pdf)
+- [HWSA: A High-Ratio Weight Sparse Accelerator for Efficient CNN Inference](../../../../../TG_Lectures/04_Optimizaciones_TinyML_y_Modelos/HWSA_sparsity_pesos_CNN_2025.pdf)
 > 10.1109/TCSI.2025.3541582
 -High Accuracy and Low Latency Mixed Precision 
 Neural Network Acceleration for TinyML 

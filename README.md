@@ -2,7 +2,7 @@
 
 ## Retomar el proyecto
 
-La tesis estudia en qué tamaños y patrones de reutilización conviene delegar operadores TinyML a un acelerador desacoplado en la Nexys A7-100T. Este README es el punto de entrada del trabajo de implementación en `C:/Users/Fabia/Desktop/XLR8ML_Impl`. La documentación y la guía de lecturas están en `docs/`. [Guía del proyecto y bibliografía](docs/00_Proyecto_y_Guias/00_Empezar_aqui.md)
+La tesis estudia en qué tamaños y patrones de reutilización conviene delegar operadores TinyML a un acelerador desacoplado en la Nexys A7-100T. Este README es el punto de entrada del repositorio de implementación. La documentación y la guía de lecturas están en `docs/`. [Guía del proyecto y bibliografía](docs/00_Proyecto_y_Guias/00_Empezar_aqui.md)
 
 El diagrama de nivel superior muestra el flujo de CPU, acelerador y memoria. La auditoría reúne las comprobaciones de las variantes y los siguientes ensayos. [Diagrama y auditoría](docs/00_Proyecto_y_Guias/04_Top_level_y_auditoria.md)
 
@@ -10,7 +10,28 @@ El flujo actual compila firmware RISC-V con IIC-OSIC-TOOLS en Docker y ejecuta e
 
 ## Documentación
 
-La documentación de proyecto está consolidada en [`docs/`](docs/README.md): guías, fichas técnicas, comparación NEORV32–PULPissimo, plan de publicación, reportes de reproducibilidad e historial documental. Los PDFs de la biblioteca no se versionan por tamaño y derechos de autor; el inventario y el procedimiento para adjuntarlos localmente están en [`docs/BIBLIOTECA_PDFS.md`](docs/BIBLIOTECA_PDFS.md). Los datos y resultados medidos siguen en [`experiments/`](experiments/), [`results/`](results/) y [`board/`](board/).
+La documentación de proyecto está consolidada en [`docs/`](docs/README.md): guías, fichas técnicas, comparación NEORV32–PULPissimo, plan de publicación, reportes de reproducibilidad y notas de estudio. Los enlaces a papers abren directamente la biblioteca local `../TG_Lectures/`, situada junto a este repositorio. El [inventario de PDFs](docs/BIBLIOTECA_PDFS.md) explica esa disposición y sus límites al navegar desde GitHub.
+
+| Quiero… | Punto de entrada |
+| --- | --- |
+| Entender la tesis y el orden de lectura | [Empezar aquí](docs/00_Proyecto_y_Guias/00_Empezar_aqui.md) |
+| Encontrar un paper o verificar una cita | [Catálogo](docs/00_Proyecto_y_Guias/01_Catalogo_de_lecturas.md) · [Fichas técnicas](docs/00_Proyecto_y_Guias/02_Fichas_tecnicas.md) |
+| Ver la arquitectura y el alcance de la evidencia | [Diagrama y auditoría técnica](docs/00_Proyecto_y_Guias/04_Top_level_y_auditoria.md) |
+| Consultar el estudio de transporte AFib más reciente | [Índice del experimento](experiments/afib_vec_transport/README.md) · [Barrido mínimo CNN1 y +Vec](experiments/afib_vec_transport/README_MINIMAL_SWEEP.md) |
+| Comparar las variantes de referencia | [Matriz de diseños](results/design_matrix/README.md) |
+
+### Mapa del repositorio
+
+| Ruta | Responsabilidad |
+| --- | --- |
+| [`docs/`](docs/README.md) | Guías vigentes, bibliografía y archivo histórico identificado. |
+| [`experiments/`](experiments/) | Bancos por experimento, firmware, lanzadores y resultados asociados. Cada README define el caso y cómo repetirlo. |
+| [`board/`](board/neorv32_bringup/README.md) | Integración en la Nexys, restricciones, bitstreams e informes de implementación. |
+| [`results/`](results/) | Reproducciones de referencia, corridas del banco Conv1D y matriz de diseños. Los resultados de otros bancos permanecen dentro de su experimento. |
+| [`firmware/`](firmware/) | Firmware del banco Conv1D inicial; los experimentos posteriores conservan el suyo en su carpeta. |
+| [`tools/`](tools/) | Preparación del entorno y lanzadores comunes de los bancos. |
+| [`vendor/`](vendor/) | Fuentes externas fijadas para reproducibilidad. |
+| [`graphify-out/`](graphify-out/) | Grafos y vistas generadas para explorar relaciones; su fecha y cobertura deben consultarse en el reporte. |
 
 ### Preparar el entorno en otro PC
 
@@ -71,6 +92,8 @@ El banco de DMA AXI4 por ráfagas añade un maestro propio entre un búfer BRAM 
 Las cifras de la tabla corresponden a simulación. La corrida completa de VWW cubre el operador puntual completo, con búferes reutilizados por bloques de cuatro píxeles. El desglose usa los primeros 16 bloques de esa ruta. [Corrida de control de 16 bloques](experiments/vww_axi/results/vww-k8-b16-O3-9a343d8652/summary.csv)
 
 ### Estado y próximas tareas
+
+Los puntos siguientes documentan la integración VWW y su preparación para placa. Para el seguimiento posterior de AFib, consulta el [estado de arquitectura](docs/00_Proyecto_y_Guias/04_Top_level_y_auditoria.md) y el [estudio de medición mínima](experiments/afib_vec_transport/README_MINIMAL_SWEEP.md).
 
 1. **Transporte por CPU y DMA medido en XSim.** En la franja 3×3, la menor latencia se obtuvo al cargar 528 B con DMA y recuperar 128 B por CPU. En VWW con pesos residentes, la menor latencia se obtuvo con copia por CPU en ambos sentidos. Las dos pruebas incluyen el sondeo y conservan los mismos bytes por sentido en cada contraste. [Ensayo 3×3](experiments/conv_dataflows/README.md#dma-de-entrada-y-lectura-por-cpu) · [Ensayo VWW](experiments/vww_axi/README.md#dma-de-activaciones-con-pesos-residentes)
 2. **Requantización segmentada integrada en el SoC.** XSim verificó 16 bloques en el SoC y 576 en el banco de operador. Vivado generó el bitstream del SoC con el firmware de 576 bloques. Cerró a 100 MHz con márgenes de +0,848 ns de setup y +0,024 ns de hold. Queda el cotejo en placa. [Tcl y evidencia](board/neorv32_bringup/README.md#regenerar-el-bitstream-con-el-tcl-y-la-imem-archivada) · [Banco de operador](experiments/vww_axi/README.md#requantización-segmentada)

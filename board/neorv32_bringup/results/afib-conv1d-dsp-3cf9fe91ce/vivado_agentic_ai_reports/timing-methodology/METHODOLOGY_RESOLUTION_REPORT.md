@@ -2,10 +2,10 @@
 
 **Device:** `xc7a100tcsg324-1` (`100.000 MHz` target, `10.000 ns` period)  
 **Evidence Artifacts:**
-- SoC Post-Route Timing: [soc_timing_routed.rpt](file:///c:/Users/Fabia/Desktop/XLR8ML_Impl/board/neorv32_bringup/results/afib-conv1d-dsp-3cf9fe91ce/vivado_agentic_ai_reports/timing-methodology/results/soc_timing_routed.rpt)
-- SoC Top-30 Timing Paths: [soc_top30_paths.rpt](file:///c:/Users/Fabia/Desktop/XLR8ML_Impl/board/neorv32_bringup/results/afib-conv1d-dsp-3cf9fe91ce/vivado_agentic_ai_reports/timing-methodology/results/soc_top30_paths.rpt)
-- SoC Methodology & DRC: [soc_methodology.rpt](file:///c:/Users/Fabia/Desktop/XLR8ML_Impl/board/neorv32_bringup/results/afib-conv1d-dsp-3cf9fe91ce/vivado_agentic_ai_reports/timing-methodology/results/soc_methodology.rpt) | [soc_drc_routed.rpt](file:///c:/Users/Fabia/Desktop/XLR8ML_Impl/board/neorv32_bringup/results/afib-conv1d-dsp-3cf9fe91ce/vivado_agentic_ai_reports/timing-methodology/results/soc_drc_routed.rpt)
-- OOC Accelerator Audit (`xlr8ml_axi_conv1d_target`): [accel_ooc_timing_routed.rpt](file:///c:/Users/Fabia/Desktop/XLR8ML_Impl/board/neorv32_bringup/results/afib-conv1d-dsp-3cf9fe91ce/vivado_agentic_ai_reports/timing-methodology/results/accel_ooc_timing_routed.rpt) | [accel_ooc_top20_paths.rpt](file:///c:/Users/Fabia/Desktop/XLR8ML_Impl/board/neorv32_bringup/results/afib-conv1d-dsp-3cf9fe91ce/vivado_agentic_ai_reports/timing-methodology/results/accel_ooc_top20_paths.rpt) | [accel_ooc_drc_routed.rpt](file:///c:/Users/Fabia/Desktop/XLR8ML_Impl/board/neorv32_bringup/results/afib-conv1d-dsp-3cf9fe91ce/vivado_agentic_ai_reports/timing-methodology/results/accel_ooc_drc_routed.rpt) | [accel_ooc_methodology.rpt](file:///c:/Users/Fabia/Desktop/XLR8ML_Impl/board/neorv32_bringup/results/afib-conv1d-dsp-3cf9fe91ce/vivado_agentic_ai_reports/timing-methodology/results/accel_ooc_methodology.rpt)
+- SoC Post-Route Timing: [soc_timing_routed.rpt](results/soc_timing_routed.rpt)
+- SoC Top-30 Timing Paths: [soc_top30_paths.rpt](results/soc_top30_paths.rpt)
+- SoC Methodology & DRC: [soc_methodology.rpt](results/soc_methodology.rpt) | [soc_drc_routed.rpt](results/soc_drc_routed.rpt)
+- OOC Accelerator Audit (`xlr8ml_axi_conv1d_target`): [accel_ooc_timing_routed.rpt](results/accel_ooc_timing_routed.rpt) | [accel_ooc_top20_paths.rpt](results/accel_ooc_top20_paths.rpt) | [accel_ooc_drc_routed.rpt](results/accel_ooc_drc_routed.rpt) | [accel_ooc_methodology.rpt](results/accel_ooc_methodology.rpt)
 
 ---
 

@@ -1,9 +1,11 @@
 # Fundamentos de dataflow y Roofline
 
-Esta carpeta contiene únicamente PDFs de la biblioteca original. No se versionan por tamaño y derechos de autor. Consulta el inventario y las fichas en [`../BIBLIOTECA_PDFS.md`](../BIBLIOTECA_PDFS.md) y [`../00_Proyecto_y_Guias/02_Fichas_tecnicas.md`](../00_Proyecto_y_Guias/02_Fichas_tecnicas.md).
+Reutilización, tiling, Eyeriss, Roofline y punto de cruce CPU–FPGA.
 
-Para abrir los enlaces de los documentos, adjunta la biblioteca local:
+- [Papers de este grupo en el catálogo](../00_Proyecto_y_Guias/01_Catalogo_de_lecturas.md#02--fundamentos-dataflow-y-roofline).
+- [Fichas técnicas y páginas de evidencia](../00_Proyecto_y_Guias/02_Fichas_tecnicas.md#dataflow-y-roofline).
+- [Abrir la carpeta local de PDFs](../../../TG_Lectures/02_Fundamentos_Dataflow_y_Roofline/).
+- [Inventario completo y disposición local](../BIBLIOTECA_PDFS.md).
+- [Volver al índice documental](../README.md).
 
-```powershell
-.\tools\attach-pdf-library.ps1 -Source ..\TG_Lectures
-```
+Esta carpeta del repositorio contiene el índice. Los PDFs se abren directamente desde la biblioteca hermana `TG_Lectures`; no hace falta adjuntarlos a `docs/`.

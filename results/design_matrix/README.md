@@ -2,6 +2,8 @@
 
 Consolidado por **familia de diseño** para evaluar no solo el cierre temporal (`WNS/WHS >= 0` a `100 MHz`), sino el **tradeoff entre recursos (`LUT`, `FF`, `BRAM`, `DSP`), tiempo y eficiencia** ([design_matrix.csv](design_matrix.csv)).
 
+Esta matriz conserva las variantes MMIO de referencia y sus condiciones originales. Los estudios posteriores de [scratchpad](../../experiments/afib_scratchpad/README.md), [`+Vec` por DMEM](../../experiments/afib_vec_transport/README.md) y [latencia mínima de CNN1](../../experiments/afib_vec_transport/README_MINIMAL_SWEEP.md) se documentan por separado. Sus ventanas de medición difieren; consulta sus controles antes de comparar latencias.
+
 ## 1. Familia `VWW 1×1` (`K=8`, `16 bloques = 1.024 salidas` en Nexys A7-100T)
 
 | Versión | Prioridad / Decisión | LUT (% FPGA) | BRAM | DSP | WNS / WHS (ns) | Ciclos (16 blq) | Eficiencia |

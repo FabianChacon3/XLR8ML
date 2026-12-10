@@ -1,7 +1,9 @@
 # RTL Elaboration Analysis Report — `AFib-Bal` (`xlr8ml_nexys_top`)
 
-**Source Log:** [vivado-integration.log](file:///c:/Users/Fabia/Desktop/XLR8ML_Impl/board/neorv32_bringup/results/afib-conv1d-dsp-3cf9fe91ce/vivado-integration.log)  
-**Parsed CSV:** [messages.csv](file:///c:/Users/Fabia/Desktop/XLR8ML_Impl/board/neorv32_bringup/results/afib-conv1d-dsp-3cf9fe91ce/vivado_agentic_ai_reports/rtl-elaboration-analysis/messages.csv) (`514` total rows: `223` `WARNING`, `291` `INFO`, `0` `ERROR`, `0` `CRITICAL WARNING`)  
+**Source Log:** [vivado-integration.log](../../vivado-integration.log)
+
+**Parsed CSV:** [messages.csv](messages.csv) (`514` total rows: `223` `WARNING`, `291` `INFO`, `0` `ERROR`, `0` `CRITICAL WARNING`)
+
 **Target Device / Mode:** `xc7a100tcsg324-1` (`Vivado v2024.2`, `AFIB_1D=true`, `100 MHz`)
 
 ---
@@ -12,7 +14,7 @@ All **`223` non-INFO warnings** across `7` distinct Synthesis message IDs are ac
 
 | Msg ID | Severity | Count | Scope | Resolution Status |
 |--------|----------|------:|-------|-------------------|
-| `Synth 8-7193` | WARNING | 1 | Project RTL ([xlr8ml_axi_conv1d_target.vhd](file:///c:/Users/Fabia/Desktop/XLR8ML_Impl/board/neorv32_bringup/xlr8ml_axi_conv1d_target.vhd#L338-L340)) | **Fixable** (slice `stored_data(5 downto 0)` before `to_integer`) |
+| `Synth 8-7193` | WARNING | 1 | Project RTL ([xlr8ml_axi_conv1d_target.vhd](../../../../xlr8ml_axi_conv1d_target.vhd#L338-L340)) | **Fixable** (slice `stored_data(5 downto 0)` before `to_integer`) |
 | `Synth 8-3936` | WARNING | 9 | Project RTL (`6`) + Vendor NEORV32 (`3`) | Expected upper-bit trimming; widen/narrow explicitly only if tightening types |
 | `Synth 8-3917` | WARNING | 25 | Project RTL (`xlr8ml_nexys_top`, `xlr8ml_axi_conv1d_target`) | Expected AXI4 tie-offs (`m_axi_awlen/arlen=0`, `awsize/arsize=010`, `P[2:0]=0`) |
 | `Synth 8-7080` | WARNING | 1 | Tool (`Start Technology Mapping`) | Benign Vivado informational warning (design below parallel techmap threshold) |
@@ -26,7 +28,7 @@ All **`223` non-INFO warnings** across `7` distinct Synthesis message IDs are ac
 
 ### 1. `[Synth 8-7193]` Integer Conversion Truncation (`1` warning — Project RTL, Actionable)
 
-- **Location:** [xlr8ml_axi_conv1d_target.vhd:340](file:///c:/Users/Fabia/Desktop/XLR8ML_Impl/board/neorv32_bringup/xlr8ml_axi_conv1d_target.vhd#L338-L340)
+- **Location:** [xlr8ml_axi_conv1d_target.vhd:340](../../../../xlr8ml_axi_conv1d_target.vhd#L338-L340)
 - **Message:** `Integer conversion function is truncating input`
 - **Root Cause:** `stored_data` is 32 bits wide, which is wider than VHDL's 31-bit signed `integer` value range when signed-converted directly via `to_integer(signed(stored_data))`, even though line 339 guards the runtime range to `[-31, 30]`. Because the guard guarantees the value fits in 6 signed bits (`[-32, 31]`), slicing `stored_data(5 downto 0)` removes the truncation warning identically without changing hardware.
 

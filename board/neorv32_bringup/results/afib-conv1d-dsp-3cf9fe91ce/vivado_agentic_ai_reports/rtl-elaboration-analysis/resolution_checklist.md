@@ -1,6 +1,7 @@
 # Resolution Checklist
 
 ## HAS RESOLUTION FILE
+
 | ID | Severity | Short Name | Resolution File | Loaded? |
 |----|----------|------------|-----------------|---------|
 | 3332 | WARNING | Sequential Element Issue | resolution/8-3332.md | [x] |
@@ -11,6 +12,7 @@
 | 7193 | WARNING | Integer Conversion Truncation | resolution/8-7193.md | [x] |
 
 ## NO RESOLUTION FILE (use vivado_doc_search or own analysis)
+
 | ID | Severity | Description | Source |
 |----|----------|-------------|--------|
 | 7080 | WARNING | Parallel synthesis criteria is not met | resolution/uncovered-synth-messages.md / own analysis |

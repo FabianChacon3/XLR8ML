@@ -1,9 +1,11 @@
-# Referencia ASIC y FPGA de gama alta
+# Referencias ASIC y FPGA de gama alta
 
-Esta carpeta contiene únicamente PDFs de la biblioteca original. No se versionan por tamaño y derechos de autor. Consulta el inventario y las fichas en [`../BIBLIOTECA_PDFS.md`](../BIBLIOTECA_PDFS.md) y [`../00_Proyecto_y_Guias/02_Fichas_tecnicas.md`](../00_Proyecto_y_Guias/02_Fichas_tecnicas.md).
+Arquitecturas de otra escala para comparar memoria, paralelismo y recursos.
 
-Para abrir los enlaces de los documentos, adjunta la biblioteca local:
+- [Papers de este grupo en el catálogo](../00_Proyecto_y_Guias/01_Catalogo_de_lecturas.md#05--referencia-asic-y-fpga-gama-alta).
+- [Fichas técnicas y páginas de evidencia](../00_Proyecto_y_Guias/02_Fichas_tecnicas.md#asic-y-fpga-de-referencia).
+- [Abrir la carpeta local de PDFs](../../../TG_Lectures/05_Referencia_ASIC_y_FPGA_Gama_Alta/).
+- [Inventario completo y disposición local](../BIBLIOTECA_PDFS.md).
+- [Volver al índice documental](../README.md).
 
-```powershell
-.\tools\attach-pdf-library.ps1 -Source ..\TG_Lectures
-```
+Esta carpeta del repositorio contiene el índice. Los PDFs se abren directamente desde la biblioteca hermana `TG_Lectures`; no hace falta adjuntarlos a `docs/`.

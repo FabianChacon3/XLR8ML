@@ -1,5 +1,7 @@
 # Lecturas - XLR8ML
 
+> Documento histórico. Conserva el estado de su redacción original. Para retomar el trabajo, consulta la [guía de referencia](../../../00_Proyecto_y_Guias/00_Empezar_aqui.md) y el [índice del historial](../README.md).
+
 ## Objetivo
 
 Construir entre ambos el criterio para pasar de:

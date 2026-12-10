@@ -1,6 +1,8 @@
 # Referencias pendientes de PDF
 
-El CSV y el informe de Consensus identifican once trabajos sin PDF local. Las guías de lectura y una mención en el informe añaden tres referencias. Los estados se refieren a la biblioteca de XLR8ML. Los enlaces permiten localizar una edición para lectura, y los motivos expresan el rol propuesto por título, resumen o guía. [Papers.csv](../../../00_Proyecto_y_Guias/Material_de_consulta/Busqueda_y_contexto/Papers.csv) · [Auditoría de inventario](../Registros/Auditoria_Fase_1_XLR8ML.md)
+> Documento histórico. Conserva el estado de su redacción original. Para retomar el trabajo, consulta la [guía de referencia](../../../00_Proyecto_y_Guias/00_Empezar_aqui.md) y el [índice del historial](../README.md).
+
+El CSV y el informe de Consensus identifican once trabajos sin PDF local. Las guías de lectura y una mención en el informe añaden tres referencias. Los estados se refieren a la biblioteca de XLR8ML. Los enlaces permiten localizar una edición para lectura, y los motivos expresan el rol propuesto por título, resumen o guía. [Papers.csv](../../../00_Proyecto_y_Guias/Material_de_consulta/Busqueda_y_contexto/Papers.csv)
 
 ## Prioridad alta
 

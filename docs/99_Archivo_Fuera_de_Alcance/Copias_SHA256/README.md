@@ -1,9 +1,9 @@
-# Copias verificadas por SHA-256
+# Copias de PDFs verificadas por SHA-256
 
-Esta carpeta contiene copias de PDFs ya catalogados. No se versionan por tamaño y derechos de autor. Consulta [`../../BIBLIOTECA_PDFS.md`](../../BIBLIOTECA_PDFS.md) para el inventario y las rutas de los originales.
+La biblioteca conserva seis copias que repiten contenidos ya presentes en otros grupos. El inventario las identifica por su nombre original.
 
-Para abrir los enlaces de los documentos, adjunta la biblioteca local:
+- [Abrir las copias en TG_Lectures](../../../../TG_Lectures/99_Archivo_Fuera_de_Alcance/Copias_SHA256/).
+- [Inventario de los 74 PDFs y explicación de la biblioteca](../../BIBLIOTECA_PDFS.md).
+- [Volver al archivo documental](../README.md).
 
-```powershell
-.\tools\attach-pdf-library.ps1 -Source ..\TG_Lectures
-```
+Los nombres con espacios o sufijos `(1)` y `(2)` pertenecen a los archivos originales; los enlaces los codifican cuando es necesario. No se han eliminado ni renombrado duplicados.
