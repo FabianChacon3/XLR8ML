@@ -15,8 +15,8 @@ case "$length" in
     *) printf 'La longitud debe ser 64 o 2048.\n' >&2; exit 2 ;;
 esac
 
-mkdir -p "$project/results"
-result=$(mktemp -d "$project/results/conv1d-l${length}-${seed}-XXXXXX")
+mkdir -p "$project/experiments/baseline_replicas/results"
+result=$(mktemp -d "$project/experiments/baseline_replicas/results/conv1d-l${length}-${seed}-XXXXXX")
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 

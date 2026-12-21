@@ -1,6 +1,6 @@
 # Reproducir PULPissimo v7.0.0 en la Nexys A7-100T
 
-Este procedimiento recrea la configuración de referencia de PULPissimo con 576 KiB de L2, CV32E40P, FPU activa, HWPE deshabilitado y relojes de núcleo y SoC de 10 y 5 MHz. Docker prepara las fuentes y Vivado 2024.2 en Windows genera los IP de reloj y el top para `xc7a100tcsg324-1`. Se necesita la definición de placa `digilentinc.com:nexys-a7-100t:part0:1.0` en Vivado. [Resultado de cabida del ensayo](../../03_Comparacion_NEORV32_PULPissimo.md#preparación-del-destino-pulpissimo) · [Fuentes oficiales](https://github.com/pulp-platform/pulpissimo/tree/v7.0.0/fpga/pulpissimo-nexys)
+Este procedimiento recrea la configuración de referencia de PULPissimo con 576 KiB de L2, CV32E40P, FPU activa, HWPE deshabilitado y relojes de núcleo y SoC de 10 y 5 MHz. Docker prepara las fuentes y Vivado 2024.2 en Windows genera los IP de reloj y el top para `xc7a100tcsg324-1`. Se necesita la definición de placa `digilentinc.com:nexys-a7-100t:part0:1.0` en Vivado. [Resultado de cabida del ensayo](../../docs/01_Arquitectura_y_Decisiones.md) · [Fuentes oficiales](https://github.com/pulp-platform/pulpissimo/tree/v7.0.0/fpga/pulpissimo-nexys)
 
 ## Preparar el checkout y los scripts FPGA
 
