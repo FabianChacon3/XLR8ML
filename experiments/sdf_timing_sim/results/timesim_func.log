@@ -1,0 +1,41 @@
+#-----------------------------------------------------------
+# xsim v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Mon Dec 21 07:38:36 2026
+# Process ID         : 26848
+# Current directory  : C:/Users/Fabia/AppData/Local/Temp/sdf-sim-23623267
+# Command line       : xsim.exe -log timesim_func.log -mode tcl -source {xsim.dir/sdf_func_ntc/xsim_script.tcl}
+# Log file           : C:/Users/Fabia/AppData/Local/Temp/sdf-sim-23623267/timesim_func.log
+# Journal file       : C:/Users/Fabia/AppData/Local/Temp/sdf-sim-23623267\xsim.jou
+# Running On         : FabianCh
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen AI 7 350 w/ Radeon 860M              
+# CPU Frequency      : 1996 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16233 MB
+# Swap memory        : 16233 MB
+# Total Virtual      : 32467 MB
+# Available Virtual  : 8048 MB
+#-----------------------------------------------------------
+source xsim.dir/sdf_func_ntc/xsim_script.tcl
+# xsim {sdf_func_ntc} -autoloadwcfg -tclbatch {run_func.tcl}
+Time resolution is 1 ps
+source run_func.tcl
+## run 400us
+SDF_RESET_RELEASED t=207000
+SDF_HB t=50000000 uart_tx=1 line_len=0
+SDF_HB t=100000000 uart_tx=1 line_len=12
+SDF_HB t=150000000 uart_tx=0 line_len=26
+SDF_UART: SDF_RES,err=0,vh=fac4e471,ch=8f9824ab
+SDF_HB t=200000000 uart_tx=0 line_len=1
+SDF_UART: END_SDF_VAL_OK!
+SDF_TIMING_SIM_PASS
+$finish called at time : 237665100 ps : File "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/sdf_timing_sim/xlr8ml_sdf_tb.sv" Line 57
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:33 . Memory (MB): peak = 205.691 ; gain = 0.000
+## quit
+INFO: xsimkernel Simulation Memory Usage: 266872 KB (Peak: 266872 KB), Simulation CPU Usage: 91858 ms
+INFO: [Common 17-206] Exiting xsim at Mon Dec 21 07:40:12 2026...

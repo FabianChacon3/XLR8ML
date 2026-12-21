@@ -1,0 +1,12 @@
++====================+===================+=======================================+
+| Launch Setup Clock | Launch Hold Clock | Pin                                   |
++====================+===================+=======================================+
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/at_w_active_reg/D  |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/at_w_rem_reg[0]/D  |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/at_w_rem_reg[7]/D  |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/at_w_addr_reg[8]/D |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/at_w_rem_reg[1]/D  |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/at_w_rem_reg[2]/D  |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/at_w_addr_reg[7]/D |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/at_w_rem_reg[8]/D  |
++--------------------+-------------------+---------------------------------------+

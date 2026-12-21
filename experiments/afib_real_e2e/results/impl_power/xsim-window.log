@@ -1,0 +1,58 @@
+#-----------------------------------------------------------
+# xsim v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Sat Dec 19 14:48:41 2026
+# Process ID         : 26008
+# Current directory  : C:/Users/Fabia/AppData/Local/Temp/afib-real-e2e-impl_power-83e683cc6c
+# Command line       : xsim.exe -log xsim-window.log -mode tcl -source {xsim.dir/real_power/xsim_script.tcl}
+# Log file           : C:/Users/Fabia/AppData/Local/Temp/afib-real-e2e-impl_power-83e683cc6c/xsim-window.log
+# Journal file       : C:/Users/Fabia/AppData/Local/Temp/afib-real-e2e-impl_power-83e683cc6c\xsim.jou
+# Running On         : FabianCh
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen AI 7 350 w/ Radeon 860M              
+# CPU Frequency      : 1996 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16233 MB
+# Swap memory        : 21579 MB
+# Total Virtual      : 37813 MB
+# Available Virtual  : 12970 MB
+#-----------------------------------------------------------
+source xsim.dir/real_power/xsim_script.tcl
+# xsim {real_power} -autoloadwcfg -tclbatch {capture-real-saif.tcl}
+Time resolution is 1 ps
+source capture-real-saif.tcl
+## set saif_file "real-e2e.saif"
+## set scope /xlr8ml_real_power_tb
+## add_condition -name first_write "$scope/window_start == 1" { stop }
+## run 5ms
+ stop 
+run: Time (s): cpu = 00:00:03 ; elapsed = 00:22:00 . Memory (MB): peak = 214.832 ; gain = 0.000
+## if {[get_value -radix unsigned $scope/window_start] ne "1"} {
+##     error "No AXI Conv1D start (0x0c) detected within 5ms."
+## }
+## set start [current_time]
+## open_saif $saif_file
+get_objects: Time (s): cpu = 00:06:11 ; elapsed = 00:06:23 . Memory (MB): peak = 214.832 ; gain = 0.000
+## log_saif [get_objects -r $scope/dut/*]
+## add_condition -name last_write "$scope/window_end == 1" { stop }
+## run 1.5ms
+ stop 
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:03:21 . Memory (MB): peak = 214.832 ; gain = 0.000
+## close_saif
+## puts "XLR8ML_SAIF_START=$start"
+XLR8ML_SAIF_START=4068455100 ps
+## puts "XLR8ML_SAIF_END=[current_time]"
+XLR8ML_SAIF_END=4944275100 ps
+## puts "XLR8ML_SAIF_WRITES=[get_value -radix unsigned $scope/writes]"
+XLR8ML_SAIF_WRITES=414
+## puts "XLR8ML_SAIF_READS=[get_value -radix unsigned $scope/reads]"
+XLR8ML_SAIF_READS=3781
+## puts "XLR8ML_SAIF_HIT_END=[get_value -radix unsigned $scope/window_end]"
+XLR8ML_SAIF_HIT_END=1
+## quit
+INFO: xsimkernel Simulation Memory Usage: 150384 KB (Peak: 150384 KB), Simulation CPU Usage: 1495812 ms
+INFO: [Common 17-206] Exiting xsim at Sat Dec 19 15:20:31 2026...

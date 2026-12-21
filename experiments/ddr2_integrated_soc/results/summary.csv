@@ -1,0 +1,27 @@
+metric,value,unit,notes
+part,xc7a100tcsg324-1,,Nexys A7-100T Artix-7
+cpu_clock_mhz,100.0,MHz,MMCME2_BASE CLKOUT0 (NEORV32 + AFib v2)
+mig_ui_clock_mhz,81.25,MHz,MIG ui_clk (clk_pll_i)
+wns_ns,0.177,ns,TNS=0.000 (0/50822 failing)
+whs_ns,0.032,ns,THS=0.000 (0/50820 failing)
+wpws_ns,0.206,ns,TPWS=0.000 (0/18875 failing)
+total_lut,20034,LUT,31.60% of 63400 (vs 12356 orientative sum)
+total_ff,17356,FF,13.69% of 126800
+total_bram36_eq,28.5,BRAM36,21.11% of 135 (28 RAMB36 + 1 RAMB18)
+total_dsp,84,DSP48E1,35.00% of 240
+u_soc_lut,14428,LUT,xlr8ml_nexys_top (AFib v2 + NEORV32)
+u_ddr2_lut,5089,LUT,ddr2_burst_top (MIG 4677 + DMA 411)
+u_cdc_lut,521,LUT,ddr2_axi_cdc_bridge (3x XPM async FIFO + xpm_cdc_single)
+u_cpu_rst_sync_lut,1,LUT,xpm_cdc_async_rst (reduced input CDC-1 728 -> 2)
+cdc_critical_interclk,0,paths,clk_pll_i <-> clk_100_raw (0 Critical; 161 CDC-15 Warning; 7 CDC-3 Info)
+cdc_critical_input_port,2,paths,External False Paths only (mode_i[1] and uart0_rxd_i)
+sim_in_dma_cyc,327,cyc,256 B direct DDR2 -> DMEM across CDC
+sim_seq_dma_cyc,7568,cyc,3x 4 KiB weight burst DMAs (sequential)
+sim_seq_conv_cyc,16914,cyc,3x Conv1D(L=16 16->16 K=16) CPU-measured wall cycles
+sim_seq_tot_cyc,35115,cyc,Total sequential 3-layer streaming
+sim_dbl_tot_cyc,30362,cyc,Total double-buffered ping-pong 3-layer streaming
+sim_saved_cyc,4753,cyc,13.54% E2E reduction (1.16x speedup)
+sim_hw_dma_busy_cyc,24743,cyc,Includes preload + input + 6x 4 KiB weight DMAs
+sim_hw_conv_busy_cyc,7296,cyc,6x 1216 cycles Conv1D Port B active
+sim_hw_overlap_cyc,2272,cyc,2x 1136 cycles simultaneous DMA(81.25 MHz) & Conv1D(100 MHz)
+sim_pass,1,bool,gpio=0x80000001 (hash_seq == hash_dbl = 0xa808b95d)

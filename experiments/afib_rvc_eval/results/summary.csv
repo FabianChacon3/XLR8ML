@@ -1,0 +1,3 @@
+config,isa,imem_limit_b,elf_text_rodata_b,lut,ff,bram_tiles,dsp,wns_ns,whs_ns,z_cyc_avg,inf_cyc_avg,z_err,l_err
+afib_real_e2e_baseline,RV32IM,65536,29752,11478,8988,26.5,84,0.109,0.088,307742,103686,0,0
+afib_rvc_eval,RV32IMC,32768,27636,11689,9015,26.5,84,0.071,0.083,317480,103806,0,0

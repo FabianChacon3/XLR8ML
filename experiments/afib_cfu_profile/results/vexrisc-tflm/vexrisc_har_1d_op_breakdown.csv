@@ -1,0 +1,9 @@
+op_tag,family,calls,ticks,est_cycles,pct_of_profiled,avg_ticks_per_call
+CONV_2D,Conv1D (CONV_2D),3,3594,3681454,93.86,1198.0
+MAX_POOL_2D,+Vec (ADD/POOL/MUL),3,105,107555,2.74,35.0
+FULLY_CONNECTED,Dense + Softmax,2,85,87068,2.22,42.5
+RESHAPE,Shape views / otros,7,35,35852,0.91,5.0
+EXPAND_DIMS,Shape views / otros,6,9,9219,0.24,1.5
+STRIDED_SLICE,Shape views / otros,1,1,1024,0.03,1.0
+SHAPE,Shape views / otros,1,0,0,0.0,0.0
+PACK,Shape views / otros,1,0,0,0.0,0.0

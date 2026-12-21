@@ -2,6 +2,8 @@
 
 Experimento independiente para la Nexys A7-100T. Conserva como referencia el banco que mide CPU y DMA interno de NEORV32 con transacciones de una palabra. En la revisión de NEORV32 fijada por el proyecto, el DMA interno solicita accesos individuales al bus del procesador. El motor de este experimento es RTL propio y emite las ráfagas directamente hacia la interfaz AXI4 del MIG. [Transporte DDR2 anterior](../ddr2_transport/README.md) · [Documentación del DMA de NEORV32](https://github.com/stnolting/neorv32/blob/6232d44cea38da68de3ac8e28c527fc7de2d77c4/docs/datasheet/soc_dma.adoc)
 
+> **Actualización posterior (21 dic. 2026):** la integración completa dual-clock (`NEORV32 + AFib v2 @ 100 MHz ↔ XPM CDC ↔ MIG + Burst DMA @ 81,25 MHz`) ya se enrutó y simuló en [`ddr2_integrated_soc`](../ddr2_integrated_soc/README.md): **`20.034 LUT` (`31,60 %`)**, `17.356 FF`, `28,5 BRAM`, `84 DSP`, **`WNS = +0,177 ns`**, **`WHS = +0,032 ns`**, **`0` CDC críticos entre relojes**, y doble búfer *ping-pong* multicapa con **`−13,54 %`** (`35.115 → 30.362` ciclos, `2.272` ciclos de solapamiento real DMA ‖ Conv1D).
+
 ## Arquitectura
 
 ```mermaid

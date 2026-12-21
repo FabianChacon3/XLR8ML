@@ -1,0 +1,15 @@
++====================+===================+==================================================+
+| Launch Setup Clock | Launch Hold Clock | Pin                                              |
++====================+===================+==================================================+
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/vd_pa_words_to_read_reg[11]/D |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/vd_pa_words_to_read_reg[9]/D  |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/vd_pa_words_to_read_reg[13]/D |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/vd_pa_words_to_read_reg[8]/D  |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/vd_pa_words_to_read_reg[7]/D  |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/vd_pa_words_to_read_reg[10]/D |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/vd_pa_words_to_read_reg[12]/D |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/vd_pa_words_to_read_reg[14]/D |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/vd_pa_words_to_read_reg[6]/D  |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/vd_pa_words_to_read_reg[3]/D  |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/rdata_reg[10]/D               |
++--------------------+-------------------+--------------------------------------------------+

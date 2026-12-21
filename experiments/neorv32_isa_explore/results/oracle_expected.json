@@ -1,0 +1,11 @@
+{
+  "k1_zscore_hash": "0x4ecb76f1",
+  "k2_dense_hash": "0x52b6e770",
+  "k2_dense_logits": [
+    0,
+    -17,
+    0
+  ],
+  "k3_conv1d_hash": "0x49194117",
+  "k4_vec_hash": "0x4d7705c5"
+}

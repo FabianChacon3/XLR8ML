@@ -1,0 +1,9 @@
+op_name,category,nodes,macs,mac_pct,total_bytes,arith_byte_pct,oi_op_per_byte
+CONV_2D,arithmetic,3,237568,96.59,9792,40.75,48.52
+FULLY_CONNECTED,arithmetic,2,8384,3.41,8862,36.88,1.89
+MAX_POOL_2D,arithmetic,3,0,0.0,5376,22.37,0.0
+EXPAND_DIMS,shape_view,6,0,0.0,12312,0.0,0.0
+RESHAPE,shape_view,7,0,0.0,11344,0.0,0.0
+SHAPE,shape_view,1,0,0.0,268,0.0,0.0
+STRIDED_SLICE,shape_view,1,0,0.0,28,0.0,0.0
+PACK,shape_view,1,0,0.0,16,0.0,0.0

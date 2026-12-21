@@ -1,0 +1,4 @@
+variant,test_samples,size_bytes,accuracy,f1_macro,agree_fp32_pct
+HAR_1D_FP32,2947,48280,0.9172,0.9182,100.00
+HAR_1D_TFLite_INT8,2947,23400,0.9189,0.9197,99.15
+HAR_1D_HW_INT8_zp0,2947,12070,0.9165,0.9174,99.12

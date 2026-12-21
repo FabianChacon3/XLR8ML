@@ -27,7 +27,7 @@ El lanzador compila en Docker la imagen de IMEM de 16 KiB. [build-integrated.tcl
 Los dos agentes AXI derivan del banco [`AXI-Echo` de referencia](../../experiments/axi_echo/README.md) y de [`GEMM-4x4` de referencia](../../experiments/axi_gemm/README.md). El SoC conserva un solo puente XBUS–AXI4. La ruta GEMM/VWW de placa usa el mapa base de esta réplica con el arreglo OS de 4×4. `AXI-Echo` se sintetizó como RAM distribuida. El reporte usa tiles físicos de BRAM de 36 Kib, con cada RAMB18 contado como medio tile.
 
 | Implementación enrutada | LUT | FF | Tiles BRAM | DSP | WNS / WHS (ns) | Evidencia |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
 | VWW, 16 bloques, K=8, mapeo automático | 5.767 | 3.867 | 7 | 0 | −0,450 / +0,014 | [Timing](results/vww16-auto-f939e261f5/timing-routed.rpt) · [Recursos](results/vww16-auto-f939e261f5/utilization-routed.rpt) |
 | VWW, 16 bloques, K=8, DSP | 4.199 | 3.170 | 7 | 16 | +0,909 / +0,020 | [Timing](results/vww16-dsp-e99e6f8a42/timing-routed.rpt) · [Recursos](results/vww16-dsp-e99e6f8a42/utilization-routed.rpt) · [Bitstream](results/vww16-dsp-e99e6f8a42/xlr8ml-integrated.bit) |
 | VWW INT8 segmentado, 576 bloques, K=8, DSP | 4.954 | 4.991 | 7 | 20 | +0,848 / +0,024 | [Timing](results/vww576-packed-int8-dsp-479c7d12a9/timing-routed.rpt) · [Recursos](results/vww576-packed-int8-dsp-479c7d12a9/utilization-routed.rpt) · [Bitstream](results/vww576-packed-int8-dsp-479c7d12a9/xlr8ml-integrated.bit) |
@@ -41,6 +41,8 @@ El mapeo automático incumplió setup en 23 destinos. El peor camino va de `issu
 ## Verificación funcional del top
 
 Con el mismo top de la implementación y UART rápido de simulación, Vivado XSim verificó los vectores de referencia. Los totales de ciclos de este banco se registran con la configuración de CPU del IP empaquetado. El banco original de operadores habilita multiplicación y desplazamiento rápidos y usa otra configuración de CPU.
+
+> **Nota de configuración CPU (histórica):** en [xlr8ml_nexys_top.vhd](xlr8ml_nexys_top.vhd#L104), `CPU_FAST_MUL_EN => AFIB_1D` y `CPU_FAST_SHIFT_EN => AFIB_1D` dejaron el multiplicador y el *shifter* en modo **bit-serial (lento)** para los builds de placa de `VWW` y `GEMM`, y en modo **rápido (DSP + barrel shifter)** para `AFib`. En el barrido controlado de [neorv32_isa_explore](../../experiments/neorv32_isa_explore/README.md) (`N1` vs. `N2`), esa diferencia explica un factor **`2,65×`** en el agregado de kernels enteros (**`4,42×`** en `Dense(1026→3)` y **`2,89×`** en `z-score`).
 
 | Vector | Resultado |
 | --- | --- |

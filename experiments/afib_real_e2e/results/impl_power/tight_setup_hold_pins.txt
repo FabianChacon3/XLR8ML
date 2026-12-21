@@ -1,0 +1,36 @@
++====================+===================+============================================+
+| Launch Setup Clock | Launch Hold Clock | Pin                                        |
++====================+===================+============================================+
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/rdata_reg[21]/D         |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/rdata_reg[30]/D         |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/rdata_reg[22]/D         |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/rdata_reg[1]/D          |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/operation_active_reg/D  |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/at_state_reg[0]/D       |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/rdata_reg[29]/D         |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/done_sticky_reg/D       |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/at_w_rem_reg[8]/D       |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/at_w_addr_reg[13]/D     |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/rdata_reg[31]/D         |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/at_w_rem_reg[9]/D       |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/at_w_addr_reg[0]/D      |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/rdata_reg[28]/D         |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/core_out_group_reg[1]/D |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/at_w_addr_reg[10]/D     |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/at_w_addr_reg[9]/D      |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/at_w_addr_reg[11]/D     |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/rdata_reg[24]/D         |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/core_acc_clear_reg/D    |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/at_w_addr_reg[8]/D      |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/rdata_reg[7]/D          |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/at_w_addr_reg[2]/D      |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/rdata_reg[18]/D         |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/at_w_rem_reg[10]/D      |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/at_w_rem_reg[7]/D       |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/at_w_rem_reg[4]/D       |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/at_w_rem_reg[6]/D       |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/at_active_reg/D         |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/at_w_rem_reg[3]/D       |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/at_state_reg[2]/D       |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/rdata_reg[5]/D          |
++--------------------+-------------------+--------------------------------------------+

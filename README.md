@@ -18,6 +18,8 @@ La documentación de proyecto está consolidada en [`docs/`](docs/README.md): gu
 | Encontrar un paper o verificar una cita | [Catálogo](docs/00_Proyecto_y_Guias/01_Catalogo_de_lecturas.md) · [Fichas técnicas](docs/00_Proyecto_y_Guias/02_Fichas_tecnicas.md) |
 | Ver la arquitectura y el alcance de la evidencia | [Diagrama y auditoría técnica](docs/00_Proyecto_y_Guias/04_Top_level_y_auditoria.md) |
 | Consultar el estudio de transporte AFib más reciente | [Índice del experimento](experiments/afib_vec_transport/README.md) · [Barrido mínimo CNN1 y +Vec](experiments/afib_vec_transport/README_MINIMAL_SWEEP.md) |
+| Revisar la validación ISA/SoC y la exploración de NEORV32 | [Validación del ecosistema (10/10)](experiments/ecosystem_validation/README.md) · [Exploración ISA NEORV32 (`N0–N7`)](experiments/neorv32_isa_explore/README.md) · [RISCOF local (`62/63`)](experiments/riscof_compliance/README.md) |
+| Ver las 6 evaluaciones no físicas cerradas (dic. 2026) | [Auto-Tile multicanal + `VDMEM C≥4` (`CNN4 3/3` / `HAR 6/6`)](experiments/afib_multichannel_autotile/README.md) · [`z-score` co-diseño](experiments/afib_zscore_opt/README.md) · [DDR2 dual-clock integrado](experiments/ddr2_integrated_soc/README.md) · [`RV32IMC`](experiments/afib_rvc_eval/README.md) · [Reset `xpm_cdc` + netlist gate-level](experiments/sdf_timing_sim/README.md) · [RISCOF `62/63`](experiments/riscof_compliance/README.md) |
 | Comparar las variantes de referencia | [Matriz de diseños](results/design_matrix/README.md) |
 
 ### Mapa del repositorio

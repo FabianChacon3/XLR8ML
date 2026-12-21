@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+  17208	      0	   5396	  22604	   584c	C:\Users\Fabia\AppData\Local\Temp\xlr8ml-n32exp-N6_prod_xcfu-f42d369a\firmware\main.elf

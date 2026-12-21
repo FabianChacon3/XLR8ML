@@ -1,0 +1,14 @@
+model,mode,conv_cyc,vec_or_pool_cyc,dense_cyc,total_cyc,origin,errors
+CNN1_ECG,SW_NEORV32_C,,,,20790000,medido_previo,0
+CNN1_ECG,HW_MMIO_prev,,,,922000,medido_previo,0
+CNN1_ECG,HW_AutoTile_v2,,,,103686,medido_XSim_3d3,0
+HAR_1D_IMU,SW_NEORV32_C,,,,5030000,estimado,0
+HAR_1D_IMU,HW_MMIO_prev,133584,65898,60704,260186,medido_4de6,0
+HAR_1D_IMU,HW_AutoTile_proj,,,,173000,proy_analitica,0
+HAR_1D_IMU,HW_AutoTile_v2_SWpool,26364,57356,43833,127553,medido_6de6,0
+HAR_1D_IMU,HW_AutoTile_v2_VDMEM,26349,1986,43833,72168,medido_6de6,0
+CNN4_ECG,SW_NEORV32_C,,,,195440000,estimado,0
+CNN4_ECG,HW_MMIO_prev,,,,1651000,suma_capas,0
+CNN4_ECG,HW_AutoTile_proj,,,,443000,proy_analitica,0
+CNN4_ECG,HW_AutoTile_v2_SWvec,199697,2050130,15063,2266379,medido_XSim_s0,0
+CNN4_ECG,HW_AutoTile_v2_VDMEM,199764,76607,15063,292458,medido_XSim_3d3,0

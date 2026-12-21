@@ -1,0 +1,7 @@
+run,corner,mode,lut,ff,bram36_eq,dsp,wns_ns,whs_ns,wpws_ns,total_timing_warnings,recrem_viol,ramd32_viol,ramb36_viol,uart_chars,result,notes
+sta_signoff,routed,Vivado 2024.2 STA + CDC,11463,8990,22.5,84,0.174,0.090,3.750,0,0,0,0,0,MET,"xpm_cdc_async_rst(DEST_SYNC_FF=4) + flatten_hierarchy=full; TNS=0 (0/27588); THS=0 (0/27588); CDC: All paths are Safely Timed."
+behav_control,ideal,XSim behavioral RTL,11463,8990,22.5,84,,,,,0,0,0,0,46,PASS,"SDF_RES,err=0,vh=fac4e471,ch=8f9824ab; END_SDF_VAL_OK! at 237645 ns"
+timesim_func,routed_netlist,XSim gate-level --notimingchecks,11463,8990,22.5,84,0.174,0.090,3.750,0,0,0,0,46,PASS,"Identical bit-for-bit to behavioral: SDF_RES,err=0,vh=fac4e471,ch=8f9824ab; END_SDF_VAL_OK! at 237665.1 ns (+20 ns = 2 extra sync FFs)"
+timesim_max_prev,slow (-maxdelay),XSim SDF (0ps INTERCONNECT bug),11460,9003,22.5,84,0.122,0.079,3.750,1739,18,0,1721,105,TRAP_0xF0000118,"Previous run (96 ipb lines patched); 105 spotless 5 Mbaud chars; XSim dropped cross-module INTERCONNECT to 0 ps"
+timesim_min_prev,fast (-mindelay),XSim SDF (0ps INTERCONNECT bug),11460,9003,22.5,84,0.122,0.079,3.750,6603,21,0,6532,105,TRAP_0xF0000118,"Previous run (96 ipb lines patched); identical 105 UART chars; 50 FDRE warnings from missing wire delay"
+timesim_max_flat_diag,slow (unpatched 1us),XSim SDF plain xvlog diag,11463,8990,22.5,84,0.174,0.090,3.750,597,18,576,3,0,XSIM_BUG_PROVEN,"Ref=548601ps (545000+1482 IBUF+2025 IBUF->BUFG+96 BUFG+0ps BUFG->FF); Data=548963ps (+362ps C->Q+0ps wire vs 538ps limit)"

@@ -1,0 +1,2 @@
+workload,mode,variant,cfu_en,total_cycles,latency_ms_100mhz,dense_sw_cycles,dense_cfu_cycles,dense_parity_errors,cfu_vectors,rtl_mmio_reads,rtl_mmio_writes,rtl_tiles,rtl_compute_cycles,rtl_requant_cycles,rtl_spad_in_cycles,rtl_spad_out_cycles,rtl_w_srv_cycles,rtl_r_srv_cycles,logits,hash_final
+CNN1,minimal,dmem_cfu,1,243242,2.432,83448,14869,0,8,7355,1130,467,59063,35492,7635,7187,3390,7355,"[46,1,1]",7bed1c03

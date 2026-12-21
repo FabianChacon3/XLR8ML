@@ -1,0 +1,8 @@
+compute_unit,peak_gops,link,bw_gbs,ridge_op_per_byte,ridge_mac_per_byte
+AFib-MaxEff32 (32x2),12.8000,DMEM Port B,0.4000,32.00,16.00
+AFib-MaxEff32 (32x2),12.8000,DDR2 Burst DMA (81.25 MHz),0.1733,73.84,36.92
+AFib-MaxEff32 (32x2),12.8000,AXI4 MMIO CPU,0.0159,803.75,401.88
+AFib-MaxEff16 (16x2),6.4000,DMEM Port B,0.4000,16.00,8.00
+VWW 4x4,3.2000,DMEM Port B,0.4000,8.00,4.00
+VWW 4x4,3.2000,AXI4 MMIO CPU,0.0159,200.94,100.47
+NEORV32 + Xcfu dot4,0.4000,DMEM Port A (CPU),0.4000,1.00,0.50

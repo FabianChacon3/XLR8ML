@@ -1,0 +1,14 @@
+point,family,ops,bytes,oi_op_per_byte,oi_mac_per_byte,cycles_100mhz,mac_per_cycle,achieved_gops,active_roof,roof_ceiling_gops,pct_of_active_roof,notes
+Conv1D MAC core (32x2),Conv1D,1837440,60684,30.2788,15.1394,59063,15.5549,3.1110,DMEM+AFib32,12.1115,25.69,Pure systolic compute (AFIB_RTL_DIAG compute_cycles=59063)
+Conv1D Scratchpad (uninstr.),Conv1D,1837440,60684,30.2788,15.1394,181245,5.0689,1.0138,DMEM+AFib32,12.1115,8.37,19 layers E2E incl. setup/window/requant/spad/polling (181245 cyc)
+Conv1D Scratchpad (instr.),Conv1D,1837440,60684,30.2788,15.1394,232275,3.9553,0.7911,DMEM+AFib32,12.1115,6.53,Instrumented window (dmem-final/cycles.csv=232275 cyc)
++Vec CPU (Var A),+Vec,69756,92318,0.7556,0.3778,2465133,0.0141,0.0028,DMEM,0.3022,0.94,35 non-conv ops on NEORV32 C (dmem-final/cpu)
++Vec MMIO (Var B),+Vec,69756,92318,0.7556,0.3778,1308408,0.0267,0.0053,MMIO,0.0120,44.31,"35 non-conv ops via AXI4 MMIO (instr., mmio-final)"
+"+Vec DMEM (Var C, E2E)",+Vec,69756,92318,0.7556,0.3778,50182,0.6950,0.1390,DMEM,0.3022,45.99,"35 non-conv ops via DMEM Port B (instr., dmem-final)"
+"+Vec DMEM (Var C, RTL)",+Vec,69756,92318,0.7556,0.3778,38151,0.9142,0.1828,DMEM,0.3022,60.50,Pure RTL core cycles across 35 ops (38151 cyc)
+Dense(1026->3) C scalar,Dense,6156,4107,1.4989,0.7495,83511,0.0369,0.0074,DMEM+Xcfu,0.4000,1.84,Baseline NEORV32 scalar C (dmem_baseline=83511 cyc)
+Dense(1026->3) Xcfu dot4,Dense,6156,4107,1.4989,0.7495,14869,0.2070,0.0414,DMEM+Xcfu,0.4000,10.35,NEORV32 Xcfu dot4 w/ prepacked aligned weights (14869 cyc)
+VWW 1x1 C scalar (576 blk),VWW,589824,55424,10.6420,5.3210,8850511,0.0333,0.0067,DMEM+VWW4x4,3.2000,0.21,"Full layer SW reference GCC -O3 (8,850,511 cyc)"
+VWW 1x1 AXI INT32 (576 blk),VWW,589824,239616,2.4615,1.2308,5910391,0.0499,0.0100,MMIO+VWW4x4,0.0392,25.46,Full layer AXI INT32 return w/ actual AXI bytes
+VWW 1x1 AXI INT8 pipe (576 blk),VWW,589824,166084,3.5514,1.7757,1569168,0.1879,0.0376,MMIO+VWW4x4,0.0566,66.46,Full layer pipelined INT8 requant w/ actual AXI bytes
+VWW 1x1 CFU dot4 (16 blk),VWW,16384,1664,9.8462,4.9231,174408,0.0470,0.0094,DMEM+Xcfu,0.4000,2.35,"16 blocks NEORV32 Xcfu dot4 (174,408 cyc, CPU requant)"

@@ -692,8 +692,9 @@ static __attribute__((noinline, noclone)) void copy_words_min(
         dst[i] = src[i];
 }
 
-static int conv1d_hw_min(volatile uint32_t *regs, const act_tensor_t *in, act_tensor_t *out,
-                         uint32_t len_in, uint32_t c_in, uint32_t c_out, uint32_t stride, int32_t clamp_min) {
+static int conv1d_hw_min(volatile uint32_t *regs, const act_tensor_t *in, const uint32_t *w,
+                         act_tensor_t *out, uint32_t len_in, uint32_t c_in, uint32_t c_out,
+                         uint32_t stride, int32_t clamp_min) {
     const uint32_t len_out = (len_in + stride - 1U) / stride;
     const uint32_t w_words = (KERNEL * c_in * c_out + 3U) >> 2;
     const uint32_t cin_l2 = c_in == 1U ? 0U : 1U;
@@ -704,7 +705,7 @@ static int conv1d_hw_min(volatile uint32_t *regs, const act_tensor_t *in, act_te
         regs[REG_QSHIFT + c] = (uint32_t)(-(int32_t)q_shift[c]);
     }
     regs[REG_QGLOB] = (uint32_t)(uint8_t)0 | ((uint32_t)(uint8_t)(int8_t)clamp_min << 8) | (UINT32_C(127) << 16);
-    copy_words_min(regs + REG_WEIGHT, w_buf.words, w_words);
+    copy_words_min(regs + REG_WEIGHT, w, w_words);
     __asm__ volatile ("fence" ::: "memory");
     regs[REG_SPAD_IN] = (uint32_t)(uintptr_t)in;
     regs[REG_SPAD_OUT] = (uint32_t)(uintptr_t)out;
@@ -880,21 +881,81 @@ int main(void) {
     LOG("END_AFIB_CNN4\n");
     return cnn4->errors != 0U;
 #elif defined(AFIB_MINIMAL_BENCH) && !defined(AFIB_HOST_CHECK)
+    typedef struct {
+        int32_t bias[3];
+        int32_t mult[3];
+        uint32_t shift[3];
+    } min_qparam_t;
+    typedef union {
+        int8_t bytes[MAX_W];
+        uint32_t words[MAX_W / 4];
+    } min_conv_w_t;
+    static min_conv_w_t min_conv_w[19];
+    static min_qparam_t min_qparams[29];
+
     uint32_t rng = UINT32_C(0x20261201);
     fill_i8(buf0.bytes, 2049U, &rng);
+
+    // Pre-generate all CNN1 weights and quantization parameters in DMEM before t_start
+    // so the timed window measures only inference (zero synthetic RNG overhead).
+    {
+        uint32_t wi = 0, qi = 0;
+        // Red 1
+        fill_i8(min_conv_w[wi++].bytes, KERNEL * 1U * 2U, &rng);
+        fill_qparams(2U, &rng);
+        for (uint32_t c = 0; c < 2U; ++c) { min_qparams[qi].bias[c] = q_bias[c]; min_qparams[qi].mult[c] = q_mult[c]; min_qparams[qi].shift[c] = q_shift[c]; }
+        ++qi;
+        // Red 2
+        for (uint32_t k = 0; k < 2U; ++k) {
+            fill_i8(min_conv_w[wi++].bytes, KERNEL * 2U * 2U, &rng);
+            fill_qparams(2U, &rng);
+            for (uint32_t c = 0; c < 2U; ++c) { min_qparams[qi].bias[c] = q_bias[c]; min_qparams[qi].mult[c] = q_mult[c]; min_qparams[qi].shift[c] = q_shift[c]; }
+            ++qi;
+        }
+        // 8 Blue residual blocks
+        for (uint32_t b = 0; b < 8U; ++b) {
+            fill_qparams(2U, &rng);
+            for (uint32_t c = 0; c < 2U; ++c) { min_qparams[qi].bias[c] = q_bias[c]; min_qparams[qi].mult[c] = q_mult[c]; min_qparams[qi].shift[c] = q_shift[c]; }
+            ++qi;
+            for (uint32_t k = 0; k < 2U; ++k) {
+                fill_i8(min_conv_w[wi++].bytes, KERNEL * 2U * 2U, &rng);
+                fill_qparams(2U, &rng);
+                for (uint32_t c = 0; c < 2U; ++c) { min_qparams[qi].bias[c] = q_bias[c]; min_qparams[qi].mult[c] = q_mult[c]; min_qparams[qi].shift[c] = q_shift[c]; }
+                ++qi;
+            }
+        }
+        // Head: PreAct + Dense
+        fill_qparams(2U, &rng);
+        for (uint32_t c = 0; c < 2U; ++c) { min_qparams[qi].bias[c] = q_bias[c]; min_qparams[qi].mult[c] = q_mult[c]; min_qparams[qi].shift[c] = q_shift[c]; }
+        ++qi;
+        fill_i8(w_buf.bytes, DENSE_W, &rng);
+        fill_qparams(3U, &rng);
+        for (uint32_t c = 0; c < 3U; ++c) { min_qparams[qi].bias[c] = q_bias[c]; min_qparams[qi].mult[c] = q_mult[c]; min_qparams[qi].shift[c] = q_shift[c]; }
+        ++qi;
+    }
+
+#define LOAD_MIN_QP(idx, ch) do { \
+    for (uint32_t _c = 0; _c < (ch); ++_c) { \
+        q_bias[_c] = min_qparams[(idx)].bias[_c]; \
+        q_mult[_c] = min_qparams[(idx)].mult[_c]; \
+        q_shift[_c] = min_qparams[(idx)].shift[_c]; \
+    } \
+} while (0)
+
     act_tensor_t *p_main = &buf0;
     act_tensor_t *p_next = &buf1;
     int8_t logits[3];
+    uint32_t wi = 0, qi = 0;
 
     const uint32_t t_start = cycle();
     // Red 1: (2049, 1 -> 2, s=1, ReLU)
-    fill_i8(w_buf.bytes, KERNEL * 1U * 2U, &rng);
-    fill_qparams(2U, &rng);
+    LOAD_MIN_QP(qi, 2U); ++qi;
 #ifdef AFIB_C_PURE
-    conv1d_sw(p_main->bytes, w_buf.bytes, p_next->bytes, 2049U, 1U, 2U, 1U, 0);
+    conv1d_sw(p_main->bytes, min_conv_w[wi].bytes, p_next->bytes, 2049U, 1U, 2U, 1U, 0);
 #else
-    if (conv1d_hw_min(regs, p_main, p_next, 2049U, 1U, 2U, 1U, 0)) { LOG("AFIB_MIN_ERROR,RED1\n"); return 1; }
+    if (conv1d_hw_min(regs, p_main, min_conv_w[wi].words, p_next, 2049U, 1U, 2U, 1U, 0)) { LOG("AFIB_MIN_ERROR,RED1\n"); return 1; }
 #endif
+    ++wi;
     p_main = &buf1; p_next = &buf0;
 
     // Red 2: (2049 -> 1025, 2->2)
@@ -905,20 +966,20 @@ int main(void) {
 #else
     pool_2ch_dmem_min(regs, p_main, &buf_skip, 2049U, 2U, REG_VEC_PMAX);
 #endif
-    fill_i8(w_buf.bytes, KERNEL * 2U * 2U, &rng);
-    fill_qparams(2U, &rng);
+    LOAD_MIN_QP(qi, 2U); ++qi;
 #ifdef AFIB_C_PURE
-    conv1d_sw(p_main->bytes, w_buf.bytes, p_next->bytes, 2049U, 2U, 2U, 1U, 0);
+    conv1d_sw(p_main->bytes, min_conv_w[wi].bytes, p_next->bytes, 2049U, 2U, 2U, 1U, 0);
 #else
-    if (conv1d_hw_min(regs, p_main, p_next, 2049U, 2U, 2U, 1U, 0)) return 1;
+    if (conv1d_hw_min(regs, p_main, min_conv_w[wi].words, p_next, 2049U, 2U, 2U, 1U, 0)) return 1;
 #endif
-    fill_i8(w_buf.bytes, KERNEL * 2U * 2U, &rng);
-    fill_qparams(2U, &rng);
+    ++wi;
+    LOAD_MIN_QP(qi, 2U); ++qi;
 #ifdef AFIB_C_PURE
-    conv1d_sw(p_next->bytes, w_buf.bytes, p_main->bytes, 2049U, 2U, 2U, 2U, -128);
+    conv1d_sw(p_next->bytes, min_conv_w[wi].bytes, p_main->bytes, 2049U, 2U, 2U, 2U, -128);
 #else
-    if (conv1d_hw_min(regs, p_next, p_main, 2049U, 2U, 2U, 2U, -128)) return 1;
+    if (conv1d_hw_min(regs, p_next, min_conv_w[wi].words, p_main, 2049U, 2U, 2U, 2U, -128)) return 1;
 #endif
+    ++wi;
 #if defined(AFIB_C_PURE) || (AFIB_VEC_ACCEL == 0)
     residual_add(p_main->bytes, buf_skip.bytes, p_next->bytes, 1025U * 2U);
 #elif AFIB_VEC_ACCEL == 1
@@ -940,7 +1001,7 @@ int main(void) {
 #else
         pool_2ch_dmem_min(regs, p_main, &buf_skip, cur_len, ds, REG_VEC_PMAX);
 #endif
-        fill_qparams(2U, &rng);
+        LOAD_MIN_QP(qi, 2U); ++qi;
 #if defined(AFIB_C_PURE) || (AFIB_VEC_ACCEL == 0)
         preact_relu(p_main->bytes, p_next->bytes, cur_len, 2U);
 #elif AFIB_VEC_ACCEL == 1
@@ -948,20 +1009,20 @@ int main(void) {
 #else
         preact_relu_dmem_min(regs, p_main, p_next, cur_len, 2U);
 #endif
-        fill_i8(w_buf.bytes, KERNEL * 2U * 2U, &rng);
-        fill_qparams(2U, &rng);
+        LOAD_MIN_QP(qi, 2U); ++qi;
 #ifdef AFIB_C_PURE
-        conv1d_sw(p_next->bytes, w_buf.bytes, p_main->bytes, cur_len, 2U, 2U, 1U, 0);
+        conv1d_sw(p_next->bytes, min_conv_w[wi].bytes, p_main->bytes, cur_len, 2U, 2U, 1U, 0);
 #else
-        if (conv1d_hw_min(regs, p_next, p_main, cur_len, 2U, 2U, 1U, 0)) return 1;
+        if (conv1d_hw_min(regs, p_next, min_conv_w[wi].words, p_main, cur_len, 2U, 2U, 1U, 0)) return 1;
 #endif
-        fill_i8(w_buf.bytes, KERNEL * 2U * 2U, &rng);
-        fill_qparams(2U, &rng);
+        ++wi;
+        LOAD_MIN_QP(qi, 2U); ++qi;
 #ifdef AFIB_C_PURE
-        conv1d_sw(p_main->bytes, w_buf.bytes, p_next->bytes, cur_len, 2U, 2U, 1U, -128);
+        conv1d_sw(p_main->bytes, min_conv_w[wi].bytes, p_next->bytes, cur_len, 2U, 2U, 1U, -128);
 #else
-        if (conv1d_hw_min(regs, p_main, p_next, cur_len, 2U, 2U, 1U, -128)) return 1;
+        if (conv1d_hw_min(regs, p_main, min_conv_w[wi].words, p_next, cur_len, 2U, 2U, 1U, -128)) return 1;
 #endif
+        ++wi;
 #if defined(AFIB_C_PURE) || (AFIB_VEC_ACCEL == 0)
         avgpool_2ch(p_next->bytes, p_main->bytes, cur_len, ds);
 #elif AFIB_VEC_ACCEL == 1
@@ -981,7 +1042,7 @@ int main(void) {
     }
 
     // Head: PreAct ReLU + Dense(1026 -> 3)
-    fill_qparams(2U, &rng);
+    LOAD_MIN_QP(qi, 2U); ++qi;
 #if defined(AFIB_C_PURE) || (AFIB_VEC_ACCEL == 0)
     preact_relu(p_main->bytes, p_next->bytes, 513U, 2U);
 #elif AFIB_VEC_ACCEL == 1
@@ -989,10 +1050,10 @@ int main(void) {
 #else
     preact_relu_dmem_min(regs, p_main, p_next, 513U, 2U);
 #endif
-    fill_i8(w_buf.bytes, DENSE_W, &rng);
-    fill_qparams(3U, &rng);
+    LOAD_MIN_QP(qi, 3U); ++qi;
     dense_3(p_next->bytes, w_buf.bytes, logits, 1026U);
     const uint32_t t_end = cycle();
+#undef LOAD_MIN_QP
 
     const uint32_t total_cycles = t_end - t_start;
     const uint32_t h_final = fnv1a(logits, 3U);

@@ -1,0 +1,3 @@
+stage,n_endpoints,wns_ns,fmax_est_mhz,setup_p0_1,setup_p1,setup_p5,setup_p50,setup_mean,setup_std,setup_lt_0_5,setup_lt_1_0,setup_max_lvl,whs_ns,hold_p0_1,hold_p1,hold_p5,hold_p50,hold_mean,hold_lt_0_05,hold_lt_0_10,hold_max_skew,lut,ff,bram,dsp,timing_18
+impl-before,26431,0.036,100.36,0.141,0.675,1.584,4.929,5.142,2.343,195,500,17,0.014,0.067,0.171,0.249,0.816,0.935,9,53,0.465,10382,8937,22.5,84,3
+impl-after,26387,0.157,101.60,0.374,0.759,1.553,4.719,5.050,2.356,74,493,14,0.104,0.127,0.181,0.256,0.835,0.959,0,0,0.459,10688,8940,22.5,84,0

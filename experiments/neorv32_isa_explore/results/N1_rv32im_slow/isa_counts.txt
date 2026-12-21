@@ -1,0 +1,8 @@
+march=rv32im_zicsr_zifencei
+lib=rv32im/ilp32
+ext_c_16bit=0
+ext_zba=0
+ext_zbb=0
+ext_zicond=0
+ext_xcfu=0
+ext_zfinx=0

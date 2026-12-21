@@ -1,0 +1,2857 @@
+/CFU-Playground/scripts/pyrun /CFU-Playground/proj/proj_afib_cnn4/cfu_gen.py 
+make -C /CFU-Playground/soc -f /CFU-Playground/soc/common_soc.mk litex-software
+make[1]: Entering directory '/CFU-Playground/soc'
+MAKEFLAGS=-j8 /CFU-Playground/scripts/pyrun ./common_soc.py --output-dir build/digilent_arty.proj_afib_cnn4 --csr-json build/digilent_arty.proj_afib_cnn4/csr.json --cpu-cfu  /CFU-Playground/proj/proj_afib_cnn4/cfu.v --uart-baudrate 1843200 --target digilent_arty 
+INFO:S7PLL:Creating S7PLL, [1mspeedgrade -1[0m.
+INFO:S7PLL:Registering [1mSingle Ended[0m [1mClkIn[0m of [1m100.00MHz[0m.
+INFO:S7PLL:Creating [1mClkOut0 sys[0m of [1m100.00MHz[0m (+-10000.00ppm).
+INFO:S7PLL:Creating [1mClkOut1 eth[0m of [1m25.00MHz[0m (+-10000.00ppm).
+INFO:S7PLL:Creating [1mClkOut2 sys4x[0m of [1m400.00MHz[0m (+-10000.00ppm).
+INFO:S7PLL:Creating [1mClkOut3 sys4x_dqs[0m of [1m400.00MHz[0m (+-10000.00ppm).
+INFO:S7PLL:Creating [1mClkOut4 idelay[0m of [1m200.00MHz[0m (+-10000.00ppm).
+INFO:SoC:[1m        __   _ __      _  __  [0m
+INFO:SoC:[1m       / /  (_) /____ | |/_/  [0m
+INFO:SoC:[1m      / /__/ / __/ -_)>  <    [0m
+INFO:SoC:[1m     /____/_/\__/\__/_/|_|  [0m
+INFO:SoC:[1m  Build your hardware, easily![0m
+INFO:SoC:[1m--------------------------------------------------------------------------------[0m
+INFO:SoC:[1mCreating SoC... (2026-12-19 21:43:48)[0m
+INFO:SoC:[1m--------------------------------------------------------------------------------[0m
+INFO:SoC:FPGA device : xc7a35ticsg324-1L.
+INFO:SoC:System clock: 100.000MHz.
+INFO:SoCBusHandler:Creating Bus Handler...
+INFO:SoCBusHandler:[1m32[0m-bit [1mwishbone[0m Bus, [1m4.0[0mGiB Address Space.
+INFO:SoCBusHandler:Adding [36mreserved[0m Bus Regions...
+INFO:SoCBusHandler:Bus Handler [32mcreated[0m.
+INFO:SoCCSRHandler:Creating CSR Handler...
+INFO:SoCCSRHandler:[1m32[0m-bit CSR Bus, [1m32[0m-bit Aligned, [1m16.0[0mKiB Address Space, [1m2048[0mB Paging, [1mbig[0m Ordering (Up to [1m32[0m Locations).
+INFO:SoCCSRHandler:Adding [36mreserved[0m CSRs...
+INFO:SoCCSRHandler:CSR Handler [32mcreated[0m.
+INFO:SoCIRQHandler:Creating IRQ Handler...
+INFO:SoCIRQHandler:IRQ Handler (up to [1m32[0m Locations).
+INFO:SoCIRQHandler:Adding [36mreserved[0m IRQs...
+INFO:SoCIRQHandler:IRQ Handler [32mcreated[0m.
+INFO:SoC:[1m--------------------------------------------------------------------------------[0m
+INFO:SoC:[1mInitial SoC:[0m
+INFO:SoC:[1m--------------------------------------------------------------------------------[0m
+INFO:SoC:[1m32[0m-bit [1mwishbone[0m Bus, [1m4.0[0mGiB Address Space.
+INFO:SoC:[1m32[0m-bit CSR Bus, [1m32[0m-bit Aligned, [1m16.0[0mKiB Address Space, [1m2048[0mB Paging, [1mbig[0m Ordering (Up to [1m32[0m Locations).
+INFO:SoC:IRQ Handler (up to [1m32[0m Locations).
+INFO:SoC:[1m--------------------------------------------------------------------------------[0m
+INFO:SoC:Controller [4mctrl[0m [32madded[0m.
+INFO:SoC:CPU [4mvexriscv[0m [32madded[0m.
+INFO:SoC:CPU [4mvexriscv[0m [36madding[0m IO Region [1m0[0m at [1m0x80000000[0m (Size: [1m0x80000000[0m).
+INFO:SoCBusHandler:[4mio0[0m Region [32madded[0m at Origin: [1m0x80000000[0m, Size: [1m0x80000000[0m, Mode: [1mRW[0m, Cached: [1mFalse[0m Linker: [1mFalse[0m.
+INFO:SoC:CPU [4mvexriscv[0m [36moverriding[0m [1msram[0m mapping from [1m0x01000000[0m to [1m0x10000000[0m.
+INFO:SoC:CPU [4mvexriscv[0m [36msetting[0m reset address to [1m0x00000000[0m.
+INFO:SoC:CPU [4mvexriscv[0m [36madding[0m Bus Master(s).
+INFO:SoCBusHandler:[4mcpu_bus0[0m [32madded[0m as Bus Master.
+INFO:SoCBusHandler:[4mcpu_bus1[0m [32madded[0m as Bus Master.
+INFO:SoC:CPU [4mvexriscv[0m [36madding[0m Interrupt(s).
+INFO:SoC:CPU [4mvexriscv[0m [36madding[0m SoC components.
+INFO:SoCBusHandler:[4mrom[0m Region [32madded[0m at Origin: [1m0x00000000[0m, Size: [1m0x00020000[0m, Mode: [1mR[0m, Cached: [1mTrue[0m Linker: [1mFalse[0m.
+INFO:SoCBusHandler:[4mrom[0m [32madded[0m as Bus Slave.
+INFO:SoC:RAM [1mrom[0m [32madded[0m Origin: [1m0x00000000[0m, Size: [1m0x00020000[0m, Mode: [1mR[0m, Cached: [1mTrue[0m Linker: [1mFalse[0m.
+INFO:SoCBusHandler:[4msram[0m Region [32madded[0m at Origin: [1m0x10000000[0m, Size: [1m0x00002000[0m, Mode: [1mRW[0m, Cached: [1mTrue[0m Linker: [1mFalse[0m.
+INFO:SoCBusHandler:[4msram[0m [32madded[0m as Bus Slave.
+INFO:SoC:RAM [1msram[0m [32madded[0m Origin: [1m0x10000000[0m, Size: [1m0x00002000[0m, Mode: [1mRW[0m, Cached: [1mTrue[0m Linker: [1mFalse[0m.
+INFO:SoCIRQHandler:[4muart[0m IRQ [36mallocated[0m at Location [1m0[0m.
+INFO:SoCIRQHandler:[4mtimer0[0m IRQ [36mallocated[0m at Location [1m1[0m.
+INFO:SoCBusHandler:[4mmain_ram[0m Region [32madded[0m at Origin: [1m0x40000000[0m, Size: [1m0x10000000[0m, Mode: [1mRW[0m, Cached: [1mTrue[0m Linker: [1mFalse[0m.
+INFO:SoCBusHandler:[4mmain_ram[0m [32madded[0m as Bus Slave.
+INFO:SoC:CSR Bridge [4mcsr[0m [32madded[0m.
+INFO:SoCBusHandler:[4mcsr[0m Region [32madded[0m at Origin: [1m0xf0000000[0m, Size: [1m0x00010000[0m, Mode: [1mRW[0m, Cached: [1mFalse[0m Linker: [1mFalse[0m.
+INFO:SoCBusHandler:[4mcsr[0m [32madded[0m as Bus Slave.
+INFO:SoCCSRHandler:[4mcsr[0m [32madded[0m as CSR Master.
+INFO:SoCBusHandler:Interconnect: [1mInterconnectShared[0m ([1m2[0m <-> [1m4[0m).
+INFO:SoCCSRHandler:[4mctrl[0m CSR [36mallocated[0m at Location [1m0[0m.
+INFO:SoCCSRHandler:[4mddrphy[0m CSR [36mallocated[0m at Location [1m1[0m.
+INFO:SoCCSRHandler:[4midentifier_mem[0m CSR [36mallocated[0m at Location [1m2[0m.
+INFO:SoCCSRHandler:[4mleds[0m CSR [36mallocated[0m at Location [1m3[0m.
+INFO:SoCCSRHandler:[4msdram[0m CSR [36mallocated[0m at Location [1m4[0m.
+INFO:SoCCSRHandler:[4mtimer0[0m CSR [36mallocated[0m at Location [1m5[0m.
+INFO:SoCCSRHandler:[4muart[0m CSR [36mallocated[0m at Location [1m6[0m.
+INFO:SoC:[1m--------------------------------------------------------------------------------[0m
+INFO:SoC:[1mFinalized SoC:[0m
+INFO:SoC:[1m--------------------------------------------------------------------------------[0m
+INFO:SoC:[1m32[0m-bit [1mwishbone[0m Bus, [1m4.0[0mGiB Address Space.
+IO Regions: (1)
+[4mio0[0m                 : Origin: [1m0x80000000[0m, Size: [1m0x80000000[0m, Mode: [1mRW[0m, Cached: [1mFalse[0m Linker: [1mFalse[0m
+Bus Regions: (4)
+[4mrom[0m                 : Origin: [1m0x00000000[0m, Size: [1m0x00020000[0m, Mode: [1mR[0m, Cached: [1mTrue[0m Linker: [1mFalse[0m
+[4msram[0m                : Origin: [1m0x10000000[0m, Size: [1m0x00002000[0m, Mode: [1mRW[0m, Cached: [1mTrue[0m Linker: [1mFalse[0m
+[4mmain_ram[0m            : Origin: [1m0x40000000[0m, Size: [1m0x10000000[0m, Mode: [1mRW[0m, Cached: [1mTrue[0m Linker: [1mFalse[0m
+[4mcsr[0m                 : Origin: [1m0xf0000000[0m, Size: [1m0x00010000[0m, Mode: [1mRW[0m, Cached: [1mFalse[0m Linker: [1mFalse[0m
+Bus Masters: (2)
+- [4mcpu_bus0[0m
+- [4mcpu_bus1[0m
+Bus Slaves: (4)
+- [4mrom[0m
+- [4msram[0m
+- [4mmain_ram[0m
+- [4mcsr[0m
+INFO:SoC:[1m32[0m-bit CSR Bus, [1m32[0m-bit Aligned, [1m16.0[0mKiB Address Space, [1m2048[0mB Paging, [1mbig[0m Ordering (Up to [1m32[0m Locations).
+CSR Locations: (7)
+- [4mctrl[0m           : [1m0[0m
+- [4mddrphy[0m         : [1m1[0m
+- [4midentifier_mem[0m : [1m2[0m
+- [4mleds[0m           : [1m3[0m
+- [4msdram[0m          : [1m4[0m
+- [4mtimer0[0m         : [1m5[0m
+- [4muart[0m           : [1m6[0m
+INFO:SoC:IRQ Handler (up to [1m32[0m Locations).
+IRQ Locations: (2)
+- [4muart[0m   : [1m0[0m
+- [4mtimer0[0m : [1m1[0m
+INFO:SoC:[1m--------------------------------------------------------------------------------[0m
+INFO:S7PLL:Config:
+divclk_divide : 1
+clkout0_freq  : 100.00MHz
+clkout0_divide: 16
+clkout0_phase : 0.00°
+clkout1_freq  : 25.00MHz
+clkout1_divide: 64
+clkout1_phase : 0.00°
+clkout2_freq  : 400.00MHz
+clkout2_divide: 4
+clkout2_phase : 0.00°
+clkout3_freq  : 400.00MHz
+clkout3_divide: 4
+clkout3_phase : 90.00°
+clkout4_freq  : 200.00MHz
+clkout4_divide: 8
+clkout4_phase : 0.00°
+vco           : 1600.00MHz
+clkfbout_mult : 16
+make[2]: Entering directory '/CFU-Playground/soc/build/digilent_arty.proj_afib_cnn4/software/libc'
+if [ -d "/CFU-Playground/third_party/python/litex/litex/soc/software/libc/riscv" ]; then \
+	cp /CFU-Playground/third_party/python/litex/litex/soc/software/libc/riscv/* /CFU-Playground/third_party/python/pythondata-software-picolibc/pythondata_software_picolibc/data/newlib/libc/machine/riscv/ ;\
+fi
+meson /CFU-Playground/third_party/python/pythondata-software-picolibc/pythondata_software_picolibc/data \
+	-Dmultilib=false \
+	-Dpicocrt=false \
+	-Datomic-ungetc=false \
+	-Dthread-local-storage=false \
+	-Dio-long-long=true \
+	-Dformat-default=integer \
+	-Dincludedir=picolibc/riscv64-unknown-elf/include \
+	-Dlibdir=picolibc/riscv64-unknown-elf/lib \
+	--cross-file cross.txt
+WARNING: Unknown CPU family riscv, please report this at https://github.com/mesonbuild/meson/issues/new
+The Meson build system
+Version: 0.63.99
+Source dir: /CFU-Playground/third_party/python/pythondata-software-picolibc/pythondata_software_picolibc/data
+Build dir: /CFU-Playground/soc/build/digilent_arty.proj_afib_cnn4/software/libc
+Build type: cross build
+Project name: picolibc
+Project version: 1.7.7
+C compiler for the host machine: riscv64-unknown-elf-gcc (gcc 8.3.0 "riscv64-unknown-elf-gcc (SiFive GCC 8.3.0-2020.04.1) 8.3.0")
+C linker for the host machine: riscv64-unknown-elf-gcc ld.bfd 2.32.0-2020
+C compiler for the build machine: ccache cc (gcc 11.4.0 "cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0")
+C linker for the build machine: cc ld.bfd 2.38
+Build machine cpu family: x86_64
+Build machine cpu: x86_64
+Host machine cpu family: riscv
+Host machine cpu: vexriscv
+Target machine cpu family: riscv
+Target machine cpu: vexriscv
+Compiler for C supports arguments -nostdlib: YES 
+Checking if "long double check" compiles: YES 
+Checking if "long double same as double" compiles: NO 
+Checking if "long double mantissa is 64 bits" compiles: NO 
+Checking if "long double mantissa is 113 bits" compiles: YES 
+Compiler for C supports arguments -fno-common: YES 
+Compiler for C supports arguments -frounding-math: YES 
+Compiler for C supports arguments -fsignaling-nans: YES 
+Compiler for C supports arguments -Wno-unsupported-floating-point-opt: NO 
+Compiler for C supports arguments -fno-stack-protector: YES 
+Program riscv64-unknown-elf-gcc-nm found: YES
+Program scripts/duplicate-names found: YES (/CFU-Playground/third_party/python/pythondata-software-picolibc/pythondata_software_picolibc/data/scripts/duplicate-names)
+Compiler for C supports link arguments -Wl,--defsym=_start=0: YES 
+Compiler for C supports link arguments -Wl,-alias,main,testalias: NO 
+Compiler for C supports function attribute alias: YES 
+Compiler for C supports function attribute format: YES 
+Compiler for C supports function attribute weak: YES 
+Configuring picolibc.specs using configuration
+Configuring picolibcpp.specs using configuration
+Configuring test.specs using configuration
+Configuring picolibc.ld using configuration
+Configuring picolibcpp.ld using configuration
+Compiler for C supports arguments -Werror=implicit-function-declaration: YES 
+Compiler for C supports arguments -Werror=vla: YES 
+Compiler for C supports arguments -Warray-bounds: YES 
+Compiler for C supports arguments -Wold-style-definition: YES 
+Compiler for C supports arguments -Wno-missing-braces: YES 
+Compiler for C supports arguments -Wno-implicit-int: YES 
+Compiler for C supports arguments -Wno-return-type: YES 
+Compiler for C supports arguments -Wno-unused-command-line-argument: NO 
+Checking if "packed structs may contain bitfields" compiles: YES 
+Checking if "has __builtin_mul_overflow" : links: YES 
+Checking if "supports _Complex" compiles: YES 
+Checking if "has __builtin_expect" : links: YES 
+Compiler for C supports arguments -Werror: YES 
+Checking if "attribute __alloc_size__" compiles: YES 
+Checking if "attributes constructor/destructor" compiles: YES 
+Checking if "test for __builtin_alloca" : links: YES 
+Checking if "test for __builtin_ffs" : links: YES 
+Checking if "test for __builtin_ffsl" : links: YES 
+Checking if "test for __builtin_ffsll" : links: YES 
+Checking if "test for __builtin_ctz" : links: YES 
+Checking if "test for __builtin_ctzl" : links: YES 
+Checking if "test for __builtin_ctzll" : links: YES 
+Checking if "test for __builtin_copysignl" : links: YES 
+Checking if "test for __builtin_copysign" : links: YES 
+Checking if "test for __builtin_isinfl" : links: YES 
+Checking if "test for __builtin_isinf" : links: YES 
+Checking if "test for __builtin_isnanl" : links: YES 
+Checking if "test for __builtin_isnan" : links: YES 
+Checking if "test for __builtin_finitel" : links: YES 
+Checking if "test for __builtin_isfinite" : links: YES 
+Compiler for C supports arguments -fno-tree-loop-distribute-patterns: YES 
+Checking if "no_builtin attribute" compiles: NO 
+Compiler for C supports function attribute always_inline: YES 
+Compiler for C supports function attribute gnu_inline: YES 
+Compiler for C supports arguments -fno-builtin: YES 
+Compiler for C supports arguments -ffunction-sections: YES 
+Compiler for C supports arguments -fstack-protector-all: YES 
+Compiler for C supports arguments -fstack-protector-strong: YES 
+Compiler for C supports arguments -fno-builtin-malloc: YES 
+Compiler for C supports arguments -fno-builtin-free: YES 
+Message: libc/string/memcpy.c: machine overrides generic
+Message: libc/string/memmove.S: machine overrides generic
+Message: libc/string/memset.S: machine overrides generic
+Message: libc/string/strcpy.c: machine overrides generic
+Message: libc/string/strlen.c: machine overrides generic
+Message: libc/string/strcmp.S: machine overrides generic
+Message: libc/include/sys/fenv.h: machine overrides generic
+Message: libc/include/machine/math.h: machine overrides generic
+Message: libm/math/s_fabs.c: machine overrides generic
+Message: libm/math/s_sqrt.c: machine overrides generic
+Message: libm/math/sf_fabs.c: machine overrides generic
+Message: libm/math/sf_sqrt.c: machine overrides generic
+Message: libm/common/s_finite.c: machine overrides generic
+Message: libm/common/s_copysign.c: machine overrides generic
+Message: libm/common/s_isinf.c: machine overrides generic
+Message: libm/common/s_isnan.c: machine overrides generic
+Message: libm/common/s_fma.c: machine overrides generic
+Message: libm/common/s_fmax.c: machine overrides generic
+Message: libm/common/s_fmin.c: machine overrides generic
+Message: libm/common/s_fpclassify.c: machine overrides generic
+Message: libm/common/s_lrint.c: machine overrides generic
+Message: libm/common/s_llrint.c: machine overrides generic
+Message: libm/common/s_lround.c: machine overrides generic
+Message: libm/common/s_llround.c: machine overrides generic
+Message: libm/common/sf_finite.c: machine overrides generic
+Message: libm/common/sf_copysign.c: machine overrides generic
+Message: libm/common/sf_isinf.c: machine overrides generic
+Message: libm/common/sf_isnan.c: machine overrides generic
+Message: libm/common/sf_fma.c: machine overrides generic
+Message: libm/common/sf_fmax.c: machine overrides generic
+Message: libm/common/sf_fmin.c: machine overrides generic
+Message: libm/common/sf_fpclassify.c: machine overrides generic
+Message: libm/common/sf_lrint.c: machine overrides generic
+Message: libm/common/sf_llrint.c: machine overrides generic
+Message: libm/common/sf_lround.c: machine overrides generic
+Message: libm/common/sf_llround.c: machine overrides generic
+Message: libm/fenv/feclearexcept.c: machine overrides generic
+Message: libm/fenv/fegetenv.c: machine overrides generic
+Message: libm/fenv/fegetexceptflag.c: machine overrides generic
+Message: libm/fenv/fegetround.c: machine overrides generic
+Message: libm/fenv/feholdexcept.c: machine overrides generic
+Message: libm/fenv/feraiseexcept.c: machine overrides generic
+Message: libm/fenv/fesetenv.c: machine overrides generic
+Message: libm/fenv/fesetexceptflag.c: machine overrides generic
+Message: libm/fenv/fesetround.c: machine overrides generic
+Message: libm/fenv/fetestexcept.c: machine overrides generic
+Message: libm/fenv/feupdateenv.c: machine overrides generic
+Configuring picolibc.h using configuration
+Build targets in project: 9
+NOTICE: Future-deprecated features used:
+ * 0.56.0: {'meson.source_root'}
+ * 0.58.0: {'meson.get_cross_property'}
+
+picolibc 1.7.7
+
+  User defined options
+    Cross files         : cross.txt
+    includedir          : picolibc/riscv64-unknown-elf/include
+    libdir              : picolibc/riscv64-unknown-elf/lib
+    atomic-ungetc       : false
+    format-default      : integer
+    io-long-long        : true
+    multilib            : false
+    picocrt             : false
+    thread-local-storage: false
+
+Found ninja-1.10.1 at /usr/bin/ninja
+meson compile
+[1/874] Compiling C object semihost/libsemihost.a.p/machine_riscv_semihost-riscv.s.o
+[2/874] Compiling C object semihost/libsemihost.a.p/sys_clock.c.o
+[3/874] Compiling C object semihost/libsemihost.a.p/kill.c.o
+[4/874] Compiling C object semihost/libsemihost.a.p/close.c.o
+[5/874] Compiling C object semihost/libsemihost.a.p/unlink.c.o
+[6/874] Compiling C object semihost/libsemihost.a.p/read.c.o
+[7/874] Compiling C object semihost/libsemihost.a.p/write.c.o
+[8/874] Compiling C object semihost/libsemihost.a.p/isatty.c.o
+[9/874] Compiling C object semihost/libsemihost.a.p/fstat.c.o
+[10/874] Compiling C object semihost/libsemihost.a.p/exit.c.o
+[11/874] Compiling C object semihost/libsemihost.a.p/lseek.c.o
+[12/874] Compiling C object semihost/libsemihost.a.p/sys_errno.c.o
+[13/874] Compiling C object semihost/libsemihost.a.p/open.c.o
+[14/874] Compiling C object semihost/libsemihost.a.p/gettimeofday.c.o
+[15/874] Compiling C object semihost/libsemihost.a.p/lseek64.c.o
+[16/874] Compiling C object semihost/libsemihost.a.p/sys_close.c.o
+[17/874] Compiling C object semihost/libsemihost.a.p/sys_elapsed.c.o
+[18/874] Compiling C object semihost/libsemihost.a.p/sys_get_cmdline.c.o
+[19/874] Compiling C object semihost/libsemihost.a.p/sys_flen.c.o
+[20/874] Compiling C object semihost/libsemihost.a.p/sys_getc.c.o
+[21/874] Compiling C object semihost/libsemihost.a.p/sys_exit.c.o
+[22/874] Compiling C object semihost/libsemihost.a.p/sys_heapinfo.c.o
+[23/874] Compiling C object semihost/libsemihost.a.p/sys_iserror.c.o
+[24/874] Compiling C object semihost/libsemihost.a.p/sys_exit_extended.c.o
+[25/874] Compiling C object semihost/libsemihost.a.p/sys_putc.c.o
+[26/874] Compiling C object semihost/libsemihost.a.p/sys_feature.c.o
+[27/874] Compiling C object semihost/libsemihost.a.p/sys_read.c.o
+[28/874] Compiling C object semihost/libsemihost.a.p/sys_istty.c.o
+[29/874] Compiling C object semihost/libsemihost.a.p/sys_remove.c.o
+[30/874] Compiling C object semihost/libsemihost.a.p/sys_open.c.o
+[31/874] Compiling C object semihost/libsemihost.a.p/sys_system.c.o
+[32/874] Compiling C object semihost/libsemihost.a.p/iob.c.o
+[33/874] Compiling C object semihost/libsemihost.a.p/sys_time.c.o
+[34/874] Compiling C object semihost/libsemihost.a.p/sys_tmpnam.c.o
+[35/874] Compiling C object semihost/libsemihost.a.p/sys_tickfreq.c.o
+[36/874] Compiling C object semihost/libsemihost.a.p/sys_rename.c.o
+[37/874] Compiling C object semihost/libsemihost.a.p/sys_write.c.o
+[38/874] Compiling C object newlib/libc/machine/riscv/libmachine.a.p/setjmp.S.o
+[39/874] Compiling C object semihost/libsemihost.a.p/sys_seek.c.o
+[40/874] Compiling C object newlib/libc/machine/riscv/libmachine.a.p/memmove.S.o
+[41/874] Compiling C object newlib/libc/machine/riscv/libmachine.a.p/strcpy.c.o
+[42/874] Compiling C object newlib/libc/machine/riscv/libmachine.a.p/strcmp.S.o
+[43/874] Compiling C object newlib/libc/machine/riscv/libmachine.a.p/ieeefp.c.o
+[44/874] Compiling C object newlib/libc/machine/riscv/libmachine.a.p/memcpy-asm.S.o
+[45/874] Compiling C object newlib/libc/machine/riscv/libmachine.a.p/strlen.c.o
+[46/874] Compiling C object newlib/libc/machine/riscv/libmachine.a.p/memmove-stub.c.o
+[47/874] Compiling C object dummyhost/libdummyhost.a.p/iob.c.o
+[48/874] Compiling C object newlib/libc/machine/riscv/libmachine.a.p/memcpy.c.o
+[49/874] Compiling C object newlib/libc/machine/riscv/libmachine.a.p/memset.S.o
+[50/874] Compiling C object semihost/libsemihost.a.p/sys_write0.c.o
+[51/874] Linking static target newlib/libc/machine/riscv/libmachine.a
+[52/874] Linking static target dummyhost/libdummyhost.a
+[53/874] Compiling C object newlib/libc/stdlib/libstdlib_malloc.a.p/nano-malloc-cfree.c.o
+[54/874] Compiling C object newlib/libc/stdlib/libstdlib_malloc.a.p/nano-malloc-malloc_usable_size.c.o
+[55/874] Compiling C object newlib/libc/stdlib/libstdlib_malloc.a.p/nano-malloc-calloc.c.o
+[56/874] Compiling C object newlib/libc/stdlib/libstdlib_malloc.a.p/nano-malloc-malloc_stats.c.o
+[57/874] Compiling C object newlib/libc/stdlib/libstdlib_malloc.a.p/nano-malloc-pvalloc.c.o
+[58/874] Compiling C object newlib/libc/stdlib/libstdlib_malloc.a.p/nano-malloc-mallopt.c.o
+[59/874] Compiling C object newlib/libc/stdlib/libstdlib_malloc.a.p/nano-malloc-mallinfo.c.o
+[60/874] Linking static target semihost/libsemihost.a
+[61/874] Compiling C object newlib/libc/stdlib/libstdlib_malloc.a.p/nano-malloc-getpagesize.c.o
+[62/874] Linking static target newlib/libm/libmpart.a
+[63/874] Compiling C object newlib/libc/stdlib/libstdlib_malloc.a.p/nano-malloc-malloc.c.o
+[64/874] Compiling C object newlib/libc/stdlib/libstdlib_malloc.a.p/nano-malloc-memalign.c.o
+[65/874] Compiling C object newlib/libm.a.p/empty.c.o
+[66/874] Compiling C object newlib/libc/stdlib/libstdlib_malloc.a.p/nano-malloc-free.c.o
+[67/874] Compiling C object newlib/libc/stdlib/libstdlib_malloc.a.p/nano-malloc-valloc.c.o
+[68/874] Compiling C object newlib/libc.a.p/libc_ctype_iswspace.c.o
+[69/874] Compiling C object newlib/libc/stdlib/libstdlib_malloc.a.p/nano-malloc-posix_memalign.c.o
+[70/874] Compiling C object newlib/libc.a.p/libc_argz_argz_add.c.o
+[71/874] Compiling C object newlib/libc.a.p/libc_argz_argz_add_sep.c.o
+[72/874] Compiling C object newlib/libc.a.p/libc_argz_argz_count.c.o
+[73/874] Compiling C object newlib/libc.a.p/libc_argz_argz_delete.c.o
+[74/874] Compiling C object newlib/libc/stdlib/libstdlib_malloc.a.p/nano-malloc-realloc.c.o
+[75/874] Compiling C object newlib/libc.a.p/libc_ctype_iswspace_l.c.o
+[76/874] Linking static target newlib/libc/stdlib/libstdlib_malloc.a
+[77/874] Compiling C object newlib/libc.a.p/libc_argz_argz_append.c.o
+[78/874] Compiling C object newlib/libc.a.p/libc_argz_argz_insert.c.o
+[79/874] Linking static target newlib/libc/libcpart.a
+[80/874] Compiling C object newlib/libc.a.p/libc_argz_argz_create_sep.c.o
+[81/874] Compiling C object newlib/libc.a.p/libc_argz_buf_findstr.c.o
+[82/874] Compiling C object newlib/libc.a.p/libc_argz_argz_extract.c.o
+[83/874] Compiling C object newlib/libc.a.p/libc_argz_argz_stringify.c.o
+[84/874] Compiling C object newlib/libc.a.p/libc_argz_argz_next.c.o
+[85/874] Compiling C object newlib/libc.a.p/libc_argz_envz_get.c.o
+[86/874] Compiling C object newlib/libc.a.p/libc_argz_envz_entry.c.o
+[87/874] Compiling C object newlib/libc.a.p/libc_argz_argz_create.c.o
+[88/874] Compiling C object newlib/libc.a.p/libc_ctype_isalnum.c.o
+[89/874] Compiling C object newlib/libc.a.p/libc_argz_argz_replace.c.o
+[90/874] Compiling C object newlib/libc.a.p/libc_ctype_isalpha_l.c.o
+[91/874] Compiling C object newlib/libc.a.p/libc_argz_envz_add.c.o
+[92/874] Compiling C object newlib/libc.a.p/libc_ctype_iscntrl.c.o
+[93/874] Compiling C object newlib/libc.a.p/libc_argz_envz_strip.c.o
+[94/874] Compiling C object newlib/libc.a.p/libc_argz_envz_remove.c.o
+[95/874] Compiling C object newlib/libc.a.p/libc_argz_envz_merge.c.o
+[96/874] Compiling C object newlib/libc.a.p/libc_ctype_ctype_.c.o
+[97/874] Compiling C object newlib/libc.a.p/libc_ctype_isalpha.c.o
+[98/874] Compiling C object newlib/libc.a.p/libc_ctype_isascii_l.c.o
+[99/874] Compiling C object newlib/libc.a.p/libc_ctype_isalnum_l.c.o
+[100/874] Compiling C object newlib/libc.a.p/libc_ctype_isblank_l.c.o
+[101/874] Compiling C object newlib/libc.a.p/libc_ctype_isascii.c.o
+[102/874] Compiling C object newlib/libc.a.p/libc_ctype_isblank.c.o
+[103/874] Compiling C object newlib/libc.a.p/libc_ctype_categories.c.o
+[104/874] Compiling C object newlib/libc.a.p/libc_ctype_iscntrl_l.c.o
+[105/874] Compiling C object newlib/libc.a.p/libc_ctype_islower_l.c.o
+[106/874] Compiling C object newlib/libc.a.p/libc_ctype_isupper.c.o
+[107/874] Compiling C object newlib/libc.a.p/libc_ctype_isprint.c.o
+[108/874] Compiling C object newlib/libc.a.p/libc_ctype_islower.c.o
+[109/874] Compiling C object newlib/libc.a.p/libc_ctype_ispunct.c.o
+[110/874] Compiling C object newlib/libc.a.p/libc_ctype_isspace.c.o
+[111/874] Compiling C object newlib/libc.a.p/libc_ctype_ispunct_l.c.o
+[112/874] Compiling C object newlib/libc.a.p/libc_ctype_isdigit.c.o
+[113/874] Compiling C object newlib/libc.a.p/libc_ctype_isdigit_l.c.o
+[114/874] Compiling C object newlib/libc.a.p/libc_ctype_isprint_l.c.o
+[115/874] Compiling C object newlib/libc.a.p/libc_ctype_isspace_l.c.o
+[116/874] Compiling C object newlib/libc.a.p/libc_ctype_iswblank.c.o
+[117/874] Compiling C object newlib/libc.a.p/libc_ctype_isupper_l.c.o
+[118/874] Compiling C object newlib/libc.a.p/libc_ctype_iswalnum.c.o
+[119/874] Compiling C object newlib/libc.a.p/libc_ctype_iswdigit.c.o
+[120/874] Compiling C object newlib/libc.a.p/libc_ctype_iswalnum_l.c.o
+[121/874] Compiling C object newlib/libc.a.p/libc_ctype_iswalpha.c.o
+[122/874] Compiling C object newlib/libc.a.p/libc_ctype_iswcntrl.c.o
+[123/874] Compiling C object newlib/libc.a.p/libc_ctype_iswcntrl_l.c.o
+[124/874] Compiling C object newlib/libc.a.p/libc_ctype_iswblank_l.c.o
+[125/874] Compiling C object newlib/libc.a.p/libc_ctype_iswgraph.c.o
+[126/874] Compiling C object newlib/libc.a.p/libc_ctype_iswdigit_l.c.o
+[127/874] Compiling C object newlib/libc.a.p/libc_ctype_iswalpha_l.c.o
+[128/874] Compiling C object newlib/libc.a.p/libc_ctype_iswctype.c.o
+[129/874] Compiling C object newlib/libc.a.p/libc_ctype_iswlower_l.c.o
+[130/874] Compiling C object newlib/libc.a.p/libc_ctype_iswctype_l.c.o
+[131/874] Compiling C object newlib/libc.a.p/libc_ctype_iswpunct.c.o
+[132/874] Compiling C object newlib/libc.a.p/libc_ctype_iswgraph_l.c.o
+[133/874] Compiling C object newlib/libc.a.p/libc_ctype_iswlower.c.o
+[134/874] Compiling C object newlib/libc.a.p/libc_ssp_snprintf_chk.c.o
+[135/874] Compiling C object newlib/libc.a.p/libc_ctype_iswprint.c.o
+[136/874] Compiling C object newlib/libc.a.p/libc_stdlib_atol.c.o
+[137/874] Compiling C object newlib/libc.a.p/libc_ctype_iswprint_l.c.o
+[138/874] Compiling C object newlib/libc.a.p/libc_ctype_iswxdigit.c.o
+[139/874] Compiling C object newlib/libc.a.p/libc_stdlib_atoff.c.o
+[140/874] Compiling C object newlib/libc.a.p/libc_ctype_isxdigit.c.o
+[141/874] Compiling C object newlib/libc.a.p/libc_ctype_iswxdigit_l.c.o
+[142/874] Compiling C object newlib/libc.a.p/libc_ctype_iswupper.c.o
+[143/874] Compiling C object newlib/libc.a.p/libc_ctype_isxdigit_l.c.o
+[144/874] Compiling C object newlib/libc.a.p/libc_ctype_tolower.c.o
+[145/874] Compiling C object newlib/libc.a.p/libc_ctype_jp2uc.c.o
+[146/874] Compiling C object newlib/libc.a.p/libc_ctype_iswupper_l.c.o
+[147/874] Compiling C object newlib/libc.a.p/libc_ctype_towctrans.c.o
+[148/874] Compiling C object newlib/libc.a.p/libc_ctype_iswpunct_l.c.o
+[149/874] Compiling C object newlib/libc.a.p/libc_ctype_toupper.c.o
+[150/874] Compiling C object newlib/libc.a.p/libc_ctype_toascii.c.o
+[151/874] Compiling C object newlib/libc.a.p/libc_ctype_toascii_l.c.o
+[152/874] Compiling C object newlib/libc.a.p/libc_ctype_toupper_l.c.o
+[153/874] Compiling C object newlib/libc.a.p/libc_ctype_tolower_l.c.o
+[154/874] Compiling C object newlib/libc.a.p/libc_ctype_wctype_l.c.o
+[155/874] Compiling C object newlib/libc.a.p/libc_ctype_towlower.c.o
+[156/874] Compiling C object newlib/libc.a.p/libc_ctype_towlower_l.c.o
+[157/874] Compiling C object newlib/libc.a.p/libc_ctype_towupper_l.c.o
+[158/874] Compiling C object newlib/libc.a.p/libc_ctype_towupper.c.o
+[159/874] Compiling C object newlib/libc.a.p/libc_ctype_wctrans_l.c.o
+[160/874] Compiling C object newlib/libc.a.p/libc_errno_errno.c.o
+[161/874] Compiling C object newlib/libc.a.p/libc_ctype_wctrans.c.o
+[162/874] Compiling C object newlib/libc.a.p/libc_iconv_ces_cesbi.c.o
+[163/874] Compiling C object newlib/libc.a.p/libc_ctype_wctype.c.o
+[164/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_ccsbi.c.o
+[165/874] Compiling C object newlib/libc.a.p/libc_ctype_towctrans_l.c.o
+[166/874] Compiling C object newlib/libc.a.p/libc_iconv_ces_ucs-4-internal.c.o
+[167/874] Compiling C object newlib/libc.a.p/libc_iconv_ces_us-ascii.c.o
+[168/874] Compiling C object newlib/libc.a.p/libc_iconv_ces_ucs-2-internal.c.o
+[169/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_cp775.c.o
+[170/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_iso_8859_10.c.o
+[171/874] Compiling C object newlib/libc.a.p/libc_iconv_ces_table-pcs.c.o
+[172/874] Compiling C object newlib/libc.a.p/libc_iconv_ces_ucs-2.c.o
+[173/874] Compiling C object newlib/libc.a.p/libc_iconv_ces_ucs-4.c.o
+[174/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_iso_8859_14.c.o
+[175/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_iso_8859_15.c.o
+[176/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_cns11643_plane2.c.o
+[177/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_iso_8859_13.c.o
+[178/874] Compiling C object newlib/libc.a.p/libc_iconv_ces_utf-8.c.o
+[179/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_cp850.c.o
+[180/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_iso_8859_11.c.o
+[181/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_iso_8859_4.c.o
+[182/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_cp855.c.o
+[183/874] Compiling C object newlib/libc.a.p/libc_iconv_ces_euc.c.o
+[184/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_cns11643_plane14.c.o
+[185/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_cp852.c.o
+[186/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_big5.c.o
+[187/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_iso_8859_1.c.o
+[188/874] Compiling C object newlib/libc.a.p/libc_iconv_ces_utf-16.c.o
+[189/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_iso_8859_2.c.o
+[190/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_iso_8859_3.c.o
+[191/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_cns11643_plane1.c.o
+[192/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_cp866.c.o
+[193/874] Compiling C object newlib/libc.a.p/libc_iconv_ces_table.c.o
+[194/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_iso_8859_7.c.o
+[195/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_iso_ir_111.c.o
+[196/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_iso_8859_5.c.o
+[197/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_iso_8859_9.c.o
+[198/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_jis_x0201_1976.c.o
+[199/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_iso_8859_6.c.o
+[200/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_koi8_r.c.o
+[201/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_iso_8859_8.c.o
+[202/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_koi8_u.c.o
+[203/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_koi8_ru.c.o
+[204/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_win_1250.c.o
+[205/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_koi8_uni.c.o
+[206/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_win_1251.c.o
+[207/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_win_1254.c.o
+[208/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_win_1256.c.o
+[209/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_win_1253.c.o
+[210/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_win_1252.c.o
+[211/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_win_1257.c.o
+[212/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_win_1255.c.o
+[213/874] Compiling C object newlib/libc.a.p/libc_iconv_lib_aliasesbi.c.o
+[214/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_win_1258.c.o
+[215/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_jis_x0208_1990.c.o
+[216/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_jis_x0212_1990.c.o
+[217/874] Compiling C object newlib/libc.a.p/libc_iconv_lib_iconvnls.c.o
+[218/874] Compiling C object newlib/libc.a.p/libc_misc_ffs.c.o
+[219/874] Compiling C object newlib/libc.a.p/libc_iconv_lib_nullconv.c.o
+[220/874] Compiling C object newlib/libc.a.p/libc_misc_fini.c.o
+[221/874] Compiling C object newlib/libc.a.p/libc_iconv_ccs_ksx1001.c.o
+[222/874] Compiling C object newlib/libc.a.p/libc_misc_lock.c.o
+[223/874] Compiling C object newlib/libc.a.p/libc_misc_init.c.o
+[224/874] Compiling C object newlib/libc.a.p/libc_misc_unctrl.c.o
+[225/874] Compiling C object newlib/libc.a.p/libc_iconv_lib_aliasesi.c.o
+[226/874] Compiling C object newlib/libc.a.p/libc_posix_basename.c.o
+[227/874] Compiling C object newlib/libc.a.p/libc_posix_dirname.c.o
+[228/874] Compiling C object newlib/libc.a.p/libc_search_bsearch.c.o
+[229/874] Compiling C object newlib/libc.a.p/libc_iconv_lib_iconv.c.o
+[230/874] Compiling C object newlib/libc.a.p/libc_misc___dprintf.c.o
+[231/874] Compiling C object newlib/libc.a.p/libc_search_hash_log2.c.o
+[232/874] Compiling C object newlib/libc.a.p/libc_posix_regfree.c.o
+[233/874] Compiling C object newlib/libc.a.p/libc_posix_regerror.c.o
+[234/874] Compiling C object newlib/libc.a.p/libc_posix_fnmatch.c.o
+[235/874] Compiling C object newlib/libc.a.p/libc_iconv_lib_ucsconv.c.o
+[236/874] Compiling C object newlib/libc.a.p/libc_search_hash_func.c.o
+[237/874] Compiling C object newlib/libc.a.p/libc_ssp_stpcpy_chk.c.o
+[238/874] Compiling C object newlib/libc.a.p/libc_ssp_memset_chk.c.o
+[239/874] Compiling C object newlib/libc.a.p/libc_ssp_mempcpy_chk.c.o
+[240/874] Compiling C object newlib/libc.a.p/libc_search_hcreate.c.o
+[241/874] Compiling C object newlib/libc.a.p/libc_search_tdestroy.c.o
+[242/874] Compiling C object newlib/libc.a.p/libc_search_bsd_qsort_r.c.o
+[243/874] Compiling C object newlib/libc.a.p/libc_search_hcreate_r.c.o
+[244/874] Compiling C object newlib/libc.a.p/libc_search_hash_buf.c.o
+[245/874] Compiling C object newlib/libc.a.p/libc_search_tdelete.c.o
+[246/874] Compiling C object newlib/libc.a.p/libc_search_tfind.c.o
+[247/874] Compiling C object newlib/libc.a.p/libc_search_tsearch.c.o
+[248/874] Compiling C object newlib/libc.a.p/libc_search_twalk.c.o
+[249/874] Compiling C object newlib/libc.a.p/libc_ssp_chk_fail.c.o
+[250/874] Compiling C object newlib/libc.a.p/libc_signal_sig2str.c.o
+[251/874] Compiling C object newlib/libc.a.p/libc_signal_psignal.c.o
+[252/874] Compiling C object newlib/libc.a.p/libc_search_qsort_r.c.o
+[253/874] Compiling C object newlib/libc.a.p/libc_ssp_gets_chk.c.o
+[254/874] Compiling C object newlib/libc.a.p/libc_ssp_memcpy_chk.c.o
+[255/874] Compiling C object newlib/libc.a.p/libc_signal_signal.c.o
+[256/874] Compiling C object newlib/libc.a.p/libc_ssp_memmove_chk.c.o
+[257/874] Compiling C object newlib/libc.a.p/libc_search_qsort.c.o
+[258/874] Compiling C object newlib/libc.a.p/libc_tinystdio_filestrput.c.o
+[259/874] Compiling C object newlib/libc.a.p/libc_ssp_sprintf_chk.c.o
+[260/874] Compiling C object newlib/libc.a.p/libc_search_hash_bigkey.c.o
+[261/874] Compiling C object newlib/libc.a.p/libc_ssp_vsnprintf_chk.c.o
+[262/874] Compiling C object newlib/libc.a.p/libc_ssp_strcpy_chk.c.o
+[263/874] Compiling C object newlib/libc.a.p/libc_ssp_stack_protector.c.o
+[264/874] Compiling C object newlib/libc.a.p/libc_tinystdio_filestrputalloc.c.o
+[265/874] Compiling C object newlib/libc.a.p/libc_ssp_vsprintf_chk.c.o
+[266/874] Compiling C object newlib/libc.a.p/libc_ssp_stpncpy_chk.c.o
+[267/874] Compiling C object newlib/libc.a.p/libc_tinystdio_fmemopen.c.o
+[268/874] Compiling C object newlib/libc.a.p/libc_ssp_strcat_chk.c.o
+[269/874] Compiling C object newlib/libc.a.p/libc_ssp_strncpy_chk.c.o
+[270/874] Compiling C object newlib/libc.a.p/libc_stdlib_atof.c.o
+[271/874] Compiling C object newlib/libc.a.p/libc_ssp_strncat_chk.c.o
+[272/874] Compiling C object newlib/libc.a.p/libc_stdlib_abs.c.o
+[273/874] Compiling C object newlib/libc.a.p/libc_stdlib_abort.c.o
+[274/874] Compiling C object newlib/libc.a.p/libc_stdlib_aligned_alloc.c.o
+[275/874] Compiling C object newlib/libc.a.p/libc_stdlib_a64l.c.o
+[276/874] Compiling C object newlib/libc.a.p/libc_stdlib_assert.c.o
+[277/874] Compiling C object newlib/libc.a.p/libc_stdlib_atoi.c.o
+[278/874] Compiling C object newlib/libc.a.p/libc_stdlib_atoll.c.o
+[279/874] Compiling C object newlib/libc.a.p/libc_stdlib_div.c.o
+[280/874] Compiling C object newlib/libc.a.p/libc_stdlib_arc4random_uniform.c.o
+[281/874] Compiling C object newlib/libc.a.p/libc_tinystdio_vscanf.c.o
+[282/874] Compiling C object newlib/libc.a.p/libc_tinystdio_vprintf.c.o
+[283/874] Compiling C object newlib/libc.a.p/libc_stdlib_btowc.c.o
+[284/874] Compiling C object newlib/libc.a.p/libc_stdlib_environ.c.o
+[285/874] Compiling C object newlib/libc.a.p/libc_stdlib__Exit.c.o
+[286/874] Compiling C object newlib/libc.a.p/libc_stdlib_erand48.c.o
+[287/874] Compiling C object newlib/libc.a.p/libc_stdlib_drand48.c.o
+[288/874] Compiling C object newlib/libc.a.p/libc_stdlib_eprintf.c.o
+[289/874] Compiling C object newlib/libc.a.p/libc_stdlib_imaxabs.c.o
+[290/874] Compiling C object newlib/libc.a.p/libc_stdlib_getenv_r.c.o
+[291/874] Compiling C object newlib/libc.a.p/libc_stdlib_getenv.c.o
+[292/874] Compiling C object newlib/libc.a.p/libc_stdlib_getsubopt.c.o
+[293/874] Compiling C object newlib/libc.a.p/libc_stdlib_mbrlen.c.o
+[294/874] Compiling C object newlib/libc.a.p/libc_search_hash_page.c.o
+[295/874] Compiling C object newlib/libc.a.p/libc_stdlib_mbsrtowcs.c.o
+[296/874] Compiling C object newlib/libc.a.p/libc_stdlib_mbsnrtowcs.c.o
+[297/874] Compiling C object newlib/libc.a.p/libc_stdlib_imaxdiv.c.o
+[298/874] Compiling C object newlib/libc.a.p/libc_search_hash.c.o
+[299/874] Compiling C object newlib/libc.a.p/libc_stdlib_mbrtowc.c.o
+[300/874] Compiling C object newlib/libc.a.p/libc_stdlib_itoa.c.o
+[301/874] Compiling C object newlib/libc.a.p/libc_stdlib_jrand48.c.o
+[302/874] Compiling C object newlib/libc.a.p/libc_stdlib_l64a.c.o
+[303/874] Compiling C object newlib/libc.a.p/libc_stdlib_labs.c.o
+[304/874] Compiling C object newlib/libc.a.p/libc_stdlib_llabs.c.o
+[305/874] Compiling C object newlib/libc.a.p/libc_stdlib_lcong48.c.o
+[306/874] Compiling C object newlib/libc.a.p/libc_stdlib_ldiv.c.o
+[307/874] Compiling C object newlib/libc.a.p/libc_stdlib_arc4random.c.o
+[308/874] Compiling C object newlib/libc.a.p/libc_stdlib_lldiv.c.o
+[309/874] Compiling C object newlib/libc.a.p/libc_stdlib_lrand48.c.o
+[310/874] Compiling C object newlib/libc.a.p/libc_stdlib_mbsinit.c.o
+[311/874] Compiling C object newlib/libc.a.p/libc_stdlib_mblen.c.o
+[312/874] Compiling C object newlib/libc.a.p/libc_stdlib_mbtowc.c.o
+[313/874] Compiling C object newlib/libc.a.p/libc_tinystdio_vfiscanf.c.o
+[314/874] Compiling C object newlib/libc.a.p/libc_stdlib_mbtowc_r.c.o
+[315/874] Compiling C object newlib/libc.a.p/libc_stdlib_mbstowcs.c.o
+[316/874] Compiling C object newlib/libc.a.p/libc_stdlib_mrand48.c.o
+[317/874] Compiling C object newlib/libc.a.p/libc_stdlib_putenv.c.o
+[318/874] Compiling C object newlib/libc.a.p/libc_stdlib_rand48.c.o
+[319/874] Compiling C object newlib/libc.a.p/libc_stdlib_mstats.c.o
+[320/874] Compiling C object newlib/libc.a.p/libc_stdlib_nrand48.c.o
+[321/874] Compiling C object newlib/libc.a.p/libc_stdlib_reallocf.c.o
+[322/874] Compiling C object newlib/libc.a.p/libc_stdlib_random.c.o
+[323/874] Compiling C object newlib/libc.a.p/libc_stdlib_rpmatch.c.o
+[324/874] Compiling C object newlib/libc.a.p/libc_stdlib_getopt.c.o
+[325/874] Compiling C object newlib/libc.a.p/libc_stdlib_rand.c.o
+[326/874] Compiling C object newlib/libc.a.p/libc_stdlib_reallocarray.c.o
+[327/874] Compiling C object newlib/libc.a.p/libc_stdlib_rand_r.c.o
+[328/874] Compiling C object newlib/libc.a.p/libc_stdlib_srand.c.o
+[329/874] Compiling C object newlib/libc.a.p/libc_stdlib_srand48.c.o
+[330/874] Compiling C object newlib/libc.a.p/libc_stdlib_seed48.c.o
+[331/874] Compiling C object newlib/libc.a.p/libc_stdlib_sb_charsets.c.o
+[332/874] Compiling C object newlib/libc.a.p/libc_stdlib_srandom.c.o
+[333/874] Compiling C object newlib/libc.a.p/libc_stdlib_utoa.c.o
+[334/874] Compiling C object newlib/libc.a.p/libc_stdlib_setenv.c.o
+[335/874] Compiling C object newlib/libc.a.p/libc_stdlib_wcsnrtombs.c.o
+[336/874] Compiling C object newlib/libc.a.p/libc_stdlib_strtoimax.c.o
+[337/874] Compiling C object newlib/libc.a.p/libc_stdlib_strtoumax.c.o
+[338/874] Compiling C object newlib/libc.a.p/libc_stdlib_system.c.o
+[339/874] Compiling C object newlib/libc.a.p/libc_stdlib_strtoul.c.o
+[340/874] Compiling C object newlib/libc.a.p/libc_stdlib_wcrtomb.c.o
+[341/874] Compiling C object newlib/libc.a.p/libc_stdlib_strtol.c.o
+[342/874] Compiling C object newlib/libc.a.p/libc_stdlib_strtoll.c.o
+[343/874] Compiling C object newlib/libc.a.p/libc_tinystdio_vfscanff.c.o
+[344/874] Compiling C object newlib/libc.a.p/libc_stdlib_wcsrtombs.c.o
+[345/874] Compiling C object newlib/libc.a.p/libc_stdlib_strtoull.c.o
+[346/874] Compiling C object newlib/libc.a.p/libc_string_flsl.c.o
+[347/874] Compiling C object newlib/libc.a.p/libc_string_fls.c.o
+[348/874] Compiling C object newlib/libc.a.p/libc_stdlib_wcstod.c.o
+[349/874] Compiling C object newlib/libc.a.p/libc_stdlib_wcstoimax.c.o
+[350/874] Compiling C object newlib/libc.a.p/libc_stdlib_wcstombs.c.o
+[351/874] Compiling C object newlib/libc.a.p/libc_stdlib_wcstoull.c.o
+[352/874] Compiling C object newlib/libc.a.p/libc_string_explicit_bzero.c.o
+[353/874] Compiling C object newlib/libc.a.p/libc_string_ffsl.c.o
+[354/874] Compiling C object newlib/libc.a.p/libc_stdlib_wcstol.c.o
+[355/874] Compiling C object newlib/libc.a.p/libc_stdlib_wcstoul.c.o
+[356/874] Compiling C object newlib/libc.a.p/libc_stdlib_wcstoll.c.o
+[357/874] Compiling C object newlib/libc.a.p/libc_stdlib_pico-cxa-atexit.c.o
+[358/874] Compiling C object newlib/libc.a.p/libc_stdlib_pico-exit.c.o
+[359/874] Compiling C object newlib/libc.a.p/libc_stdlib_pico-atexit.c.o
+[360/874] Compiling C object newlib/libc.a.p/libc_string_bcmp.c.o
+[361/874] Compiling C object newlib/libc.a.p/libc_stdlib_wctomb_r.c.o
+[362/874] Compiling C object newlib/libc.a.p/libc_stdlib_wctomb.c.o
+[363/874] Compiling C object newlib/libc.a.p/libc_string_bcopy.c.o
+[364/874] Compiling C object newlib/libc.a.p/libc_string_bzero.c.o
+[365/874] Compiling C object newlib/libc.a.p/libc_stdlib_wctob.c.o
+[366/874] Compiling C object newlib/libc.a.p/libc_string_ffsll.c.o
+[367/874] Compiling C object newlib/libc.a.p/libc_string_mempcpy.c.o
+[368/874] Compiling C object newlib/libc.a.p/libc_string_memmem.c.o
+[369/874] Compiling C object newlib/libc.a.p/libc_string_flsll.c.o
+[370/874] Compiling C object newlib/libc.a.p/libc_stdlib_pico-onexit.c.o
+[371/874] Compiling C object newlib/libc.a.p/libc_string_memccpy.c.o
+[372/874] Compiling C object newlib/libc.a.p/libc_stdlib_wcstoumax.c.o
+[373/874] Compiling C object newlib/libc.a.p/libc_string_gnu_basename.c.o
+[374/874] Compiling C object newlib/libc.a.p/libc_string_index.c.o
+[375/874] Compiling C object newlib/libc.a.p/libc_string_memcmp.c.o
+[376/874] Compiling C object newlib/libc.a.p/libc_string_strcoll.c.o
+[377/874] Compiling C object newlib/libc.a.p/libc_string_memchr.c.o
+[378/874] Compiling C object newlib/libc.a.p/libc_string_strdup.c.o
+[379/874] Compiling C object newlib/libc.a.p/libc_string_rawmemchr.c.o
+[380/874] Compiling C object newlib/libc.a.p/libc_posix_regexec.c.o
+[381/874] Compiling C object newlib/libc.a.p/libc_string_memrchr.c.o
+[382/874] Compiling C object newlib/libc.a.p/libc_string_stpcpy.c.o
+[383/874] Compiling C object newlib/libc.a.p/libc_string_rindex.c.o
+[384/874] Compiling C object newlib/libc.a.p/libc_tinystdio_vfprintff.c.o
+[385/874] Compiling C object newlib/libc.a.p/libc_string_strcasecmp.c.o
+[386/874] Compiling C object newlib/libc.a.p/libc_string_stpncpy.c.o
+[387/874] Compiling C object newlib/libc.a.p/libc_string_strcasecmp_l.c.o
+[388/874] Compiling C object newlib/libc.a.p/libc_string_strchrnul.c.o
+[389/874] Compiling C object newlib/libc.a.p/libc_string_strerror.c.o
+[390/874] Compiling C object newlib/libc.a.p/libc_string_strchr.c.o
+[391/874] Compiling C object newlib/libc.a.p/libc_string_strcspn.c.o
+[392/874] Compiling C object newlib/libc.a.p/libc_string_strcoll_l.c.o
+[393/874] Compiling C object newlib/libc.a.p/libc_string_strcat.c.o
+[394/874] Compiling C object newlib/libc.a.p/libc_string_strcasestr.c.o
+[395/874] Compiling C object newlib/libc.a.p/libc_string_strspn.c.o
+[396/874] Compiling C object newlib/libc.a.p/libc_string_strerror_r.c.o
+[397/874] Compiling C object newlib/libc.a.p/libc_string_strupr.c.o
+[398/874] Compiling C object newlib/libc.a.p/libc_string_strtok_r.c.o
+[399/874] Compiling C object newlib/libc.a.p/libc_string_strlwr.c.o
+[400/874] Compiling C object newlib/libc.a.p/libc_string_strlcat.c.o
+[401/874] Compiling C object newlib/libc.a.p/libc_string_strncasecmp_l.c.o
+[402/874] Compiling C object newlib/libc.a.p/libc_string_strncasecmp.c.o
+[403/874] Compiling C object newlib/libc.a.p/libc_string_strlcpy.c.o
+[404/874] Compiling C object newlib/libc.a.p/libc_string_strncat.c.o
+[405/874] Compiling C object newlib/libc.a.p/libc_string_strncmp.c.o
+[406/874] Compiling C object newlib/libc.a.p/libc_string_strnstr.c.o
+[407/874] Compiling C object newlib/libc.a.p/libc_string_strncpy.c.o
+[408/874] Compiling C object newlib/libc.a.p/libc_string_strndup.c.o
+[409/874] Compiling C object newlib/libc.a.p/libc_string_strnlen.c.o
+[410/874] Compiling C object newlib/libc.a.p/libc_string_strsep.c.o
+[411/874] Compiling C object newlib/libc.a.p/libc_posix_regcomp.c.o
+[412/874] Compiling C object newlib/libc.a.p/libc_string_strpbrk.c.o
+[413/874] Compiling C object newlib/libc.a.p/libc_string_strrchr.c.o
+[414/874] Compiling C object newlib/libc.a.p/libc_string_strtok.c.o
+[415/874] Compiling C object newlib/libc.a.p/libc_string_strstr.c.o
+[416/874] Compiling C object newlib/libc.a.p/libc_string_timingsafe_memcmp.c.o
+[417/874] Compiling C object newlib/libc.a.p/libc_string_timingsafe_bcmp.c.o
+[418/874] Compiling C object newlib/libc.a.p/libc_string_strsignal.c.o
+[419/874] Compiling C object newlib/libc.a.p/libc_string_strxfrm.c.o
+[420/874] Compiling C object newlib/libc.a.p/libc_string_strxfrm_l.c.o
+[421/874] Compiling C object newlib/libc.a.p/libc_string_swab.c.o
+[422/874] Compiling C object newlib/libc.a.p/libc_string_u_strerr.c.o
+[423/874] Compiling C object newlib/libc.a.p/libc_string_wcscasecmp.c.o
+[424/874] Compiling C object newlib/libc.a.p/libc_string_wcpcpy.c.o
+[425/874] Compiling C object newlib/libc.a.p/libc_string_wcscasecmp_l.c.o
+[426/874] Compiling C object newlib/libc.a.p/libc_string_wcpncpy.c.o
+[427/874] Compiling C object newlib/libc.a.p/libc_string_wcscoll.c.o
+[428/874] Compiling C object newlib/libc.a.p/libc_string_strverscmp.c.o
+[429/874] Compiling C object newlib/libc.a.p/libc_string_wcscoll_l.c.o
+[430/874] Compiling C object newlib/libc.a.p/libc_string_wcscat.c.o
+[431/874] Compiling C object newlib/libc.a.p/libc_string_wcschr.c.o
+[432/874] Compiling C object newlib/libc.a.p/libc_string_wcscmp.c.o
+[433/874] Compiling C object newlib/libc.a.p/libc_string_wcsncasecmp.c.o
+[434/874] Compiling C object newlib/libc.a.p/libc_string_wcsncmp.c.o
+[435/874] Compiling C object newlib/libc.a.p/libc_string_wcsncat.c.o
+[436/874] Compiling C object newlib/libc.a.p/libc_string_wcscpy.c.o
+[437/874] Compiling C object newlib/libc.a.p/libc_string_wcsncpy.c.o
+[438/874] Compiling C object newlib/libc.a.p/libc_string_wcslen.c.o
+[439/874] Compiling C object newlib/libc.a.p/libc_string_wcsdup.c.o
+[440/874] Compiling C object newlib/libc.a.p/libc_string_wcscspn.c.o
+[441/874] Compiling C object newlib/libc.a.p/libc_string_wcslcat.c.o
+[442/874] Compiling C object newlib/libc.a.p/libc_string_wcslcpy.c.o
+[443/874] Compiling C object newlib/libc.a.p/libc_string_wcsnlen.c.o
+[444/874] Compiling C object newlib/libc.a.p/libc_string_wcspbrk.c.o
+[445/874] Compiling C object newlib/libc.a.p/libc_string_wcsxfrm_l.c.o
+[446/874] Compiling C object newlib/libc.a.p/libc_string_wcsncasecmp_l.c.o
+[447/874] Compiling C object newlib/libc.a.p/libc_string_wcstok.c.o
+[448/874] Compiling C object newlib/libc.a.p/libc_string_wcsrchr.c.o
+[449/874] Compiling C object newlib/libc.a.p/libc_string_wcwidth.c.o
+[450/874] Compiling C object newlib/libc.a.p/libc_string_wcsspn.c.o
+[451/874] Compiling C object newlib/libc.a.p/libc_string_wcsxfrm.c.o
+[452/874] Compiling C object newlib/libc.a.p/libc_time_asctime.c.o
+[453/874] Compiling C object newlib/libc.a.p/libc_time_clock.c.o
+[454/874] Compiling C object newlib/libc.a.p/libc_time_ctime.c.o
+[455/874] Compiling C object newlib/libc.a.p/libc_string_xpg_strerror_r.c.o
+[456/874] Compiling C object newlib/libc.a.p/libc_string_wcswidth.c.o
+[457/874] Compiling C object newlib/libc.a.p/libc_string_wmemchr.c.o
+[458/874] Compiling C object newlib/libc.a.p/libc_string_wmemmove.c.o
+[459/874] Compiling C object newlib/libc.a.p/libc_string_wmemcpy.c.o
+[460/874] Compiling C object newlib/libc.a.p/libc_string_wcsstr.c.o
+[461/874] Compiling C object newlib/libc.a.p/libc_string_wmemcmp.c.o
+[462/874] Compiling C object newlib/libc.a.p/libc_string_wmempcpy.c.o
+[463/874] Compiling C object newlib/libc.a.p/libc_string_wmemset.c.o
+[464/874] Compiling C object newlib/libc.a.p/libc_time_month_lengths.c.o
+[465/874] Compiling C object newlib/libc.a.p/libc_time_gmtime.c.o
+[466/874] Compiling C object newlib/libc.a.p/libc_time_gettzinfo.c.o
+[467/874] Compiling C object newlib/libc.a.p/libc_time_asctime_r.c.o
+[468/874] Compiling C object newlib/libc.a.p/libc_time_difftime.c.o
+[469/874] Compiling C object newlib/libc.a.p/libc_time_lcltime.c.o
+[470/874] Compiling C object newlib/libc.a.p/libc_time_ctime_r.c.o
+[471/874] Compiling C object newlib/libc.a.p/libc_time_lcltime_buf.c.o
+[472/874] Compiling C object newlib/libc.a.p/libc_time_gmtime_r.c.o
+[473/874] Compiling C object newlib/libc.a.p/libc_time_tzcalc_limits.c.o
+[474/874] Compiling C object newlib/libc.a.p/libc_time_tzvars.c.o
+[475/874] Compiling C object newlib/libc.a.p/libc_time_time.c.o
+[476/874] Compiling C object newlib/libc.a.p/libc_xdr_xdr_float.c.o
+[477/874] Compiling C object newlib/libc.a.p/libc_locale_duplocale.c.o
+[478/874] Compiling C object newlib/libc.a.p/libc_locale_freelocale.c.o
+[479/874] Compiling C object newlib/libc.a.p/libc_xdr_xdr_private.c.o
+[480/874] Compiling C object newlib/libc.a.p/libc_time_lcltime_r.c.o
+[481/874] Compiling C object newlib/libc.a.p/libc_xdr_xdr_array.c.o
+[482/874] Compiling C object newlib/libc.a.p/libc_xdr_xdr_mem.c.o
+[483/874] Compiling C object newlib/libc.a.p/libc_xdr_xdr_reference.c.o
+[484/874] Compiling C object newlib/libc.a.p/libc_picolib_picosbrk.c.o
+[485/874] Compiling C object newlib/libc.a.p/libc_tinystdio_asprintf.c.o
+[486/874] Compiling C object newlib/libc.a.p/libc_time_tzset.c.o
+[487/874] Compiling C object newlib/libc.a.p/libc_xdr_xdr_sizeof.c.o
+[488/874] Compiling C object newlib/libc.a.p/libc_time_mktime.c.o
+[489/874] Compiling C object newlib/libc.a.p/libc_locale_localeconv.c.o
+[490/874] Compiling C object newlib/libc.a.p/libc_picolib_dso_handle.c.o
+[491/874] Compiling C object newlib/libc.a.p/libc_locale_lnumeric.c.o
+[492/874] Compiling C object newlib/libc.a.p/libc_xdr_xdr_stdio.c.o
+[493/874] Compiling C object newlib/libc.a.p/libc_locale_locale.c.o
+[494/874] Compiling C object newlib/libc.a.p/libc_locale_timelocal.c.o
+[495/874] Compiling C object newlib/libc.a.p/libc_locale_newlocale.c.o
+[496/874] Compiling C object newlib/libc.a.p/libc_picolib_getauxval.c.o
+[497/874] Compiling C object newlib/libc.a.p/libc_tinystdio_bufio.c.o
+[498/874] Compiling C object newlib/libc.a.p/libc_locale_uselocale.c.o
+[499/874] Compiling C object newlib/libc.a.p/libc_tinystdio_gcvt.c.o
+[500/874] Compiling C object newlib/libc.a.p/libc_tinystdio_gcvtf.c.o
+[501/874] Compiling C object newlib/libc.a.p/libc_time_strptime.c.o
+[502/874] Compiling C object newlib/libc.a.p/libc_tinystdio_fcvtf.c.o
+[503/874] Compiling C object newlib/libc.a.p/libc_tinystdio_clearerr.c.o
+[504/874] Compiling C object newlib/libc.a.p/libc_tinystdio_ecvt.c.o
+[505/874] Compiling C object newlib/libc.a.p/libc_tinystdio_fcvt_r.c.o
+[506/874] Compiling C object newlib/libc.a.p/libc_tinystdio_ecvtf_r.c.o
+[507/874] Compiling C object newlib/libc.a.p/libc_tinystdio_ecvtf.c.o
+[508/874] Compiling C object newlib/libc.a.p/libc_tinystdio_fcvt.c.o
+[509/874] Compiling C object newlib/libc.a.p/libc_tinystdio_fcvtf_r.c.o
+[510/874] Compiling C object newlib/libc.a.p/libc_tinystdio_ecvt_r.c.o
+[511/874] Compiling C object newlib/libc.a.p/libc_tinystdio_fdevopen.c.o
+[512/874] Compiling C object newlib/libc.a.p/libc_tinystdio_fgetc.c.o
+[513/874] Compiling C object newlib/libc.a.p/libc_tinystdio_ferror.c.o
+[514/874] Compiling C object newlib/libc.a.p/libc_tinystdio_feof.c.o
+[515/874] Compiling C object newlib/libc.a.p/libc_tinystdio_fflush.c.o
+[516/874] Compiling C object newlib/libc.a.p/libc_tinystdio_fclose.c.o
+[517/874] Compiling C object newlib/libc.a.p/libc_tinystdio_filestrget.c.o
+[518/874] Compiling C object newlib/libc.a.p/libc_xdr_xdr.c.o
+[519/874] Compiling C object newlib/libc.a.p/libc_tinystdio_fprintf.c.o
+[520/874] Compiling C object newlib/libc.a.p/libc_tinystdio_fgets.c.o
+[521/874] Compiling C object newlib/libc.a.p/libc_tinystdio_fileno.c.o
+[522/874] Compiling C object newlib/libc.a.p/libc_tinystdio_fputc.c.o
+[523/874] Compiling C object newlib/libc.a.p/libc_tinystdio_fread.c.o
+[524/874] Compiling C object newlib/libc.a.p/libc_tinystdio_ftello.c.o
+[525/874] Compiling C object newlib/libc.a.p/libc_tinystdio_getchar.c.o
+[526/874] Compiling C object newlib/libc.a.p/libc_tinystdio_freopen.c.o
+[527/874] Compiling C object newlib/libc.a.p/libc_tinystdio_fscanf.c.o
+[528/874] Compiling C object newlib/libc.a.p/libc_tinystdio_gets.c.o
+[529/874] Compiling C object newlib/libc.a.p/libc_tinystdio_fputs.c.o
+[530/874] Compiling C object newlib/libc.a.p/libc_tinystdio_matchcaseprefix.c.o
+[531/874] Compiling C object newlib/libc.a.p/libc_xdr_xdr_rec.c.o
+[532/874] Compiling C object newlib/libc.a.p/libc_tinystdio_ftell.c.o
+[533/874] Compiling C object newlib/libc.a.p/libc_tinystdio_fseek.c.o
+[534/874] Compiling C object newlib/libc.a.p/libc_tinystdio_putchar.c.o
+[535/874] Compiling C object newlib/libc.a.p/libc_tinystdio_fwrite.c.o
+[536/874] Compiling C object newlib/libc.a.p/libc_tinystdio_perror.c.o
+[537/874] Compiling C object newlib/libc.a.p/libc_tinystdio_fseeko.c.o
+[538/874] Compiling C object newlib/libc.a.p/libc_tinystdio_printf.c.o
+[539/874] Compiling C object newlib/libc.a.p/libc_tinystdio_setvbuf.c.o
+[540/874] Compiling C object newlib/libc.a.p/libc_tinystdio_puts.c.o
+[541/874] Compiling C object newlib/libc.a.p/libc_tinystdio_setbuffer.c.o
+[542/874] Compiling C object newlib/libc.a.p/libc_tinystdio_rewind.c.o
+[543/874] Compiling C object newlib/libc.a.p/libc_tinystdio_scanf.c.o
+[544/874] Compiling C object newlib/libc.a.p/libc_tinystdio_setlinebuf.c.o
+[545/874] Compiling C object newlib/libc.a.p/libc_tinystdio_setbuf.c.o
+[546/874] Compiling C object newlib/libc.a.p/libc_tinystdio_sprintf.c.o
+[547/874] Compiling C object newlib/libc.a.p/libc_tinystdio_mktemp.c.o
+[548/874] Compiling C object newlib/libc.a.p/libc_tinystdio_sscanf.c.o
+[549/874] Compiling C object newlib/libc.a.p/libc_tinystdio_snprintf.c.o
+[550/874] Compiling C object newlib/libc.a.p/libc_tinystdio_snprintff.c.o
+[551/874] Compiling C object newlib/libc.a.p/libc_tinystdio_snprintfd.c.o
+[552/874] Compiling C object newlib/libc.a.p/libc_tinystdio_sprintff.c.o
+[553/874] Compiling C object newlib/libc.a.p/libc_tinystdio_strtod_l.c.o
+[554/874] Compiling C object newlib/libc.a.p/libc_tinystdio_ungetc.c.o
+[555/874] Compiling C object newlib/libc.a.p/libc_time_strftime.c.o
+[556/874] Compiling C object newlib/libc.a.p/libc_tinystdio_sprintfd.c.o
+[557/874] Compiling C object newlib/libc.a.p/libc_tinystdio_strtof_l.c.o
+[558/874] Compiling C object newlib/libc.a.p/libc_tinystdio_strfromf.c.o
+[559/874] Compiling C object newlib/libc.a.p/libc_tinystdio_strfromd.c.o
+[560/874] Compiling C object newlib/libc.a.p/libc_tinystdio_ryu_log2pow5.c.o
+[561/874] Compiling C object newlib/libc.a.p/libc_tinystdio_ryu_divpow2.c.o
+[562/874] Compiling C object newlib/libc.a.p/libc_tinystdio_ryu_pow5bits.c.o
+[563/874] Compiling C object newlib/libc.a.p/libc_tinystdio_vasprintf.c.o
+[564/874] Compiling C object newlib/libc.a.p/libc_tinystdio_vsscanf.c.o
+[565/874] Compiling C object newlib/libc.a.p/libc_tinystdio_vsprintf.c.o
+[566/874] Compiling C object newlib/libc.a.p/libc_tinystdio_vsnprintf.c.o
+[567/874] Compiling C object newlib/libc.a.p/libc_tinystdio_ryu_log10.c.o
+[568/874] Compiling C object newlib/libc.a.p/libc_tinystdio_ryu_umul128.c.o
+[569/874] Compiling C object newlib/libc.a.p/libc_tinystdio_strtold_l.c.o
+[570/874] Compiling C object newlib/libc.a.p/libc_tinystdio_ryu_table.c.o
+[571/874] Compiling C object newlib/libc.a.p/libc_tinystdio_strtof.c.o
+[572/874] Compiling C object newlib/libc.a.p/libc_tinystdio_atof_ryu.c.o
+[573/874] Compiling C object newlib/libc.a.p/libc_tinystdio_atold_engine.c.o
+[574/874] Compiling C object newlib/libc.a.p/libc_tinystdio_atod_ryu.c.o
+[575/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_feclearexcept.c.o
+[576/874] Compiling C object newlib/libc.a.p/libc_tinystdio_strtod.c.o
+[577/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_fetestexcept.c.o
+[578/874] Compiling C object newlib/libc.a.p/libc_tinystdio_fopen.c.o
+[579/874] Compiling C object newlib/libc.a.p/libc_tinystdio_fdopen.c.o
+[580/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_fesetenv.c.o
+[581/874] Compiling C object newlib/libc.a.p/libc_tinystdio_sflags.c.o
+[582/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_feupdateenv.c.o
+[583/874] Compiling C object newlib/libc.a.p/libc_tinystdio_ftoa_ryu.c.o
+[584/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_fegetenv.c.o
+[585/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_feholdexcept.c.o
+[586/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_fegetround.c.o
+[587/874] Compiling C object newlib/libc.a.p/libc_tinystdio_vfiprintf.c.o
+[588/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_fesetround.c.o
+[589/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_fegetexceptflag.c.o
+[590/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_fesetexceptflag.c.o
+[591/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_feraiseexcept.c.o
+[592/874] Compiling C object newlib/libc.a.p/libc_tinystdio_dtoa_ryu.c.o
+[593/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_s_fma.c.o
+[594/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_s_copysign.c.o
+[595/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_s_fabs.c.o
+[596/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_s_fmax.c.o
+[597/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_s_finite.c.o
+[598/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_s_llrint.c.o
+[599/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_s_lround.c.o
+[600/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_s_fpclassify.c.o
+[601/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_s_fmin.c.o
+[602/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_s_lrint.c.o
+[603/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_s_isinf.c.o
+[604/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_s_isnan.c.o
+[605/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_sf_fma.c.o
+[606/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_sf_copysign.c.o
+[607/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_s_sqrt.c.o
+[608/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_s_llround.c.o
+[609/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_sf_finite.c.o
+[610/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_sf_fabs.c.o
+[611/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_sf_isnan.c.o
+[612/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_sf_llround.c.o
+[613/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_sf_isinf.c.o
+[614/874] Compiling C object newlib/libc.a.p/libc_tinystdio_strtold.c.o
+[615/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_sf_fmin.c.o
+[616/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_sf_fpclassify.c.o
+[617/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_sf_llrint.c.o
+[618/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_sf_fmax.c.o
+[619/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_sf_lround.c.o
+[620/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_sf_sqrt.c.o
+[621/874] Compiling C object newlib/libc.a.p/libm_machine_riscv_sf_lrint.c.o
+[622/874] Compiling C object newlib/libc.a.p/libm_math_k_sin.c.o
+[623/874] Compiling C object newlib/libc.a.p/libm_math_k_cos.c.o
+[624/874] Compiling C object newlib/libc.a.p/libm_math_kf_cos.c.o
+[625/874] Compiling C object newlib/libc.a.p/libm_math_k_tan.c.o
+[626/874] Compiling C object newlib/libc.a.p/libm_math_kf_tan.c.o
+[627/874] Compiling C object newlib/libc.a.p/libm_math_kf_sin.c.o
+[628/874] Compiling C object newlib/libc.a.p/libm_math_sf_acos.c.o
+[629/874] Compiling C object newlib/libc.a.p/libm_math_sf_acosh.c.o
+[630/874] Compiling C object newlib/libc.a.p/libm_math_s_tan.c.o
+[631/874] Compiling C object newlib/libc.a.p/libm_math_s_acos.c.o
+[632/874] Compiling C object newlib/libc.a.p/libc_tinystdio_vfscanf.c.o
+[633/874] Compiling C object newlib/libc.a.p/libm_math_s_tanh.c.o
+[634/874] Compiling C object newlib/libc.a.p/libm_math_s_asinh.c.o
+[635/874] Compiling C object newlib/libc.a.p/libm_math_s_acosh.c.o
+[636/874] Compiling C object newlib/libc.a.p/libm_math_s_atanh.c.o
+[637/874] Compiling C object newlib/libc.a.p/libm_math_s_ceil.c.o
+[638/874] Compiling C object newlib/libc.a.p/libm_math_s_atan.c.o
+[639/874] Compiling C object newlib/libc.a.p/libm_math_s_cos.c.o
+[640/874] Compiling C object newlib/libc.a.p/libm_math_s_atan2.c.o
+[641/874] Compiling C object newlib/libc.a.p/libm_math_s_cosh.c.o
+[642/874] Compiling C object newlib/libc.a.p/libm_math_s_asin.c.o
+[643/874] Compiling C object newlib/libc.a.p/libm_math_s_exp2.c.o
+[644/874] Compiling C object newlib/libc.a.p/libm_math_s_drem.c.o
+[645/874] Compiling C object newlib/libc.a.p/libm_math_s_gamma.c.o
+[646/874] Compiling C object newlib/libc.a.p/libm_math_s_floor.c.o
+[647/874] Compiling C object newlib/libc.a.p/libm_math_k_rem_pio2.c.o
+[648/874] Compiling C object newlib/libc.a.p/libm_math_s_lgamma.c.o
+[649/874] Compiling C object newlib/libc.a.p/libm_math_s_frexp.c.o
+[650/874] Compiling C object newlib/libc.a.p/libm_math_s_exp.c.o
+[651/874] Compiling C object newlib/libc.a.p/libm_math_kf_rem_pio2.c.o
+[652/874] Compiling C object newlib/libc.a.p/libc_tinystdio_vfprintf.c.o
+[653/874] Compiling C object newlib/libc.a.p/libm_math_s_fmod.c.o
+[654/874] Compiling C object newlib/libc.a.p/libm_math_s_signif.c.o
+[655/874] Compiling C object newlib/libc.a.p/libm_math_s_scalb.c.o
+[656/874] Compiling C object newlib/libc.a.p/libm_math_s_sin.c.o
+[657/874] Compiling C object newlib/libc.a.p/libm_math_s_log.c.o
+[658/874] Compiling C object newlib/libc.a.p/libm_math_s_remainder.c.o
+[659/874] Compiling C object newlib/libc.a.p/libm_math_s_log10.c.o
+[660/874] Compiling C object newlib/libc.a.p/libm_math_s_sincos.c.o
+[661/874] Compiling C object newlib/libc.a.p/libm_math_s_hypot.c.o
+[662/874] Compiling C object newlib/libc.a.p/libm_math_s_rem_pio2.c.o
+[663/874] Compiling C object newlib/libc.a.p/libm_math_s_erf.c.o
+[664/874] Compiling C object newlib/libc.a.p/libm_math_s_j0.c.o
+[665/874] Compiling C object newlib/libc.a.p/libm_math_s_tgamma.c.o
+[666/874] Compiling C object newlib/libc.a.p/libm_math_s_j1.c.o
+[667/874] Compiling C object newlib/libc.a.p/libm_math_s_sinh.c.o
+[668/874] Compiling C object newlib/libc.a.p/libm_math_sf_atanh.c.o
+[669/874] Compiling C object newlib/libc.a.p/libm_math_sf_cos.c.o
+[670/874] Compiling C object newlib/libc.a.p/libm_math_sf_atan.c.o
+[671/874] Compiling C object newlib/libc.a.p/libm_math_s_jn.c.o
+[672/874] Compiling C object newlib/libc.a.p/libm_math_sf_asinh.c.o
+[673/874] Compiling C object newlib/libc.a.p/libm_math_sf_atan2.c.o
+[674/874] Compiling C object newlib/libc.a.p/libm_math_sf_drem.c.o
+[675/874] Compiling C object newlib/libc.a.p/libm_math_sf_asin.c.o
+[676/874] Compiling C object newlib/libc.a.p/libm_math_sf_ceil.c.o
+[677/874] Compiling C object newlib/libc.a.p/libm_math_sf_exp2.c.o
+[678/874] Compiling C object newlib/libc.a.p/libm_math_sf_exp.c.o
+[679/874] Compiling C object newlib/libc.a.p/libm_math_sf_gamma.c.o
+[680/874] Compiling C object newlib/libc.a.p/libm_math_sf_cosh.c.o
+[681/874] Compiling C object newlib/libc.a.p/libm_math_sf_hypot.c.o
+[682/874] Compiling C object newlib/libc.a.p/libm_math_sf_floor.c.o
+[683/874] Compiling C object newlib/libc.a.p/libm_math_sf_frexp.c.o
+[684/874] Compiling C object newlib/libc.a.p/libm_math_sf_sin.c.o
+[685/874] Compiling C object newlib/libc.a.p/libm_math_s_pow.c.o
+[686/874] Compiling C object newlib/libc.a.p/libm_math_sf_lgamma.c.o
+[687/874] Compiling C object newlib/libc.a.p/libm_math_sf_fmod.c.o
+[688/874] Compiling C object newlib/libc.a.p/libm_math_sf_log2.c.o
+[689/874] Compiling C object newlib/libc.a.p/libm_math_sf_log10.c.o
+[690/874] Compiling C object newlib/libc.a.p/libm_math_sf_rem_pio2.c.o
+[691/874] Compiling C object newlib/libc.a.p/libm_math_sf_erf.c.o
+[692/874] Compiling C object newlib/libc.a.p/libm_math_sf_tan.c.o
+[693/874] Compiling C object newlib/libc.a.p/libm_math_sf_tanh.c.o
+[694/874] Compiling C object newlib/libc.a.p/libm_math_sf_remainder.c.o
+[695/874] Compiling C object newlib/libc.a.p/libm_math_sf_signif.c.o
+[696/874] Compiling C object newlib/libc.a.p/libm_math_sf_j0.c.o
+[697/874] Compiling C object newlib/libc.a.p/libm_math_sf_log.c.o
+[698/874] Compiling C object newlib/libc.a.p/libm_math_sf_scalb.c.o
+[699/874] Compiling C object newlib/libc.a.p/libm_math_sf_j1.c.o
+[700/874] Compiling C object newlib/libc.a.p/libm_math_sf_sincos.c.o
+[701/874] Compiling C object newlib/libc.a.p/libm_math_sf_sinh.c.o
+[702/874] Compiling C object newlib/libc.a.p/libm_math_sl_hypot.c.o
+[703/874] Compiling C object newlib/libc.a.p/libm_common_signgam.c.o
+[704/874] Compiling C object newlib/libc.a.p/libm_math_sf_jn.c.o
+[705/874] Compiling C object newlib/libc.a.p/libm_math_sf_pow.c.o
+[706/874] Compiling C object newlib/libc.a.p/libm_common_s_exp10.c.o
+[707/874] Compiling C object newlib/libc.a.p/libm_common_s_modf.c.o
+[708/874] Compiling C object newlib/libc.a.p/libm_common_s_infinity.c.o
+[709/874] Compiling C object newlib/libc.a.p/libm_math_sf_tgamma.c.o
+[710/874] Compiling C object newlib/libc.a.p/libm_common_s_nan.c.o
+[711/874] Compiling C object newlib/libc.a.p/libm_common_s_scalbn.c.o
+[712/874] Compiling C object newlib/libc.a.p/libm_common_s_ilogb.c.o
+[713/874] Compiling C object newlib/libc.a.p/libm_common_s_isinfd.c.o
+[714/874] Compiling C object newlib/libc.a.p/libm_common_s_iseqsig.c.o
+[715/874] Compiling C object newlib/libc.a.p/libm_common_s_issignaling.c.o
+[716/874] Compiling C object newlib/libc.a.p/libm_common_s_isnand.c.o
+[717/874] Compiling C object newlib/libc.a.p/libm_common_s_cbrt.c.o
+[718/874] Compiling C object newlib/libc.a.p/libm_common_s_pow10.c.o
+[719/874] Compiling C object newlib/libc.a.p/libm_common_s_round.c.o
+[720/874] Compiling C object newlib/libc.a.p/libm_common_s_fdim.c.o
+[721/874] Compiling C object newlib/libc.a.p/libm_common_s_log2.c.o
+[722/874] Compiling C object newlib/libc.a.p/libm_common_s_rint.c.o
+[723/874] Compiling C object newlib/libc.a.p/libm_common_s_nextafter.c.o
+[724/874] Compiling C object newlib/libc.a.p/libm_common_s_getpayload.c.o
+[725/874] Compiling C object newlib/libc.a.p/libm_common_s_logb.c.o
+[726/874] Compiling C object newlib/libc.a.p/libm_common_s_expm1.c.o
+[727/874] Compiling C object newlib/libc.a.p/libm_common_s_nearbyint.c.o
+[728/874] Compiling C object newlib/libc.a.p/libm_common_s_signbit.c.o
+[729/874] Compiling C object newlib/libc.a.p/libm_math_sr_lgamma.c.o
+[730/874] Compiling C object newlib/libc.a.p/libm_common_s_log1p.c.o
+[731/874] Compiling C object newlib/libc.a.p/libm_common_exp_data.c.o
+[732/874] Compiling C object newlib/libc.a.p/libm_common_math_err_may_uflow.c.o
+[733/874] Compiling C object newlib/libc.a.p/libm_common_math_err_with_errno.c.o
+[734/874] Compiling C object newlib/libc.a.p/libm_common_exp.c.o
+[735/874] Compiling C object newlib/libc.a.p/libm_common_s_trunc.c.o
+[736/874] Compiling C object newlib/libc.a.p/libm_common_exp2.c.o
+[737/874] Compiling C object newlib/libc.a.p/libm_common_s_remquo.c.o
+[738/874] Compiling C object newlib/libc.a.p/libm_common_math_err_uflow.c.o
+[739/874] Compiling C object newlib/libc.a.p/libm_math_srf_lgamma.c.o
+[740/874] Compiling C object newlib/libc.a.p/libm_common_s_scalbln.c.o
+[741/874] Compiling C object newlib/libc.a.p/libm_common_math_err_check_oflow.c.o
+[742/874] Compiling C object newlib/libc.a.p/libm_common_math_err_divzero.c.o
+[743/874] Compiling C object newlib/libc.a.p/libm_common_math_err_oflow.c.o
+[744/874] Compiling C object newlib/libc.a.p/libm_common_math_inexact.c.o
+[745/874] Compiling C object newlib/libc.a.p/libm_common_math_err_invalid.c.o
+[746/874] Compiling C object newlib/libc.a.p/libm_common_math_err_check_uflow.c.o
+[747/874] Compiling C object newlib/libc.a.p/libm_common_log.c.o
+[748/874] Compiling C object newlib/libc.a.p/libm_common_math_inexactf.c.o
+[749/874] Compiling C object newlib/libc.a.p/libm_common_pow_log_data.c.o
+[750/874] Compiling C object newlib/libc.a.p/libm_common_pow.c.o
+[751/874] Compiling C object newlib/libc.a.p/libm_common_log2.c.o
+[752/874] Compiling C object newlib/libc.a.p/libm_common_log_data.c.o
+[753/874] Compiling C object newlib/libc.a.p/libm_common_log2_data.c.o
+[754/874] Compiling C object newlib/libc.a.p/libm_common_sf_getpayload.c.o
+[755/874] Compiling C object newlib/libc.a.p/libm_common_sf_exp10.c.o
+[756/874] Compiling C object newlib/libc.a.p/libm_common_sf_cbrt.c.o
+[757/874] Compiling C object newlib/libc.a.p/libm_common_sf_scalbn.c.o
+[758/874] Compiling C object newlib/libc.a.p/libm_common_sf_modf.c.o
+[759/874] Compiling C object newlib/libc.a.p/libm_common_sf_nearbyint.c.o
+[760/874] Compiling C object newlib/libc.a.p/libm_common_sf_infinity.c.o
+[761/874] Compiling C object newlib/libc.a.p/libm_common_sf_ilogb.c.o
+[762/874] Compiling C object newlib/libc.a.p/libm_common_sf_scalbln.c.o
+[763/874] Compiling C object newlib/libc.a.p/libm_common_sf_trunc.c.o
+[764/874] Compiling C object newlib/libc.a.p/libm_common_sf_iseqsig.c.o
+[765/874] Compiling C object newlib/libc.a.p/libm_common_sf_isinff.c.o
+[766/874] Compiling C object newlib/libc.a.p/libm_common_sf_isnanf.c.o
+[767/874] Compiling C object newlib/libc.a.p/libm_common_sf_issignaling.c.o
+[768/874] Compiling C object newlib/libc.a.p/libm_common_sf_nan.c.o
+[769/874] Compiling C object newlib/libc.a.p/libm_common_sf_pow10.c.o
+[770/874] Compiling C object newlib/libc.a.p/libm_common_sf_logb.c.o
+[771/874] Compiling C object newlib/libc.a.p/libm_common_cosf.c.o
+[772/874] Compiling C object newlib/libc.a.p/libm_common_sf_expm1.c.o
+[773/874] Compiling C object newlib/libc.a.p/libm_common_sf_log2_data.c.o
+[774/874] Compiling C object newlib/libc.a.p/libm_common_sf_nextafter.c.o
+[775/874] Compiling C object newlib/libc.a.p/libm_common_sf_fdim.c.o
+[776/874] Compiling C object newlib/libc.a.p/libm_common_sinf.c.o
+[777/874] Compiling C object newlib/libc.a.p/libm_common_sf_rint.c.o
+[778/874] Compiling C object newlib/libc.a.p/libm_common_sf_exp.c.o
+[779/874] Compiling C object newlib/libc.a.p/libm_common_sf_exp2.c.o
+[780/874] Compiling C object newlib/libc.a.p/libm_common_sf_log1p.c.o
+[781/874] Compiling C object newlib/libc.a.p/libm_common_sf_round.c.o
+[782/874] Compiling C object newlib/libc.a.p/libm_common_sf_exp2_data.c.o
+[783/874] Compiling C object newlib/libc.a.p/libm_common_sf_remquo.c.o
+[784/874] Compiling C object newlib/libc.a.p/libm_common_sf_log.c.o
+[785/874] Compiling C object newlib/libc.a.p/libm_common_sf_log_data.c.o
+[786/874] Compiling C object newlib/libc.a.p/libm_common_sf_pow_log2_data.c.o
+[787/874] Compiling C object newlib/libc.a.p/libm_common_sf_log2.c.o
+[788/874] Compiling C object newlib/libc.a.p/libm_common_sincosf_data.c.o
+[789/874] Compiling C object newlib/libc.a.p/libm_common_sf_pow.c.o
+[790/874] Compiling C object newlib/libc.a.p/libm_common_math_errf_uflowf.c.o
+[791/874] Compiling C object newlib/libc.a.p/libm_common_math_errf_oflowf.c.o
+[792/874] Compiling C object newlib/libc.a.p/libm_common_math_errf_may_uflowf.c.o
+[793/874] Compiling C object newlib/libc.a.p/libm_common_math_errf_with_errnof.c.o
+[794/874] Compiling C object newlib/libc.a.p/libm_common_sincosf.c.o
+[795/874] Compiling C object newlib/libc.a.p/libm_common_math_errf_check_oflowf.c.o
+[796/874] Compiling C object newlib/libc.a.p/libm_common_copysignl.c.o
+[797/874] Compiling C object newlib/libc.a.p/libm_common_math_errf_divzerof.c.o
+[798/874] Compiling C object newlib/libc.a.p/libm_common_math_errf_invalidf.c.o
+[799/874] Compiling C object newlib/libc.a.p/libm_common_isnanl.c.o
+[800/874] Compiling C object newlib/libc.a.p/libm_common_math_errf_check_uflowf.c.o
+[801/874] Compiling C object newlib/libc.a.p/libm_common_isinfl.c.o
+[802/874] Compiling C object newlib/libc.a.p/libm_common_frexpl.c.o
+[803/874] Compiling C object newlib/libc.a.p/libm_fenv_fe_dfl_env.c.o
+[804/874] Compiling C object newlib/libc.a.p/libm_fenv_fenv_stub.c.o
+[805/874] Compiling C object newlib/libc.a.p/libm_common_math_errl_invalidl.c.o
+[806/874] Compiling C object newlib/libc.a.p/libm_common_nanl.c.o
+[807/874] Compiling C object newlib/libc.a.p/libm_common_sl_finite.c.o
+[808/874] Compiling C object newlib/libc.a.p/libm_common_sl_iseqsig.c.o
+[809/874] Compiling C object newlib/libc.a.p/libm_common_math_errl_with_errnol.c.o
+[810/874] Compiling C object newlib/libc.a.p/libm_common_sl_issignaling.c.o
+[811/874] Compiling C object newlib/libc.a.p/libm_fenv_fedisableexcept.c.o
+[812/874] Compiling C object newlib/libc.a.p/libm_complex_cabs.c.o
+[813/874] Compiling C object newlib/libc.a.p/libm_fenv_fegetexcept.c.o
+[814/874] Compiling C object newlib/libc.a.p/libm_complex_cacos.c.o
+[815/874] Compiling C object newlib/libc.a.p/libm_fenv_fesetexcept.c.o
+[816/874] Compiling C object newlib/libc.a.p/libm_fenv_fegetmode.c.o
+[817/874] Compiling C object newlib/libc.a.p/libm_fenv_fesetmode.c.o
+[818/874] Compiling C object newlib/libc.a.p/libm_fenv_feenableexcept.c.o
+[819/874] Compiling C object newlib/libc.a.p/libm_complex_carg.c.o
+[820/874] Compiling C object newlib/libc.a.p/libm_complex_creal.c.o
+[821/874] Compiling C object newlib/libc.a.p/libm_complex_casinh.c.o
+[822/874] Compiling C object newlib/libc.a.p/libm_complex_cacosh.c.o
+[823/874] Compiling C object newlib/libc.a.p/libm_complex_csin.c.o
+[824/874] Compiling C object newlib/libc.a.p/libm_complex_ctan.c.o
+[825/874] Compiling C object newlib/libc.a.p/libm_complex_casin.c.o
+[826/874] Compiling C object newlib/libc.a.p/libm_complex_catanh.c.o
+[827/874] Compiling C object newlib/libc.a.p/libm_common_sqrtl.c.o
+[828/874] Compiling C object newlib/libc.a.p/libm_complex_catan.c.o
+[829/874] Compiling C object newlib/libc.a.p/libm_complex_ccosh.c.o
+[830/874] Compiling C object newlib/libc.a.p/libm_complex_ccos.c.o
+[831/874] Compiling C object newlib/libc.a.p/libm_complex_cimag.c.o
+[832/874] Compiling C object newlib/libc.a.p/libm_complex_cexp.c.o
+[833/874] Compiling C object newlib/libc.a.p/libm_complex_clog.c.o
+[834/874] Compiling C object newlib/libc.a.p/libm_complex_conj.c.o
+[835/874] Compiling C object newlib/libc.a.p/libm_complex_clog10.c.o
+[836/874] Compiling C object newlib/libc.a.p/libm_complex_cpow.c.o
+[837/874] Compiling C object newlib/libc.a.p/libm_complex_csinh.c.o
+[838/874] Compiling C object newlib/libc.a.p/libm_complex_cproj.c.o
+[839/874] Compiling C object newlib/libc.a.p/libm_complex_cabsf.c.o
+[840/874] Compiling C object newlib/libc.a.p/libm_complex_ctanh.c.o
+[841/874] Compiling C object newlib/libc.a.p/libm_complex_cephes_subr.c.o
+[842/874] Compiling C object newlib/libc.a.p/libm_complex_ccosf.c.o
+[843/874] Compiling C object newlib/libc.a.p/libm_complex_cacosf.c.o
+[844/874] Compiling C object newlib/libc.a.p/libm_complex_cprojf.c.o
+[845/874] Compiling C object newlib/libc.a.p/libm_complex_clog10f.c.o
+[846/874] Compiling C object newlib/libc.a.p/libm_complex_casinf.c.o
+[847/874] Compiling C object newlib/libc.a.p/libm_complex_cacoshf.c.o
+[848/874] Compiling C object newlib/libc.a.p/libm_complex_csqrtf.c.o
+[849/874] Compiling C object newlib/libc.a.p/libm_complex_cimagf.c.o
+[850/874] Compiling C object newlib/libc.a.p/libm_complex_casinhf.c.o
+[851/874] Compiling C object newlib/libc.a.p/libm_complex_ccoshf.c.o
+[852/874] Compiling C object newlib/libc.a.p/libm_complex_clogf.c.o
+[853/874] Compiling C object newlib/libc.a.p/libm_complex_csqrt.c.o
+[854/874] Compiling C object newlib/libc.a.p/libm_complex_conjf.c.o
+[855/874] Compiling C object newlib/libc.a.p/libm_complex_crealf.c.o
+[856/874] Compiling C object newlib/libc.a.p/libm_complex_csinf.c.o
+[857/874] Compiling C object newlib/libc.a.p/libm_complex_ctanf.c.o
+[858/874] Compiling C object newlib/libc.a.p/libm_complex_cargf.c.o
+[859/874] Compiling C object newlib/libc.a.p/libm_complex_catanhf.c.o
+[860/874] Compiling C object newlib/libc.a.p/libm_complex_ctanhf.c.o
+[861/874] Compiling C object newlib/libc.a.p/libm_complex_catanf.c.o
+[862/874] Linking static target newlib/libm.a
+[863/874] Compiling C object newlib/libc.a.p/libm_complex_cexpf.c.o
+[864/874] Compiling C object newlib/libc.a.p/libm_complex_cpowf.c.o
+[865/874] Compiling C object newlib/libc.a.p/libm_complex_creall.c.o
+[866/874] Compiling C object newlib/libc.a.p/libm_complex_csinhf.c.o
+[867/874] Compiling C object newlib/libc.a.p/libm_complex_cimagl.c.o
+[868/874] Compiling C object newlib/libc.a.p/libm_complex_cabsl.c.o
+[869/874] Compiling C object newlib/libc.a.p/libm_complex_cephes_subrf.c.o
+[870/874] Compiling C object newlib/libc.a.p/libm_complex_conjl.c.o
+[871/874] Compiling C object newlib/libc.a.p/libm_complex_cprojl.c.o
+[872/874] Compiling C object newlib/libc.a.p/libm_complex_csqrtl.c.o
+[873/874] Linking static target newlib/libc.a
+[874/874] Generating newlib/libc_duplicates with a custom command
+cp newlib/libc.a __libc.a
+ CC       _libc.a
+ AR       _libc.a
+cp __libc.a _libc.a
+ CC       libc.a
+ AR       libc.a
+cp _libc.a libc.a
+make[2]: Leaving directory '/CFU-Playground/soc/build/digilent_arty.proj_afib_cnn4/software/libc'
+make[2]: Entering directory '/CFU-Playground/soc/build/digilent_arty.proj_afib_cnn4/software/libcompiler_rt'
+ CC       umodsi3.o
+ CC       udivsi3.o
+ CC       divsi3.o
+ CC       modsi3.o
+ CC       comparesf2.o
+ CC       comparedf2.o
+ CC       negsf2.o
+ CC       negdf2.o
+/CFU-Playground/third_party/python/pythondata_software_compiler_rt/pythondata_software_compiler_rt/data/lib/builtins/comparedf2.c:85:1: warning: function declaration isn't a prototype [-Wstrict-prototypes]
+ FNALIAS(__cmpdf2, __ledf2);
+ ^~~~~~~
+/CFU-Playground/third_party/python/pythondata_software_compiler_rt/pythondata_software_compiler_rt/data/lib/builtins/comparesf2.c:85:1: warning: function declaration isn't a prototype [-Wstrict-prototypes]
+ FNALIAS(__cmpsf2, __lesf2);
+ ^~~~~~~
+ CC       addsf3.o
+ CC       subsf3.o
+ CC       mulsf3.o
+ CC       divsf3.o
+ CC       lshrdi3.o
+ CC       muldi3.o
+ CC       divdi3.o
+ CC       ashldi3.o
+ CC       ashrdi3.o
+ CC       udivmoddi4.o
+ CC       floatsisf.o
+ CC       floatunsisf.o
+ CC       fixsfsi.o
+ CC       fixdfdi.o
+ CC       fixunssfsi.o
+ CC       fixunsdfdi.o
+ CC       adddf3.o
+ CC       subdf3.o
+ CC       muldf3.o
+ CC       divdf3.o
+ CC       floatsidf.o
+ CC       floatunsidf.o
+ CC       floatdidf.o
+ CC       fixdfsi.o
+ CC       fixunsdfsi.o
+ CC       clzsi2.o
+ CC       ctzsi2.o
+ CC       udivdi3.o
+ CC       umoddi3.o
+ CC       moddi3.o
+ CC       ucmpdi2.o
+ CC       mulsi3.o
+ AR       libcompiler_rt.a
+make[2]: Leaving directory '/CFU-Playground/soc/build/digilent_arty.proj_afib_cnn4/software/libcompiler_rt'
+make[2]: Entering directory '/CFU-Playground/soc/build/digilent_arty.proj_afib_cnn4/software/libbase'
+ CC       crc16.o
+ CC       crc32.o
+ CC       console.o
+ CC       system.o
+ CC       progress.o
+ CC       memtest.o
+ CC       uart.o
+ CC       spiflash.o
+ CC       i2c.o
+ CC       isr.o
+ AR       libbase.a
+make[2]: Leaving directory '/CFU-Playground/soc/build/digilent_arty.proj_afib_cnn4/software/libbase'
+make[2]: Entering directory '/CFU-Playground/soc/build/digilent_arty.proj_afib_cnn4/software/libfatfs'
+ CC       ffunicode.o
+ CC       ff.o
+ AR       libfatfs.a
+make[2]: Leaving directory '/CFU-Playground/soc/build/digilent_arty.proj_afib_cnn4/software/libfatfs'
+make[2]: Entering directory '/CFU-Playground/soc/build/digilent_arty.proj_afib_cnn4/software/liblitespi'
+ CC       spiflash.o
+ AR       liblitespi.a
+make[2]: Leaving directory '/CFU-Playground/soc/build/digilent_arty.proj_afib_cnn4/software/liblitespi'
+make[2]: Entering directory '/CFU-Playground/soc/build/digilent_arty.proj_afib_cnn4/software/liblitedram'
+ CC       sdram.o
+ CC       bist.o
+ CC       sdram_dbg.o
+ AR       liblitedram.a
+make[2]: Leaving directory '/CFU-Playground/soc/build/digilent_arty.proj_afib_cnn4/software/liblitedram'
+make[2]: Entering directory '/CFU-Playground/soc/build/digilent_arty.proj_afib_cnn4/software/libliteeth'
+ CC       udp.o
+ CC       tftp.o
+ CC       mdio.o
+/CFU-Playground/third_party/python/litex/litex/soc/software/libliteeth/tftp.c: In function 'tftp_get':
+/CFU-Playground/third_party/python/litex/litex/soc/software/libliteeth/tftp.c:148:19: warning: passing argument 1 of 'udp_set_callback' from incompatible pointer type [-Wincompatible-pointer-types]
+  udp_set_callback(rx_callback);
+                   ^~~~~~~~~~~
+In file included from /CFU-Playground/third_party/python/litex/litex/soc/software/libliteeth/tftp.c:15:
+/CFU-Playground/third_party/python/litex/litex/soc/software/libliteeth/udp.h:19:36: note: expected 'udp_callback' {aka 'void (*)(unsigned int,  short unsigned int,  short unsigned int,  void *, unsigned int)'} but argument is of type 'void (*)(uint32_t,  uint16_t,  uint16_t,  void *, unsigned int)' {aka 'void (*)(long unsigned int,  short unsigned int,  short unsigned int,  void *, unsigned int)'}
+ void udp_set_callback(udp_callback callback);
+                       ~~~~~~~~~~~~~^~~~~~~~
+/CFU-Playground/third_party/python/litex/litex/soc/software/libliteeth/tftp.c: In function 'tftp_put':
+/CFU-Playground/third_party/python/litex/litex/soc/software/libliteeth/tftp.c:204:19: warning: passing argument 1 of 'udp_set_callback' from incompatible pointer type [-Wincompatible-pointer-types]
+  udp_set_callback(rx_callback);
+                   ^~~~~~~~~~~
+In file included from /CFU-Playground/third_party/python/litex/litex/soc/software/libliteeth/tftp.c:15:
+/CFU-Playground/third_party/python/litex/litex/soc/software/libliteeth/udp.h:19:36: note: expected 'udp_callback' {aka 'void (*)(unsigned int,  short unsigned int,  short unsigned int,  void *, unsigned int)'} but argument is of type 'void (*)(uint32_t,  uint16_t,  uint16_t,  void *, unsigned int)' {aka 'void (*)(long unsigned int,  short unsigned int,  short unsigned int,  void *, unsigned int)'}
+ void udp_set_callback(udp_callback callback);
+                       ~~~~~~~~~~~~~^~~~~~~~
+ AR       libliteeth.a
+make[2]: Leaving directory '/CFU-Playground/soc/build/digilent_arty.proj_afib_cnn4/software/libliteeth'
+make[2]: Entering directory '/CFU-Playground/soc/build/digilent_arty.proj_afib_cnn4/software/liblitesdcard'
+ CC       sdcard.o
+ CC       spisdcard.o
+ AR       liblitesdcard.a
+make[2]: Leaving directory '/CFU-Playground/soc/build/digilent_arty.proj_afib_cnn4/software/liblitesdcard'
+make[2]: Entering directory '/CFU-Playground/soc/build/digilent_arty.proj_afib_cnn4/software/liblitesata'
+ CC       sata.o
+ AR       liblitesata.a
+make[2]: Leaving directory '/CFU-Playground/soc/build/digilent_arty.proj_afib_cnn4/software/liblitesata'
+make[2]: Entering directory '/CFU-Playground/soc/build/digilent_arty.proj_afib_cnn4/software/bios'
+ CC       boot-helper.o
+ CC       boot.o
+ CC       helpers.o
+ CC       cmd_bios.o
+ CC       cmd_mem.o
+ CC       cmd_boot.o
+ CC       cmd_i2c.o
+ CC       cmd_spiflash.o
+ CC       cmd_litedram.o
+ CC       cmd_liteeth.o
+ CC       cmd_litesdcard.o
+ CC       cmd_litesata.o
+ CC       sim_debug.o
+ CC       main.o
+ CC       complete.o
+ CC       readline.o
+ CC       crt0.o
+ CC       bios.elf
+chmod -x bios.elf
+ OBJCOPY  bios.bin
+chmod -x bios.bin
+python3 -m litex.soc.software.crcfbigen bios.bin --little
+python3 -m litex.soc.software.memusage bios.elf /CFU-Playground/soc/build/digilent_arty.proj_afib_cnn4/software/bios/../include/generated/regions.ld riscv64-unknown-elf
+
+ROM usage: 27.08KiB 	(21.15%)
+RAM usage: 1.61KiB 	(20.12%)
+
+rm crt0.o
+make[2]: Leaving directory '/CFU-Playground/soc/build/digilent_arty.proj_afib_cnn4/software/bios'
+INFO:SoC:Initializing ROM [1mrom[0m with contents (Size: [1m0x6c60[0m).
+INFO:SoC:Auto-Resizing ROM [1mrom[0m from [1m0x20000[0m to [1m0x6c60[0m.
+make_soc: cpu_variant is full+cfu
+Variant "full+cfu" already known.
+make[1]: Leaving directory '/CFU-Playground/soc'
+Making BUILD_DIR
+Copying tflite-micro files
+for d in tensorflow/lite tensorflow/lite/c tensorflow/lite/core/api tensorflow/lite/core/c tensorflow/lite/kernels tensorflow/lite/kernels/internal tensorflow/lite/kernels/internal/optimized tensorflow/lite/kernels/internal/reference tensorflow/lite/kernels/internal/reference/integer_ops tensorflow/lite/micro tensorflow/lite/micro/kernels tensorflow/lite/micro/memory_planner tensorflow/lite/micro/arena_allocator tensorflow/lite/micro/tflite_bridge tensorflow/lite/schema; do \
+	mkdir -p /CFU-Playground/proj/proj_afib_cnn4/build/src/$d; \
+	/bin/cp -a `find /CFU-Playground/third_party/tflite-micro/$d -maxdepth 1 -type f -not -name '*_test*' -regex '.*\.\(h\|c\|cc\)'` /CFU-Playground/proj/proj_afib_cnn4/build/src/$d; \
+done
+/bin/cp -a /CFU-Playground/third_party/tflite-micro/tensorflow/lite/micro/kernels/conv_test* /CFU-Playground/proj/proj_afib_cnn4/build/src/tensorflow/lite/micro/kernels
+/bin/cp -a /CFU-Playground/third_party/tflite-micro/tensorflow/lite/micro/kernels/depthwise_conv_test* /CFU-Playground/proj/proj_afib_cnn4/build/src/tensorflow/lite/micro/kernels
+/bin/cp: missing destination file operand after '/CFU-Playground/proj/proj_afib_cnn4/build/src/tensorflow/lite/micro/models'
+Try '/bin/cp --help' for more information.
+mkdir -p /CFU-Playground/proj/proj_afib_cnn4/build/src/tensorflow/lite/micro/examples/person_detection
+/bin/cp -a /CFU-Playground/third_party/tflite-micro/tensorflow/lite/micro/examples/person_detection/model_settings* /CFU-Playground/proj/proj_afib_cnn4/build/src/tensorflow/lite/micro/examples/person_detection
+TfLM: copying selected third_party files
+mkdir -p /CFU-Playground/proj/proj_afib_cnn4/build/src/third_party/gemmlowp
+/bin/cp -a /CFU-Playground/third_party/tflite-micro/third_party/gemmlowp/fixedpoint /CFU-Playground/proj/proj_afib_cnn4/build/src/third_party/gemmlowp
+/bin/cp -a /CFU-Playground/third_party/tflite-micro/third_party/gemmlowp/internal /CFU-Playground/proj/proj_afib_cnn4/build/src/third_party/internal
+mkdir -p /CFU-Playground/proj/proj_afib_cnn4/build/src/third_party/flatbuffers/include
+/bin/cp -a /CFU-Playground/third_party/tflite-micro/third_party/flatbuffers/include/* /CFU-Playground/proj/proj_afib_cnn4/build/src/third_party/flatbuffers/include
+mkdir -p /CFU-Playground/proj/proj_afib_cnn4/build/src/third_party/ruy/ruy/profiler
+/bin/cp -a /CFU-Playground/third_party/tflite-micro/third_party/ruy/ruy/profiler/instrumentation.h /CFU-Playground/proj/proj_afib_cnn4/build/src/third_party/ruy/ruy/profiler
+build-dir: copying source to build dir
+/bin/cp -a /CFU-Playground/common/*              /CFU-Playground/proj/proj_afib_cnn4/build
+/bin/cp -a /CFU-Playground/third_party/mlcommons/*       /CFU-Playground/proj/proj_afib_cnn4/build/src
+/bin/cp -a /CFU-Playground/third_party/SaxonSoc/riscv.h     /CFU-Playground/proj/proj_afib_cnn4/build/src
+/bin/cp -a /CFU-Playground/third_party/litex-donut/donut.*     /CFU-Playground/proj/proj_afib_cnn4/build/src
+/bin/cp -a /CFU-Playground/proj/proj_afib_cnn4/src/*                 /CFU-Playground/proj/proj_afib_cnn4/build/src
+/bin/rm -rf			             /CFU-Playground/proj/proj_afib_cnn4/build/_*
+make -C /CFU-Playground/proj/proj_afib_cnn4/build all -j 12
+make[1]: Entering directory '/CFU-Playground/proj/proj_afib_cnn4/build'
+  XXD  hps_model_2021_09_20_tiled.tflite hps_model_2021_09_20_tiled.h
+echo NDEBUG INCLUDE_MODEL_AFIB_CNN4 HIDE_PROGRESS_DOTS PLATFORM_common_soc PLATFORM=common_soc > DEFINES.af5ba197641031d8e7e873fed1843d6d
+  XXD  hps_model_2022_01_05_74ops.tflite hps_model_2022_01_05_74ops.h
+  XXD  hps_model_2022_01_05_89ops.tflite hps_model_2022_01_05_89ops.h
+  XXD  presence_0_320_240_1_20220117_140437_201k_26k_96ops.tflite presence_0_320_240_1_20220117_140437_201k_26k_96ops.h
+  XXD  presence_0_320_240_1_20220415_172145_201k_26k_96ops.tflite presence_0_320_240_1_20220415_172145_201k_26k_96ops.h
+  XXD  second_0_320_240_1_20220117_135512_201k_26k_96ops.tflite second_0_320_240_1_20220117_135512_201k_26k_96ops.h
+  XXD  second_0_320_240_1_20220416_163802_201k_26k_96ops.tflite second_0_320_240_1_20220416_163802_201k_26k_96ops.h
+  XXD  shared_20220623_1032_tiled.tflite shared_20220623_1032_tiled.h
+  XXD  model_magic_wand.tflite model_magic_wand.h
+  XXD  model_micro_speech.tflite model_micro_speech.h
+  XXD  model_mobilenetv2_160_035.tflite model_mobilenetv2_160_035.h
+  XXD  model_pdti8.tflite model_pdti8.h
+Namespace(infile=<_io.BufferedReader name='src/models/magic_wand/model_magic_wand.tflite'>, outfile=<_io.TextIOWrapper name='src/models/magic_wand/model_magic_wand.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/micro_speech/model_micro_speech.tflite'>, outfile=<_io.TextIOWrapper name='src/models/micro_speech/model_micro_speech.h' mode='w' encoding='UTF-8'>)
+  XXD  ad01_int8.tflite ad01_int8.h
+  XXD  pretrainedResnet_quant.tflite pretrainedResnet_quant.h
+Namespace(infile=<_io.BufferedReader name='src/tiny/v0.1/training/image_classification/trained_models/pretrainedResnet_quant.tflite'>, outfile=<_io.TextIOWrapper name='src/tiny/v0.1/training/image_classification/trained_models/pretrainedResnet_quant.h' mode='w' encoding='UTF-8'>)
+  XXD  kws_ref_model.tflite kws_ref_model.h
+Namespace(infile=<_io.BufferedReader name='src/tiny/v0.1/training/keyword_spotting/trained_models/kws_ref_model.tflite'>, outfile=<_io.TextIOWrapper name='src/tiny/v0.1/training/keyword_spotting/trained_models/kws_ref_model.h' mode='w' encoding='UTF-8'>)
+  XXD  vww_96_int8.tflite vww_96_int8.h
+Namespace(infile=<_io.BufferedReader name='src/models/hps_model/hps_model_2022_01_05_74ops.tflite'>, outfile=<_io.TextIOWrapper name='src/models/hps_model/hps_model_2022_01_05_74ops.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/hps_model/hps_model_2022_01_05_89ops.tflite'>, outfile=<_io.TextIOWrapper name='src/models/hps_model/hps_model_2022_01_05_89ops.h' mode='w' encoding='UTF-8'>)
+  XXD  cat_picture.dat cat_picture.h
+  XXD  diagram.dat diagram.h
+Namespace(infile=<_io.BufferedReader name='src/models/pdti8/model_pdti8.tflite'>, outfile=<_io.TextIOWrapper name='src/models/pdti8/model_pdti8.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/hps_model/shared_20220623_1032_tiled.tflite'>, outfile=<_io.TextIOWrapper name='src/models/hps_model/shared_20220623_1032_tiled.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/hps_model/second_0_320_240_1_20220117_135512_201k_26k_96ops.tflite'>, outfile=<_io.TextIOWrapper name='src/models/hps_model/second_0_320_240_1_20220117_135512_201k_26k_96ops.h' mode='w' encoding='UTF-8'>)
+  XXD  hps_0.dat hps_0.h
+Namespace(infile=<_io.BufferedReader name='src/models/hps_model/presence_0_320_240_1_20220117_140437_201k_26k_96ops.tflite'>, outfile=<_io.TextIOWrapper name='src/models/hps_model/presence_0_320_240_1_20220117_140437_201k_26k_96ops.h' mode='w' encoding='UTF-8'>)
+  XXD  hps_1.dat hps_1.h
+  XXD  hps_2.dat hps_2.h
+  XXD  quant_anomaly_0.dat quant_anomaly_0.h
+Namespace(infile=<_io.BufferedReader name='src/models/hps_model/second_0_320_240_1_20220416_163802_201k_26k_96ops.tflite'>, outfile=<_io.TextIOWrapper name='src/models/hps_model/second_0_320_240_1_20220416_163802_201k_26k_96ops.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/hps_model/presence_0_320_240_1_20220415_172145_201k_26k_96ops.tflite'>, outfile=<_io.TextIOWrapper name='src/models/hps_model/presence_0_320_240_1_20220415_172145_201k_26k_96ops.h' mode='w' encoding='UTF-8'>)
+  XXD  quant_anomaly_1.dat quant_anomaly_1.h
+  XXD  quant_anomaly_2.dat quant_anomaly_2.h
+Namespace(infile=<_io.BufferedReader name='src/tiny/v0.1/training/anomaly_detection/trained_models/ad01_int8.tflite'>, outfile=<_io.TextIOWrapper name='src/tiny/v0.1/training/anomaly_detection/trained_models/ad01_int8.h' mode='w' encoding='UTF-8'>)
+  XXD  quant_normal_0.dat quant_normal_0.h
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/anomd/test_data/quant_anomaly_0.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/anomd/test_data/quant_anomaly_0.h' mode='w' encoding='UTF-8'>)
+  XXD  quant_normal_1.dat quant_normal_1.h
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/anomd/test_data/quant_anomaly_2.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/anomd/test_data/quant_anomaly_2.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/anomd/test_data/quant_anomaly_1.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/anomd/test_data/quant_anomaly_1.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/hps_model/cat_picture.dat'>, outfile=<_io.TextIOWrapper name='src/models/hps_model/cat_picture.h' mode='w' encoding='UTF-8'>)
+  XXD  quant_normal_2.dat quant_normal_2.h
+  XXD  quant_airplane.dat quant_airplane.h
+  XXD  quant_bird.dat quant_bird.h
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/anomd/test_data/quant_normal_0.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/anomd/test_data/quant_normal_0.h' mode='w' encoding='UTF-8'>)
+  XXD  quant_car.dat quant_car.h
+Namespace(infile=<_io.BufferedReader name='src/models/hps_model/diagram.dat'>, outfile=<_io.TextIOWrapper name='src/models/hps_model/diagram.h' mode='w' encoding='UTF-8'>)
+  XXD  quant_cat.dat quant_cat.h
+Namespace(infile=<_io.BufferedReader name='src/models/hps_model/hps_0.dat'>, outfile=<_io.TextIOWrapper name='src/models/hps_model/hps_0.h' mode='w' encoding='UTF-8'>)
+  XXD  quant_deer.dat quant_deer.h
+Namespace(infile=<_io.BufferedReader name='src/models/hps_model/hps_2.dat'>, outfile=<_io.TextIOWrapper name='src/models/hps_model/hps_2.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/hps_model/hps_1.dat'>, outfile=<_io.TextIOWrapper name='src/models/hps_model/hps_1.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/imgc/test_data/quant_airplane.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/imgc/test_data/quant_airplane.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/anomd/test_data/quant_normal_1.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/anomd/test_data/quant_normal_1.h' mode='w' encoding='UTF-8'>)
+  XXD  quant_dog.dat quant_dog.h
+  XXD  quant_frog.dat quant_frog.h
+  XXD  quant_horse.dat quant_horse.h
+  XXD  quant_ship.dat quant_ship.h
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/imgc/test_data/quant_car.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/imgc/test_data/quant_car.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/imgc/test_data/quant_bird.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/imgc/test_data/quant_bird.h' mode='w' encoding='UTF-8'>)
+  XXD  quant_truck.dat quant_truck.h
+  XXD  down_0.dat down_0.h
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/imgc/test_data/quant_cat.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/imgc/test_data/quant_cat.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/anomd/test_data/quant_normal_2.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/anomd/test_data/quant_normal_2.h' mode='w' encoding='UTF-8'>)
+  XXD  go_1.dat go_1.h
+  XXD  left_2.dat left_2.h
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/imgc/test_data/quant_deer.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/imgc/test_data/quant_deer.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/imgc/test_data/quant_dog.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/imgc/test_data/quant_dog.h' mode='w' encoding='UTF-8'>)
+  XXD  no_3.dat no_3.h
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/imgc/test_data/quant_ship.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/imgc/test_data/quant_ship.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/imgc/test_data/quant_frog.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/imgc/test_data/quant_frog.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/imgc/test_data/quant_horse.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/imgc/test_data/quant_horse.h' mode='w' encoding='UTF-8'>)
+  XXD  off_4.dat off_4.h
+  XXD  on_5.dat on_5.h
+  XXD  right_6.dat right_6.h
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/imgc/test_data/quant_truck.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/imgc/test_data/quant_truck.h' mode='w' encoding='UTF-8'>)
+  XXD  silence_10.dat silence_10.h
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/kws/test_data/down_0.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/kws/test_data/down_0.h' mode='w' encoding='UTF-8'>)
+  XXD  stop_7.dat stop_7.h
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/kws/test_data/go_1.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/kws/test_data/go_1.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/kws/test_data/left_2.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/kws/test_data/left_2.h' mode='w' encoding='UTF-8'>)
+  XXD  unkown_11.dat unkown_11.h
+  XXD  up_8.dat up_8.h
+  XXD  yes_9.dat yes_9.h
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/kws/test_data/no_3.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/kws/test_data/no_3.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/kws/test_data/off_4.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/kws/test_data/off_4.h' mode='w' encoding='UTF-8'>)
+  XXD  quant_test_no_0.dat quant_test_no_0.h
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/kws/test_data/silence_10.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/kws/test_data/silence_10.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/kws/test_data/on_5.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/kws/test_data/on_5.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/kws/test_data/right_6.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/kws/test_data/right_6.h' mode='w' encoding='UTF-8'>)
+  XXD  quant_test_no_1.dat quant_test_no_1.h
+  XXD  quant_test_yes_0.dat quant_test_yes_0.h
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/kws/test_data/stop_7.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/kws/test_data/stop_7.h' mode='w' encoding='UTF-8'>)
+  XXD  quant_test_yes_1.dat quant_test_yes_1.h
+Namespace(infile=<_io.BufferedReader name='src/models/hps_model/hps_model_2021_09_20_tiled.tflite'>, outfile=<_io.TextIOWrapper name='src/models/hps_model/hps_model_2021_09_20_tiled.h' mode='w' encoding='UTF-8'>)
+  XXD  input_00001_18027.dat input_00001_18027.h
+  XXD  input_00001_7281.dat input_00001_7281.h
+  XXD  input_00001_7425.dat input_00001_7425.h
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/kws/test_data/unkown_11.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/kws/test_data/unkown_11.h' mode='w' encoding='UTF-8'>)
+  XXD  input_00002_2532.dat input_00002_2532.h
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/kws/test_data/up_8.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/kws/test_data/up_8.h' mode='w' encoding='UTF-8'>)
+  XXD  input_00002_25869.dat input_00002_25869.h
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/kws/test_data/yes_9.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/kws/test_data/yes_9.h' mode='w' encoding='UTF-8'>)
+  XXD  input_00004_970.dat input_00004_970.h
+Namespace(infile=<_io.BufferedReader name='src/tiny/v0.1/training/visual_wake_words/trained_models/vww_96_int8.tflite'>, outfile=<_io.TextIOWrapper name='src/tiny/v0.1/training/visual_wake_words/trained_models/vww_96_int8.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/vww/test_data/quant_test_no_0.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/vww/test_data/quant_test_no_0.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/vww/test_data/quant_test_no_1.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/vww/test_data/quant_test_no_1.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/vww/test_data/quant_test_yes_0.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/vww/test_data/quant_test_yes_0.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/mlcommons_tiny_v01/vww/test_data/quant_test_yes_1.dat'>, outfile=<_io.TextIOWrapper name='src/models/mlcommons_tiny_v01/vww/test_data/quant_test_yes_1.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/mnv2/input_00002_2532.dat'>, outfile=<_io.TextIOWrapper name='src/models/mnv2/input_00002_2532.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/mnv2/model_mobilenetv2_160_035.tflite'>, outfile=<_io.TextIOWrapper name='src/models/mnv2/model_mobilenetv2_160_035.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/mnv2/input_00001_18027.dat'>, outfile=<_io.TextIOWrapper name='src/models/mnv2/input_00001_18027.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/mnv2/input_00001_7281.dat'>, outfile=<_io.TextIOWrapper name='src/models/mnv2/input_00001_7281.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/mnv2/input_00001_7425.dat'>, outfile=<_io.TextIOWrapper name='src/models/mnv2/input_00001_7425.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/mnv2/input_00002_25869.dat'>, outfile=<_io.TextIOWrapper name='src/models/mnv2/input_00002_25869.h' mode='w' encoding='UTF-8'>)
+Namespace(infile=<_io.BufferedReader name='src/models/mnv2/input_00004_970.dat'>, outfile=<_io.TextIOWrapper name='src/models/mnv2/input_00004_970.h' mode='w' encoding='UTF-8'>)
+  CC  BigFont.c	BigFont.o
+  CC  base.c	base.o
+  CC  benchmarks.c	benchmarks.o
+  CC  donut.c	donut.o
+  CC  fb_util.c	fb_util.o
+  CC  main.c	main.o
+  CC  models.c	models.o
+  CC  random.c	random.o
+  CC  spiflash.c	spiflash.o
+  CC  stdio.c	stdio.o
+  CC  embench.c	embench.o
+  CC  mont64.c	mont64.o
+  CC  crc_32.c	crc_32.o
+  CC  basicmath_small.c	basicmath_small.o
+  CC  libcubic.c	libcubic.o
+  CC  libedn.c	libedn.o
+  CC  embench_wrapper.c	embench_wrapper.o
+  CC  libhuffbench.c	libhuffbench.o
+  CC  matmult-int.c	matmult-int.o
+  CC  md5.c	md5.o
+  CC  libminver.c	libminver.o
+  CC  nbody.c	nbody.o
+  CC  nettle-aes.c	nettle-aes.o
+  CC  nettle-sha256.c	nettle-sha256.o
+  CC  libnsichneu.c	libnsichneu.o
+  CC  libpicojpeg.c	libpicojpeg.o
+  CC  picojpeg_test.c	picojpeg_test.o
+  CC  primecount.c	primecount.o
+  CC  qrencode.c	qrencode.o
+  CC  qrframe.c	qrframe.o
+  CC  qrtest.c	qrtest.o
+  CC  libslre.c	libslre.o
+  CC  libst.c	libst.o
+  CC  libstatemate.c	libstatemate.o
+  CC  tarfind.c	tarfind.o
+  CC  libud.c	libud.o
+  CC  libwikisort.c	libwikisort.o
+  CC  beebsc.c	beebsc.o
+  CXX functional_cfu_tests.cc	functional_cfu_tests.o
+  CXX instruction_handler.cc	instruction_handler.o
+  CXX menu.cc	menu.o
+  CXX g_afib_cnn4_model_data.cc	g_afib_cnn4_model_data.o
+  CXX hps_model.cc	hps_model.o
+  CXX magic_wand.cc	magic_wand.o
+  CXX micro_speech.cc	micro_speech.o
+  CXX anomd.cc	anomd.o
+  CXX imgc.cc	imgc.o
+  CXX kws.cc	kws.o
+  CXX vww.cc	vww.o
+  CXX mnv2.cc	mnv2.o
+  CXX pdti8.cc	pdti8.o
+  CXX perf.cc	perf.o
+  CXX dump.cc	dump.o
+  CXX print_params.cc	print_params.o
+  CXX murmurhash.cc	murmurhash.o
+  CXX util_tests.cc	util_tests.o
+  CXX proj_menu.cc	proj_menu.o
+  CXX proj_tflite.cc	proj_tflite.o
+  CXX software_cfu.cc	software_cfu.o
+  CXX error_reporter.cc	error_reporter.o
+  CXX flatbuffer_conversions.cc	flatbuffer_conversions.o
+  CXX op_resolver.cc	op_resolver.o
+  CXX tensor_utils.cc	tensor_utils.o
+  CXX common.cc	common.o
+  CXX portable_tensor_utils.cc	portable_tensor_utils.o
+  CXX quantization_util.cc	quantization_util.o
+  CXX portable_tensor_utils.cc	portable_tensor_utils.o
+  CXX tensor_utils.cc	tensor_utils.o
+  CXX kernel_util.cc	kernel_util.o
+  CXX all_ops_resolver.cc	all_ops_resolver.o
+  CXX non_persistent_arena_buffer_allocator.cc	non_persistent_arena_buffer_allocator.o
+  CXX persistent_arena_buffer_allocator.cc	persistent_arena_buffer_allocator.o
+  CXX recording_single_arena_buffer_allocator.cc	recording_single_arena_buffer_allocator.o
+  CXX single_arena_buffer_allocator.cc	single_arena_buffer_allocator.o
+  CXX debug_log.cc	debug_log.o
+  CXX ring_micro_features_data.cc	ring_micro_features_data.o
+  CXX slope_micro_features_data.cc	slope_micro_features_data.o
+  CXX no_micro_features_data.cc	no_micro_features_data.o
+  CXX yes_micro_features_data.cc	yes_micro_features_data.o
+  CXX model_settings.cc	model_settings.o
+  CXX no_person_image_data.cc	no_person_image_data.o
+  CXX person_detect_model_data.cc	person_detect_model_data.o
+  CXX person_image_data.cc	person_image_data.o
+  CXX fake_micro_context.cc	fake_micro_context.o
+  CXX flatbuffer_utils.cc	flatbuffer_utils.o
+  CXX activations.cc	activations.o
+  CXX activations_common.cc	activations_common.o
+  CXX add.cc	add.o
+  CXX add_common.cc	add_common.o
+  CXX add_n.cc	add_n.o
+  CXX arg_min_max.cc	arg_min_max.o
+  CXX assign_variable.cc	assign_variable.o
+  CXX batch_to_space_nd.cc	batch_to_space_nd.o
+  CXX broadcast_args.cc	broadcast_args.o
+  CXX broadcast_to.cc	broadcast_to.o
+  CXX call_once.cc	call_once.o
+  CXX cast.cc	cast.o
+  CXX ceil.cc	ceil.o
+  CXX circular_buffer.cc	circular_buffer.o
+  CXX circular_buffer_common.cc	circular_buffer_common.o
+  CXX comparisons.cc	comparisons.o
+  CXX concatenation.cc	concatenation.o
+  CXX conv.cc	conv.o
+  CXX conv_common.cc	conv_common.o
+  CXX conv_test.cc	conv_test.o
+  CXX conv_test_common.cc	conv_test_common.o
+  CXX cumsum.cc	cumsum.o
+  CXX depth_to_space.cc	depth_to_space.o
+  CXX depthwise_conv.cc	depthwise_conv.o
+  CXX depthwise_conv_common.cc	depthwise_conv_common.o
+  CXX depthwise_conv_test.cc	depthwise_conv_test.o
+  CXX dequantize.cc	dequantize.o
+  CXX dequantize_common.cc	dequantize_common.o
+  CXX detection_postprocess.cc	detection_postprocess.o
+  CXX div.cc	div.o
+  CXX elementwise.cc	elementwise.o
+  CXX elu.cc	elu.o
+  CXX ethosu.cc	ethosu.o
+  CXX exp.cc	exp.o
+  CXX expand_dims.cc	expand_dims.o
+  CXX fill.cc	fill.o
+  CXX floor.cc	floor.o
+  CXX floor_div.cc	floor_div.o
+  CXX floor_mod.cc	floor_mod.o
+  CXX fully_connected.cc	fully_connected.o
+  CXX fully_connected_common.cc	fully_connected_common.o
+  CXX gather.cc	gather.o
+  CXX gather_nd.cc	gather_nd.o
+  CXX hard_swish.cc	hard_swish.o
+  CXX hard_swish_common.cc	hard_swish_common.o
+  CXX if.cc	if.o
+  CXX kernel_runner.cc	kernel_runner.o
+  CXX kernel_util.cc	kernel_util.o
+  CXX l2_pool_2d.cc	l2_pool_2d.o
+  CXX l2norm.cc	l2norm.o
+  CXX leaky_relu.cc	leaky_relu.o
+  CXX leaky_relu_common.cc	leaky_relu_common.o
+  CXX log_softmax.cc	log_softmax.o
+  CXX logical.cc	logical.o
+  CXX logical_common.cc	logical_common.o
+  CXX logistic.cc	logistic.o
+  CXX logistic_common.cc	logistic_common.o
+  CXX lstm_eval.cc	lstm_eval.o
+  CXX maximum_minimum.cc	maximum_minimum.o
+  CXX micro_tensor_utils.cc	micro_tensor_utils.o
+  CXX mirror_pad.cc	mirror_pad.o
+  CXX mul.cc	mul.o
+  CXX mul_common.cc	mul_common.o
+  CXX neg.cc	neg.o
+  CXX pack.cc	pack.o
+  CXX pad.cc	pad.o
+  CXX pooling.cc	pooling.o
+  CXX pooling_common.cc	pooling_common.o
+  CXX prelu.cc	prelu.o
+  CXX prelu_common.cc	prelu_common.o
+  CXX quantize.cc	quantize.o
+  CXX quantize_common.cc	quantize_common.o
+  CXX read_variable.cc	read_variable.o
+  CXX reduce.cc	reduce.o
+  CXX reduce_common.cc	reduce_common.o
+  CXX reshape.cc	reshape.o
+  CXX resize_bilinear.cc	resize_bilinear.o
+  CXX resize_nearest_neighbor.cc	resize_nearest_neighbor.o
+  CXX round.cc	round.o
+  CXX select.cc	select.o
+  CXX shape.cc	shape.o
+  CXX slice.cc	slice.o
+  CXX softmax.cc	softmax.o
+  CXX softmax_common.cc	softmax_common.o
+  CXX space_to_batch_nd.cc	space_to_batch_nd.o
+  CXX space_to_depth.cc	space_to_depth.o
+  CXX split.cc	split.o
+  CXX split_v.cc	split_v.o
+  CXX squared_difference.cc	squared_difference.o
+  CXX squeeze.cc	squeeze.o
+  CXX strided_slice.cc	strided_slice.o
+  CXX sub.cc	sub.o
+  CXX sub_common.cc	sub_common.o
+  CXX svdf.cc	svdf.o
+  CXX svdf_common.cc	svdf_common.o
+  CXX tanh.cc	tanh.o
+  CXX conv_test_data.cc	conv_test_data.o
+  CXX transpose.cc	transpose.o
+  CXX transpose_conv.cc	transpose_conv.o
+  CXX unidirectional_sequence_lstm.cc	unidirectional_sequence_lstm.o
+  CXX unpack.cc	unpack.o
+  CXX var_handle.cc	var_handle.o
+  CXX while.cc	while.o
+  CXX zeros_like.cc	zeros_like.o
+  CXX memory_helpers.cc	memory_helpers.o
+  CXX greedy_memory_planner.cc	greedy_memory_planner.o
+  CXX linear_memory_planner.cc	linear_memory_planner.o
+  CXX non_persistent_buffer_planner_shim.cc	non_persistent_buffer_planner_shim.o
+  CXX micro_allocation_info.cc	micro_allocation_info.o
+  CXX micro_allocator.cc	micro_allocator.o
+  CXX micro_context.cc	micro_context.o
+  CXX micro_graph.cc	micro_graph.o
+  CXX micro_interpreter.cc	micro_interpreter.o
+  CXX micro_log.cc	micro_log.o
+  CXX micro_profiler.cc	micro_profiler.o
+  CXX micro_resource_variable.cc	micro_resource_variable.o
+  CXX micro_string.cc	micro_string.o
+  CXX micro_time.cc	micro_time.o
+  CXX micro_utils.cc	micro_utils.o
+  CXX mock_micro_graph.cc	mock_micro_graph.o
+  CXX recording_micro_allocator.cc	recording_micro_allocator.o
+  CXX system_setup.cc	system_setup.o
+  CXX test_helper_custom_ops.cc	test_helper_custom_ops.o
+  CXX test_helpers.cc	test_helpers.o
+  CXX micro_test_globals.cc	micro_test_globals.o
+  CXX flatbuffer_conversions_bridge.cc	flatbuffer_conversions_bridge.o
+  CXX micro_error_reporter.cc	micro_error_reporter.o
+  CXX op_resolver_bridge.cc	op_resolver_bridge.o
+  CXX schema_utils.cc	schema_utils.o
+  CXX tflite.cc	tflite.o
+  CXX tflite_unit_tests.cc	tflite_unit_tests.o
+  AS  crt0-vexriscv.S	crt0-vexriscv.o
+  LD       software.elf
+  OBJDUMP  software.elf.dis
+  OBJDUMP  software.elf.sym
+  OBJCOPY  software.bin
+  IHEX     software.ihex
+make[1]: Leaving directory '/CFU-Playground/proj/proj_afib_cnn4/build'
+pushd /CFU-Playground/proj/proj_afib_cnn4/build/renode && cmake -DCMAKE_BUILD_TYPE=Release -DENABLE_TRACE= -DTRACE_DEPTH_VAL= \
+	-DINCLUDE_DIR="/CFU-Playground/proj/proj_afib_cnn4" -DVTOP="/CFU-Playground/proj/proj_afib_cnn4/cfu.v" -DVIL_DIR="/CFU-Playground/third_party/renode/verilator-integration-library" ${VERILATOR_PATH:+"-DUSER_VERILATOR_DIR=$VERILATOR_PATH"} \
+	-DTRACE_FILEPATH="" "/CFU-Playground/common/renode-verilator-integration" && make libVtop && popd
+/CFU-Playground/proj/proj_afib_cnn4/build/renode /CFU-Playground/proj/proj_afib_cnn4
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test _faligned_new
+-- Performing Test _faligned_new - Success
+-- Performing Test _fbracket_depth_4096
+-- Performing Test _fbracket_depth_4096 - Failed
+-- Performing Test _fcf_protection_none
+-- Performing Test _fcf_protection_none - Success
+-- Performing Test _mno_cet
+-- Performing Test _mno_cet - Failed
+-- Performing Test _Qunused_arguments
+-- Performing Test _Qunused_arguments - Failed
+-- Performing Test _Wno_bool_operation
+-- Performing Test _Wno_bool_operation - Success
+-- Performing Test _Wno_c__11_narrowing
+-- Performing Test _Wno_c__11_narrowing - Success
+-- Performing Test _Wno_constant_logical_operand
+-- Performing Test _Wno_constant_logical_operand - Success
+-- Performing Test _Wno_non_pod_varargs
+-- Performing Test _Wno_non_pod_varargs - Success
+-- Performing Test _Wno_overloaded_virtual
+-- Performing Test _Wno_overloaded_virtual - Success
+-- Performing Test _Wno_parentheses_equality
+-- Performing Test _Wno_parentheses_equality - Success
+-- Performing Test _Wno_shadow
+-- Performing Test _Wno_shadow - Success
+-- Performing Test _Wno_sign_compare
+-- Performing Test _Wno_sign_compare - Success
+-- Performing Test _Wno_tautological_bitwise_compare
+-- Performing Test _Wno_tautological_bitwise_compare - Success
+-- Performing Test _Wno_uninitialized
+-- Performing Test _Wno_uninitialized - Success
+-- Performing Test _Wno_unused_but_set_parameter
+-- Performing Test _Wno_unused_but_set_parameter - Success
+-- Performing Test _Wno_unused_but_set_variable
+-- Performing Test _Wno_unused_but_set_variable - Success
+-- Performing Test _Wno_unused_parameter
+-- Performing Test _Wno_unused_parameter - Success
+-- Performing Test _Wno_unused_variable
+-- Performing Test _Wno_unused_variable - Success
+-- Performing Test _mt
+-- Performing Test _mt - Failed
+-- Performing Test _pthread
+-- Performing Test _pthread - Success
+-- Performing Test _lpthread
+-- Performing Test _lpthread - Success
+-- Performing Test _latomic
+-- Performing Test _latomic - Success
+-- Executing Verilator...
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /CFU-Playground/proj/proj_afib_cnn4/build/renode
+make[1]: Entering directory '/CFU-Playground/proj/proj_afib_cnn4/build/renode'
+make[2]: Entering directory '/CFU-Playground/proj/proj_afib_cnn4/build/renode'
+make[3]: Entering directory '/CFU-Playground/proj/proj_afib_cnn4/build/renode'
+make[4]: Entering directory '/CFU-Playground/proj/proj_afib_cnn4/build/renode'
+make[4]: Leaving directory '/CFU-Playground/proj/proj_afib_cnn4/build/renode'
+make[4]: Entering directory '/CFU-Playground/proj/proj_afib_cnn4/build/renode'
+[  6%] Building CXX object CMakeFiles/libVtop.dir/sim_main.cpp.o
+[ 12%] Building CXX object CMakeFiles/libVtop.dir/CFU-Playground/third_party/renode/verilator-integration-library/src/buses/cfu.cpp.o
+[ 18%] Building CXX object CMakeFiles/libVtop.dir/CFU-Playground/third_party/renode/verilator-integration-library/src/renode_cfu.cpp.o
+[ 25%] Building CXX object CMakeFiles/libVtop.dir/CMakeFiles/libVtop.dir/Vcfu.dir/Vcfu.cpp.o
+[ 31%] Building CXX object CMakeFiles/libVtop.dir/CMakeFiles/libVtop.dir/Vcfu.dir/Vcfu___024root__DepSet_h0cdad931__0.cpp.o
+[ 37%] Building CXX object CMakeFiles/libVtop.dir/CMakeFiles/libVtop.dir/Vcfu.dir/Vcfu___024root__DepSet_h1d3cd730__0.cpp.o
+[ 43%] Building CXX object CMakeFiles/libVtop.dir/CMakeFiles/libVtop.dir/Vcfu.dir/Vcfu__ConstPool_0.cpp.o
+[ 50%] Building CXX object CMakeFiles/libVtop.dir/CMakeFiles/libVtop.dir/Vcfu.dir/Vcfu___024root__Slow.cpp.o
+[ 56%] Building CXX object CMakeFiles/libVtop.dir/CMakeFiles/libVtop.dir/Vcfu.dir/Vcfu___024root__DepSet_h0cdad931__0__Slow.cpp.o
+[ 62%] Building CXX object CMakeFiles/libVtop.dir/CMakeFiles/libVtop.dir/Vcfu.dir/Vcfu___024root__DepSet_h1d3cd730__0__Slow.cpp.o
+[ 68%] Building CXX object CMakeFiles/libVtop.dir/CMakeFiles/libVtop.dir/Vcfu.dir/Vcfu__Syms.cpp.o
+[ 75%] Building CXX object CMakeFiles/libVtop.dir/toolchain/oss-cad-suite/share/verilator/include/verilated.cpp.o
+[ 81%] Building CXX object CMakeFiles/libVtop.dir/toolchain/oss-cad-suite/share/verilator/include/verilated_threads.cpp.o
+[ 87%] Linking CXX shared library libVtop.so
+make[4]: Leaving directory '/CFU-Playground/proj/proj_afib_cnn4/build/renode'
+[100%] Built target libVtop
+make[3]: Leaving directory '/CFU-Playground/proj/proj_afib_cnn4/build/renode'
+make[2]: Leaving directory '/CFU-Playground/proj/proj_afib_cnn4/build/renode'
+make[1]: Leaving directory '/CFU-Playground/proj/proj_afib_cnn4/build/renode'
+/CFU-Playground/proj/proj_afib_cnn4
+/CFU-Playground/scripts/generate_renode_scripts.py /CFU-Playground/soc/build/digilent_arty.proj_afib_cnn4/csr.json digilent_arty /CFU-Playground/proj/proj_afib_cnn4/build/renode/ --repl /CFU-Playground/proj/proj_afib_cnn4/build/renode/digilent_arty_generated.repl
+Skipping io region: csr
+Skipping unsupported peripheral `identifier_mem` at 0xf0001000
+Skipping unsupported peripheral `leds` at 0xf0001800
+Warning: proj_afib_cnn4.robot was not generated, could not find /CFU-Playground/proj/proj_afib_cnn4/proj_afib_cnn4.robot
+Generating Renode scripts finished
+Running automated test in Renode
+/CFU-Playground/proj/proj_afib_cnn4/build/interact.expect r 3 1 |& tee /CFU-Playground/proj/proj_afib_cnn4/build/software.log
+spawn make TARGET=digilent_arty renode-headless
+Sim PID 6109
+
+make[1]: Entering directory '/CFU-Playground/proj/proj_afib_cnn4'
+/CFU-Playground/scripts/pyrun /CFU-Playground/proj/proj_afib_cnn4/cfu_gen.py 
+make -C /CFU-Playground/soc -f /CFU-Playground/soc/common_soc.mk litex-software
+make[2]: Entering directory '/CFU-Playground/soc'
+make[2]: Nothing to be done for 'litex-software'.
+make[2]: Leaving directory '/CFU-Playground/soc'
+Copying tflite-micro files
+for d in tensorflow/lite tensorflow/lite/c tensorflow/lite/core/api tensorflow/lite/core/c tensorflow/lite/kernels tensorflow/lite/kernels/internal tensorflow/lite/kernels/internal/optimized tensorflow/lite/kernels/internal/reference tensorflow/lite/kernels/internal/reference/integer_ops tensorflow/lite/micro tensorflow/lite/micro/kernels tensorflow/lite/micro/memory_planner tensorflow/lite/micro/arena_allocator tensorflow/lite/micro/tflite_bridge tensorflow/lite/schema; do \
+	mkdir -p /CFU-Playground/proj/proj_afib_cnn4/build/src/$d; \
+	/bin/cp -a `find /CFU-Playground/third_party/tflite-micro/$d -maxdepth 1 -type f -not -name '*_test*' -regex '.*\.\(h\|c\|cc\)'` /CFU-Playground/proj/proj_afib_cnn4/build/src/$d; \
+done
+/bin/cp -a /CFU-Playground/third_party/tflite-micro/tensorflow/lite/micro/kernels/conv_test* /CFU-Playground/proj/proj_afib_cnn4/build/src/tensorflow/lite/micro/kernels
+/bin/cp -a /CFU-Playground/third_party/tflite-micro/tensorflow/lite/micro/kernels/depthwise_conv_test* /CFU-Playground/proj/proj_afib_cnn4/build/src/tensorflow/lite/micro/kernels
+/bin/cp: missing destination file operand after '/CFU-Playground/proj/proj_afib_cnn4/build/src/tensorflow/lite/micro/models'
+Try '/bin/cp --help' for more information.
+mkdir -p /CFU-Playground/proj/proj_afib_cnn4/build/src/tensorflow/lite/micro/examples/person_detection
+/bin/cp -a /CFU-Playground/third_party/tflite-micro/tensorflow/lite/micro/examples/person_detection/model_settings* /CFU-Playground/proj/proj_afib_cnn4/build/src/tensorflow/lite/micro/examples/person_detection
+TfLM: copying selected third_party files
+mkdir -p /CFU-Playground/proj/proj_afib_cnn4/build/src/third_party/gemmlowp
+/bin/cp -a /CFU-Playground/third_party/tflite-micro/third_party/gemmlowp/fixedpoint /CFU-Playground/proj/proj_afib_cnn4/build/src/third_party/gemmlowp
+/bin/cp -a /CFU-Playground/third_party/tflite-micro/third_party/gemmlowp/internal /CFU-Playground/proj/proj_afib_cnn4/build/src/third_party/internal
+mkdir -p /CFU-Playground/proj/proj_afib_cnn4/build/src/third_party/flatbuffers/include
+/bin/cp -a /CFU-Playground/third_party/tflite-micro/third_party/flatbuffers/include/* /CFU-Playground/proj/proj_afib_cnn4/build/src/third_party/flatbuffers/include
+mkdir -p /CFU-Playground/proj/proj_afib_cnn4/build/src/third_party/ruy/ruy/profiler
+/bin/cp -a /CFU-Playground/third_party/tflite-micro/third_party/ruy/ruy/profiler/instrumentation.h /CFU-Playground/proj/proj_afib_cnn4/build/src/third_party/ruy/ruy/profiler
+build-dir: copying source to build dir
+/bin/cp -a /CFU-Playground/common/*              /CFU-Playground/proj/proj_afib_cnn4/build
+/bin/cp -a /CFU-Playground/third_party/mlcommons/*       /CFU-Playground/proj/proj_afib_cnn4/build/src
+/bin/cp -a /CFU-Playground/third_party/SaxonSoc/riscv.h     /CFU-Playground/proj/proj_afib_cnn4/build/src
+/bin/cp -a /CFU-Playground/third_party/litex-donut/donut.*     /CFU-Playground/proj/proj_afib_cnn4/build/src
+/bin/cp -a /CFU-Playground/proj/proj_afib_cnn4/src/*                 /CFU-Playground/proj/proj_afib_cnn4/build/src
+/bin/rm -rf			             /CFU-Playground/proj/proj_afib_cnn4/build/_*
+make -C /CFU-Playground/proj/proj_afib_cnn4/build all -j 12
+make[2]: Entering directory '/CFU-Playground/proj/proj_afib_cnn4/build'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/CFU-Playground/proj/proj_afib_cnn4/build'
+pushd /CFU-Playground/proj/proj_afib_cnn4/build/renode && cmake -DCMAKE_BUILD_TYPE=Release -DENABLE_TRACE= -DTRACE_DEPTH_VAL= \
+	-DINCLUDE_DIR="/CFU-Playground/proj/proj_afib_cnn4" -DVTOP="/CFU-Playground/proj/proj_afib_cnn4/cfu.v" -DVIL_DIR="/CFU-Playground/third_party/renode/verilator-integration-library" ${VERILATOR_PATH:+"-DUSER_VERILATOR_DIR=$VERILATOR_PATH"} \
+	-DTRACE_FILEPATH="" "/CFU-Playground/common/renode-verilator-integration" && make libVtop && popd
+/CFU-Playground/proj/proj_afib_cnn4/build/renode /CFU-Playground/proj/proj_afib_cnn4
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /CFU-Playground/proj/proj_afib_cnn4/build/renode
+make[2]: Entering directory '/CFU-Playground/proj/proj_afib_cnn4/build/renode'
+make[3]: Entering directory '/CFU-Playground/proj/proj_afib_cnn4/build/renode'
+make[4]: Entering directory '/CFU-Playground/proj/proj_afib_cnn4/build/renode'
+make[5]: Entering directory '/CFU-Playground/proj/proj_afib_cnn4/build/renode'
+[35m[1mConsolidate compiler generated dependencies of target libVtop[0m
+make[5]: Leaving directory '/CFU-Playground/proj/proj_afib_cnn4/build/renode'
+[100%] Built target libVtop
+make[4]: Leaving directory '/CFU-Playground/proj/proj_afib_cnn4/build/renode'
+make[3]: Leaving directory '/CFU-Playground/proj/proj_afib_cnn4/build/renode'
+make[2]: Leaving directory '/CFU-Playground/proj/proj_afib_cnn4/build/renode'
+/CFU-Playground/proj/proj_afib_cnn4
+/CFU-Playground/scripts/generate_renode_scripts.py /CFU-Playground/soc/build/digilent_arty.proj_afib_cnn4/csr.json digilent_arty /CFU-Playground/proj/proj_afib_cnn4/build/renode/ --repl /CFU-Playground/proj/proj_afib_cnn4/build/renode/digilent_arty_generated.repl
+Skipping io region: csr
+Skipping unsupported peripheral `identifier_mem` at 0xf0001000
+Skipping unsupported peripheral `leds` at 0xf0001800
+Warning: proj_afib_cnn4.robot was not generated, could not find /CFU-Playground/proj/proj_afib_cnn4/proj_afib_cnn4.robot
+Generating Renode scripts finished
+pushd /CFU-Playground/proj/proj_afib_cnn4/build/renode/ && /CFU-Playground/third_party/renode/renode --console --disable-xwt --hide-log -e "s @digilent_arty.resc ; uart_connect sysbus.uart" && popd
+/CFU-Playground/proj/proj_afib_cnn4/build/renode /CFU-Playground/proj/proj_afib_cnn4
+[6n[H[J
+Looking for top-level menu...
+[0mRenode, version 1.14.0.6150 (998250fe-202311020325)
+
+[31;1m(monitor) [0ms @digilent_arty.resc ;  uart_connect sysbus.uart
+Redirecting the input to sysbus.uart, press <ESC> to quit...
+ 3: Project menu
+ 4: Performance Counter Tests
+ 5: TFLite Unit Tests
+ 6: Benchmarks
+ 7: Util Tests
+ 8: Embench IoT
+main> x *unknown*
+
+CFU Playground
+(At top level menu)
+
+==============
+ 1: TfLM Models menu
+ 2: Functional CFU Tests
+ 3: Project menu
+ 4: Performance Counter Tests
+ 5: TFLite Unit Tests
+ 6: Benchmarks
+ 7: Util Tests
+ 8: Embench IoT
+main> Sending 3...
+3
+
+Running Project menu
+
+Perfilamiento XLR8ML AFib CNN4 (TFLM)
+=====================================
+ 1: Perfilar por operador y verificar 3 muestras reales
+ x: eXit to previous menu
+afib_cnn4>Sending 1...
+ 1
+
+Running Perfilar por operador y verificar 3 muestras reales
+AFIB_CNN4_START
+Error_reporter OK!
+Input: 2049 bytes, 3 dims: 1 2049 1
+
+PROFILE_SAMPLE,1,AFib
+Copied 2049 bytes at 0x400b1900
+
+"Event","Tag","Ticks"
+0,EXPAND_DIMS,3
+1,CONV_2D,2592
+2,RESHAPE,24
+3,EXPAND_DIMS,5
+4,CONV_2D,3370
+5,RESHAPE,24
+6,EXPAND_DIMS,6
+7,CONV_2D,1680
+8,EXPAND_DIMS,5
+9,MAX_POOL_2D,132
+10,ADD,172
+11,RESHAPE,12
+12,MUL,135
+13,ADD,223
+14,EXPAND_DIMS,3
+15,CONV_2D,1683
+16,RESHAPE,12
+17,EXPAND_DIMS,2
+18,CONV_2D,1691
+19,RESHAPE,13
+20,EXPAND_DIMS,2
+21,AVERAGE_POOL_2D,70
+22,EXPAND_DIMS,3
+23,MAX_POOL_2D,67
+24,ADD,89
+25,RESHAPE,7
+26,MUL,70
+27,ADD,111
+28,EXPAND_DIMS,2
+29,CONV_2D,840
+30,RESHAPE,6
+31,EXPAND_DIMS,2
+32,CONV_2D,843
+33,RESHAPE,7
+34,EXPAND_DIMS,1
+35,AVERAGE_POOL_2D,70
+36,EXPAND_DIMS,2
+37,MAX_POOL_2D,67
+38,ADD,91
+39,RESHAPE,6
+40,MUL,71
+41,ADD,112
+42,EXPAND_DIMS,1
+43,CONV_2D,841
+44,RESHAPE,7
+45,EXPAND_DIMS,1
+46,CONV_2D,844
+47,RESHAPE,6
+48,EXPAND_DIMS,2
+49,AVERAGE_POOL_2D,69
+50,EXPAND_DIMS,1
+51,MAX_POOL_2D,67
+52,ADD,92
+53,RESHAPE,6
+54,MUL,71
+55,ADD,113
+56,EXPAND_DIMS,1
+57,CONV_2D,841
+58,RESHAPE,6
+59,EXPAND_DIMS,2
+60,CONV_2D,844
+61,RESHAPE,6
+62,EXPAND_DIMS,2
+63,AVERAGE_POOL_2D,70
+64,EXPAND_DIMS,1
+65,MAX_POOL_2D,67
+66,ADD,93
+67,RESHAPE,6
+68,MUL,72
+69,ADD,112
+70,EXPAND_DIMS,1
+71,CONV_2D,1678
+72,RESHAPE,12
+73,EXPAND_DIMS,3
+74,CONV_2D,2441
+75,RESHAPE,12
+76,EXPAND_DIMS,3
+77,AVERAGE_POOL_2D,67
+78,RESHAPE,6
+79,EXPAND_DIMS,1
+80,MAX_POOL_2D,33
+81,RESHAPE,4
+82,SHAPE,0
+83,STRIDED_SLICE,1
+84,PACK,0
+85,RESHAPE,3
+86,PAD,30
+87,SHAPE,0
+88,STRIDED_SLICE,1
+89,PACK,0
+90,RESHAPE,6
+91,ADD,91
+92,MUL,68
+93,ADD,109
+94,EXPAND_DIMS,1
+95,CONV_2D,1216
+96,RESHAPE,6
+97,EXPAND_DIMS,2
+98,CONV_2D,1218
+99,RESHAPE,6
+100,EXPAND_DIMS,1
+101,AVERAGE_POOL_2D,68
+102,EXPAND_DIMS,1
+103,MAX_POOL_2D,63
+104,ADD,93
+105,RESHAPE,6
+106,MUL,68
+107,ADD,110
+108,EXPAND_DIMS,1
+109,CONV_2D,1216
+110,RESHAPE,6
+111,EXPAND_DIMS,2
+112,CONV_2D,1217
+113,RESHAPE,6
+114,EXPAND_DIMS,2
+115,AVERAGE_POOL_2D,66
+116,EXPAND_DIMS,2
+117,MAX_POOL_2D,64
+118,ADD,92
+119,RESHAPE,6
+120,MUL,68
+121,ADD,108
+122,EXPAND_DIMS,1
+123,CONV_2D,1216
+124,RESHAPE,6
+125,EXPAND_DIMS,2
+126,CONV_2D,1219
+127,RESHAPE,6
+128,EXPAND_DIMS,2
+129,AVERAGE_POOL_2D,66
+130,EXPAND_DIMS,2
+131,MAX_POOL_2D,64
+132,ADD,92
+133,RESHAPE,6
+134,MUL,69
+135,ADD,106
+136,EXPAND_DIMS,2
+137,CONV_2D,2428
+138,RESHAPE,12
+139,EXPAND_DIMS,3
+140,CONV_2D,3947
+141,RESHAPE,13
+142,EXPAND_DIMS,2
+143,AVERAGE_POOL_2D,64
+144,RESHAPE,6
+145,EXPAND_DIMS,2
+146,MAX_POOL_2D,32
+147,RESHAPE,3
+148,SHAPE,1
+149,STRIDED_SLICE,0
+150,PACK,0
+151,RESHAPE,3
+152,PAD,29
+153,SHAPE,0
+154,STRIDED_SLICE,1
+155,PACK,0
+156,RESHAPE,6
+157,ADD,92
+158,MUL,67
+159,ADD,105
+160,EXPAND_DIMS,1
+161,CONV_2D,1955
+162,RESHAPE,7
+163,EXPAND_DIMS,1
+164,CONV_2D,1955
+165,RESHAPE,6
+166,EXPAND_DIMS,2
+167,AVERAGE_POOL_2D,66
+168,EXPAND_DIMS,2
+169,MAX_POOL_2D,62
+170,ADD,92
+171,RESHAPE,7
+172,MUL,66
+173,ADD,106
+174,EXPAND_DIMS,2
+175,CONV_2D,1954
+176,RESHAPE,6
+177,EXPAND_DIMS,1
+178,CONV_2D,1955
+179,RESHAPE,6
+180,EXPAND_DIMS,1
+181,AVERAGE_POOL_2D,66
+182,EXPAND_DIMS,1
+183,MAX_POOL_2D,63
+184,ADD,91
+185,RESHAPE,6
+186,MUL,66
+187,ADD,106
+188,EXPAND_DIMS,2
+189,CONV_2D,1955
+190,RESHAPE,6
+191,EXPAND_DIMS,1
+192,CONV_2D,1954
+193,RESHAPE,6
+194,EXPAND_DIMS,2
+195,AVERAGE_POOL_2D,66
+196,EXPAND_DIMS,2
+197,MAX_POOL_2D,62
+198,ADD,91
+199,RESHAPE,6
+200,MUL,65
+201,ADD,107
+202,EXPAND_DIMS,2
+203,CONV_2D,3907
+204,RESHAPE,13
+205,EXPAND_DIMS,2
+206,CONV_2D,6908
+207,RESHAPE,13
+208,EXPAND_DIMS,2
+209,AVERAGE_POOL_2D,66
+210,RESHAPE,7
+211,EXPAND_DIMS,1
+212,MAX_POOL_2D,32
+213,RESHAPE,3
+214,SHAPE,0
+215,STRIDED_SLICE,1
+216,PACK,1
+217,RESHAPE,3
+218,PAD,28
+219,SHAPE,0
+220,STRIDED_SLICE,1
+221,PACK,1
+222,RESHAPE,6
+223,ADD,92
+224,MUL,66
+225,ADD,107
+226,SHAPE,0
+227,STRIDED_SLICE,0
+228,PACK,1
+229,RESHAPE,6
+230,FULLY_CONNECTED,31
+231,SOFTMAX,3
+Perf counters not enabled.
+    64M (     64328243 )  cycles total
+PROFILE_OUT,-125,120,-123
+Copied 2049 bytes at 0x400b1900
+
+"Event","Tag","Ticks"
+0,EXPAND_DIMS,3
+1,CONV_2D,2597
+2,RESHAPE,25
+3,EXPAND_DIMS,5
+4,CONV_2D,3369
+5,RESHAPE,24
+6,EXPAND_DIMS,5
+7,CONV_2D,1680
+8,EXPAND_DIMS,5
+9,MAX_POOL_2D,132
+10,ADD,171
+11,RESHAPE,12
+12,MUL,135
+13,ADD,226
+14,EXPAND_DIMS,3
+15,CONV_2D,1684
+16,RESHAPE,13
+17,EXPAND_DIMS,2
+18,CONV_2D,1691
+19,RESHAPE,12
+20,EXPAND_DIMS,3
+21,AVERAGE_POOL_2D,69
+22,EXPAND_DIMS,3
+23,MAX_POOL_2D,67
+24,ADD,90
+25,RESHAPE,6
+26,MUL,70
+27,ADD,113
+28,EXPAND_DIMS,1
+29,CONV_2D,839
+30,RESHAPE,7
+31,EXPAND_DIMS,1
+32,CONV_2D,845
+33,RESHAPE,6
+34,EXPAND_DIMS,1
+35,AVERAGE_POOL_2D,71
+36,EXPAND_DIMS,1
+37,MAX_POOL_2D,67
+38,ADD,92
+39,RESHAPE,6
+40,MUL,71
+41,ADD,114
+42,EXPAND_DIMS,1
+43,CONV_2D,842
+44,RESHAPE,6
+45,EXPAND_DIMS,1
+46,CONV_2D,843
+47,RESHAPE,7
+48,EXPAND_DIMS,1
+49,AVERAGE_POOL_2D,69
+50,EXPAND_DIMS,2
+51,MAX_POOL_2D,67
+52,ADD,92
+53,RESHAPE,7
+54,MUL,72
+55,ADD,114
+56,EXPAND_DIMS,2
+57,CONV_2D,838
+58,RESHAPE,6
+59,EXPAND_DIMS,1
+60,CONV_2D,845
+61,RESHAPE,6
+62,EXPAND_DIMS,1
+63,AVERAGE_POOL_2D,71
+64,EXPAND_DIMS,1
+65,MAX_POOL_2D,67
+66,ADD,93
+67,RESHAPE,6
+68,MUL,72
+69,ADD,114
+70,EXPAND_DIMS,1
+71,CONV_2D,1677
+72,RESHAPE,13
+73,EXPAND_DIMS,2
+74,CONV_2D,2440
+75,RESHAPE,12
+76,EXPAND_DIMS,2
+77,AVERAGE_POOL_2D,67
+78,RESHAPE,6
+79,EXPAND_DIMS,2
+80,MAX_POOL_2D,33
+81,RESHAPE,3
+82,SHAPE,0
+83,STRIDED_SLICE,1
+84,PACK,0
+85,RESHAPE,4
+86,PAD,29
+87,SHAPE,0
+88,STRIDED_SLICE,1
+89,PACK,0
+90,RESHAPE,6
+91,ADD,92
+92,MUL,68
+93,ADD,110
+94,EXPAND_DIMS,1
+95,CONV_2D,1217
+96,RESHAPE,6
+97,EXPAND_DIMS,2
+98,CONV_2D,1218
+99,RESHAPE,6
+100,EXPAND_DIMS,2
+101,AVERAGE_POOL_2D,67
+102,EXPAND_DIMS,2
+103,MAX_POOL_2D,64
+104,ADD,92
+105,RESHAPE,7
+106,MUL,68
+107,ADD,111
+108,EXPAND_DIMS,1
+109,CONV_2D,1215
+110,RESHAPE,6
+111,EXPAND_DIMS,2
+112,CONV_2D,1218
+113,RESHAPE,6
+114,EXPAND_DIMS,2
+115,AVERAGE_POOL_2D,66
+116,EXPAND_DIMS,1
+117,MAX_POOL_2D,64
+118,ADD,94
+119,RESHAPE,6
+120,MUL,69
+121,ADD,109
+122,EXPAND_DIMS,2
+123,CONV_2D,1216
+124,RESHAPE,6
+125,EXPAND_DIMS,1
+126,CONV_2D,1219
+127,RESHAPE,7
+128,EXPAND_DIMS,1
+129,AVERAGE_POOL_2D,67
+130,EXPAND_DIMS,1
+131,MAX_POOL_2D,64
+132,ADD,94
+133,RESHAPE,6
+134,MUL,69
+135,ADD,108
+136,EXPAND_DIMS,1
+137,CONV_2D,2428
+138,RESHAPE,12
+139,EXPAND_DIMS,3
+140,CONV_2D,3948
+141,RESHAPE,12
+142,EXPAND_DIMS,3
+143,AVERAGE_POOL_2D,64
+144,RESHAPE,6
+145,EXPAND_DIMS,1
+146,MAX_POOL_2D,32
+147,RESHAPE,4
+148,SHAPE,0
+149,STRIDED_SLICE,1
+150,PACK,0
+151,RESHAPE,3
+152,PAD,29
+153,SHAPE,0
+154,STRIDED_SLICE,1
+155,PACK,0
+156,RESHAPE,7
+157,ADD,92
+158,MUL,67
+159,ADD,105
+160,EXPAND_DIMS,2
+161,CONV_2D,1954
+162,RESHAPE,6
+163,EXPAND_DIMS,2
+164,CONV_2D,1954
+165,RESHAPE,6
+166,EXPAND_DIMS,2
+167,AVERAGE_POOL_2D,66
+168,EXPAND_DIMS,2
+169,MAX_POOL_2D,62
+170,ADD,93
+171,RESHAPE,6
+172,MUL,67
+173,ADD,107
+174,EXPAND_DIMS,1
+175,CONV_2D,1955
+176,RESHAPE,6
+177,EXPAND_DIMS,1
+178,CONV_2D,1954
+179,RESHAPE,6
+180,EXPAND_DIMS,2
+181,AVERAGE_POOL_2D,66
+182,EXPAND_DIMS,1
+183,MAX_POOL_2D,63
+184,ADD,92
+185,RESHAPE,6
+186,MUL,67
+187,ADD,107
+188,EXPAND_DIMS,1
+189,CONV_2D,1956
+190,RESHAPE,6
+191,EXPAND_DIMS,1
+192,CONV_2D,1953
+193,RESHAPE,6
+194,EXPAND_DIMS,2
+195,AVERAGE_POOL_2D,66
+196,EXPAND_DIMS,2
+197,MAX_POOL_2D,62
+198,ADD,91
+199,RESHAPE,6
+200,MUL,66
+201,ADD,108
+202,EXPAND_DIMS,2
+203,CONV_2D,3907
+204,RESHAPE,12
+205,EXPAND_DIMS,3
+206,CONV_2D,6906
+207,RESHAPE,12
+208,EXPAND_DIMS,3
+209,AVERAGE_POOL_2D,66
+210,RESHAPE,6
+211,EXPAND_DIMS,1
+212,MAX_POOL_2D,32
+213,RESHAPE,3
+214,SHAPE,0
+215,STRIDED_SLICE,1
+216,PACK,1
+217,RESHAPE,3
+218,PAD,28
+219,SHAPE,0
+220,STRIDED_SLICE,1
+221,PACK,0
+222,RESHAPE,6
+223,ADD,91
+224,MUL,65
+225,ADD,106
+226,SHAPE,1
+227,STRIDED_SLICE,0
+228,PACK,1
+229,RESHAPE,6
+230,FULLY_CONNECTED,31
+231,SOFTMAX,3
+Perf counters not enabled.
+    64M (     64357807 )  cycles total
+VERIFY_SAMPLE,0,Normal_pac217,125,-128,-125,126,-128,-126,0,0,0,64676285
+Copied 2049 bytes at 0x400b1900
+
+"Event","Tag","Ticks"
+0,EXPAND_DIMS,3
+1,CONV_2D,2592
+2,RESHAPE,24
+3,EXPAND_DIMS,6
+4,CONV_2D,3370
+5,RESHAPE,24
+6,EXPAND_DIMS,5
+7,CONV_2D,1680
+8,EXPAND_DIMS,6
+9,MAX_POOL_2D,132
+10,ADD,171
+11,RESHAPE,12
+12,MUL,134
+13,ADD,223
+14,EXPAND_DIMS,3
+15,CONV_2D,1684
+16,RESHAPE,12
+17,EXPAND_DIMS,3
+18,CONV_2D,1691
+19,RESHAPE,12
+20,EXPAND_DIMS,3
+21,AVERAGE_POOL_2D,69
+22,EXPAND_DIMS,3
+23,MAX_POOL_2D,67
+24,ADD,90
+25,RESHAPE,6
+26,MUL,70
+27,ADD,112
+28,EXPAND_DIMS,1
+29,CONV_2D,840
+30,RESHAPE,6
+31,EXPAND_DIMS,1
+32,CONV_2D,844
+33,RESHAPE,6
+34,EXPAND_DIMS,1
+35,AVERAGE_POOL_2D,70
+36,EXPAND_DIMS,1
+37,MAX_POOL_2D,67
+38,ADD,91
+39,RESHAPE,6
+40,MUL,71
+41,ADD,112
+42,EXPAND_DIMS,2
+43,CONV_2D,841
+44,RESHAPE,6
+45,EXPAND_DIMS,2
+46,CONV_2D,843
+47,RESHAPE,7
+48,EXPAND_DIMS,1
+49,AVERAGE_POOL_2D,69
+50,EXPAND_DIMS,2
+51,MAX_POOL_2D,67
+52,ADD,91
+53,RESHAPE,6
+54,MUL,72
+55,ADD,112
+56,EXPAND_DIMS,2
+57,CONV_2D,840
+58,RESHAPE,7
+59,EXPAND_DIMS,1
+60,CONV_2D,844
+61,RESHAPE,6
+62,EXPAND_DIMS,1
+63,AVERAGE_POOL_2D,70
+64,EXPAND_DIMS,2
+65,MAX_POOL_2D,67
+66,ADD,92
+67,RESHAPE,6
+68,MUL,72
+69,ADD,112
+70,EXPAND_DIMS,2
+71,CONV_2D,1677
+72,RESHAPE,13
+73,EXPAND_DIMS,2
+74,CONV_2D,2441
+75,RESHAPE,12
+76,EXPAND_DIMS,3
+77,AVERAGE_POOL_2D,66
+78,RESHAPE,6
+79,EXPAND_DIMS,2
+80,MAX_POOL_2D,34
+81,RESHAPE,3
+82,SHAPE,0
+83,STRIDED_SLICE,1
+84,PACK,0
+85,RESHAPE,3
+86,PAD,29
+87,SHAPE,0
+88,STRIDED_SLICE,1
+89,PACK,0
+90,RESHAPE,7
+91,ADD,90
+92,MUL,67
+93,ADD,109
+94,EXPAND_DIMS,2
+95,CONV_2D,1216
+96,RESHAPE,6
+97,EXPAND_DIMS,1
+98,CONV_2D,1218
+99,RESHAPE,6
+100,EXPAND_DIMS,2
+101,AVERAGE_POOL_2D,67
+102,EXPAND_DIMS,2
+103,MAX_POOL_2D,64
+104,ADD,92
+105,RESHAPE,6
+106,MUL,68
+107,ADD,110
+108,EXPAND_DIMS,1
+109,CONV_2D,1215
+110,RESHAPE,6
+111,EXPAND_DIMS,1
+112,CONV_2D,1217
+113,RESHAPE,7
+114,EXPAND_DIMS,1
+115,AVERAGE_POOL_2D,66
+116,EXPAND_DIMS,1
+117,MAX_POOL_2D,64
+118,ADD,92
+119,RESHAPE,6
+120,MUL,68
+121,ADD,107
+122,EXPAND_DIMS,2
+123,CONV_2D,1215
+124,RESHAPE,7
+125,EXPAND_DIMS,1
+126,CONV_2D,1219
+127,RESHAPE,6
+128,EXPAND_DIMS,1
+129,AVERAGE_POOL_2D,67
+130,EXPAND_DIMS,1
+131,MAX_POOL_2D,64
+132,ADD,93
+133,RESHAPE,6
+134,MUL,68
+135,ADD,106
+136,EXPAND_DIMS,2
+137,CONV_2D,2429
+138,RESHAPE,12
+139,EXPAND_DIMS,3
+140,CONV_2D,3948
+141,RESHAPE,12
+142,EXPAND_DIMS,3
+143,AVERAGE_POOL_2D,64
+144,RESHAPE,7
+145,EXPAND_DIMS,1
+146,MAX_POOL_2D,33
+147,RESHAPE,3
+148,SHAPE,0
+149,STRIDED_SLICE,1
+150,PACK,0
+151,RESHAPE,4
+152,PAD,28
+153,SHAPE,0
+154,STRIDED_SLICE,1
+155,PACK,0
+156,RESHAPE,6
+157,ADD,92
+158,MUL,67
+159,ADD,104
+160,EXPAND_DIMS,2
+161,CONV_2D,1955
+162,RESHAPE,6
+163,EXPAND_DIMS,2
+164,CONV_2D,1955
+165,RESHAPE,6
+166,EXPAND_DIMS,1
+167,AVERAGE_POOL_2D,66
+168,EXPAND_DIMS,1
+169,MAX_POOL_2D,63
+170,ADD,92
+171,RESHAPE,6
+172,MUL,66
+173,ADD,106
+174,EXPAND_DIMS,1
+175,CONV_2D,1954
+176,RESHAPE,6
+177,EXPAND_DIMS,2
+178,CONV_2D,1955
+179,RESHAPE,6
+180,EXPAND_DIMS,1
+181,AVERAGE_POOL_2D,66
+182,EXPAND_DIMS,2
+183,MAX_POOL_2D,62
+184,ADD,91
+185,RESHAPE,7
+186,MUL,66
+187,ADD,106
+188,EXPAND_DIMS,1
+189,CONV_2D,1955
+190,RESHAPE,6
+191,EXPAND_DIMS,2
+192,CONV_2D,1953
+193,RESHAPE,7
+194,EXPAND_DIMS,1
+195,AVERAGE_POOL_2D,67
+196,EXPAND_DIMS,1
+197,MAX_POOL_2D,63
+198,ADD,90
+199,RESHAPE,6
+200,MUL,66
+201,ADD,107
+202,EXPAND_DIMS,1
+203,CONV_2D,3908
+204,RESHAPE,12
+205,EXPAND_DIMS,3
+206,CONV_2D,6908
+207,RESHAPE,12
+208,EXPAND_DIMS,3
+209,AVERAGE_POOL_2D,66
+210,RESHAPE,6
+211,EXPAND_DIMS,1
+212,MAX_POOL_2D,32
+213,RESHAPE,3
+214,SHAPE,0
+215,STRIDED_SLICE,1
+216,PACK,0
+217,RESHAPE,3
+218,PAD,28
+219,SHAPE,0
+220,STRIDED_SLICE,1
+221,PACK,0
+222,RESHAPE,6
+223,ADD,92
+224,MUL,66
+225,ADD,108
+226,SHAPE,0
+227,STRIDED_SLICE,1
+228,PACK,0
+229,RESHAPE,6
+230,FULLY_CONNECTED,32
+231,SOFTMAX,3
+Perf counters not enabled.
+    64M (     64328243 )  cycles total
+VERIFY_SAMPLE,1,AFib_pac457,-125,120,-123,-126,123,-125,1,1,0,64646721
+Copied 2049 bytes at 0x400b1900
+
+"Event","Tag","Ticks"
+0,EXPAND_DIMS,2
+1,CONV_2D,2596
+2,RESHAPE,25
+3,EXPAND_DIMS,5
+4,CONV_2D,3369
+5,RESHAPE,24
+6,EXPAND_DIMS,5
+7,CONV_2D,1681
+8,EXPAND_DIMS,5
+9,MAX_POOL_2D,132
+10,ADD,172
+11,RESHAPE,12
+12,MUL,135
+13,ADD,221
+14,EXPAND_DIMS,3
+15,CONV_2D,1684
+16,RESHAPE,12
+17,EXPAND_DIMS,3
+18,CONV_2D,1689
+19,RESHAPE,12
+20,EXPAND_DIMS,3
+21,AVERAGE_POOL_2D,68
+22,EXPAND_DIMS,3
+23,MAX_POOL_2D,67
+24,ADD,88
+25,RESHAPE,7
+26,MUL,69
+27,ADD,108
+28,EXPAND_DIMS,1
+29,CONV_2D,842
+30,RESHAPE,6
+31,EXPAND_DIMS,1
+32,CONV_2D,844
+33,RESHAPE,6
+34,EXPAND_DIMS,1
+35,AVERAGE_POOL_2D,70
+36,EXPAND_DIMS,1
+37,MAX_POOL_2D,67
+38,ADD,89
+39,RESHAPE,6
+40,MUL,69
+41,ADD,107
+42,EXPAND_DIMS,1
+43,CONV_2D,842
+44,RESHAPE,6
+45,EXPAND_DIMS,2
+46,CONV_2D,842
+47,RESHAPE,7
+48,EXPAND_DIMS,1
+49,AVERAGE_POOL_2D,69
+50,EXPAND_DIMS,1
+51,MAX_POOL_2D,67
+52,ADD,89
+53,RESHAPE,6
+54,MUL,69
+55,ADD,107
+56,EXPAND_DIMS,1
+57,CONV_2D,843
+58,RESHAPE,6
+59,EXPAND_DIMS,1
+60,CONV_2D,842
+61,RESHAPE,6
+62,EXPAND_DIMS,1
+63,AVERAGE_POOL_2D,69
+64,EXPAND_DIMS,1
+65,MAX_POOL_2D,67
+66,ADD,89
+67,RESHAPE,6
+68,MUL,69
+69,ADD,107
+70,EXPAND_DIMS,2
+71,CONV_2D,1678
+72,RESHAPE,12
+73,EXPAND_DIMS,3
+74,CONV_2D,2441
+75,RESHAPE,12
+76,EXPAND_DIMS,3
+77,AVERAGE_POOL_2D,66
+78,RESHAPE,7
+79,EXPAND_DIMS,1
+80,MAX_POOL_2D,34
+81,RESHAPE,3
+82,SHAPE,0
+83,STRIDED_SLICE,1
+84,PACK,1
+85,RESHAPE,3
+86,PAD,29
+87,SHAPE,0
+88,STRIDED_SLICE,1
+89,PACK,1
+90,RESHAPE,6
+91,ADD,89
+92,MUL,66
+93,ADD,106
+94,EXPAND_DIMS,1
+95,CONV_2D,1216
+96,RESHAPE,6
+97,EXPAND_DIMS,2
+98,CONV_2D,1216
+99,RESHAPE,7
+100,EXPAND_DIMS,1
+101,AVERAGE_POOL_2D,67
+102,EXPAND_DIMS,2
+103,MAX_POOL_2D,64
+104,ADD,90
+105,RESHAPE,6
+106,MUL,67
+107,ADD,106
+108,EXPAND_DIMS,1
+109,CONV_2D,1217
+110,RESHAPE,6
+111,EXPAND_DIMS,2
+112,CONV_2D,1217
+113,RESHAPE,6
+114,EXPAND_DIMS,2
+115,AVERAGE_POOL_2D,65
+116,EXPAND_DIMS,2
+117,MAX_POOL_2D,64
+118,ADD,90
+119,RESHAPE,7
+120,MUL,67
+121,ADD,105
+122,EXPAND_DIMS,1
+123,CONV_2D,1217
+124,RESHAPE,6
+125,EXPAND_DIMS,2
+126,CONV_2D,1218
+127,RESHAPE,7
+128,EXPAND_DIMS,1
+129,AVERAGE_POOL_2D,65
+130,EXPAND_DIMS,2
+131,MAX_POOL_2D,64
+132,ADD,91
+133,RESHAPE,6
+134,MUL,67
+135,ADD,103
+136,EXPAND_DIMS,2
+137,CONV_2D,2428
+138,RESHAPE,13
+139,EXPAND_DIMS,2
+140,CONV_2D,3950
+141,RESHAPE,12
+142,EXPAND_DIMS,3
+143,AVERAGE_POOL_2D,65
+144,RESHAPE,6
+145,EXPAND_DIMS,2
+146,MAX_POOL_2D,32
+147,RESHAPE,3
+148,SHAPE,1
+149,STRIDED_SLICE,0
+150,PACK,1
+151,RESHAPE,3
+152,PAD,29
+153,SHAPE,0
+154,STRIDED_SLICE,1
+155,PACK,0
+156,RESHAPE,6
+157,ADD,92
+158,MUL,67
+159,ADD,105
+160,EXPAND_DIMS,2
+161,CONV_2D,1954
+162,RESHAPE,6
+163,EXPAND_DIMS,2
+164,CONV_2D,1955
+165,RESHAPE,6
+166,EXPAND_DIMS,1
+167,AVERAGE_POOL_2D,66
+168,EXPAND_DIMS,1
+169,MAX_POOL_2D,63
+170,ADD,92
+171,RESHAPE,6
+172,MUL,67
+173,ADD,107
+174,EXPAND_DIMS,1
+175,CONV_2D,1955
+176,RESHAPE,7
+177,EXPAND_DIMS,1
+178,CONV_2D,1955
+179,RESHAPE,6
+180,EXPAND_DIMS,2
+181,AVERAGE_POOL_2D,66
+182,EXPAND_DIMS,2
+183,MAX_POOL_2D,62
+184,ADD,92
+185,RESHAPE,7
+186,MUL,66
+187,ADD,108
+188,EXPAND_DIMS,1
+189,CONV_2D,1955
+190,RESHAPE,7
+191,EXPAND_DIMS,1
+192,CONV_2D,1954
+193,RESHAPE,6
+194,EXPAND_DIMS,2
+195,AVERAGE_POOL_2D,66
+196,EXPAND_DIMS,2
+197,MAX_POOL_2D,62
+198,ADD,92
+199,RESHAPE,6
+200,MUL,66
+201,ADD,109
+202,EXPAND_DIMS,2
+203,CONV_2D,3909
+204,RESHAPE,12
+205,EXPAND_DIMS,3
+206,CONV_2D,6907
+207,RESHAPE,12
+208,EXPAND_DIMS,3
+209,AVERAGE_POOL_2D,65
+210,RESHAPE,7
+211,EXPAND_DIMS,1
+212,MAX_POOL_2D,32
+213,RESHAPE,3
+214,SHAPE,1
+215,STRIDED_SLICE,0
+216,PACK,1
+217,RESHAPE,3
+218,PAD,28
+219,SHAPE,1
+220,STRIDED_SLICE,0
+221,PACK,1
+222,RESHAPE,6
+223,ADD,92
+224,MUL,67
+225,ADD,108
+226,SHAPE,0
+227,STRIDED_SLICE,1
+228,PACK,0
+229,RESHAPE,7
+230,FULLY_CONNECTED,31
+231,SOFTMAX,3
+Perf counters not enabled.
+    64M (     64272808 )  cycles total
+VERIFY_SAMPLE,2,Ruido_pac204,-128,-128,127,-128,-128,127,2,2,1,64591286
+AFIB_CNN4_DONE,exact_match=1/3,pred_match=3/3
+---
+
+Perfilamiento XLR8ML AFib CNN4 (TFLM)
+=====================================
+ 1: Perfilar por operador y verificar 3 muestras reales
+ x: eXit to previous menu
+afib_cnn4>
+Finished interaction
+
+Disconnecting...
+
+Killing process 6109

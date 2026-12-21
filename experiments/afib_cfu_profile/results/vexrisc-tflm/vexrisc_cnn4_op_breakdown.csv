@@ -1,0 +1,14 @@
+op_tag,family,calls,ticks,est_cycles,pct_of_profiled,avg_ticks_per_call
+CONV_2D,Conv1D (CONV_2D),29,56408,57771494,89.81,1945.1
+ADD,+Vec (ADD/POOL/MUL),28,2998,3070468,4.77,107.1
+MUL,+Vec (ADD/POOL/MUL),14,1022,1046704,1.63,73.0
+MAX_POOL_2D,+Vec (ADD/POOL/MUL),14,875,896150,1.39,62.5
+AVERAGE_POOL_2D,+Vec (ADD/POOL/MUL),13,874,895126,1.39,67.2
+RESHAPE,Shape views / otros,52,395,404548,0.63,7.6
+EXPAND_DIMS,Shape views / otros,56,108,110611,0.17,1.9
+PAD,Shape views / otros,3,87,89103,0.14,29.0
+FULLY_CONNECTED,Dense + Softmax,1,31,31749,0.05,31.0
+STRIDED_SLICE,Shape views / otros,7,5,5121,0.01,0.7
+PACK,Shape views / otros,7,3,3073,0.0,0.4
+SOFTMAX,Dense + Softmax,1,3,3073,0.0,3.0
+SHAPE,Shape views / otros,7,1,1024,0.0,0.1

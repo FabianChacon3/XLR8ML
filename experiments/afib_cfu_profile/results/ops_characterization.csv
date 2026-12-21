@@ -1,0 +1,26 @@
+model,size_kb,host_ms_per_inf,op_name,category,family,nodes,macs,mac_pct,total_bytes,total_byte_pct,arith_byte_pct,oi_op_per_byte
+CNN1,52.98,2.667,CONV_2D,arithmetic,Conv1D (CONV_2D),19,853152,99.64,58755,16.52,33.43,29.041
+CNN1,52.98,2.667,FULLY_CONNECTED,arithmetic,Dense + Softmax,1,3078,0.36,4119,1.16,2.34,1.495
+CNN1,52.98,2.667,ADD,arithmetic,+Vec (ADD/POOL/MUL),18,0,0.0,51308,14.42,29.19,0.0
+CNN1,52.98,2.667,MAX_POOL_2D,arithmetic,+Vec (ADD/POOL/MUL),9,0,0.0,23588,6.63,13.42,0.0
+CNN1,52.98,2.667,MUL,arithmetic,+Vec (ADD/POOL/MUL),9,0,0.0,20534,5.77,11.68,0.0
+CNN1,52.98,2.667,AVERAGE_POOL_2D,arithmetic,+Vec (ADD/POOL/MUL),8,0,0.0,17440,4.9,9.92,0.0
+CNN1,52.98,2.667,SOFTMAX,arithmetic,Dense + Softmax,1,0,0.0,6,0.0,0.0,0.0
+CNN1,52.98,2.667,EXPAND_DIMS,shape_view,Shape views (0 MAC),36,0,0.0,102686,28.87,0.0,0.0
+CNN1,52.98,2.667,RESHAPE,shape_view,Shape views (0 MAC),28,0,0.0,76220,21.43,0.0,0.0
+CNN1,52.98,2.667,SHAPE,shape_view,Shape views (0 MAC),1,0,0.0,1038,0.29,0.0,0.0
+CNN1,52.98,2.667,STRIDED_SLICE,shape_view,Shape views (0 MAC),1,0,0.0,28,0.01,0.0,0.0
+CNN1,52.98,2.667,PACK,shape_view,Shape views (0 MAC),1,0,0.0,16,0.0,0.0,0.0
+CNN4,101.2,6.706,CONV_2D,arithmetic,Conv1D (CONV_2D),29,3162144,99.9,104341,18.0,36.65,60.612
+CNN4,101.2,6.706,FULLY_CONNECTED,arithmetic,Dense + Softmax,1,3120,0.1,4175,0.72,1.47,1.495
+CNN4,101.2,6.706,ADD,arithmetic,+Vec (ADD/POOL/MUL),28,0,0.0,77244,13.33,27.13,0.0
+CNN4,101.2,6.706,MAX_POOL_2D,arithmetic,+Vec (ADD/POOL/MUL),14,0,0.0,32376,5.59,11.37,0.0
+CNN4,101.2,6.706,MUL,arithmetic,+Vec (ADD/POOL/MUL),14,0,0.0,30942,5.34,10.87,0.0
+CNN4,101.2,6.706,AVERAGE_POOL_2D,arithmetic,+Vec (ADD/POOL/MUL),13,0,0.0,30864,5.33,10.84,0.0
+CNN4,101.2,6.706,PAD,arithmetic,PAD,3,0,0.0,4746,0.82,1.67,0.0
+CNN4,101.2,6.706,SOFTMAX,arithmetic,Dense + Softmax,1,0,0.0,6,0.0,0.0,0.0
+CNN4,101.2,6.706,EXPAND_DIMS,shape_view,Shape views (0 MAC),56,0,0.0,156406,26.99,0.0,0.0
+CNN4,101.2,6.706,RESHAPE,shape_view,Shape views (0 MAC),52,0,0.0,132292,22.83,0.0,0.0
+CNN4,101.2,6.706,SHAPE,shape_view,Shape views (0 MAC),7,0,0.0,5786,1.0,0.0,0.0
+CNN4,101.2,6.706,STRIDED_SLICE,shape_view,Shape views (0 MAC),7,0,0.0,208,0.04,0.0,0.0
+CNN4,101.2,6.706,PACK,shape_view,Shape views (0 MAC),7,0,0.0,184,0.03,0.0,0.0

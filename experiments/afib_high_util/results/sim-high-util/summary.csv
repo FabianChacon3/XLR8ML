@@ -1,0 +1,2 @@
+workload,mode,variant,autotile,high_util,cfu_en,total_cycles,latency_ms_100mhz,dense_sw_cycles,dense_cfu_cycles,dense_parity_errors,cfu_vectors,rtl_mmio_reads,rtl_mmio_writes,rtl_layers,rtl_tiles,rtl_autotile_cycles,rtl_compute_cycles,rtl_requant_cycles,rtl_spad_in_cycles,rtl_spad_out_cycles,rtl_weight_dma_cycles,rtl_vd_total_cycles,rtl_w_srv_cycles,rtl_r_srv_cycles,logits,hash_final
+CNN1,minimal,high_util,1,1,0,170623,1.706,83516,0,0,0,3711,405,19,467,39099,27195,13076,7635,7187,315,38151,1215,3711,"[46,1,1]",7bed1c03

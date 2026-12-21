@@ -1,0 +1,15 @@
+{
+  "misa": "0x40801100",
+  "mxisa": "0x0000009b",
+  "marchid": "0x00000013",
+  "mimpid": "0x01130703",
+  "rv32m_vecs": 4,
+  "rv32m_hash": "0x92acc051",
+  "cfu_vectors": 8,
+  "cfu_hash": "0x4b21982e",
+  "guard_hash": "0xfdf0ef83",
+  "vec_add_cfg_cases": 2,
+  "vec_add_cfg_hash": "0x970d2f06",
+  "det_vec_hash": "0xc75d1273",
+  "det_conv_hash": "0x2668e7a0"
+}

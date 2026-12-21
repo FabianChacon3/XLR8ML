@@ -1,0 +1,2 @@
+workload,mode,variant,total_cycles,latency_ms_100mhz,rtl_mmio_reads,rtl_mmio_writes,logits,hash_final
+CNN1,minimal,dmem,290621,2.906,7355,1130,"[46,1,1]",7bed1c03

@@ -1,0 +1,26 @@
+commit=3b23fedbe5b348b66ed56ae16b7c7a1e18691bde
+variant=high_util
+autotile=true
+high_util=true
+cfu_en=false
+mode=sim
+runtime=8ms
+report_ms=7
+clock_hz=100000000
+seed=0x20261201
+vivado=C:/Xilinx/Vivado/2024.2/bin/vivado.bat
+vitis_root=C:/Xilinx/Vitis/2024.2
+work=C:\Users\Fabia\AppData\Local\Temp\afib-high-util-high_util-6ad8ca962f
+cflags=-O3 -DAFIB_SCRATCHPAD=1 -DAFIB_MINIMAL_BENCH=1 -DAFIB_AUTOTILE=1 -DAFIB_HIGH_UTIL=1
+git_status= M board/neorv32_bringup/README.md
+ M experiments/afib_vec_transport/firmware/main.c
+ M results/design_matrix/02_matriz_recursos_y_timing_nexys.png
+ M results/design_matrix/design_matrix.csv
+?? experiments/afib_autotile_cfu/
+?? experiments/afib_high_util/
+?? experiments/afib_roofline_cfu/
+?? experiments/afib_vec_transport/results/dmem-power/
+?? experiments/afib_vec_transport/results/minimal-c-pure-clean/
+?? experiments/afib_vec_transport/results/minimal-cpu-clean/
+?? experiments/afib_vec_transport/results/minimal-dmem-clean/
+?? experiments/afib_vec_transport/results/minimal-mmio-clean/

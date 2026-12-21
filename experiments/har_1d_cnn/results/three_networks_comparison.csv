@@ -1,0 +1,4 @@
+network,dataset,input_shape,kernels,channels,has_residual_add,params,tflite_kib,dmem_peak_kib,fits_64k_dmem,total_macs,dense_mac_pct,fp32_metric,hw_int8_metric,vex_cycles_m,vex_conv_pct,vex_vec_pct,vex_dense_pct,neorv32_sw_m,xlr8ml_mmio_cyc,xlr8ml_dmem_cyc,dmem_origin,dense_xcfu_speedup,speedup_dmem_vs_sw
+CNN1 (AFib ECG),ECG 500 Hz (3c),2049 x 1,K=16,1..2,Si (9),4455,52.98,13.5,Si,853000,0.4,Acc=0.860 / F1_AF=0.704,Acc=0.862 / F1_AF=0.718,27.68,84.32,14.44,0.12,20.79,922000,103688,Medido XSim (real),3.14,200.5
+CNN4 (AFib ECG),ECG 500 Hz (3c),2049 x 1,K=16,2..16,Si (13),20289,101.22,32.1,Si,3160000,0.1,Acc=0.891 / F1_AF=0.578,Acc=0.893 / F1_AF=0.591 (TFL),64.33,89.81,9.18,0.05,195.44,1650000,443000,Proyeccion (core FSM),3.93,441.2
+HAR-1D-CNN (IMU),UCI-HAR 6 ejes (6c),128 x 8,"K=7, 5",8..16,No (solo MaxPool),12070,22.85,16.0,Si,245952,3.41,Acc=0.917 / F1=0.918,Acc=0.917 / F1=0.917,3.92,93.86,2.74,2.22,5.03,260186,172921,Proyeccion (core FSM),3.81,29.1

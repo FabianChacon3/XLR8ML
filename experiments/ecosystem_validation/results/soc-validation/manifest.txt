@@ -1,0 +1,10 @@
+commit=3b23fedbe5b348b66ed56ae16b7c7a1e18691bde
+runtime=3ms
+clock_hz=100000000
+march=rv32im_zicsr_zifencei
+mabi=ilp32
+effort=-O3
+soc_rtl=experiments/afib_real_e2e/xlr8ml_axi_conv1d_target.vhd
+top_rtl=experiments/afib_timing_closure/xlr8ml_nexys_top.vhd
+cfu_en=true
+oracle=generate_oracle.py

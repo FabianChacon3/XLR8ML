@@ -24,6 +24,8 @@ graphify-out/.needs_update
 **/*.temp
 **/~*
 *.o
+/xelab.*
+.venv/
 
 # Local editor / OS files
 .vs/

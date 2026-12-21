@@ -1,0 +1,38 @@
+=== AUDITORIA DE INTEGRIDAD MICROARQUITECTONICA NEORV32 (Plan TG sec. 2.c.ii) ===
+Archivo fuente fijado: vendor/neorv32-6232d44c.tar.gz
+SHA-256 tarball:       4bd93a841765882a5e0dae0d7801226ecde74627102e5eb93689dcb5339ffee1
+Total archivos RTL VHDL auditados: 61
+Total archivos core/neorv32_cpu*.vhd auditados: 18
+
+--- Paso 1: Tras aplicar prepare-scratchpad.py (puerto B DMEM compartida) ---
+Archivos modificados en neorv32/rtl/: 2
+  MODIFICADO: core/neorv32_top.vhd  (5de15d28258d -> 5fd2a07c457b)
+  MODIFICADO: system_integration/neorv32_vivado_ip.vhd  (0404c874ab61 -> 93bfd1f07faf)
+Archivos core/neorv32_cpu*.vhd modificados: 0
+
+--- Paso 2: Tras instalar plugin estandar CFU (experiments/vww_axi/rtl/neorv32_cpu_alu_cfu.vhd) ---
+Archivos adicionales modificados: 1
+  PLUGIN_CFU: core/neorv32_cpu_alu_cfu.vhd  (f6172da1bee4 -> 4463f968e42d)
+
+--- Inventario completo SHA-256 de core/neorv32_cpu*.vhd (referencia vendor) ---
+  35a543faf7beeb814e2f8dfb9cc0c3337855d44c9d4a7a0b80e75bc3716c8d7e  core/neorv32_cpu.vhd [INTACTO]
+  c737da5e17d436f73f257dae78700f8a70f7a010b87b2bdab9cf13936eb565b4  core/neorv32_cpu_alu.vhd [INTACTO]
+  f4dd5f8ce5f98946cd10781665b9d16dfd28efa41abf55632ada957f9c3c73d9  core/neorv32_cpu_alu_bitmanip.vhd [INTACTO]
+  f6172da1bee4fc4750187833f4492f3d38a1121524a64518a62122a6a79627e0  core/neorv32_cpu_alu_cfu.vhd [PLUGIN ESTANDAR CFU - NO PIPELINE]
+  572b5e364f19d2a48ceb5ba3e4956eafd1e4607bb590a425bc754991bf4426ef  core/neorv32_cpu_alu_cond.vhd [INTACTO]
+  7b10a3e934cb865946b55b2c679752b209aa64df15a34eb4ae3ee8c4cd26e757  core/neorv32_cpu_alu_crypto.vhd [INTACTO]
+  dea76c373b3da14a35d8dc92b1ccaec195ec7afc3ef85ea34e82e9423d978849  core/neorv32_cpu_alu_fpu.vhd [INTACTO]
+  e74eb5bd8c0912e30216009ea44896d47302098045cdd4a0359a73abf1b07d71  core/neorv32_cpu_alu_muldiv.vhd [INTACTO]
+  ca89fcc20fb851e9ced54fb443cf954a3db55be6bebf18c7ba757566e57eaa79  core/neorv32_cpu_alu_shifter.vhd [INTACTO]
+  d081f061a7865194a19e85e58f6e3faf045b274dc4d9a91f9648ce59b74ed679  core/neorv32_cpu_control.vhd [INTACTO]
+  830e3b77efb1c7ba678a3357c6a821efb0bfbf50505172232919bd9bce86596d  core/neorv32_cpu_counters.vhd [INTACTO]
+  17680229b51e25f90b12c658d5660345d5b2d28b0bc28021932830c4d6902e90  core/neorv32_cpu_decompressor.vhd [INTACTO]
+  ec4aa6d852a81aa9aa9c20310b30a1685449e5ac3e4d9acf097e7e57e9f98c05  core/neorv32_cpu_frontend.vhd [INTACTO]
+  231e845a8d91db975e01315fb2ba49e37da5488084a00422f68f502c0e125f07  core/neorv32_cpu_hwtrig.vhd [INTACTO]
+  05e45d32f2bed214a57fad4a4b03abbae3c68418da891880480380a53c16a31f  core/neorv32_cpu_lsu.vhd [INTACTO]
+  d0ee17dee16ac1c4b79d9ffa8a5226daa6f965f94c3826ce4d7b22863af99267  core/neorv32_cpu_pmp.vhd [INTACTO]
+  77a1469117ea0bc6f0a4ffe9f684c6e388d4dd24415755e1ae36110dfef801b1  core/neorv32_cpu_regfile.vhd [INTACTO]
+  095ae15ef4b279943b51a363686d5ae42cd9da4590b1579a24e1c88b5b1f1d56  core/neorv32_cpu_trace.vhd [INTACTO]
+
+SHA-256 acelerador final (afib_real_e2e/xlr8ml_axi_conv1d_target.vhd): 40a6ba6139ddcdd396e51cff09ecb85cb4ef6eac5214272a4f3247020aae862c
+VEREDICTO: PASS — Nucleo CPU/pipeline/ALU/LSU/control/regfile 100% intactos; solo se cablea el puerto B de DMEM en los 2 wrappers SoC y, cuando CFU_EN=true, se usa la interfaz oficial neorv32_cpu_alu_cfu.vhd (custom-0).

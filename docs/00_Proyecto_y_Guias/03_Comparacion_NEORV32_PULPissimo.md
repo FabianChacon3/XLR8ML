@@ -38,6 +38,21 @@ Con la misma capacidad total y la misma FPGA, NEORV32 dejó más margen de LUT p
 
 PULPissimo de 24 KiB completó el enrutado y conservó los mismos recursos. El informe final dio WNS de +2,306 ns y WHS de −0,276 ns, con 154 destinos que incumplen hold. También se registraron 9.334 destinos internos sin restricciones completas. La reducción de memoria resolvió la cabida en BRAM. La temporización de la variante y su medición de transporte siguen pendientes para cerrar la elección de SoC. [Temporización final](Material_de_consulta/PULPissimo_v7.0.0_Nexys/l2_24k/temporizacion_enrutada.rpt) · [Cobertura de restricciones](Material_de_consulta/PULPissimo_v7.0.0_Nexys/l2_24k/check_timing.rpt)
 
+### Evaluación de área de Ibex (en PULPissimo y *standalone*)
+
+El desglose jerárquico posruteo de `PULPissimo-Ref` (`l2_24k`: **53.748 LUT**, **84,78 %**) confirma que cambiar `CV32E40P` por `Ibex` **no resuelve el exceso de área** ([utilizacion_jerarquica.rpt](Material_de_consulta/PULPissimo_v7.0.0_Nexys/l2_24k/utilizacion_jerarquica.rpt)):
+
+| Subsistema dentro de `pulp_soc_i` (`l2_24k`) | LUT | FF | DSP |
+| --- | ---: | ---: | ---: |
+| `soc_peripherals_i` (incl. `i_udma = 18.208 LUT`, `u_evnt_gen = 3.426 LUT`) | 24.590 | 33.143 | 3 |
+| `fc_subsystem_i` (`CV32E40P` + `fpnew_top = 4.659 LUT`) | 19.065 | 5.252 | 9 |
+| `i_soc_interconnect_wrap` | 5.510 | 1.138 | 0 |
+| Depuración JTAG (`i_dm_top` + `dmi_jtag` + `lint_jtag` + `jtag_tap`) | 4.479 | 1.392 | 0 |
+
+Incluso sustituyendo por completo `fc_subsystem_i` por un `Ibex` compacto (`~1.500–2.500 LUT`), el resto del SoC retiene **`~34.700 LUT`**, dejando PULPissimo+Ibex en **`~36.200–37.500 LUT` (57–59 % de la Artix-7 100T)**, además de arrastrar las violaciones de *hold* y el bloqueo en `0 ps` en XSim.
+
+Por su parte, **Ibex *standalone*** (con `RegFileFPGA` en Artix-7) tampoco ofrece ahorro relevante frente a `NEORV32-SoC` (`1.689` LUT base / `1.661–1.984` LUT con `64 KiB/64 KiB`): las variantes `micro` (`RV32EC`) y `small` (`RV32IMC`) rondan `~1.500–2.500 LUT` solo core (`~2.000–3.500 LUT` en un SoC mínimo), mientras que `maxperf` y `opentitan` suben a `~2.500–7.000+ LUT`. La caracterización detallada de `NEORV32` (extensiones `M`, `FAST_MUL/SHIFT`, `FAST_MUL_REGS`, `C`, `Zba/Zbb/Zicond`, `Xcfu` y `Zfinx`) y su validación dirigida `10/10` están en [Exploración ISA NEORV32](../../experiments/neorv32_isa_explore/README.md) y [Validación del ecosistema](../../experiments/ecosystem_validation/README.md).
+
 ## Mediciones propias disponibles
 
 | Prueba | Entorno | Resultado que sirve para la comparación |
