@@ -79,4 +79,4 @@ Para cualquier otro experimento, entra a su carpeta `experiments/<nombre>/` y si
 
 ## 5. Cómo ubicar la biblioteca de papers (`TG_Lectures`)
 
-Los PDFs y la escritura académica **no están dentro de este repositorio** (para mantener Git liviano y no duplicar documentos): viven en la carpeta hermana `../TG_Lectures/` junto al repo (`00_Tesis_y_Plan/`, `Manual_Didactico_XLR8ML/`, `Catalogo_y_Fichas/` y las carpetas temáticas de PDFs).
+Los PDFs y la escritura académica **no están dentro de este repositorio** (para mantener Git liviano y no duplicar documentos): viven en la carpeta hermana `../TG_Lectures/` dividida en dos carpetas principales: `01_Lecturas/` (PDFs, catálogo, fichas y `README.md` dentro de cada grupo temático) y `02_Guia_del_Proyecto/` (Plan TG, publicación, glosario, manual didáctico, figuras, evidencia e historial).

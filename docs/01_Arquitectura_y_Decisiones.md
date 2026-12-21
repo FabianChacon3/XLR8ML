@@ -97,7 +97,7 @@ La exploración sistemática `N0–N7` (`experiments/neorv32_isa_explore/`, mism
 
 ## 6. Referentes bibliográficos principales
 
-*(Los PDFs y las fichas completas por paper viven en la biblioteca hermana `TG_Lectures/Catalogo_y_Fichas/` fuera de este repositorio.)*
+*(Los PDFs y las fichas completas por paper viven en la biblioteca hermana `TG_Lectures/01_Lecturas/` fuera de este repositorio.)*
 
 - **Kalagi et al. (2026):** ancla `GEMM-4x4` OS.
 - **Sainz-Estébanez et al. (2024):** comparación `XBUS`/`Stream`/`CFS`/`CFU` en `NEORV32`.
