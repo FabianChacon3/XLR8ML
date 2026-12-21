@@ -23,7 +23,7 @@ trap 'rm -rf -- "$work"' EXIT
 printf 'Resultados: %s\n' "$result"
 core_archive="$project/vendor/neorv32-6232d44c.tar.gz"
 tar -xzf "$core_archive" -C "$work"
-cp -R "$project/firmware" "$work/firmware"
+cp -R "$project/experiments/baseline_replicas/firmware" "$work/firmware"
 python3 "$project/tools/generate_vectors.py" --seed "$seed" --length "$length" --output-dir "$work/firmware"
 cp "$work/firmware/expected.csv" "$result/"
 (

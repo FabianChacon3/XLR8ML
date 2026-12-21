@@ -38,8 +38,7 @@ Este repositorio contiene el hardware (RTL), firmware, simulaciones (`XSim` / `G
 | [`docs/`](docs/README.md) | Los 4 documentos técnicos vivos (glosario, arquitectura, resultados, guía de reproducción). |
 | [`board/neorv32_bringup/`](board/neorv32_bringup/README.md) | Integración en Nexys A7-100T, `.xdc`, bitstreams, scripts JTAG y resultados `NEORV32`. |
 | [`board/pulpissimo_nexys_eval/`](board/pulpissimo_nexys_eval/README.md) | Reportes reales de Vivado de `PULPissimo v7.0.0` (`576 KiB` y `l2_24k`), evaluado y descartado. |
-| [`experiments/`](experiments/) | Todos los experimentos autocontenidos (cada uno con su `README.md` y su `results/`). |
-| [`firmware/`](firmware/) | Firmware de la prueba `Conv1D` inicial (referenciado por `tools/run-sim.sh`). |
+| [`experiments/`](experiments/) | Todos los experimentos autocontenidos (cada uno con su `README.md` y su `results/`; el firmware inicial `Conv1D` vive en `experiments/baseline_replicas/firmware/`). |
 | [`tools/`](tools/) | Scripts de entorno (`setup-env.ps1`, `run-sim.ps1`, `run-sim.sh`) y [`tools/docker/Dockerfile`](tools/docker/Dockerfile). |
 | [`vendor/`](vendor/) | Fuentes externas fijadas (`neorv32-6232d44c.tar.gz`). |
 | [`graphify-out/`](graphify-out/) | Grafo de conocimiento generado del proyecto. |

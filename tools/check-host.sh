@@ -10,7 +10,7 @@ python3 "$project/tools/generate_vectors.py" --seed "$seed" --length 2048 --outp
 # Compile the actual Conv1D without the NEORV32 UART and counter drivers.
 {
     printf '#include <stdint.h>\n#include <stdio.h>\n#include "vectors.h"\n'
-    sed -n '/^static int32_t output/,/^static inline uint64_t read_cycle_counter/{ /^static inline uint64_t read_cycle_counter/d; p; }' "$project/firmware/main.c"
+    sed -n '/^static int32_t output/,/^static inline uint64_t read_cycle_counter/{ /^static inline uint64_t read_cycle_counter/d; p; }' "$project/experiments/baseline_replicas/firmware/main.c"
     cat <<'C'
 int main(void) {
     unsigned mismatches = 0;

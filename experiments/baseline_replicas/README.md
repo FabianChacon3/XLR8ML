@@ -1,9 +1,10 @@
 # Réplicas base y pruebas tempranas (`baseline_replicas`)
 
-Carpeta que consolida las ejecuciones iniciales de referencia del repositorio (antes dispersas en `results/` en la raíz y en `docs/00_Proyecto_y_Guias/Material_de_consulta/`).
+Carpeta que consolida las ejecuciones iniciales de referencia del repositorio y el firmware `Conv1D` inicial (antes en `results/`, `firmware/` en raíz y `docs/00_Proyecto_y_Guias/Material_de_consulta/`).
 
 | Subcarpeta / archivo | Qué contiene |
 | --- | --- |
+| `firmware/` | Firmware base (`main.c`, `Makefile`) de la prueba `Conv1D` inicial en NEORV32 (usado por `tools/run-sim.sh` y `tools/check-host.sh`). |
 | `results/conv1d-l64-20261127-CwUk3D/` | Simulación Conv1D software (`L=64`) en NEORV32 con GHDL (`tools/run-sim.sh`). |
 | `results/conv1d-l2048-20261127-Q0lyYg/` | Simulación Conv1D software (`L=2048`) en NEORV32 con GHDL (`tools/run-sim.sh`). |
 | `results/conv1d-host-2048.log` | Log de ejecución host de referencia (`L=2048`). |
@@ -11,6 +12,15 @@ Carpeta que consolida las ejecuciones iniciales de referencia del repositorio (a
 | `results/sainz_cfu/` | Réplica/referencia del enfoque de coprocesador por CFU (Sainz-Estébanez et al., 2024). |
 | `results/sabatini_kv260/` | Referencia comparativa de diseño sobre KV260 (Sabatini). |
 | `results/XLR8ML_DMA/` | Prueba temprana **CPU vs DMA interno de NEORV32** (`eco-673490b5c5/summary.csv`, `compiler.txt`, `rtl.sha256`, `simulation.log`). |
+
+## Cómo reproducir la prueba `Conv1D` inicial
+
+Desde la raíz del repositorio (con Docker Desktop activo):
+
+```powershell
+.\tools\run-sim.ps1              # L=64 en NEORV32 (GHDL)
+.\tools\run-sim.ps1 -HostCheck   # L=2048 en C nativo (32.768 salidas)
+```
 
 ## Resumen de `XLR8ML_DMA` (`CPU` vs `DMA` interno)
 
