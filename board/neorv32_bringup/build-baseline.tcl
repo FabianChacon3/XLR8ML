@@ -1,5 +1,14 @@
 set out_dir [file dirname [file normalize [info script]]]
-set bd_root {D:/TG_test/rtl/system_integration/neorv32_vivado_ip_work/neorv32_TG}
+if {$argc >= 1} {
+    set bd_root [lindex $argv 0]
+} elseif {[info exists ::env(XLR8ML_TG_TEST_ROOT)]} {
+    set bd_root $::env(XLR8ML_TG_TEST_ROOT)
+} else {
+    error "Define XLR8ML_TG_TEST_ROOT o pasa la ruta del proyecto neorv32_TG como argumento."
+}
+if {![file isdirectory $bd_root]} {
+    error "Define XLR8ML_TG_TEST_ROOT o pasa la ruta del proyecto neorv32_TG como argumento. No existe: $bd_root"
+}
 open_project -read_only [file join $bd_root neorv32_TG.xpr]
 report_ip_status -file [file join $out_dir ip-status.rpt]
 close_project

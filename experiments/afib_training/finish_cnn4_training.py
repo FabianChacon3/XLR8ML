@@ -23,7 +23,7 @@ tf.random.set_seed(SEED)
 
 HERE = Path(__file__).resolve().parent
 ART = HERE / "artifacts"
-DATA_PATH = Path(r"C:\Users\Fabia\Downloads\training_set_500.h5")
+DATA_PATH = Path(os.environ.get("XLR8ML_AFIB_DATA", Path.home() / "Downloads" / "training_set_500.h5"))
 CLASS_NAMES = ["Normal (0)", "AFib/Flutter (1)", "Ruido (2)"]
 CLIP_Z = 6.0
 BATCH_SIZE = 128

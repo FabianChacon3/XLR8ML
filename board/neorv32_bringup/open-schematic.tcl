@@ -2,11 +2,16 @@
 # sin crear ni guardar un proyecto .xpr en disco.
 set board_dir [file dirname [file normalize [info script]]]
 set project_root [file normalize [file join $board_dir ../..]]
-set original_ip "D:/TG_test/rtl/system_integration/neorv32_vivado_ip_work/packaged_ip"
+set original_ip ""
 set depth [expr {$argc >= 1 ? [lindex $argv 0] : 8}]
 
 if {$argc >= 2} {
     set original_ip [lindex $argv 1]
+} elseif {[info exists ::env(XLR8ML_TG_TEST_IP)]} {
+    set original_ip $::env(XLR8ML_TG_TEST_IP)
+}
+if {$original_ip eq "" || ![file isdirectory $original_ip]} {
+    error "Uso: open-schematic.tcl [4|8] <ruta_packaged_ip> (o define XLR8ML_TG_TEST_IP)"
 }
 if {$depth ni {4 8}} {
     error "Uso: open-schematic.tcl \[4|8\] \[ruta_packaged_ip\]"

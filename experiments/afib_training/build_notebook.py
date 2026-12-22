@@ -60,7 +60,7 @@ RUN_CL_BASE = False       # Baseline-CL-ECG (2.10M params, 397 MFLOPs) requiere 
 CLIP_Z = 6.0              # Recorte tras normalizacion z-score por trama
 BATCH_SIZE = 128          # Alineado con Fajardo et al. (2025)
 
-DATA_PATH = Path(r"C:\Users\Fabia\Downloads\training_set_500.h5")
+DATA_PATH = Path(os.environ.get("XLR8ML_AFIB_DATA", Path.home() / "Downloads" / "training_set_500.h5"))
 ARTIFACTS_DIR = Path("artifacts")
 ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
 PROGRESS_LOG = ARTIFACTS_DIR / "train_progress.log"

@@ -1,4 +1,13 @@
-set project_path {D:/TG_test/rtl/system_integration/neorv32_vivado_ip_work/neorv32_TG/neorv32_TG.xpr}
+if {$argc >= 1} {
+    set project_path [lindex $argv 0]
+} elseif {[info exists ::env(XLR8ML_TG_TEST_ROOT)]} {
+    set project_path [file join $::env(XLR8ML_TG_TEST_ROOT) neorv32_TG.xpr]
+} else {
+    error "Define XLR8ML_TG_TEST_ROOT o pasa la ruta a neorv32_TG.xpr como argumento."
+}
+if {![file exists $project_path]} {
+    error "Define XLR8ML_TG_TEST_ROOT o pasa la ruta a neorv32_TG.xpr como argumento. No existe: $project_path"
+}
 open_project -read_only $project_path
 puts "CHECK_PROJECT=[get_property NAME [current_project]]"
 puts "CHECK_PART=[get_property PART [current_project]]"

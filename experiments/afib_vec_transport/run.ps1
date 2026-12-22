@@ -89,7 +89,7 @@ if ($Simulate) {
     if ($LASTEXITCODE -ne 0) { throw "Validation failed. Check $OutputDir/$logName" }
 }
 if ($Lint) {
-    $lintParser = 'C:\Users\Fabia\.claude\skills\vivado-rtl-lint\parse_lint_report.py'
+    $lintParser = if ($env:XLR8ML_LINT_PARSER) { $env:XLR8ML_LINT_PARSER } else { Join-Path $HOME '.claude\skills\vivado-rtl-lint\parse_lint_report.py' }
     $lintRpt = Join-Path $OutputDir 'lint.rpt'
     if ((Test-Path -LiteralPath $lintParser) -and (Test-Path -LiteralPath $lintRpt)) {
         & python -B $lintParser $lintRpt | Set-Content -LiteralPath (Join-Path $OutputDir 'lint-summary.txt') -Encoding utf8

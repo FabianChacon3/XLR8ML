@@ -68,7 +68,7 @@ Resumen del validador: **`ECOSYSTEM_VALIDATION PASS (10/10 tests + external orac
 
 ## 4. Cierre del contraste de SoC (Plan TG sec. 6.3)
 
-Con esta suite + el desglose posruteo archivado en [`docs/00_Proyecto_y_Guias/03_Comparacion_NEORV32_PULPissimo.md`](../../docs/01_Arquitectura_y_Decisiones.md), **`NEORV32-SoC`** queda fijado como plataforma única de trabajo frente a **`PULPissimo-Ref`** (`v7.0.0`, variante `24 KiB` L2):
+Con esta suite + el desglose posruteo archivado en [`docs/01_Arquitectura_y_Decisiones.md`](../../docs/01_Arquitectura_y_Decisiones.md), **`NEORV32-SoC`** queda fijado como plataforma única de trabajo frente a **`PULPissimo-Ref`** (`v7.0.0`, variante `24 KiB` L2):
 - **Área y temporización en `xc7a100tcsg324-1`:** `NEORV32-SoC` (`1.689` LUT base / `1.661–1.984` LUT con `64K/64K`, `WNS > +1,0 ns` @ `100 MHz`) frente a `PULPissimo-Ref` (`53.748` LUT = `84,78 %`, `WHS −0,276 ns`, `154` violaciones de *hold*). Incluso sustituyendo el núcleo `CV32E40P` por `Ibex`, la infraestructura periférica/interconexión de PULPissimo retiene `~34.700 LUT`.
 - **Alcance pendiente declarado:** el contraste de ciclos `AXI-Echo` en `PULPissimo-Ref` quedó bloqueado en `0 ps` dentro de XSim, y la validación física en la Nexys A7-100T sigue pendiente al no disponer de tarjeta física. El cumplimiento formal ISA local sobre `NEORV32 6232d44c` ya se completó en [`riscof_compliance`](../riscof_compliance/README.md) (`62/63 PASS`, con `ebreak.S` divergente solo por `mtval=0` legal según §3.1.16), y la verificación posruteo gate-level (`xpm_cdc_async_rst` + `report_cdc` limpio + `timesim_func.log PASS` + diagnóstico del bug `INTERCONNECT=0 ps` de XSim 2024.2) en [`sdf_timing_sim`](../sdf_timing_sim/README.md).
 

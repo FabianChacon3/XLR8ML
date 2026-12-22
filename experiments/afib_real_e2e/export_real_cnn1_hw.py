@@ -21,7 +21,7 @@ RES_DIR = HERE / "results"
 FW_DIR.mkdir(parents=True, exist_ok=True)
 RES_DIR.mkdir(parents=True, exist_ok=True)
 
-DATA_PATH = Path(r"C:\Users\Fabia\Downloads\training_set_500.h5")
+DATA_PATH = Path(os.environ.get("XLR8ML_AFIB_DATA", Path.home() / "Downloads" / "training_set_500.h5"))
 KERAS_PATH = REPO / "experiments" / "afib_training" / "artifacts" / "cnn1_cal_fp32.keras"
 REF_VEC_NPZ = REPO / "experiments" / "afib_training" / "artifacts" / "afib_cnn1_test_vectors.npz"
 SEED = 42
