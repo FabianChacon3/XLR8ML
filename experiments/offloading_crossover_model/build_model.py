@@ -747,6 +747,173 @@ def run_module_3_and_4():
     return summary, whatif_rows
 
 
+def run_module_5_protocol_roofline(stats_1, stats_2, conv_rows):
+    """Unified Protocol Roofline & Bus-Bandwidth Law (100 MHz, 64 MAC = 12.80 GOP/s peak).
+
+    Computes effective bandwidth (B/cyc, MB/s), knee arithmetic intensity I* = P_MAC / BW
+    (in both MAC/B and OP/B), exact analytical crossover B_cross for MMIO->DMEM, and
+    layer/network arithmetic intensity ranges from verified Module 1-2 & DDR2 evidence.
+    """
+    p_mac = 64.0          # MAC/cyc (32x2 or 16x4 = 64 parallel INT8 MACs)
+    p_gops = 2.0 * p_mac * 100e6 / 1e9  # 12.80 GOP/s peak at 100 MHz
+    freq_mhz = 100.0
+
+    m1_fw = stats_1["firmware_physical_coeffs"]
+    m1_ddr = stats_1["ddr2_burst_read_100mhz_coeffs"]
+    m2_c = stats_2["coeffs"]
+
+    ddr_rows = read_csv(DDR2_BURST_CSV)
+    sb_1k_ui = next(int(r["ui_cycles"]) for r in ddr_rows if int(r["bytes"]) == 1024 and int(r["to_ddr"]) == 0 and int(r["single_beat"]) == 1)
+    br_1k_ui = next(int(r["ui_cycles"]) for r in ddr_rows if int(r["bytes"]) == 1024 and int(r["to_ddr"]) == 0 and int(r["single_beat"]) == 0)
+    sb_1k_100 = sb_1k_ui * (100.0 / 81.25)
+    br_1k_100 = br_1k_ui * (100.0 / 81.25)
+
+    def make_proto_row(pid, label, layer_scope, slope_cyc_per_b, fixed_cyc, evidence_note, in_pipeline=False):
+        if in_pipeline:
+            return {
+                "protocol_id": pid,
+                "protocol_label": label,
+                "scope": layer_scope,
+                "slope_cyc_per_byte": "",
+                "fixed_latency_cyc": round(fixed_cyc, 2),
+                "bw_bytes_per_cyc": "",
+                "bw_mb_s_at_100mhz": "",
+                "knee_i_star_mac_per_b": "",
+                "knee_i_star_op_per_b": "",
+                "notes": evidence_note,
+            }
+        bw_b_cyc = 1.0 / slope_cyc_per_b
+        bw_mb_s = bw_b_cyc * freq_mhz
+        i_mac = p_mac / bw_b_cyc
+        i_op = 2.0 * i_mac
+        return {
+            "protocol_id": pid,
+            "protocol_label": label,
+            "scope": layer_scope,
+            "slope_cyc_per_byte": round(slope_cyc_per_b, 4),
+            "fixed_latency_cyc": round(fixed_cyc, 2),
+            "bw_bytes_per_cyc": round(bw_b_cyc, 4),
+            "bw_mb_s_at_100mhz": round(bw_mb_s, 2),
+            "knee_i_star_mac_per_b": round(i_mac, 2),
+            "knee_i_star_op_per_b": round(i_op, 2),
+            "notes": evidence_note,
+        }
+
+    slope_cpu_vec = m2_c["residual_add_cpu"]["a_bytes"]
+    fixed_cpu_vec = m2_c["residual_add_cpu"]["c_const"]
+    slope_mmio_ra = m2_c["residual_add_mmio"]["a_full_words"] / 4.0
+    fixed_mmio_ra = m2_c["residual_add_mmio"]["d_const"]
+    slope_mmio_pr = m2_c["preact_relu_ch2_mmio"]["a_words"] / 4.0
+    fixed_mmio_pr = m2_c["preact_relu_ch2_mmio"]["c_const"]
+    slope_copy_imem = m1_fw["c_copy_cyc_per_w_word_imem"] / 4.0
+    slope_dmem_ra = m2_c["residual_add_dmem"]["a_words"] / 4.0
+    fixed_dmem_ra = m2_c["residual_add_dmem"]["c_const"]
+    slope_dmem_pr = m2_c["preact_relu_ch2_dmem"]["a_words"] / 4.0
+    fixed_dmem_pr = m2_c["preact_relu_ch2_dmem"]["c_const"]
+    slope_ddr_asymp = m1_ddr["a_cyc_per_byte"]
+    fixed_ddr_asymp = m1_ddr["c_fixed_cyc"]
+
+    proto_rows = [
+        make_proto_row(
+            "R1_CPU_Vec", "CPU escalar RV32IM (+Vec)", "residual_add",
+            slope_cpu_vec, fixed_cpu_vec,
+            "Bucle escalar byte a byte sin SIMD (NNLS)",
+        ),
+        make_proto_row(
+            "R3_AXI4Lite_ResAdd", "AXI4-Lite MMIO (resadd)", "residual_add",
+            slope_mmio_ra, fixed_mmio_ra,
+            "Sin rafagas; Wishbone->AXI4-Lite por palabra (NNLS)",
+        ),
+        make_proto_row(
+            "R3_AXI4Lite_Preact", "AXI4-Lite MMIO (preact)", "preact_relu ch>=2",
+            slope_mmio_pr, fixed_mmio_pr,
+            "Sin rafagas; AXI4-Lite streaming palabra a palabra (NNLS)",
+        ),
+        make_proto_row(
+            "R5_DDR2_SingleBeat_1KiB", "DDR2 single-beat (1 KiB)", "DDR2 read 1024 B",
+            sb_1k_100 / 1024.0, 0.0,
+            f"Medido {sb_1k_ui} ui_cyc @ 81.25 MHz ({sb_1k_100:.1f} cyc @ 100 MHz)",
+        ),
+        make_proto_row(
+            "R4_CPU_Copy_IMEM_to_DMEM", "Copia CPU IMEM->DMEM", "Conv1D weights",
+            slope_copy_imem, 0.0,
+            "Bucle CPU moviendo pesos desde IMEM hacia DMEM (HAR NNLS)",
+        ),
+        make_proto_row(
+            "R4_DMEM_PortB_Vec_ResAdd", "DMEM Port B (+Vec resadd)", "residual_add",
+            slope_dmem_ra, fixed_dmem_ra,
+            "Motor Port-B 32-bit; ~11.6x vs AXI4-Lite en pendiente",
+        ),
+        make_proto_row(
+            "R4_DMEM_PortB_Vec_Preact", "DMEM Port B (+Vec preact)", "preact_relu ch>=2",
+            slope_dmem_pr, fixed_dmem_pr,
+            "Motor Port-B 32-bit; ~11.7x vs AXI4-Lite en pendiente",
+        ),
+        make_proto_row(
+            "R5_DDR2_AXI4_Burst_1KiB", "DDR2 AXI4 Burst (1 KiB)", "DDR2 read 1024 B",
+            br_1k_100 / 1024.0, 0.0,
+            f"Medido {br_1k_ui} ui_cyc @ 81.25 MHz ({br_1k_100:.1f} cyc @ 100 MHz; {sb_1k_ui/br_1k_ui:.2f}x)",
+        ),
+        make_proto_row(
+            "R5_DDR2_AXI4_Burst_Asymp", "DDR2 AXI4 Burst (asint.)", "DDR2 INCR read",
+            slope_ddr_asymp, fixed_ddr_asymp,
+            "Pendiente NNLS escalada 81.25->100 MHz",
+        ),
+        make_proto_row(
+            "R4_DMEM_PortB_AutoTile", "DMEM Port B (Auto-Tile)", "Conv1D 32b/cyc",
+            0.25, 0.0,
+            "Techo fisico BRAM 32-bit a 100 MHz (1 palabra/ciclo)",
+        ),
+        make_proto_row(
+            "R2_Xcfu_dot4_InPipeline", "Xcfu dot4 (en pipeline)", "Dense head",
+            0.0, m2_c["dense_xcfu_dot4"]["c_const"],
+            f"0 bytes en bus externo; {m2_c['dense_xcfu_dot4']['a_mac']:.2f} vs {m2_c['dense_cpu']['a_mac']:.2f} cyc/MAC ({m2_c['dense_cpu']['a_mac']/m2_c['dense_xcfu_dot4']['a_mac']:.2f}x)",
+            in_pipeline=True,
+        ),
+    ]
+    write_csv(OUT / "protocol_bandwidth_roofline.csv", proto_rows)
+
+    # Analytical crossover formula for residual_add MMIO -> DMEM
+    b_cross_ra = (fixed_dmem_ra - fixed_mmio_ra) / (slope_mmio_ra - slope_dmem_ra)
+
+    # Arithmetic intensity ranges (MAC/B and OP/B) for real layers & network totals (variant D)
+    net_ai = {}
+    for net in ("cnn1_reg", "cnn4_at", "har_at"):
+        sub = [r for r in conv_rows if r["network"] == net and r["variant"] == "D"]
+        layer_op_b = []
+        tot_mac = tot_bytes = 0
+        for r in sub:
+            in_b = int(r["len_in"]) * int(r["cin"])
+            w_b = int(r["kernel"]) * int(r["cin"]) * int(r["cout"])
+            out_b = int(r["len_out"]) * int(r["cout"])
+            mac = int(r["mac_useful"])
+            layer_op_b.append(2.0 * mac / (in_b + w_b + out_b))
+            tot_mac += mac
+            tot_bytes += in_b + w_b + out_b
+        net_ai[net] = {
+            "layer_min_op_per_b": round(min(layer_op_b), 2),
+            "layer_max_op_per_b": round(max(layer_op_b), 2),
+            "network_total_mac_per_b": round(tot_mac / tot_bytes, 2),
+            "network_total_op_per_b": round(2.0 * tot_mac / tot_bytes, 2),
+        }
+
+    # Check Dense(1040->3) arithmetic intensity (bytes = 1040 input + 3120 weights + 3 output = 4163 B)
+    dense_op_b = 2.0 * (1040 * 3) / (1040 + 1040 * 3 + 3)
+
+    return {
+        "peak_mac_per_cyc": p_mac,
+        "peak_gops_at_100mhz": round(p_gops, 2),
+        "b_cross_resadd_mmio_to_dmem_analytical_bytes": round(float(b_cross_ra), 2),
+        "b_cross_resadd_mmio_to_dmem_measured_permanent_bytes": 6,
+        "ddr2_burst_speedup_1kib_vs_single_beat": round(sb_1k_ui / br_1k_ui, 2),
+        "dmem_vs_axi4lite_slope_speedup_resadd": round(slope_mmio_ra / slope_dmem_ra, 2),
+        "dmem_autotile_vs_axi4lite_resadd_bw_ratio": round(4.0 / (1.0 / slope_mmio_ra), 1),
+        "dense_1040x3_op_per_b": round(dense_op_b, 3),
+        "network_arithmetic_intensity": net_ai,
+        "protocols_count": len(proto_rows),
+    }
+
+
 def assert_all_coeffs_nonnegative(obj, path=""):
     if isinstance(obj, dict):
         for k, v in obj.items():
@@ -759,9 +926,10 @@ def assert_all_coeffs_nonnegative(obj, path=""):
 
 
 def main():
-    stats_1, _ = run_module_1()
+    stats_1, conv_rows = run_module_1()
     stats_2 = run_module_2()
     summary_3, whatif_4 = run_module_3_and_4()
+    stats_5 = run_module_5_protocol_roofline(stats_1, stats_2, conv_rows)
 
     metrics = {
         "model_version": "Hito 1 v2 — White-Box Physical NNLS (>=0), Zero-Leakage",
@@ -769,6 +937,7 @@ def main():
         "module_2_vec_and_dense": stats_2,
         "module_3_routes_count": len(summary_3),
         "module_4_whatif_rows": len(whatif_4),
+        "module_5_protocol_roofline": stats_5,
         "inputs": [
             str(GEO_RESULTS.relative_to(REPO)),
             str(CROSSOVER_CSV.relative_to(REPO)),
@@ -807,6 +976,11 @@ def main():
         wc = next(r for r in whatif_4 if r["network"] == net and r["scenario_id"] == "W4_Hito2_Conservative")
         wo = next(r for r in whatif_4 if r["network"] == net and r["scenario_id"] == "W4_Hito2_Optimistic")
         print(f"  {net:4s}: A={m0['cycles']:8.0f} -> Hito2={wc['cycles']:8.0f}..{wo['cycles']:8.0f} cyc ({wc['speedup_vs_A']:.2f}x..{wo['speedup_vs_A']:.2f}x, {wc['est_gops_per_w_at_166mw']:.1f}..{wo['est_gops_per_w_at_166mw']:.1f} GOP/s/W)")
+    print("=== MODULE 5: PROTOCOL ROOFLINE ===")
+    print(f"  Peak compute (64 MAC @ 100 MHz)       : {stats_5['peak_gops_at_100mhz']} GOP/s")
+    print(f"  B_cross ResAdd MMIO->DMEM (analytical): {stats_5['b_cross_resadd_mmio_to_dmem_analytical_bytes']} B (measured permanent: {stats_5['b_cross_resadd_mmio_to_dmem_measured_permanent_bytes']} B)")
+    print(f"  AXI4-Lite -> DMEM AutoTile BW ratio   : {stats_5['dmem_autotile_vs_axi4lite_resadd_bw_ratio']}x")
+    print(f"  DDR2 Burst vs Single-Beat (1 KiB)     : {stats_5['ddr2_burst_speedup_1kib_vs_single_beat']}x")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,12 @@
+protocol_id,protocol_label,scope,slope_cyc_per_byte,fixed_latency_cyc,bw_bytes_per_cyc,bw_mb_s_at_100mhz,knee_i_star_mac_per_b,knee_i_star_op_per_b,notes
+R1_CPU_Vec,CPU escalar RV32IM (+Vec),residual_add,106.4968,43.97,0.0094,0.94,6815.79,13631.59,Bucle escalar byte a byte sin SIMD (NNLS)
+R3_AXI4Lite_ResAdd,AXI4-Lite MMIO (resadd),residual_add,14.5042,18.03,0.0689,6.89,928.27,1856.54,Sin rafagas; Wishbone->AXI4-Lite por palabra (NNLS)
+R3_AXI4Lite_Preact,AXI4-Lite MMIO (preact),preact_relu ch>=2,11.7505,160.93,0.0851,8.51,752.03,1504.06,Sin rafagas; AXI4-Lite streaming palabra a palabra (NNLS)
+R5_DDR2_SingleBeat_1KiB,DDR2 single-beat (1 KiB),DDR2 read 1024 B,8.9291,0.0,0.112,11.2,571.46,1142.92,Medido 7429 ui_cyc @ 81.25 MHz (9143.4 cyc @ 100 MHz)
+R4_CPU_Copy_IMEM_to_DMEM,Copia CPU IMEM->DMEM,Conv1D weights,3.2786,0.0,0.305,30.5,209.83,419.67,Bucle CPU moviendo pesos desde IMEM hacia DMEM (HAR NNLS)
+R4_DMEM_PortB_Vec_ResAdd,DMEM Port B (+Vec resadd),residual_add,1.2477,80.93,0.8015,80.15,79.85,159.7,Motor Port-B 32-bit; ~11.6x vs AXI4-Lite en pendiente
+R4_DMEM_PortB_Vec_Preact,DMEM Port B (+Vec preact),preact_relu ch>=2,1.0028,231.77,0.9972,99.72,64.18,128.36,Motor Port-B 32-bit; ~11.7x vs AXI4-Lite en pendiente
+R5_DDR2_AXI4_Burst_1KiB,DDR2 AXI4 Burst (1 KiB),DDR2 read 1024 B,0.5769,0.0,1.7333,173.33,36.92,73.85,Medido 480 ui_cyc @ 81.25 MHz (590.8 cyc @ 100 MHz; 15.48x)
+R5_DDR2_AXI4_Burst_Asymp,DDR2 AXI4 Burst (asint.),DDR2 INCR read,0.5336,40.15,1.874,187.4,34.15,68.3,Pendiente NNLS escalada 81.25->100 MHz
+R4_DMEM_PortB_AutoTile,DMEM Port B (Auto-Tile),Conv1D 32b/cyc,0.25,0.0,4.0,400.0,16.0,32.0,Techo fisico BRAM 32-bit a 100 MHz (1 palabra/ciclo)
+R2_Xcfu_dot4_InPipeline,Xcfu dot4 (en pipeline),Dense head,,494.79,,,,,0 bytes en bus externo; 6.75 vs 27.00 cyc/MAC (4.00x)

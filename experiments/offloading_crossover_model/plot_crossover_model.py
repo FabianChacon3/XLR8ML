@@ -338,15 +338,153 @@ def plot_fig3(whatif_rows):
     plt.close(fig)
 
 
+def plot_fig4(proto_rows, conv_rows, whatif_rows, metrics):
+    """04_protocol_roofline_and_bus_walls.png: Effective protocol bandwidth + 100 MHz Roofline."""
+    fig, axes = plt.subplots(1, 2, figsize=(14.4, 5.4), layout="constrained")
+    ax0, ax1 = axes
+
+    # Panel 1: Horizontal bar chart of the 8 core/bus/protocol effective bandwidths (log scale)
+    bar_ids = [
+        ("R1_CPU_Vec",               "CPU escalar RV32IM (+Vec)", "#8c3b3b"),
+        ("R3_AXI4Lite_ResAdd",       "AXI4-Lite MMIO (resadd)",   "#c8872a"),
+        ("R3_AXI4Lite_Preact",       "AXI4-Lite MMIO (preact)",   "#e0a94c"),
+        ("R5_DDR2_SingleBeat_1KiB",  "DDR2 single-beat (1 KiB)",  "#9c5c4a"),
+        ("R4_CPU_Copy_IMEM_to_DMEM", "Copia CPU IMEM→DMEM",       "#cf6236"),
+        ("R4_DMEM_PortB_Vec_ResAdd", "DMEM Port B (+Vec resadd)", "#4a8e8f"),
+        ("R5_DDR2_AXI4_Burst_Asymp", "DDR2 AXI4 Burst (asint.)",  "#355c7d"),
+        ("R4_DMEM_PortB_AutoTile",   "DMEM Port B (Auto-Tile)",   "#1f7a7c"),
+    ]
+    pmap = {r["protocol_id"]: r for r in proto_rows}
+    labels = [lbl for _, lbl, _ in bar_ids]
+    bws = [float(pmap[pid]["bw_mb_s_at_100mhz"]) for pid, _, _ in bar_ids]
+    cols = [col for _, _, col in bar_ids]
+    y = np.arange(len(bar_ids))
+
+    bars = ax0.barh(y, bws, height=0.62, color=cols, edgecolor="white", linewidth=0.6, zorder=3)
+    ax0.set_xscale("log")
+    ax0.set_xlim(0.5, 1800)
+    ax0.set_yticks(y, labels, fontsize=8.4)
+    for bar, bw in zip(bars, bws):
+        fmt = f"{bw:.2f} MB/s" if bw < 10 else f"{bw:.1f} MB/s"
+        ax0.text(bw * 1.13, bar.get_y() + bar.get_height() / 2.0, fmt,
+                 va="center", ha="left", fontsize=8.0, color="#222222", weight="bold")
+
+    m5 = metrics["module_5_protocol_roofline"]
+    ax0.text(
+        0.97, 0.14,
+        f"AXI4-Lite → DMEM Port B: {m5['dmem_autotile_vs_axi4lite_resadd_bw_ratio']:.0f}× BW\n"
+        f"DDR2 single-beat → Burst: {m5['ddr2_burst_speedup_1kib_vs_single_beat']:.1f}× (1 KiB)",
+        transform=ax0.transAxes, ha="right", va="bottom", fontsize=7.8, color="#1f323d",
+        bbox=dict(boxstyle="round,pad=0.38", facecolor="#f4f8fa", edgecolor="#7f9aa8", alpha=0.95),
+    )
+    ax0.set_xlabel("Ancho de banda efectivo a 100 MHz (MB/s, escala log)")
+    ax0.set_title("Barreras de bus y protocolo medidas (MB/s efectivos)")
+    style(ax0)
+
+    # Panel 2: Log-log Protocol Roofline (GOP/s vs Arithmetic Intensity OP/B) at 100 MHz
+    p_peak = m5["peak_gops_at_100mhz"]  # 12.80 GOP/s
+    x_grid = np.logspace(np.log10(0.8), np.log10(2500), 400)
+
+    # Recompute exact knee OP/B labels straight from proto_rows
+    roof_defs = [
+        ("R3_AXI4Lite_Preact",       "AXI4-Lite",   "#c8872a", ":"),
+        ("R4_CPU_Copy_IMEM_to_DMEM", "IMEM→DMEM",   "#cf6236", "-."),
+        ("R5_DDR2_AXI4_Burst_Asymp", "DDR2 Burst",  "#355c7d", "--"),
+        ("R4_DMEM_PortB_AutoTile",   "DMEM Port B", "#1f7a7c", "-"),
+    ]
+    for pid, short_lbl, col, ls in roof_defs:
+        bw_mbs = float(pmap[pid]["bw_mb_s_at_100mhz"])
+        bw_gbs = bw_mbs / 1000.0
+        i_op = float(pmap[pid]["knee_i_star_op_per_b"])
+        y_roof = np.minimum(p_peak, bw_gbs * x_grid)
+        ax1.plot(x_grid, y_roof, color=col, ls=ls, lw=1.7,
+                 label=f"{short_lbl} ({bw_mbs:.1f} MB/s · I*={i_op:.0f} OP/B)", zorder=2)
+        ax1.scatter([i_op], [p_peak], s=28, color=col, zorder=5, edgecolors="white", linewidths=0.5)
+
+    ax1.axhline(p_peak, color="#222222", lw=1.1, ls="-", alpha=0.55, zorder=1)
+    ax1.text(1.05, p_peak * 1.14, "Techo de cómputo: 12,80 GOP/s (64 MAC @ 100 MHz)",
+             fontsize=7.8, color="#222222", weight="bold", ha="left", va="bottom")
+
+    # Scatter measured Dense(1040->3) CPU vs Xcfu dot4
+    dense_op_b = m5["dense_1040x3_op_per_b"]
+    dense_cpu_gops = 2.0 * (1040 * 3) * 0.1 / 84661.0
+    dense_cfu_gops = 2.0 * (1040 * 3) * 0.1 / 21542.0
+    ax1.scatter([dense_op_b], [dense_cpu_gops], s=58, marker="v", color=COLORS["cpu"], zorder=6,
+                edgecolors="white", linewidths=0.5, label="Dense(1040→3) CPU / Xcfu dot4")
+    ax1.scatter([dense_op_b], [dense_cfu_gops], s=58, marker="^", color="#6c4b7e", zorder=6,
+                edgecolors="white", linewidths=0.5)
+    ax1.annotate("", xy=(dense_op_b, dense_cfu_gops), xytext=(dense_op_b, dense_cpu_gops),
+                 arrowprops=dict(arrowstyle="->", color="#6c4b7e", lw=1.0, ls=":"))
+    ax1.text(dense_op_b * 1.18, dense_cfu_gops * 1.02, "Xcfu 3,93×\n(0 bus)", fontsize=6.9, color="#4e355c", va="center",
+             bbox=dict(boxstyle="round,pad=0.16", facecolor="white", edgecolor="none", alpha=0.88))
+
+    # Scatter measured Conv1D layers (variant D controller GOP/s vs layer OP/B)
+    for net, mk, col, lbl in [
+        ("cnn1_reg", "o", COLORS["A"], "Capas CNN1 (D ctrl)"),
+        ("cnn4_at",  "s", COLORS["D"], "Capas CNN4 (D ctrl)"),
+        ("har_at",   "D", COLORS["C"], "Capas HAR (D ctrl)"),
+    ]:
+        sub = [r for r in conv_rows if r["network"] == net and r["variant"] == "D"]
+        xs = []
+        ys = []
+        for r in sub:
+            in_b = int(r["len_in"]) * int(r["cin"])
+            w_b = int(r["kernel"]) * int(r["cin"]) * int(r["cout"])
+            out_b = int(r["len_out"]) * int(r["cout"])
+            mac = int(r["mac_useful"])
+            xs.append(2.0 * mac / (in_b + w_b + out_b))
+            ys.append(2.0 * mac * 0.1 / float(r["meas_ctrl_cycles"]))
+        ax1.scatter(xs, ys, s=34, marker=mk, color=col, alpha=0.80, edgecolors="white",
+                    linewidths=0.4, label=lbl, zorder=4)
+
+    # CNN4 E2E measured A vs Hito 2 What-If W4 (Conservative -> Optimistic)
+    cnn4_ai = m5["network_arithmetic_intensity"]["cnn4_at"]["network_total_op_per_b"]
+    wf_map = {(r["network"], r["scenario_id"]): r for r in whatif_rows}
+    g_a = float(wf_map[("CNN4", "M0_Measured_A")]["conv1d_gops"])
+    g_wc = float(wf_map[("CNN4", "W4_Hito2_Conservative")]["conv1d_gops"])
+    g_wo = float(wf_map[("CNN4", "W4_Hito2_Optimistic")]["conv1d_gops"])
+    ax1.scatter([cnn4_ai], [g_a], s=76, marker="*", color="#111111", zorder=7, label="CNN4 E2E A medido")
+    ax1.scatter([cnn4_ai], [g_wc], s=76, marker="*", facecolors="none", edgecolors="#c95f32",
+                linewidths=1.4, zorder=7, label="CNN4 W4 What-If (Hito 2)")
+    ax1.annotate("", xy=(cnn4_ai, g_wc * 0.96), xytext=(cnn4_ai, g_a * 1.07),
+                 arrowprops=dict(arrowstyle="->", color="#c95f32", lw=1.2, ls="--"))
+    ax1.text(cnn4_ai * 1.18, (g_wc + g_wo) / 2.0,
+             f"What-If W4\n{g_wc:.2f}–{g_wo:.2f} GOP/s",
+             fontsize=6.9, color="#8c3214", va="center", ha="left", weight="bold",
+             bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor="none", alpha=0.90))
+    ax1.text(cnn4_ai * 1.18, g_a * 0.88, f"A E2E\n{g_a:.2f} GOP/s",
+             fontsize=6.9, color="#222222", va="top", ha="left",
+             bbox=dict(boxstyle="round,pad=0.16", facecolor="white", edgecolor="none", alpha=0.90))
+
+    ax1.set_xscale("log")
+    ax1.set_yscale("log")
+    ax1.set_xlim(0.8, 2500)
+    ax1.set_ylim(0.005, 24.0)
+    ax1.set_xticks([1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000],
+                   ["1", "2", "5", "10", "20", "50", "100", "200", "500", "1k", "2k"])
+    ax1.set_yticks([0.01, 0.1, 1, 10], ["0,01", "0,1", "1", "10"])
+    ax1.set_xlabel("Intensidad aritmética I = 2·MAC / Bytes externos (OP/B, escala log)")
+    ax1.set_ylabel("Rendimiento efectivo (GOP/s, escala log)")
+    ax1.set_title("Roofline extendido por protocolo (NEORV32-SoC @ 100 MHz)")
+    ax1.legend(loc="lower right", fontsize=6.8, framealpha=0.95, ncol=1)
+    style(ax1)
+
+    fig.suptitle("Hito 1 v2 · Ley de Buses y Protocolos: por qué el cuello está en el transporte y no en los DSPs", fontsize=11.2)
+    fig.savefig(RES / "04_protocol_roofline_and_bus_walls.png", dpi=200)
+    plt.close(fig)
+
+
 def main():
     conv_rows = read_csv(RES / "conv1d_v2_oos_validation.csv")
     vec_rows = read_csv(RES / "vec_crossover_validation.csv")
     whatif_rows = read_csv(RES / "whatif_hito2_projections.csv")
+    proto_rows = read_csv(RES / "protocol_bandwidth_roofline.csv")
     metrics = json.loads((RES / "model_metrics.json").read_text(encoding="utf-8"))
     plot_fig1(conv_rows, metrics)
     plot_fig2(conv_rows, vec_rows, metrics)
     plot_fig3(whatif_rows)
-    print("GENERATED 3 HITO-1 v2 PNG")
+    plot_fig4(proto_rows, conv_rows, whatif_rows, metrics)
+    print("GENERATED 4 HITO-1 v2 PNG")
 
 
 if __name__ == "__main__":

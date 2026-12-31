@@ -270,6 +270,37 @@
   },
   "module_3_routes_count": 6,
   "module_4_whatif_rows": 21,
+  "module_5_protocol_roofline": {
+    "peak_mac_per_cyc": 64.0,
+    "peak_gops_at_100mhz": 12.8,
+    "b_cross_resadd_mmio_to_dmem_analytical_bytes": 4.74,
+    "b_cross_resadd_mmio_to_dmem_measured_permanent_bytes": 6,
+    "ddr2_burst_speedup_1kib_vs_single_beat": 15.48,
+    "dmem_vs_axi4lite_slope_speedup_resadd": 11.63,
+    "dmem_autotile_vs_axi4lite_resadd_bw_ratio": 58.0,
+    "dense_1040x3_op_per_b": 1.499,
+    "network_arithmetic_intensity": {
+      "cnn1_reg": {
+        "layer_min_op_per_b": 21.07,
+        "layer_max_op_per_b": 31.69,
+        "network_total_mac_per_b": 14.48,
+        "network_total_op_per_b": 28.96
+      },
+      "cnn4_at": {
+        "layer_min_op_per_b": 21.07,
+        "layer_max_op_per_b": 124.51,
+        "network_total_mac_per_b": 29.85,
+        "network_total_op_per_b": 59.7
+      },
+      "har_at": {
+        "layer_min_op_per_b": 34.22,
+        "layer_max_op_per_b": 57.03,
+        "network_total_mac_per_b": 24.27,
+        "network_total_op_per_b": 48.53
+      }
+    },
+    "protocols_count": 11
+  },
   "inputs": [
     "experiments\\afib_array_geometry\\results",
     "experiments\\afib_cnn4_crossover\\results\\cnn4_conv_measured.csv",

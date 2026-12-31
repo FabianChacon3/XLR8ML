@@ -95,7 +95,65 @@ Tabla completa exportada en [`results/five_route_crossover_summary.csv`](results
 
 ---
 
-## 4. Diagnóstico E2E medido y proyección analítica *What-If* para Hito 2
+## 4. Ley de Buses y Protocolos (*Roofline* extendido, $I^*$, $B_{\text{cruce}}$ y diseño frente a GPU/ASIC)
+
+La síntesis más generalizable del proyecto surge al expresar todas las rutas medidas (`CPU`, `Xcfu`, `AXI4-Lite`, `DMEM Port B` y `AXI4 Burst DDR2`) bajo una **misma ley física de comunicación y cómputo**:
+
+$$T_{\text{ruta}} = \underbrace{T_{\text{fijo}}(\text{protocolo})}_{\text{setup + launch + poll}} + \max\!\left(\underbrace{\frac{M}{P_{\text{MAC}}}}_{\text{techo de cómputo}},\;\underbrace{\frac{B}{\text{BW}_{\text{protocolo}}}}_{\text{techo de bus/memoria}}\right)$$
+
+*(Cuando no existe solape tipo ping-pong entre transferencia y cómputo, ambos términos se suman en lugar de `max`.)*
+
+De ella se desprenden **dos reglas cerradas de decisión**:
+
+1. **Punto de cruce por tamaño de tensor ($B_{\text{cruce}}$):** determina exactamente a partir de qué tamaño conviene pagar el arranque más alto de una ruta rápida $B$ frente a una ruta lenta $A$:
+   $$B_{\text{cruce}} = \frac{T_{\text{fijo},B} - T_{\text{fijo},A}}{\dfrac{1}{\text{BW}_A} - \dfrac{1}{\text{BW}_B}}$$
+   Verificado en `+Vec residual_add` (`AXI4-Lite MMIO` vs `DMEM Port B`): $B_{\text{cruce}} = (80{,}93 - 18{,}03)/(14{,}50 - 1{,}25) = \mathbf{4{,}74\text{ B}}$ frente al cruce permanente medido de **`6 B`**.
+
+2. **Intensidad aritmética crítica o rodilla del protocolo ($I^*$):** cuántos `MAC/B` (o `OP/B = 2·MAC/B`) exige una capa para saturar los **`64 MAC @ 100 MHz` (`12,80 GOP/s` pico)** sin quedar ahogada por el bus:
+   $$I = \frac{\text{MAC}}{\text{Bytes externos}},\qquad I^* = \frac{P_{\text{MAC}}}{\text{BW}_{\text{protocolo}}}$$
+   Si $I < I^*$, la capa es ***memory-bound*** (añadir más DSPs o escalar el arreglo casi no ayuda); si $I > I^*$, es ***compute-bound***.
+
+### 4.1 Ancho de banda efectivo y rodilla $I^*$ por protocolo (`100 MHz`)
+
+Exportado íntegramente desde [`results/protocol_bandwidth_roofline.csv`](results/protocol_bandwidth_roofline.csv):
+
+| Mecanismo / Protocolo | Pendiente (`cyc/B`) | BW efectivo (`100 MHz`) | Rodilla $I^*$ (`MAC/B` / `OP/B`) | Barrera física |
+| :--- | ---: | ---: | ---: | :--- |
+| **`R1` · CPU escalar (`+Vec`)** | `106,50` | **`0,94 MB/s`** | `6.816` / `13.632` | Bucle escalar byte a byte sin SIMD |
+| **`R3` · `AXI4-Lite` (`resadd`)** | `14,50` | **`6,89 MB/s`** | `928` / `1.857` | Sin ráfagas; puente `Wishbone→AXI4-Lite` por palabra |
+| **`R3` · `AXI4-Lite` (`preact`)** | `11,75` | **`8,51 MB/s`** | `752` / `1.504` | Sin ráfagas; *streaming* palabra a palabra |
+| **`R5` · `DDR2` *single-beat* (`1 KiB`)** | `8,93` | **`11,20 MB/s`** | `571` / `1.143` | Transacción bloqueada beat a beat (`81,25→100 MHz`) |
+| **`R4` · Copia CPU `IMEM→DMEM`** | `3,28` | **`30,50 MB/s`** | `210` / `420` | Acelerador sin acceso directo a `IMEM` |
+| **`R4` · `DMEM Port B` (`+Vec resadd`)** | `1,25` | **`80,15 MB/s`** | `80` / `160` | Motor 32-bit (`11,6×` sobre `AXI4-Lite` en pendiente) |
+| **`R4` · `DMEM Port B` (`+Vec preact`)** | `1,00` | **`99,72 MB/s`** | `64` / `128` | Motor 32-bit (`11,7×` sobre `AXI4-Lite` en pendiente) |
+| **`R5` · `DDR2 AXI4 Burst` (`1 KiB` / asint.)** | `0,58` / `0,53` | **`173,3` / `187,4 MB/s`** | `37`–`34` / `74`–`68` | Ráfagas `AXI4 INCR` (**`15,5×`** vs *single-beat*) |
+| **`R4` · `DMEM Port B` (`Auto-Tile`)** | `0,25` | **`400,00 MB/s`** | **`16` / `32`** | Techo físico BRAM 32-bit a `100 MHz` (**`58,0×`** vs `AXI4-Lite`) |
+| **`R2` · `Xcfu dot4` (`Dense`)** | *en pipeline* | **0 bytes en bus** | — | `6,75` vs `27,00` cyc/MAC (**`4,00×`** exacto) |
+
+*Intensidades aritméticas reales medidas (`2·MAC / (in + w + out)`):* `Dense(1040→3)` = **`1,50 OP/B`**; capas `CNN1` = **`21,1–31,7 OP/B`** (total red `29,0 OP/B`); capas `CNN4` = **`21,1–124,5 OP/B`** (total red `59,7 OP/B`); capas `HAR` = **`34,2–57,0 OP/B`** (total red `48,5 OP/B`).
+
+![Roofline extendido por protocolo y barreras de bus](results/04_protocol_roofline_and_bus_walls.png)
+
+### 4.2 ¿Cómo vence una GPU estas barreras? (no es solo frecuencia)
+Además de correr a `1,5–2,5 GHz` (`15–25×` más que `100 MHz`), una GPU supera las mismas 4 barreras físicas por arquitectura (pagando `200–700 W` frente a **`0,166 W`** en Artix-7):
+1. **Ancho de bus masivo:** buses de `256–5.120` bits (`GDDR6X`/`HBM3`, `1–3 TB/s`) frente a `32` bits (`400 MB/s`).
+2. **Ocultamiento de latencia por SIMT:** cambia entre miles de *warps* en `1` ciclo mientras espera DRAM, evitando el *polling* bloqueante.
+3. **Ráfagas coalescidas + *Shared Memory*:** nunca mueve palabras aisladas como `AXI4-Lite`; reutiliza tiles desde memoria rápida en chip (análogo a `DMEM/BRAM`).
+4. **Colas de comandos y fusión de kernels (*CUDA Graphs*, *FlashAttention*):** elimina la escritura de registros capa por capa y evita viajes intermedios a memoria.
+
+### 4.3 Las 5 reglas de diseño FPGA/ASIC y dónde está `XLR8ML`
+
+| Barrera física | Regla arquitectónica estándar (Eyeriss / NVDLA / Gemmini) | Estado en `XLR8ML` |
+| :--- | :--- | :--- |
+| 1. `AXI4-Lite` ahoga datos (`7–8 MB/s`) | Separar plano de control (`AXI4-Lite`) del plano de datos (`BRAM` / *stream*) | **Resuelta** (`DMEM Port B`: `400 MB/s`, `58×`) |
+| 2. Memoria externa *single-beat* (`11 MB/s`) | `DMA` con ráfagas `AXI4 INCR` + doble búfer *ping-pong* | **Resuelta en prototipo** (`187 MB/s`, `15,5–16×`, `−13,5 %`) |
+| 3. Operadores de baja $I$ (`Dense`, `z-score`) | Unidades SIMD en el pipeline del core (`Xcfu`, `0` bus) | **Resuelta** (`Z2_xcfu`: `3,93×–4,50×`) |
+| 4. Viajes intermedios (`VDMEM` `22–39 %`) | **Fusión de capas en *streaming*** (`Conv1D → ReLU → Pool/ResAdd`) | **Siguiente paso → Hito 2A** |
+| 5. CPU atada a copias (`16–18 %`) y `setup` (`5 %`) | **Cola autónoma de descriptores en `DMEM`** + acceso directo a pesos | **Siguiente paso → Hito 2B** |
+
+---
+
+## 5. Diagnóstico E2E medido y proyección analítica *What-If* para Hito 2
 
 El perfilado de fases verificado ([`phase_comparison.csv`](../afib_array_geometry/results/campaigns/f680af4a/phase_comparison.csv) y [`summary.csv`](../afib_array_geometry/results/campaigns/f680af4a/summary.csv)) revela que el motor MAC puro consume solo **`26,2 %` (`CNN1`), `35,6 %` (`CNN4`) y `13,8 %` (`HAR`)** de la inferencia E2E en la variante canónica `A`. El resto lo dominan:
 - **`Vector VDMEM`** (ida y vuelta a `DMEM` para `ReLU/Pool/ResAdd`): **`39,3 %` en `CNN1`**, **`22,2 %` en `CNN4`**;
@@ -117,7 +175,7 @@ Con base en esos bloques medidos, [`results/whatif_hito2_projections.csv`](resul
 
 ---
 
-## 5. Relación con el estado del arte (2025–2026)
+## 6. Relación con el estado del arte (2025–2026)
 
 - **Sabatini et al. (2026):** extiende el modelado de puntos de cruce CPU–FPGA a un SoC RISC-V abierto en Artix-7 con **5 rutas reales de transporte**, ecuaciones físicas no negativas (`NNLS ≥ 0`) y validación cero-fugas incluyendo la preparación de firmware (`copy + setup`).
 - **Colombo et al. (2026):** formaliza *matching architecture to workload* con una regla cerrada que clasifica `18/18` (`100 %`) capas OOS inéditas de `CNN4` y `51/51` capas globales.
@@ -125,7 +183,7 @@ Con base en esos bloques medidos, [`results/whatif_hito2_projections.csv`](resul
 
 ---
 
-## 6. Reproducción
+## 7. Reproducción
 
 ```powershell
 python -B experiments/offloading_crossover_model/build_model.py
@@ -136,5 +194,6 @@ Salidas generadas en `results/`:
 - [`conv1d_v2_oos_validation.csv`](results/conv1d_v2_oos_validation.csv) — validación capa por capa (`51 × A/C/D`, separando `train`, `cnn4_shared_shape` y `cnn4_true_oos`, incluyendo `copy`, `setup`, `e2e` y `DDR2`).
 - [`vec_crossover_validation.csv`](results/vec_crossover_validation.csv) — ajuste físico ortogonal `+Vec` (`46` puntos, `CPU`/`MMIO`/`DMEM`).
 - [`five_route_crossover_summary.csv`](results/five_route_crossover_summary.csv) — reglas consolidadas de las 5 rutas de transporte.
+- [`protocol_bandwidth_roofline.csv`](results/protocol_bandwidth_roofline.csv) — anchos de banda efectivos (`MB/s` @ `100 MHz`), pendientes (`cyc/B`) y rodillas $I^*$ por protocolo/bus.
 - [`whatif_hito2_projections.csv`](results/whatif_hito2_projections.csv) — líneas base medidas (`A`, `D`) y proyecciones analíticas *What-If* (`W1`–`W4`).
 - [`model_metrics.json`](results/model_metrics.json) — coeficientes físicos (`0` negativos verificados) y métricas exactas por partición.
