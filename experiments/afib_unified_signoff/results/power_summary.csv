@@ -1,0 +1,2 @@
+lut,ff,bram,dsp,wns_ns,whs_ns,total_power_mw,dynamic_power_mw,static_power_mw,saif_window_us,nets_annotated_pct,confidence_level,cnn1_cycles,energy_total_mj,energy_dynamic_mj,gops_conv,gops_per_w,inf_per_s_per_w
+14754,11634,26.5,88,0.15,0.082,166,80,85,1037.16,52,High,103686,0.17211876,0.0829488,1.63672627,9.85979681,5809.94193

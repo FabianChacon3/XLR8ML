@@ -19,15 +19,19 @@ Este repositorio contiene el hardware (RTL), firmware, simulaciones (`XSim` / `G
 
 ---
 
-## Resumen de resultados clave (al 21 de diciembre de 2026)
+## Resumen de resultados clave (al 30 de diciembre de 2026)
 
 - **Sistema unificado (`v2 + VDMEM C≥4 + Z2_xcfu`):** `14.735 LUT` (`23,24 %`), `11.635 FF`, `26,5 BRAM`, `88 DSP`, `WNS = +0,183 ns`, `WHS = +0,088 ns`.
+- **Cierre de despliegue y potencia `SAIF` ([`afib_unified_signoff`](experiments/afib_unified_signoff/README.md)):** bitstream oficial `xlr8ml-unified-a-nexys.bit` (`14.754 LUT`, `WNS = +0,150 ns`, `WHS = +0,082 ns`, `0` DRC/`CFGBVS-1`, CDC `All paths are Safely Timed.`), `166 mW` (`80 mW` din. + `85 mW` est.), `0,172 mJ/inf`, `9,86 GOP/s/W`, `Confidence: High` (`CNN1` real, `SHA-256: 03113d7f...`).
 - **`ECG-AFib CNN1`:** `103.688/103.688/103.682` ciclos (`0` errores) · con `Z2_xcfu` (`z-score` HW): `172,1k` E2E (`1,72 ms`).
 - **`ECG-AFib CNN4` (3/3):** `292.458` ciclos (`2,92 ms`, `VDMEM = 76.607`, `26,8×`, `7,75×` E2E, `0` *fallback* SW).
 - **`HAR-1D-CNN` (6/6):** `72.168` ciclos (`0,72 ms`, `MaxPool HW = 1.986`, `28,9×`).
 - **`DDR2` dual-clock integrado (`100 ↔ 81,25 MHz`):** `20.034 LUT`, `WNS = +0,177 ns`, `0` CDC críticos, *ping-pong* `35.115 → 30.362` cyc (`−13,54 %`).
 - **Validación del procesador:** `RISCOF` local **`62/63 PASS`**, suite dirigida **`10/10 PASS`**, netlist *gate-level* posruteo con `xpm_cdc_async_rst` **`PASS`**.
-- **Pendientes:** (1) validación física en la Digilent Nexys A7-100T (`JTAG` + `UART 19200 8N1`); (2) regenerar [`experiments/design_matrix/`](experiments/design_matrix/README.md) para reportar únicamente la versión más optimizada.
+- **Pendiente de validación:** tarjeta física Digilent Nexys A7-100T (`JTAG` + `UART 19200 8N1`), incluyendo latencia y energía cuando se disponga de instrumentación.
+
+[El experimento de geometría A/B/C/D](experiments/afib_array_geometry/README.md) queda consolidado. C reduce LUT un 7,1 % y D reduce CNN4 un 6,84 % con 1.040 LUT adicionales, manteniendo 88 DSP y cierre a 100 MHz. A sigue siendo la referencia canónica estable.
+La [matriz de diseño actualizada](experiments/design_matrix/README.md) incorpora las tres redes, métricas normalizadas y cuatro gráficas con fuentes explícitas.
 
 ---
 
@@ -51,6 +55,8 @@ Este repositorio contiene el hardware (RTL), firmware, simulaciones (`XSim` / `G
 | --- | --- | --- |
 | **Sistema final y co-diseño AFib** | [`afib_multichannel_autotile`](experiments/afib_multichannel_autotile/README.md) | Auto-Tile multicanal (`C=1..16`) + `PRELOAD_FAST v2` + `VDMEM C≥4` (`CNN1`, `HAR`, `CNN4`) |
 | | [`afib_zscore_opt`](experiments/afib_zscore_opt/README.md) | Optimización HW/SW del preprocesamiento `z-score Q12 → INT8` (`Z2_xcfu`) |
+| | [`afib_array_geometry`](experiments/afib_array_geometry/README.md) | Estudio cerrado A/B/C/D, agrupamiento, geometría fija/adaptativa y perfil CPU/transporte |
+| | [`afib_unified_signoff`](experiments/afib_unified_signoff/README.md) | Bitstream oficial de despliegue (`xpm_cdc_async_rst`, `0` DRC/`CFGBVS-1`) y potencia/energía `SAIF` posruteo |
 | | [`afib_real_e2e`](experiments/afib_real_e2e/README.md) | Inferencia real completa (`ECG crudo Q12 → z-score → CNN1`) |
 | | [`afib_rvc_eval`](experiments/afib_rvc_eval/README.md) | Evaluación `RISCV_ISA_C` (`RV32IMC`, descartada) |
 | | [`har_1d_cnn`](experiments/har_1d_cnn/README.md) | Tercera arquitectura 1D (`HAR-1D-CNN`, UCI-HAR) |
@@ -81,7 +87,7 @@ Este repositorio contiene el hardware (RTL), firmware, simulaciones (`XSim` / `G
 | | [`vww_tile`](experiments/vww_tile/README.md) | Tesela INT8 de *Visual Wake Words* (`MobileNetV1`) |
 | | [`vww_axi`](experiments/vww_axi/README.md) | Capa puntual `VWW-1x1` (`dot4` CFU, residencia y requantización INT8) |
 | **Consolidados y réplicas** | [`baseline_replicas`](experiments/baseline_replicas/README.md) | Réplicas iniciales (`conv1d-l64/l2048`, `sainz_*`, `sabatini_kv260`, `XLR8ML_DMA`) |
-| | [`design_matrix`](experiments/design_matrix/README.md) | Matriz global comparativa (**PENDIENTE** de actualizar a `v2` optimizada) |
+| | [`design_matrix`](experiments/design_matrix/README.md) | Matriz consolidada `v2 + VDMEM C≥4 + Z2_xcfu`, geometrías A/B/C/D y métricas normalizadas |
 
 ---
 

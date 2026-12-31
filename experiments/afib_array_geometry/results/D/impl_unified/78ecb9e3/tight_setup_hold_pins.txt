@@ -1,0 +1,23 @@
++====================+===================+=================================================+
+| Launch Setup Clock | Launch Hold Clock | Pin                                             |
++====================+===================+=================================================+
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/vd_pa_active_reg/D           |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/vd_state_reg[3]/D            |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/vd_pa_wr_pending_reg/D       |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/array_inst/win2_reg[47][1]/D |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/rdata_reg[0]/D               |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/array_inst/win2_reg[2][0]/D  |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/vd_busy_reg/D                |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/vd_pa_rd_pending_reg/D       |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/vd_done_reg/D                |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/rdata_reg[1]/D               |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/vd_pa_push_reg/D             |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/vd_pa_last_wr_reg/D          |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/array_inst/win2_reg[42][5]/D |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/rdata_reg[19]/D              |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/array_inst/win2_reg[3][0]/D  |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/core_out_group_reg[1]/D      |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/array_inst/win2_reg[20][5]/D |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/bresp_reg[1]/D               |
+| sys_clk_pin        | sys_clk_pin       | afib_target.conv1d/done_sticky_reg/D            |
++--------------------+-------------------+-------------------------------------------------+

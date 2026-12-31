@@ -1,0 +1,49 @@
+  -- synthesis translate_off
+  layer_profile : process(clk)
+    variable tick, layer_start, wall_start : natural := 0;
+    variable layer_no : integer := -1;
+    variable active_before : std_logic := '0';
+    variable orders, polls, reads_v, writes_v, bytes_v : natural := 0;
+    variable busy_v, req_v, overlap_v, blocked_v : natural := 0;
+  begin
+    if rising_edge(clk) then
+      tick:=tick+1;
+      if resetn='0' then
+        layer_no:=-1;active_before:='0';
+      else
+        if cfg_write='1' then
+          layer_no:=layer_no+1;layer_start:=tick;
+          orders:=0;polls:=0;reads_v:=0;writes_v:=0;bytes_v:=0;
+          busy_v:=0;req_v:=0;overlap_v:=0;blocked_v:=0;
+        end if;
+        if at_wall_active='1' and active_before='0' then wall_start:=tick;end if;
+        if awvalid='1' and awready='1' then orders:=orders+1;end if;
+        if arvalid='1' and arready='1' and araddr(12 downto 0)=std_logic_vector(to_unsigned(4,13)) then polls:=polls+1;end if;
+        if spad_en_o='1' then
+          if spad_wstrb_o="0000" then reads_v:=reads_v+1;
+          else
+            writes_v:=writes_v+1;
+            for b in 0 to 3 loop
+              if spad_wstrb_o(b)='1' then bytes_v:=bytes_v+1;end if;
+            end loop;
+            if core_busy='1' then overlap_v:=overlap_v+1;end if;
+          end if;
+        end if;
+        if core_busy='1' then busy_v:=busy_v+1;end if;
+        if requant_active='1' then req_v:=req_v+1;end if;
+        if core_done_pending='1' and
+           (requant_active='1' or spad_out_pending='1' or spad_writing='1') then blocked_v:=blocked_v+1;end if;
+        if at_wall_active='0' and active_before='1' then
+          report "LAYER_PROFILE," & integer'image(layer_no) & "," &
+            natural'image(layer_start) & "," & natural'image(wall_start) & "," &
+            natural'image(tick) & "," & natural'image(orders) & "," &
+            natural'image(polls) & "," & natural'image(reads_v) & "," &
+            natural'image(writes_v) & "," & natural'image(bytes_v) & "," &
+            natural'image(busy_v) & "," & natural'image(req_v) & "," &
+            natural'image(overlap_v) & "," & natural'image(blocked_v);
+        end if;
+        active_before:=at_wall_active;
+      end if;
+    end if;
+  end process;
+  -- synthesis translate_on

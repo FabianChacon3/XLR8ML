@@ -1,0 +1,16 @@
+{
+  "runs": 18,
+  "pairs": 9,
+  "checks": [
+    "matrix",
+    "CPU",
+    "CFU",
+    "wrappers",
+    "firmware",
+    "constraints",
+    "cycles",
+    "layers",
+    "RTL",
+    "historical_sources"
+  ]
+}

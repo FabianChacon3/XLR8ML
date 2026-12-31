@@ -1,54 +1,79 @@
-# Matriz comparativa de diseños, versiones y eficiencia en XLR8ML
+# Matriz consolidada de XLR8ML
 
-> [!WARNING]
-> **PENDIENTE:** Regenerar esta matriz (`design_matrix.csv`, `plot_design_matrix.py` y las 4 gráficas PNG) para reportar únicamente la versión más optimizada y coherente (`v2 + VDMEM C≥4 + Z2_xcfu`: `14.735 LUT`, `11.635 FF`, `26,5 BRAM`, `88 DSP`, `WNS = +0,183 ns`, `WHS = +0,088 ns`). Hoy este archivo conserva intacta la matriz anterior con versiones intermedias mezcladas.
+La referencia canónica estable sigue siendo **A, v2 + VDMEM C≥4 + Z2_xcfu**. Esta matriz utiliza únicamente la evidencia validada del [experimento de geometría](../afib_array_geometry/README.md), cerrada el 29 de diciembre de 2026. Contiene 12 filas, A/B/C/D sobre CNN1, CNN4 y HAR. Las versiones intermedias anteriores se conservan sin alteraciones en [historical/](historical/).
 
-Consolidado por **familia de diseño** para evaluar no solo el cierre temporal (`WNS/WHS >= 0` a `100 MHz`), sino el **tradeoff entre recursos (`LUT`, `FF`, `BRAM`, `DSP`), tiempo y eficiencia** ([design_matrix.csv](design_matrix.csv)).
+| Variante | LUT | FF | BRAM36 | DSP SoC | WNS / WHS, ns | CNN1, ciclos | CNN4, ciclos | HAR, ciclos |
+| --- | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: |
+| A, referencia | 14.735 | 11.635 | 26,5 | 88 | +0,183 / +0,088 | 103.686 | 292.458 | 72.168 |
+| B, agrupamiento | 15.048 | 12.131 | 26,5 | 88 | +0,151 / +0,093 | 103.686 | 292.458 | 72.168 |
+| C, menor área | 13.689 | 10.754 | 26,5 | 88 | +0,237 / +0,084 | 129.936 | 290.799 | 69.459 |
+| D, adaptativa | 15.775 | 11.678 | 26,5 | 88 | +0,149 / +0,092 | 103.686 | 272.445 | 69.459 |
 
-Esta matriz conserva las variantes MMIO de referencia y sus condiciones originales. Los estudios posteriores de [scratchpad](../afib_scratchpad/README.md), [`+Vec` por DMEM](../afib_vec_transport/README.md) y [latencia mínima de CNN1](../afib_vec_transport/README.md) se documentan por separado. Sus ventanas de medición difieren; consulta sus controles antes de comparar latencias.
+A/C/D expresan el compromiso entre área y las tres latencias. B es un control negativo de latencia y área que reduce escrituras un 35,3–50 %. D empata la menor latencia de CNN1 y HAR y obtiene la menor de CNN4, por 1.040 LUT adicionales frente a A. La decisión de adopción conserva A y mantiene D como resultado experimental.
 
-## 1. Familia `VWW 1×1` (`K=8`, `16 bloques = 1.024 salidas` en Nexys A7-100T)
+## Cómo interpretar las métricas normalizadas
 
-| Versión | Prioridad / Decisión | LUT (% FPGA) | BRAM | DSP | WNS / WHS (ns) | Ciclos (16 blq) | Eficiencia |
-| --- | --- | ---: | ---: | ---: | --- | ---: | --- |
-| `V0` (`vww16_auto`) | Evitar DSP (`0 DSP` en LUTs) | 5.767 (9,1 %) | 7 | 0 | **−0,450** / +0,014 | — | **Inviable** (`23` rutas fallan 100 MHz) |
-| `V1` (`vww16_dsp`) | Baseline DSP + INT32 hacia CPU | 4.199 (6,6 %) | 7 | 16 | +0,909 / +0,020 | 376.015 | `2,72` sal./kcic (`0,65`/kLUT) · `105 mW` SAIF |
-| `V2` (`vww16_res_b`) | 4 bancos pesos en registros LUT | 8.312 (13,1 %) | 7 | 16 | +0,754 / +0,025 | −13,9 % op* | `+98 % LUT` por solo `−13,9 %` ciclos op → baja eficiencia/LUT |
-| **`V3` (`vww576_packed`)** | **Requantizador HW INT8 segmentado** | **4.954 (7,8 %)** | **7** | **20** | **+0,848 / +0,024** | **82.097** | **`12,47` sal./kcic (`2,52`/kLUT = `3,88×` vs. `V1`)** |
+Se cuenta un MAC como dos operaciones y se emplean los MAC útiles de Conv1D, excluyendo los productos sobre relleno. Todas las filas son INT8 denso con acumulación INT32. El reloj de cálculo es 100 MHz y hay 64 MAC físicos, con pico de 12,8 GOP/s.
 
-*\*El ahorro relativo de `V2` corresponde al barrido de residencia del banco de operador (`146.227` vs. `169.867` ciclos); los recursos post-route son del SoC Nexys.*
+Para una red con M MAC útiles, N ciclos de inferencia y f = 100 millones de ciclos/s, el CSV calcula lo siguiente.
 
-## 2. Familia Convolución `2D 3×3 → 1D` y versiones de `AFib Conv1D`
+- GOP/s Conv1D = 2 × M × f / N / 10⁹.
+- GOP/s/DSP del SoC = GOP/s Conv1D / 88. Una columna adicional divide por los 64 DSP del motor.
+- GOP/s/kLUT del SoC = GOP/s Conv1D / (LUT del SoC / 1.000).
+- Utilización MAC durante inferencia = 100 × M / (64 × N).
+- Las columnas de utilización durante motor y RUN sustituyen N por sus respectivos ciclos medidos.
 
-| Versión | Prioridad / Decisión | LUT (% FPGA) | FF | BRAM (% 135) | DSP (% 240) | WNS / WHS (ns) | Tiempo / E2E `CNN1` | Eficiencia, potencia SAIF y energía |
-| --- | --- | ---: | ---: | ---: | ---: | --- | --- | --- |
-| `C0` (`conv3x3_init`) | `3×3 8×4` sin segmentar | — | — | — | — | **−2,836** / +0,035 | — | **Inviable** @ 100 MHz |
-| `C1` (`conv3x3_packed`) | `3×3 8×4` paralelo en registros LUT | 24.713 (39,0 %) | 9.486 | 7,0 (5,2 %) | 36 (15,0 %) | +0,096 / +0,039 | `731.064` cic (`3×3`) | Cumple por poco; `50 %` MACs ociosos si `C_out=2` |
-| **`AFib-MinArea` (`afib_minarea_8x1`)** | **1D `8×1` compacto (`PIPE=0`, sin Vec)** | **3.291 (5,2 %)** | **3.323** | **22,5 (16,7 %)** | **16 (6,7 %)** | **+0,911 / +0,047** (`110,0 MHz`) | **`4.428.951` cic (`44,29 ms`)** | `22,58` inf/s (`6,86`/kLUT) · `121 mW` (`36` din) · **`5,36 mJ/inf`** |
-| **`C2 / AFib-Bal` (`afib_conv1d`)** | **1D `16×2` deslizante BRAM (`64K`/`Fast`)** | **4.400 (6,9 %)** | **4.934** | **22,5 (16,7 %)** | **40 (16,7 %)** | +0,580 / +0,054 (`106,2 MHz`) | **`3.674.693` cic (`36,75 ms`)** | `27,21` inf/s (`6,18`/kLUT) · `125 mW` (`40` din) · **`4,59 mJ/inf`** |
-| **`AFib-MaxEff16` (`afib_maxeff16_vec`)** | **`16×2` + `PIPE_DSP=1` + Vectorial/Pool** | **5.031 (7,9 %)** | **5.447** | **22,5 (16,7 %)** | **40 (16,7 %)** | +0,549 / +0,037 (`105,8 MHz`) | **`1.648.355` cic (`16,48 ms`)** | **`60,67` inf/s (`12,06`/kLUT = `1,95×` Bal)** · `128 mW` (`43` din) · **`2,11 mJ/inf`** (`-54 %`) |
-| **`AFib-MaxEff32` (`afib_maxeff32_vec`)** | **`32×2` + `PIPE_DSP=1` + Vectorial/Pool** | **6.350 (10,0 %)** | **7.140** | **22,5 (16,7 %)** | **72 (30,0 %)** | +0,719 / +0,032 (`107,8 MHz`) | **`1.558.746` cic (`15,59 ms`)** | **`64,15` inf/s** (`10,10`/kLUT) · `133 mW` (`48` din) · **`2,07 mJ/inf`** |
+El numerador comprende Conv1D y el denominador temporal incluye la inferencia completa, con control, operadores vectoriales y Dense. CNN1 excluye z-score. Por tanto, GOP/s representa trabajo útil de Conv1D amortizado sobre la inferencia. La utilización durante inferencia incorpora el tiempo de preparación y los demás operadores. La utilización durante RUN describe la ocupación útil del arreglo mientras calcula.
 
-*(Todas las versiones `AFib` verifican paridad bit a bit exacta contra el oráculo Python en XSim: `0` errores, logits `[46, 1, 1]`, `stage_xor = a8a444b4`, vs. `20.639.810` ciclos SW en NEORV32 `-O3`.)*
+Los recursos son del SoC completo posruteo con CNN1 y CFU Z2_xcfu. Las latencias de las redes se midieron en XSim con CFU dot4. Se declara esa diferencia de configuración y se mantienen comparaciones homogéneas entre variantes dentro de cada modalidad. Estas razones normalizadas no equivalen a una medición física de una misma imagen de despliegue. Los 88 DSP incluyen CPU/CFU y recuantización. Las métricas de acelerador aislado de otros trabajos requieren ajustar el denominador antes de compararse.
 
-## 3. Auditoría de calidad (`vivado-rtl-lint` / DRC / Methodology) y lecciones de arquitectura
+## Valores normalizados de la evidencia
 
-1. **Saneamiento `DPIP-1` / `DPOP-2` / `REQP-1840` y techo real de `f_max`:**
-   - En `AFib-Bal`, `drc-routed.rpt` reportaba `70` avisos en el acelerador (`30` `DPIP-1`, `32` `DPOP-2` de acelerador y `8` `REQP-1840`) y el camino crítico estaba en `packing_reg -> requantizer/multiplier_0_reg[4]/CE` (fanout `116`, `WNS +0,580 ns`, `f_max = 106,16 MHz`).
-   - En `AFib-MaxEff16` y `AFib-MaxEff32` (`PIPE_DSP=1`, `(* max_fanout = 8 *)`, reset síncrono y retiro del CE redundante en `xlr8ml_vww_requant`), los avisos DRC propios del acelerador caen a **`0`**, `synth_design -lint` cierra con `0` *Critical Warnings*, y `methodology-routed.rpt` mantiene solo `30` avisos heredados del SoC/BRAM (`SYNTH-6` ×23, `SYNTH-10` ×4, `TIMING-18` ×3).
-   - **Costo real de `f_max`:** eliminar la lógica combinacional en DSP traslada la ruta crítica a la decodificación de registros AXI (`stored_addr -> quant_multiplier/CE` o `xbus2axi4_bridge/address -> rdata`) y deja el sistema acotado cerca de `105,8–110,0 MHz` porque el propio **CPU NEORV32** ya satura alrededor de `~110,1 MHz` en `xc7a100t-1`.
-2. **Mínimo recurso vs. Energía por inferencia (`E = P_total · T_E2E`):**
-   - `AFib-MinArea` (`8×1`) recorta `−60 %` de DSP (`40 → 16`), `−25,2 %` de LUTs (`4.400 → 3.291`), mejora `WNS` a `+0,911 ns` (`110,02 MHz`) e incluso sube `inf/s/kLUT` (`6,86` vs. `6,18`), pero su energía sube de **`4,59 → 5,36 mJ/inf`** (`+16,7 %`) porque la fuga estática fija de la Artix-7 (`85 mW`) penaliza alargar la inferencia de `36,75 → 44,29 ms`.
-3. **Ataque al cuello de Amdahl (`84,04 %` CPU) y retorno decreciente en DSP:**
-   - Co-acelerar `Residual Add` (`64*(a+b)+5*(a-b)` sin DSP extra), `MaxPool/AvgPool` y `PreAct ReLU` en streaming (`AFIB_VEC_EN`) recorta el tiempo no-Conv1D **`−65,6 %`** (`3.088.215 → 1.061.127` ciclos). Así, **`AFib-MaxEff16` (`40` DSP)** alcanza `2,23×` el rendimiento de `Bal` (`12,52×` vs. C), **duplica la eficiencia lógica (`12,06 inf/s/kLUT`)** y reduce la energía a **`2,11 mJ/inf` (`−54,1 %`)**.
-   - Duplicar MACs en **`AFib-MaxEff32` (`40 → 72` DSP, `+80 %`)** solo recorta `89.609` ciclos (`+5,7 %` throughput E2E, `16,48 → 15,59 ms`, `2,07 mJ/inf`), reduciendo la eficiencia a `10,10 inf/s/kLUT`: tras acelerar `Conv1D`, las transferencias AXI palabra a palabra y el lazo CPU residual dominan el presupuesto total.
+| Red | Variante | GOP/s Conv1D | GOP/s/DSP SoC | GOP/s/kLUT SoC | MAC efectivos en inferencia, % |
+| --- | --- | ---: | ---: | ---: | ---: |
+| CNN1 | A | 1,637 | 0,01860 | 0,1111 | 12,79 |
+| CNN4 | A | 2,118 | 0,02406 | 0,1437 | 16,54 |
+| HAR | A | 0,646 | 0,00734 | 0,0438 | 5,04 |
+| CNN1 | B | 1,637 | 0,01860 | 0,1088 | 12,79 |
+| CNN4 | B | 2,118 | 0,02406 | 0,1407 | 16,54 |
+| HAR | B | 0,646 | 0,00734 | 0,0429 | 5,04 |
+| CNN1 | C | 1,306 | 0,01484 | 0,0954 | 10,20 |
+| CNN4 | C | 2,130 | 0,02420 | 0,1556 | 16,64 |
+| HAR | C | 0,671 | 0,00762 | 0,0490 | 5,24 |
+| CNN1 | D | 1,637 | 0,01860 | 0,1038 | 12,79 |
+| CNN4 | D | 2,273 | 0,02583 | 0,1441 | 17,76 |
+| HAR | D | 0,671 | 0,00762 | 0,0425 | 5,24 |
 
-*(Otras configuraciones base registradas en `design_matrix.csv`: `NEORV32 Base tg-test` `1.689 LUT`, `Echo + GEMM K=8` `4.197 LUT`, `GEMM K=4` `2.768 LUT`, y referencia fuera de alcance `PULPissimo 24 KiB` `53.748 LUT` / `WHS −0,276 ns`.)*
+## Contraste con HMSA y HWSA
 
-## Figuras comparativas generadas
-- [01_metodologia_pareto_xlr8ml.png](01_metodologia_pareto_xlr8ml.png) — Auditoría de la metodología Área–Retardo–Potencia–Verificabilidad y proyección en Nexys A7-100T.
-- [02_matriz_recursos_y_timing_nexys.png](02_matriz_recursos_y_timing_nexys.png) — Ocupación LUT por jerarquía, BRAM/DSP y márgenes WNS/WHS a 100 MHz.
-- [03_evolucion_latencia_y_potencia.png](03_evolucion_latencia_y_potencia.png) — Latencia 2D/1D, fracción CPU restante (Amdahl) y potencia SAIF.
-- [04_tradeoff_familia_versiones.png](04_tradeoff_familia_versiones.png) — Tradeoff Recursos ↔ Tiempo ↔ Eficiencia entre versiones de `VWW 1×1` y `Conv 2D→1D`.
+Los PDF proporcionados en `../TG_Lectures/` motivan los ejes de comparación. HMSA utiliza precisión mixta, empaquetado DSP y motores DSP/LUT heterogéneos. HWSA estudia sparsidad de pesos sobre XCVU9P a 200 MHz. Su página 12 define el pico como dos operaciones por MAC. XLR8ML aquí utiliza INT8 denso sobre Artix-7 a 100 MHz.
 
-Regenerar gráficas: `python .\experiments\design_matrix\plot_design_matrix.py`
+Para contrastar literatura 2025 se deben igualar precisión, tratamiento de ceros, operaciones ejecutadas o equivalentes densas, ventana de medición, frecuencia y alcance de DSP/LUT. El CSV conserva esos campos. No se inventan valores normalizados de los papers ni se afirma superioridad a partir de redes y plataformas distintas. Los documentos locales son `HMSA_precision_mixta_FPGA_2025.pdf`, página 1, y `HWSA_sparsity_pesos_CNN_2025.pdf`, páginas 1 y 12.
+
+El perfil T05 identifica un coste de copia CPU IMEM → DMEM de 51.700 ciclos en CNN4 y 11.331 en HAR. Es una motivación de transporte para [ddr2_integrated_soc](../ddr2_integrated_soc/README.md) cuando los pesos no caben en DMEM. Dense conserva unos 43.833 ciclos en HAR. No se presenta la copia como el mayor coste de toda esa inferencia.
+
+## Cierre de despliegue y potencia posruteo SAIF (`A/CNN1`)
+
+Los recursos de la tabla superior (`14.735 LUT` para A) se mantienen homogéneos con la campaña de geometría `A/B/C/D`. El cierre independiente de producción y potencia ([afib_unified_signoff](../afib_unified_signoff/README.md)) añade `xpm_cdc_async_rst` y `CFGBVS/CONFIG_VOLTAGE` sobre esa misma referencia canónica **A (`v2 + VDMEM C≥4 + Z2_xcfu`, `SimUart=0`, `19200 8N1`)**:
+
+- **Bitstream de despliegue:** `experiments/afib_unified_signoff/results/xlr8ml-unified-a-nexys.bit` (`SHA-256: 03113d7f59526948f87e636f7611a612ac24805684227f6764c7fd9a72dbaf7d`).
+- **Implementación posruteo (`xc7a100tcsg324-1 @ 100 MHz`):** `14.754 LUT`, `11.634 FF`, `26,5 BRAM`, `88 DSP`, `WNS = +0,150 ns`, `WHS = +0,082 ns`, `0` errores de ruta/DRC/`CFGBVS-1`, CDC `All paths are Safely Timed.`.
+- **Potencia y energía SAIF (`CNN1` real, `103.686` ciclos, `1.037,16 µs`):** **`166 mW`** total (`80 mW` dinámica + `85 mW` estática), **`0,172 mJ/inf`** total (`0,083 mJ` dinámica), **`9,86 GOP/s/W`**, **`5.810 inf/s/W`**, anotación `19.121/37.117` nets (`52 %`), **`Confidence Level: High`**.
+- **Alcance:** el CSV refleja estos valores únicamente en la fila `geometry_A_cnn1_reg`. `CNN4`, `HAR` y las variantes `B/C/D` permanecen en `NA` para potencia/energía, y la medición física en la Digilent Nexys A7-100T sigue pendiente.
+
+## Figuras y reproducción
+
+- [01 · Fronteras área/latencia por red](01_metodologia_pareto_xlr8ml.png).
+- [02 · Recursos y temporización A/B/C/D](02_matriz_recursos_y_timing_nexys.png).
+- [03 · Latencia y preparación de pesos](03_evolucion_latencia_y_potencia.png). El nombre de archivo se conserva por compatibilidad. El título resume el dato SAIF de `A/CNN1` (`166 mW`, `0,172 mJ`) sin incluir medidas físicas en placa.
+- [04 · GOP/s normalizados y utilización MAC efectiva](04_tradeoff_familia_versiones.png).
+
+```powershell
+python -B experiments/design_matrix/build_design_matrix.py
+python -B experiments/design_matrix/plot_design_matrix.py
+```
+
+Los scripts leen [comparison.csv](../afib_array_geometry/results/consolidated/comparison.csv), [power_summary.csv](../afib_unified_signoff/results/power_summary.csv) y [xlr8ml-unified-a-nexys.sha256](../afib_unified_signoff/results/xlr8ml-unified-a-nexys.sha256) para producir [design_matrix.csv](design_matrix.csv) y cuatro PNG. No invocan herramientas FPGA. Los registros originales conservan la salvedad de C, cuyos informes enrutados se verificaron tras un fallo de exportación opcional. D tiene validación de implementación con salida limpia.
+
+La única tarea activa del cierre es validar físicamente en Digilent Nexys A7-100T, incluyendo latencia y energía con instrumentación adecuada. No se promueve D al diseño principal y no se implementa 8×8.
+

@@ -1,0 +1,21 @@
+{
+  "profile": true,
+  "variant": "D",
+  "target": "cnn1_reg",
+  "run": "f5c1c7a4",
+  "cycles": 103686.0,
+  "layers": 19.0,
+  "tiles": 467.0,
+  "autotile": 39099.0,
+  "motor": 27195.0,
+  "requant": 13076.0,
+  "spad_in": 7635.0,
+  "spad_out": 7187.0,
+  "weights": 315.0,
+  "vector": 40720.0,
+  "axi_write_service": 1242.0,
+  "axi_read_service": 3831.0,
+  "memory_reads": 20839.0,
+  "memory_writes": 16950.0,
+  "memory_bytes": 67692.0
+}

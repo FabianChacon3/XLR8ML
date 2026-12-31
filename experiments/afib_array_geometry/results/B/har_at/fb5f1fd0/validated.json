@@ -1,0 +1,21 @@
+{
+  "profile": false,
+  "variant": "B",
+  "target": "har_at",
+  "run": "fb5f1fd0",
+  "cycles": 72168.0,
+  "layers": 3.0,
+  "tiles": 56.0,
+  "autotile": 12647.0,
+  "motor": 9928.0,
+  "requant": 1568.0,
+  "spad_in": 647.0,
+  "spad_out": 896.0,
+  "weights": 867.0,
+  "vector": 1792.0,
+  "axi_write_service": 513.0,
+  "axi_read_service": 691.0,
+  "memory_reads": 2400.0,
+  "memory_writes": 1344.0,
+  "memory_bytes": 5376.0
+}

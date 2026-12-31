@@ -1,0 +1,44 @@
+  -- synthesis translate_off
+  reference_check : process(clk)
+    type expected_t is array(0 to 11) of signed(7 downto 0);
+    variable expected : expected_t;
+    variable mask_valid : std_logic_vector(0 to 11) := (others=>'0');
+    variable biased, scaled, high32 : signed(31 downto 0);
+    variable product, rounded, adjusted, threshold, remainder_v, mask_v : signed(63 downto 0);
+    variable e, rshift : integer;
+    variable count : natural := 0;
+  begin
+    if rising_edge(clk) then
+      if resetn='0' then mask_valid:=(others=>'0');
+      else
+        assert valid_o=mask_valid(11) report "GOLDEN_INT8_VALID_FAIL" severity failure;
+        if valid_o='1' then
+          assert value_o=expected(11) report "GOLDEN_INT8_FAIL" severity failure;
+          count:=count+1;
+          if count mod 1024=0 then report "GOLDEN_INT8_CHECKS," & natural'image(count); end if;
+        end if;
+        for i in 11 downto 1 loop expected(i):=expected(i-1); end loop;
+        mask_valid:=valid_i & mask_valid(0 to 10);
+        if valid_i='1' then
+          biased:=raw_i+bias_i;
+          e:=to_integer(exponent_i);
+          if e>=0 then scaled:=shift_left(biased,e);rshift:=0;
+          else scaled:=biased;rshift:=(-e) mod 32; end if;
+          product:=scaled*multiplier_i;
+          if scaled=x"80000000" and multiplier_i=x"80000000" then high32:=x"7FFFFFFF";
+          else high32:=resize(shift_right(product+to_signed(1073741824,64),31),32); end if;
+          rounded:=resize(high32,64);
+          mask_v:=shift_left(to_signed(1,64),rshift)-1;
+          remainder_v:=rounded and mask_v;
+          threshold:=shift_right(mask_v,1);
+          if rounded<0 then threshold:=threshold+1; end if;
+          adjusted:=shift_right(rounded,rshift)+resize(zero_i,64);
+          if remainder_v>threshold then adjusted:=adjusted+1; end if;
+          if adjusted<resize(min_i,64) then expected(0):=min_i;
+          elsif adjusted>resize(max_i,64) then expected(0):=max_i;
+          else expected(0):=resize(adjusted,8); end if;
+        end if;
+      end if;
+    end if;
+  end process;
+  -- synthesis translate_on

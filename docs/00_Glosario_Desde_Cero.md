@@ -155,6 +155,7 @@ Imagina una **licuadora mágica que saca una huella digital única de 64 letras 
 | Carpeta | Traducción al español sencillo |
 | --- | --- |
 | `afib_1d` | Primer acelerador 1D dedicado para `Conv1D` con ventana deslizante (Bloque C). |
+| `afib_array_geometry` | Estudio cerrado de geometría de arreglo (`A: 32×2`, `B: agrupado`, `C: 16×4`, `D: adaptativo`) y perfil CPU/transporte. |
 | `afib_autotile_cfu` | División automática en teselas (*auto-tiling*) por capa + instrucción `Xcfu dot4` en `CNN1`. |
 | `afib_cfu_profile` | Perfilamiento inicial de operadores TFLite INT8 usando `CFU Playground` (`VexRiscv`). |
 | `afib_cnn4_crossover` | Escalado a la red `CNN4`, puntos de cruce y validación del modelo predictivo. |
@@ -166,6 +167,7 @@ Imagina una **licuadora mágica que saca una huella digital única de 64 letras 
 | `afib_rvc_eval` | Prueba de activar instrucciones comprimidas `RV32IMC` (`C`): ahorró solo `7,1 %` de código sin ahorrar ni 1 BRAM → descartado. |
 | `afib_scratchpad` | Conexión del acelerador `Conv1D` al segundo puerto de `DMEM` (sin que la CPU copie activaciones). |
 | `afib_timing_closure` | Cierre de timing a `100 MHz`, robustez de *hold* e histogramas de *slacks* (`WNS/WHS`). |
+| `afib_unified_signoff` | Cierre oficial de despliegue de la referencia canónica `A` (`xpm_cdc_async_rst`, `0` DRC/`CFGBVS-1`, `.bit`) y potencia/energía `SAIF` posruteo. |
 | `afib_training` | Entrenamiento, auditoría y cuantización `FP32 → INT8` de `ECG-AFib` en Python/Jupyter (tiene `.venv` local de 2 GB ignorado por Git). |
 | `afib_vec_transport` | Comparación de cómo mover datos para `+Vec`: por CPU, por `MMIO` o por `DMEM` compartido. |
 | `afib_zscore_opt` | Optimización HW/SW del preprocesamiento `z-score Q12 → INT8` (`Z1_sw_opt` y `Z2_xcfu`). |
@@ -177,7 +179,7 @@ Imagina una **licuadora mágica que saca una huella digital única de 64 letras 
 | `ddr2_burst_dma` | DMA propio por ráfagas `AXI4` entre memoria interna (`BRAM`) y memoria externa (`DDR2`). |
 | `ddr2_integrated_soc` | Integración completa dual-clock (`NEORV32+AFib 100 MHz` ↔ `XPM CDC` ↔ `MIG+DMA DDR2 81,25 MHz`) con doble búfer *ping-pong*. |
 | `ddr2_transport` | Primera prueba de transporte entre `DDR2` y `BRAM` con `NEORV32` y controlador `MIG`. |
-| `design_matrix` | Matriz comparativa global con gráficas (**PENDIENTE** de actualizar solo a la versión más optimizada). |
+| `design_matrix` | Matriz comparativa consolidada `v2 + VDMEM C≥4 + Z2_xcfu` con geometrías `A/B/C/D`, métricas normalizadas y cierre `SAIF` de `A/CNN1`. |
 | `ecosystem_validation` | Suite de `10/10` pruebas dirigidas para auditar que el procesador y el acelerador funcionan bien (`ISA → CPU → SoC`). |
 | `har_1d_cnn` | Validación de una tercera arquitectura (`HAR-1D-CNN`) para demostrar que los resultados generalizan. |
 | `kalagi_os4x4` | Réplica aislada del arreglo sistólico `4×4` *output-stationary* de Kalagi et al. (2026) y barrido hasta `8×8`. |

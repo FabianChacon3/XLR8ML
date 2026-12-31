@@ -1,0 +1,12 @@
+{
+  "profile": false,
+  "variant": "B",
+  "target": "impl_unified",
+  "run": "6bb40aec",
+  "wns": 0.235,
+  "whs": 0.091,
+  "lut": 14847.0,
+  "ff": 11625.0,
+  "bram": 26.5,
+  "dsp": 88.0
+}

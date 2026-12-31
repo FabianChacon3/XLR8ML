@@ -51,6 +51,7 @@ $vivado = 'C:/Xilinx/Vivado/2024.2/bin/vivado.bat'
 
 Para cualquier otro experimento, entra a su carpeta `experiments/<nombre>/` y sigue su `README.md` (cada uno contiene sus parámetros y salidas en `results/`):
 - **Acelerador unificado (`CNN1`, `HAR`, `CNN4`):** [experiments/afib_multichannel_autotile/README.md](../experiments/afib_multichannel_autotile/README.md)
+- **Cierre de despliegue y potencia `SAIF` (`xlr8ml-unified-a-nexys.bit`):** [experiments/afib_unified_signoff/README.md](../experiments/afib_unified_signoff/README.md)
 - **Optimización `z-score`:** [experiments/afib_zscore_opt/README.md](../experiments/afib_zscore_opt/README.md)
 - **DDR2 dual-clock integrado:** [experiments/ddr2_integrated_soc/README.md](../experiments/ddr2_integrated_soc/README.md)
 - **Reset `xpm_cdc_async_rst` y *gate-level*:** [experiments/sdf_timing_sim/README.md](../experiments/sdf_timing_sim/README.md)
@@ -60,7 +61,7 @@ Para cualquier otro experimento, entra a su carpeta `experiments/<nombre>/` y si
 
 ## 4. *Checklist* para validar en la Digilent Nexys A7-100T física
 
-> **Estado actual:** Pendiente. Las consultas JTAG del 30 de nov. y 5 de dic. de 2026 reportaron `0` dispositivos detectados ([log](../board/neorv32_bringup/results/jtag-2026-12-05-auditoria.log)).
+> **Estado actual:** Pendiente. Las consultas JTAG del 30 de nov., 5 de dic. y 29 de dic. de 2026 reportaron `0` dispositivos detectados ([log 5 dic.](../board/neorv32_bringup/results/jtag-2026-12-05-auditoria.log)).
 
 1. Conectar la Nexys A7-100T por USB (alimentación + JTAG + UART).
 2. Verificar detección JTAG desde `board/neorv32_bringup/`:
@@ -68,11 +69,9 @@ Para cualquier otro experimento, entra a su carpeta `experiments/<nombre>/` y si
    & 'C:\Xilinx\Vivado\2024.2\bin\vivado.bat' -mode batch -source board\neorv32_bringup\check-jtag.tcl
    ```
 3. Abrir terminal serie en **`19200 baudios, 8N1`**.
-4. Programar en orden de menor a mayor complejidad siguiendo [board/neorv32_bringup/README.md](../board/neorv32_bringup/README.md):
-   - Arranque base (`neorv32_profiler_base.bit`) y banner UART.
-   - `AXI-Echo` y `GEMM-4x4`.
-   - `VWW576` (`VWW-1x1` INT8 segmentado).
-   - `AFib-MinArea`, `AFib-Bal`, `AFib-MaxEff16` y `AFib-MaxEff32` (anotar `logits`, ciclos reales y huellas `SHA-256` del bitstream/firmware frente a XSim).
+4. Programar el **bitstream oficial de producción** y, opcionalmente, los de referencia histórica en orden de complejidad siguiendo [board/neorv32_bringup/README.md](../board/neorv32_bringup/README.md):
+   - **Principal (producción unificada `A`, `0` DRC/`CFGBVS-1`, CDC limpio):** [`experiments/afib_unified_signoff/results/xlr8ml-unified-a-nexys.bit`](../experiments/afib_unified_signoff/results/xlr8ml-unified-a-nexys.bit) (`SHA-256: 03113d7f59526948f87e636f7611a612ac24805684227f6764c7fd9a72dbaf7d`).
+   - Referencia histórica / diagnóstico: arranque base (`neorv32_profiler_base.bit`), `AXI-Echo`, `GEMM-4x4`, `VWW576` y `AFib-MinArea` / `Bal` / `MaxEff16` / `MaxEff32` (anotar `logits`, ciclos reales y huellas `SHA-256` del bitstream/firmware frente a XSim).
 5. Guardar el log de placa en `board/neorv32_bringup/results/` con fecha (ej. `jtag-YYYY-MM-DD.log`).
 
 ---

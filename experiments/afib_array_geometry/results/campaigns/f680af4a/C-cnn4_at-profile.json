@@ -1,0 +1,8 @@
+{
+  "variant": "C",
+  "target": "cnn4_at",
+  "profile": true,
+  "folder": "results\\C\\cnn4_at\\d60a12ba",
+  "exit_code": 0,
+  "validated": true
+}

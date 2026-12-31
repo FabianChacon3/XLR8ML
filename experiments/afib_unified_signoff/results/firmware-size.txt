@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+  28404	      0	  13808	  42212	   a4e4	C:\Users\Fabia\AppData\Local\Temp\afib-unified-63988121\firmware\main.elf

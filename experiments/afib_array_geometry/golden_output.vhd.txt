@@ -1,0 +1,70 @@
+  -- synthesis translate_off
+  output_reference : process(clk)
+    type bytes_t is array(0 to 65535) of std_logic_vector(7 downto 0);
+    type valid_t is array(0 to 65535) of boolean;
+    variable expected : bytes_t;
+    variable initialized : valid_t := (others=>false);
+    variable cout, ch, idx, address_byte, count : natural := 0;
+    function reference_quant(raw,bias,mult : signed(31 downto 0);
+      exponent : integer; zero,lo,hi : signed(7 downto 0)) return std_logic_vector is
+      variable scaled, high32 : signed(31 downto 0);
+      variable product, rounded, adjusted, mask_v, threshold : signed(63 downto 0);
+      variable shift_v : natural;
+    begin
+      scaled:=raw+bias;
+      if exponent>=0 then scaled:=shift_left(scaled,exponent);shift_v:=0;
+      else shift_v:=(-exponent) mod 32;end if;
+      product:=scaled*mult;
+      if scaled=x"80000000" and mult=x"80000000" then high32:=x"7FFFFFFF";
+      else high32:=resize(shift_right(product+to_signed(1073741824,64),31),32);end if;
+      rounded:=resize(high32,64);
+      mask_v:=shift_left(to_signed(1,64),shift_v)-1;
+      threshold:=shift_right(mask_v,1);
+      if rounded<0 then threshold:=threshold+1;end if;
+      adjusted:=shift_right(rounded,shift_v)+resize(zero,64);
+      if (rounded and mask_v)>threshold then adjusted:=adjusted+1;end if;
+      if adjusted<resize(lo,64) then return std_logic_vector(lo);
+      elsif adjusted>resize(hi,64) then return std_logic_vector(hi);
+      else return std_logic_vector(resize(adjusted,8));end if;
+    end function;
+  begin
+    if rising_edge(clk) then
+      if resetn='0' or cfg_write='1' then initialized:=(others=>false);count:=0;
+      else
+        if core_done_pending='1' and requant_active='0' and
+           spad_out_pending='0' and spad_writing='0' then
+          cout:=2**to_integer(unsigned(cfg_cout_log2));
+          for p in 0 to AFIB_LANES-1 loop
+            for c in 0 to AFIB_OUT_CH-1 loop
+              ch:=to_integer(unsigned(core_out_group))*AFIB_OUT_CH+c;
+              if p<tile_out_steps and ch<cout then
+                idx:=(to_integer(unsigned(core_out_pos))+p)*cout+ch;
+                assert idx<65536 report "GOLDEN_OUTPUT_SIZE" severity failure;
+                expected(idx):=reference_quant(result_words(p*AFIB_OUT_CH+c),
+                  quant_bias(ch),quant_multiplier(ch),quant_shift(ch),
+                  quant_zero,quant_min,quant_max);
+                initialized(idx):=true;
+              end if;
+            end loop;
+          end loop;
+        end if;
+        if spad_writing='1' and not(AFIB_VEC_EN and vd_busy='1') and at_w_active='0' then
+          for b in 0 to 3 loop
+            if spad_wstrb_o(b)='1' then
+              address_byte:=(to_integer(unsigned(spad_addr_o))-to_integer(at_out_base))*4+b;
+              assert address_byte<65536 and initialized(address_byte)
+                report "GOLDEN_OUTPUT_ADDRESS" severity failure;
+              assert spad_wdata_o(b*8+7 downto b*8)=expected(address_byte)
+                report "GOLDEN_OUTPUT_BYTE" severity failure;
+              initialized(address_byte):=false;
+              count:=count+1;
+            end if;
+          end loop;
+        end if;
+        if done_sticky='1' and operation_active='0' and count/=0 then
+          report "GOLDEN_OUTPUT_LAYER," & natural'image(count);count:=0;
+        end if;
+      end if;
+    end if;
+  end process;
+  -- synthesis translate_on

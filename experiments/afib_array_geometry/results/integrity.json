@@ -1,0 +1,86 @@
+[
+  {
+    "variant": "A",
+    "target": "cnn1_reg",
+    "run": "c5e947cd",
+    "executable_sha256": "7a592c8e2f23e04d0acdc872219ca7055479676576cf76f2806445f551d1138a"
+  },
+  {
+    "variant": "A",
+    "target": "cnn4_at",
+    "run": "0a47cabc",
+    "executable_sha256": "90ad146c36c191cb98709d1db84790cdc15470749229934b01ca414da92a3bea"
+  },
+  {
+    "variant": "A",
+    "target": "cnn4_at",
+    "run": "6359908c",
+    "executable_sha256": "90ad146c36c191cb98709d1db84790cdc15470749229934b01ca414da92a3bea"
+  },
+  {
+    "variant": "A",
+    "target": "har_at",
+    "run": "4a78c83f",
+    "executable_sha256": "793bd274f79eb4d3fde2ed1ca2762b2cfbb24bbf2ff78eed578fe06da44ce929"
+  },
+  {
+    "variant": "A",
+    "target": "impl_unified",
+    "run": "4c51f90a",
+    "executable_sha256": "10562b83c2a2153a8b0c35d98ec4bb6529c15b6ffec1c9334ebd979f3e16dbd0"
+  },
+  {
+    "variant": "B",
+    "target": "cnn1_reg",
+    "run": "be18766d",
+    "executable_sha256": "7a592c8e2f23e04d0acdc872219ca7055479676576cf76f2806445f551d1138a"
+  },
+  {
+    "variant": "B",
+    "target": "cnn4_at",
+    "run": "ca5d7bc8",
+    "executable_sha256": "90ad146c36c191cb98709d1db84790cdc15470749229934b01ca414da92a3bea"
+  },
+  {
+    "variant": "B",
+    "target": "har_at",
+    "run": "9fa95080",
+    "executable_sha256": "793bd274f79eb4d3fde2ed1ca2762b2cfbb24bbf2ff78eed578fe06da44ce929"
+  },
+  {
+    "variant": "B",
+    "target": "impl_unified",
+    "run": "de5fc4b0",
+    "executable_sha256": "10562b83c2a2153a8b0c35d98ec4bb6529c15b6ffec1c9334ebd979f3e16dbd0"
+  },
+  {
+    "variant": "C",
+    "target": "cnn1_reg",
+    "run": "a2200150",
+    "executable_sha256": "7a592c8e2f23e04d0acdc872219ca7055479676576cf76f2806445f551d1138a"
+  },
+  {
+    "variant": "C",
+    "target": "cnn4_at",
+    "run": "124f83e6",
+    "executable_sha256": "90ad146c36c191cb98709d1db84790cdc15470749229934b01ca414da92a3bea"
+  },
+  {
+    "variant": "C",
+    "target": "cnn4_at",
+    "run": "9bb1001c",
+    "executable_sha256": "90ad146c36c191cb98709d1db84790cdc15470749229934b01ca414da92a3bea"
+  },
+  {
+    "variant": "C",
+    "target": "har_at",
+    "run": "9b6b0ea2",
+    "executable_sha256": "793bd274f79eb4d3fde2ed1ca2762b2cfbb24bbf2ff78eed578fe06da44ce929"
+  },
+  {
+    "variant": "C",
+    "target": "impl_unified",
+    "run": "372f403e",
+    "executable_sha256": "10562b83c2a2153a8b0c35d98ec4bb6529c15b6ffec1c9334ebd979f3e16dbd0"
+  }
+]

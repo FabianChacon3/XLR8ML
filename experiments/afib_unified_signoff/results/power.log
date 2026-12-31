@@ -1,0 +1,103 @@
+#-----------------------------------------------------------
+# Vivado v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Wed Dec 30 06:54:12 2026
+# Process ID         : 42160
+# Current directory  : C:/Users/Fabia/AppData/Local/Temp/afib-unified-63988121
+# Command line       : vivado.exe -mode batch -nojournal -log C:\Users\Fabia\AppData\Local\Temp\afib-unified-63988121\power.log -source C:\Users\Fabia\Desktop\XLR8ML_Impl\experiments\afib_unified_signoff\power.tcl -tclargs power
+# Log file           : C:/Users/Fabia/AppData/Local/Temp/afib-unified-63988121/power.log
+# Journal file       : 
+# Running On         : FabianCh
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen AI 7 350 w/ Radeon 860M              
+# CPU Frequency      : 1996 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16233 MB
+# Swap memory        : 24580 MB
+# Total Virtual      : 40814 MB
+# Available Virtual  : 8907 MB
+#-----------------------------------------------------------
+source {C:\Users\Fabia\Desktop\XLR8ML_Impl\experiments\afib_unified_signoff\power.tcl}
+# set here [file dirname [file normalize [info script]]]
+# set standalone [expr {[llength [get_designs -quiet]] == 0}]
+# if {$standalone} { open_checkpoint unified-routed.dcp }
+Command: open_checkpoint unified-routed.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.043 . Memory (MB): peak = 292.070 ; gain = 8.184
+INFO: [Device 21-403] Loading part xc7a100tcsg324-1
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.158 . Memory (MB): peak = 546.262 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 1871 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2024.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.059 . Memory (MB): peak = 677.125 ; gain = 7.055
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Constraints 18-5170] The checkpoint was created with non-default parameter values which do not match the current Vivado settings.  Mismatching parameters are:
+  general.maxThreads
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.051 . Memory (MB): peak = 1307.777 ; gain = 0.000
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.010 . Memory (MB): peak = 1307.777 ; gain = 0.000
+Read PlaceDB: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.962 . Memory (MB): peak = 1330.762 ; gain = 22.984
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1330.762 ; gain = 0.000
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.362 . Memory (MB): peak = 1347.469 ; gain = 16.707
+Read Physdb Files: Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1347.469 ; gain = 39.691
+Restored from archive | CPU: 1.000000 secs | Memory: 0.000000 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1347.469 ; gain = 40.719
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 1347.469 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 6 instances were transformed.
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 6 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2024.2 (64-bit) build 5239630
+open_checkpoint: Time (s): cpu = 00:00:14 ; elapsed = 00:00:17 . Memory (MB): peak = 1348.055 ; gain = 1075.750
+# if {[catch {
+# if {![file exists xlr8ml-routed-sim.v]} {
+#     write_verilog -mode funcsim -force xlr8ml-routed-sim.v
+# }
+# set vivado_bin [file join $::env(XILINX_VIVADO) bin]
+# set glbl [file join $::env(XILINX_VIVADO) data verilog src glbl.v]
+# file copy -force [file join $here capture-saif.tcl] capture-saif.tcl
+# exec cmd /c [file nativename [file join $vivado_bin xvlog.bat]] -sv xlr8ml-routed-sim.v [file join $here xlr8ml_unified_power_tb.sv] $glbl > xvlog-output.log 2>@1
+# exec cmd /c [file nativename [file join $vivado_bin xelab.bat]] -debug typical -L unisims_ver -L unimacro_ver -L secureip xlr8ml_unified_power_tb glbl -s unified_power > xelab-output.log 2>@1
+# exec cmd /c [file nativename [file join $vivado_bin xsim.bat]] unified_power -tclbatch capture-saif.tcl -log xsim-window.log > xsim-output.log 2>@1
+# set fd [open xsim-window.log r]
+# set simlog [read $fd]
+# close $fd
+# foreach marker {XLR8ML_SAIF_HIT_END=1 XLR8ML_SAIF_WRITES=414 XLR8ML_SAIF_CONV_STARTS=19 XLR8ML_SAIF_VEC_STARTS=35 XLR8ML_REFERENCE_CHECK=1} {
+#     if {[string first $marker $simlog] < 0} { error "Missing simulation evidence: $marker" }
+# }
+# read_saif -strip_path xlr8ml_unified_power_tb/dut -out_file saif-unmatched.rpt unified-cnn1.saif
+# report_power -file power-unified-cnn1.rpt
+# set fd [open power-unified-cnn1.rpt r]
+# set report [read $fd]
+# close $fd
+# if {![regexp {\|\s*Confidence Level\s*\|\s*High\s*\|} $report]} { error "Power confidence is not High" }
+# } message options]} {
+#     puts stderr "Power stage failed: $message"
+#     if {!$standalone} { write_checkpoint -force [file join [pwd] unified-routed.dcp] }
+#     return -options $options $message
+# }
+INFO: [Power 33-167] Parsing SAIF file unified-cnn1.saif
+WARNING: [Power 33-330] Read_saif is trying to annotate activities on clock net and this will be ignored. Users shall manually specify clock net frequency using sdc timing constraints(e.g. create_clock)
+INFO: [Power 33-177] SAIF annotation done from file unified-cnn1.saif
+INFO: [Power 33-26] Design nets matched = 19121 of 37117
+Command: report_power -file power-unified-cnn1.rpt
+52% of nets annotated
+Doing probabilistic computation for the remaining nets
+
+3 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+# if {$standalone} { exit 0 }
+INFO: [Common 17-206] Exiting Vivado at Wed Dec 30 07:07:41 2026...

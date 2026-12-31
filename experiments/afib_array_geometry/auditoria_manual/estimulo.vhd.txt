@@ -1,0 +1,46 @@
+    dmem_write_word(16#1000#, x"00000201");
+    axi_write_expect(base_c+4096,x"04030201","00");
+    for oc in 0 to 3 loop
+      axi_write_expect(reg_qbias_c+oc*4,x"00000000","00");
+      axi_write_expect(reg_qmult_c+oc*4,x"40000000","00");
+      axi_write_expect(reg_qshift_c+oc*4,x"00000001","00");
+    end loop;
+    axi_write_expect(reg_qglob_c,x"007F8000","00");
+    axi_write_expect(base_c+12,x"00002010","00");
+    axi_write_expect(base_c+28,x"80002000","00");
+    for trial in 0 to 1 loop
+      exit when trial=1 and CHANNELS/=4;
+      axi_write_expect(base_c+16,x"80001000","00");
+      if trial=0 then
+        dmem_write_word(16#3000#,x"A5A5A5A5");
+        dmem_write_word(16#3004#,x"A5A5A5A5");
+        axi_write_expect(base_c+20,x"80003000","00");
+      else
+        dmem_write_word(0,x"A5A5A5A5");
+        dmem_write_word(16#FFFC#,x"A5A5A5A5");
+        axi_write_expect(base_c+20,x"8000FFFC","00");
+        axi_write_expect(base_c+24,x"0000000F","10");
+        report "AUDIT_AUTOTILE_REJECTED";
+      end if;
+      axi_write_expect(base_c, x"08100007", "00");
+      for poll in 0 to 255 loop
+        axi_read_expect(base_c+4,mmio_v,"00");
+        exit when mmio_v(0)='1';
+      end loop;
+      report "AUDIT_DONE=" & std_logic'image(mmio_v(0));
+      if trial=0 then
+        dmem_read_word(16#3000#,word_v);
+        report "AUDIT_3000=" & to_hstring(word_v);
+        dmem_read_word(16#3004#,word_v);
+        report "AUDIT_3004=" & to_hstring(word_v);
+      else
+        dmem_read_word(16#FFFC#,word_v);
+        report "AUDIT_FFFC=" & to_hstring(word_v);
+        dmem_read_word(0,word_v);
+        report "AUDIT_0000=" & to_hstring(word_v);
+      end if;
+    end loop;
+    report "AUDIT_COMPLETE";
+    stop;
+  end process;
+end architecture;

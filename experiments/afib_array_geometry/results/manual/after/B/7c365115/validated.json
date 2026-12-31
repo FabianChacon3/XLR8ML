@@ -1,0 +1,25 @@
+{
+  "variant": "B",
+  "before": false,
+  "command": [
+    "C:/Xilinx/Vivado/2024.2/bin/vivado.bat",
+    "-mode",
+    "batch",
+    "-nojournal",
+    "-log",
+    "simulation.log",
+    "-source",
+    "edges.tcl",
+    "-tclargs",
+    ".",
+    "32",
+    "2"
+  ],
+  "workdir": "C:\\Users\\Fabia\\Desktop\\XLR8ML_Impl\\experiments\\afib_array_geometry\\w\\m7c365115",
+  "sha256": {
+    "conv1d_sliding_tile_v2.sv": "7d9975ba30915141cf3088037fb34a13f6a9bcd81d79d2ca864c5130e82ba66c",
+    "xlr8ml_axi_conv1d_target_v2.vhd": "29f0064dda0cfbe2990aff9495eaac775a4356072f83e01ce32587098a1ab381",
+    "tb_transport_edges.vhd": "31bdbff7367c025d04c751b65e941361e7b31c9b05283c28395ee361ff5d75b9",
+    "edges.tcl": "364931b514cca1eebaf6848f8aae7ad6d0b510350c76f912ba6fcf105f91a4f3"
+  }
+}

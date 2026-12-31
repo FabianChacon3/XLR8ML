@@ -1,0 +1,8 @@
+{
+  "variant": "C",
+  "target": "cnn1_reg",
+  "profile": true,
+  "folder": "results\\C\\cnn1_reg\\48c14a9c",
+  "exit_code": 0,
+  "validated": true
+}

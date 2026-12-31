@@ -1,0 +1,56 @@
+    // synthesis translate_off
+    // Independent direct convolution over observed input and weight transactions.
+    integer gold_words[0:511], gold_weights[0:1023];
+    integer gold_expected[0:LANES*OUT_CH-1];
+    integer gold_write=0, gold_layer=-1, gold_checks=0;
+    integer gp,gc,gk,gi,gt,ga,gw,gv,gidx;
+    function integer gold_byte(input integer word_value, byte_index);
+      integer b;
+      begin b=(word_value >> (8*byte_index)) & 255;
+        gold_byte=(b>=128) ? b-256 : b;
+      end
+    endfunction
+    always @(posedge clk) begin
+      if(reset) begin gold_write=0;gold_layer=-1; end
+      else begin
+        if(cfg_write && !busy) begin gold_write=0;gold_layer=gold_layer+1; end
+        if(act_push && !busy) begin
+          gold_words[gold_write%512]=act_wdata;gold_write=gold_write+1;
+        end
+        if(w_we && !busy) gold_weights[w_waddr]=w_wdata;
+        if(start && !busy) begin
+          for(gp=0;gp<LANES;gp=gp+1)
+          for(gc=0;gc<OUT_CH;gc=gc+1) begin
+            gidx=gp*OUT_CH+gc;
+            gold_expected[gidx]=0;
+            if(out_group*OUT_CH+gc < (1<<cout_log2_r))
+            for(gk=0;gk<=kernel_m1_r;gk=gk+1)
+            for(gi=0;gi<(1<<cin_log2_r);gi=gi+1) begin
+              gt=(out_pos+gp)*(stride2_r?2:1)-(kernel_m1_r/2)+gk;
+              if(gt>=0 && gt<len_in_r) begin
+                ga=gt*(1<<cin_log2_r)+gi;
+                gw=(gk*(1<<cin_log2_r)+gi)*(1<<cout_log2_r)+out_group*OUT_CH+gc;
+                gold_expected[gidx]=gold_expected[gidx]+
+                  gold_byte(gold_words[(ga/4)%512],ga%4)*
+                  gold_byte(gold_weights[gw/4],gw%4);
+              end
+            end
+          end
+        end
+        if(done) begin
+          for(gp=0;gp<LANES;gp=gp+1)
+          for(gc=0;gc<OUT_CH;gc=gc+1)
+          if(og_r*OUT_CH+gc < (1<<cout_log2_r)) begin
+            gidx=gp*OUT_CH+gc;
+            if($signed(results[gidx*32+:32])!==gold_expected[gidx])
+              $fatal(1,"GOLDEN_INT32_FAIL layer=%0d pos=%0d channel=%0d got=%0d expected=%0d",
+                gold_layer,out_pos_r+gp,og_r*OUT_CH+gc,
+                $signed(results[gidx*32+:32]),gold_expected[gidx]);
+            gold_checks=gold_checks+1;
+          end
+          $display("GOLDEN_INT32_TILE,%0d,%0d,%0d,%0d",
+            gold_layer,out_pos_r,og_r,gold_checks);
+        end
+      end
+    end
+    // synthesis translate_on

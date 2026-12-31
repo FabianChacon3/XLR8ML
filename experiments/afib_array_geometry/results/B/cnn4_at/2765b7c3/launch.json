@@ -1,0 +1,21 @@
+﻿{
+    "variant":  "B",
+    "vivado":  "C:/Xilinx/Vivado/2024.2/bin/vivado.bat",
+    "use_zscore_cfu":  false,
+    "runtime":  "20ms",
+    "profile":  true,
+    "channels":  2,
+    "target":  "cnn4_at",
+    "options":  [
+                    "ROM_KIB=64",
+                    "AFIB_LANES=32",
+                    "AFIB_OUT_CH=2",
+                    "AFIB_VEC_ACCEL=2",
+                    "CFLAGS=-DAFIB_SCRATCHPAD=1 -IC:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_multichannel_autotile/firmware"
+                ],
+    "invocation":  "",
+    "firmware_profile":  true,
+    "vitis_root":  "C:/Xilinx/Vitis/2024.2",
+    "no_group_writes":  false,
+    "lanes":  32
+}

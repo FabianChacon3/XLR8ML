@@ -1,0 +1,18 @@
+{
+  "command": [
+    "C:/Xilinx/Vivado/2024.2/bin/xsim.bat",
+    "tb_vec_dmem_edges_behav",
+    "-tclbatch",
+    "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/m89023586/project/geometry_edges.sim/sim_1/behav/xsim/manual_standalone.tcl",
+    "-log",
+    "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/results/manual/after/C/89023586/standalone.log"
+  ],
+  "cases": 120,
+  "exit_code": 0,
+  "source_sha256": {
+    "conv1d_sliding_tile_v2.sv": "7d9975ba30915141cf3088037fb34a13f6a9bcd81d79d2ca864c5130e82ba66c",
+    "xlr8ml_axi_conv1d_target_v2.vhd": "29f0064dda0cfbe2990aff9495eaac775a4356072f83e01ce32587098a1ab381",
+    "tb_transport_edges.vhd": "54bc92057ea531f48cfa8d24ca05916ceaf3c146bb9a57d6a337d8489a4d3751"
+  },
+  "original_failure": "Vivado could not read elaborate.log after successfully building the snapshot"
+}

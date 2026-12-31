@@ -1,0 +1,56 @@
+[
+  {
+    "variant": "A",
+    "target": "cnn4_at",
+    "folder": "results\\A\\cnn4_at\\c97fab7c",
+    "counter_read_cost": 3
+  },
+  {
+    "variant": "A",
+    "target": "har_at",
+    "folder": "results\\A\\har_at\\e27fe377",
+    "counter_read_cost": 3
+  },
+  {
+    "variant": "A",
+    "target": "cnn1_reg",
+    "folder": "results\\A\\cnn1_reg\\a1b77cf4",
+    "counter_read_cost": 3
+  },
+  {
+    "variant": "B",
+    "target": "cnn4_at",
+    "folder": "results\\B\\cnn4_at\\2765b7c3",
+    "counter_read_cost": 3
+  },
+  {
+    "variant": "B",
+    "target": "har_at",
+    "folder": "results\\B\\har_at\\301d161c",
+    "counter_read_cost": 3
+  },
+  {
+    "variant": "B",
+    "target": "cnn1_reg",
+    "folder": "results\\B\\cnn1_reg\\9bd5748b",
+    "counter_read_cost": 3
+  },
+  {
+    "variant": "C",
+    "target": "cnn4_at",
+    "folder": "results\\C\\cnn4_at\\d2b7e219",
+    "counter_read_cost": 3
+  },
+  {
+    "variant": "C",
+    "target": "har_at",
+    "folder": "results\\C\\har_at\\7d63420d",
+    "counter_read_cost": 3
+  },
+  {
+    "variant": "C",
+    "target": "cnn1_reg",
+    "folder": "results\\C\\cnn1_reg\\2c83a09c",
+    "counter_read_cost": 3
+  }
+]

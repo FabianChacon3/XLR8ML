@@ -1,0 +1,1165 @@
+#-----------------------------------------------------------
+# Vivado v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Tue Dec 29 17:02:12 2026
+# Process ID         : 15316
+# Current directory  : C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5
+# Command line       : vivado.exe -mode batch -nojournal -log C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/vivado.log -source C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/build.tcl -tclargs sim 7ms 6 16 4
+# Log file           : C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/vivado.log
+# Journal file       : 
+# Running On         : FabianCh
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen AI 7 350 w/ Radeon 860M              
+# CPU Frequency      : 1996 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16233 MB
+# Swap memory        : 24580 MB
+# Total Virtual      : 40814 MB
+# Available Virtual  : 16373 MB
+#-----------------------------------------------------------
+CRITICAL WARNING: [Common 17-741] No write access right to the local Tcl store at 'C'. XilinxTclStore is reverted to the installation area. If you want to use local Tcl Store, please change the access right and relaunch Vivado.
+source C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/build.tcl
+# set mode [lindex $argv 0]
+# set runtime [lindex $argv 1]
+# set report_ms [lindex $argv 2]
+# if {$runtime eq ""} { set runtime 20ms }
+# if {$report_ms eq ""} { set report_ms 19 }
+# set here [file dirname [file normalize [info script]]]
+# set root {C:/Users/Fabia/Desktop/XLR8ML_Impl}
+# set board [file join $root board neorv32_bringup]
+# set vec_dir [file join $root experiments afib_vec_transport]
+# set tc_dir [file join $root experiments afib_timing_closure]
+# set rtl [file join [pwd] neorv32 rtl]
+# set core [lsearch -all -inline -not -glob [glob -directory [file join $rtl core] *.vhd] */neorv32_imem_image.vhd]
+# set requant_file [file join $root experiments axi_gemm xlr8ml_vww_requant.vhd]
+# if {[file exists [file join [pwd] xlr8ml_vww_requant.vhd]]} {
+#     set requant_file [file join [pwd] xlr8ml_vww_requant.vhd]
+# }
+# lappend core [file join [pwd] firmware neorv32_imem_image.vhd]
+# lappend core [file join $rtl system_integration neorv32_vivado_ip.vhd]
+# lappend core [file join $rtl system_integration xbus2axi4_bridge.vhd]
+# lappend core [file join $vec_dir xlr8ml_shared_dmem.vhd]
+# set part xc7a100tcsg324-1
+# set lanes [lindex $argv 3]
+# set channels [lindex $argv 4]
+# set generics [list K_DEPTH=8 PACKED_INT8=true CONV_PACKED=false AFIB_1D=true AFIB_LANES=$lanes AFIB_OUT_CH=$channels AFIB_PIPE_DSP=1 AFIB_VEC_EN=true AFIB_SCRATCHPAD=true CFU_EN=true]
+# if {$mode eq "sim"} {
+#     create_project afib_mc_at [file join [pwd] vivado] -part $part
+# } else {
+#     create_project -in_memory afib_mc_at -part $part
+# }
+INFO: [ProjectBase 1-489] The host OS only allows 260 characters in a normal path. The project is stored in a path with more than 80 characters. If you experience issues with IP, Block Designs, or files not being found, please consider moving the project to a location with a shorter path. Alternately consider using the OS subst command to map part of the path to a drive letter.
+Current project path is 'C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/vivado'
+# set_property target_language VHDL [current_project]
+# set_property simulator_language Mixed [current_project]
+# set_property XPM_LIBRARIES XPM_MEMORY [current_project]
+# set_param general.maxThreads 4
+# add_files -norecurse $core
+# set_property library neorv32 [get_files $core]
+# add_files -norecurse [list \
+#     [file join $board xlr8ml_axi_echo_target.vhd] \
+#     [file join $board xlr8ml_axi_gemm_target.vhd] \
+#     [file join $board xlr8ml_axi_conv_target.vhd] \
+#     [file join [pwd] xlr8ml_axi_conv1d_target_v2.vhd] \
+#     [file join [pwd] xlr8ml_nexys_top.vhd] \
+#     $requant_file \
+#     [file join $root experiments conv_dataflows conv_dataflow_tile.sv] \
+#     [file join [pwd] conv1d_sliding_tile_v2.sv] \
+#     [file join $root experiments kalagi_os4x4 systolic4x4_os.sv]]
+# set_property file_type {VHDL 2008} [get_files -filter {FILE_TYPE == VHDL}]
+# add_files -norecurse -fileset constrs_1 [file join $tc_dir nexys_timed.xdc]
+# set_property top xlr8ml_nexys_top [get_filesets sources_1]
+# set_property generic $generics [get_filesets sources_1]
+# update_compile_order -fileset sources_1
+# if {$mode eq "sim"} {
+#     set sim [get_filesets sim_1]
+#     set bench [file join [pwd] xlr8ml_board_tb.vhd]
+#     add_files -norecurse -fileset $sim $bench
+#     set_property file_type {VHDL 2008} [get_files $bench]
+#     set_property top xlr8ml_board_tb $sim
+#     set_property top_lib xil_defaultlib $sim
+#     set_property generic [concat $generics [list "REPORT_MS=$report_ms"]] $sim
+#     set_property xsim.simulate.runtime $runtime $sim
+#     update_compile_order -fileset $sim
+#     launch_simulation -simset sim_1 -mode behavioral
+#     close_sim
+#     close_project
+#     return
+# }
+Command: launch_simulation  -simset sim_1 -mode behavioral
+INFO: [Vivado 12-12493] Simulation top is 'xlr8ml_board_tb'
+WARNING: [Vivado 12-13340] Unable to auto find GCC executables from simulator install path! (path not set)
+INFO: [Vivado 12-5682] Launching behavioral simulation in 'C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/vivado/afib_mc_at.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from 'C:/Xilinx/Vivado/2024.2/tps/boost_1_72_0'
+INFO: [USF-XSim-7] Finding pre-compiled libraries...
+INFO: [USF-XSim-11] File 'C:/Xilinx/Vivado/2024.2/data/xsim/xsim.ini' copied to run dir:'C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/vivado/afib_mc_at.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-54] Inspecting design source files for 'xlr8ml_board_tb' in fileset 'sim_1'...
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in 'C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/vivado/afib_mc_at.sim/sim_1/behav/xsim'
+"xvlog --incr --relax -L uvm -prj xlr8ml_board_tb_vlog.prj"
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/conv1d_sliding_tile_v2.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module conv1d_sliding_tile
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/conv_dataflows/conv_dataflow_tile.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module conv_dataflow_tile
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/kalagi_os4x4/systolic4x4_os.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module systolic4x4_os
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/vivado/afib_mc_at.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl
+"xvhdl --incr --relax -prj xlr8ml_board_tb_vhdl.prj"
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_package.vhd" into library neorv32
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_bootrom_image.vhd" into library neorv32
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_bootrom.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bootrom'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_bus.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_switch'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_reg'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_gateway'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_io_switch'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_amo_rmw'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_bus_amo_rvs'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_cache.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cache'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_prim.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_prim_fifo'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_prim_spram'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_prim_mul'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_prim_cnt'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_cache_ram.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cache_ram'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_cfs.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cfs'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_clint.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_clint'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_clint_mtimecmp'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_cpu_decompressor.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_decompressor'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_cpu_frontend.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_frontend'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_cpu_control.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_control'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_cpu_hwtrig.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_hwtrig'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_cpu_counters.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_counters'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_cpu_alu_shifter.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_shifter'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_cpu_alu_muldiv.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_muldiv'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_cpu_alu_bitmanip.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_bitmanip'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_cpu_alu_fpu.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_fpu'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_fpu_normalizer'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_fpu_f2i'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_cpu_alu_cond.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_cond'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_cpu_alu_crypto.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_crypto'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_cpu_alu.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_cpu_lsu.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_lsu'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_cpu_pmp.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_pmp'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_cpu_trace.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_trace'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_trace_simlog'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_cpu.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_core_complex.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_core_complex'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_cpu_alu_cfu.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_alu_cfu'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_cpu_regfile.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_cpu_regfile'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_debug_auth.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_debug_auth'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_debug_dm.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_debug_dm'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_debug_dtm.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_debug_dtm'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_dma.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_dma'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_gpio.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_gpio'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_gptmr.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_gptmr'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_gptmr_slice'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/firmware/neorv32_imem_image.vhd" into library neorv32
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_imem.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_imem'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_imem_rom'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_neoled.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_neoled'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_onewire.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_onewire'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_pwm.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_pwm'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_pwm_channel'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_sdi.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_sdi'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_slink.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_slink'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_smc.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_smc'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_smc_mac'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_smc_phy'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_spi.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_spi'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_sys.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_sys_reset'
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_sys_clock'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_sysinfo.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_sysinfo'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_vec_transport/xlr8ml_shared_dmem.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'xlr8ml_shared_dmem'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_xbus.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_xbus'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_wdt.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_wdt'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_uart.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_uart'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_twi.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_twi'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_twd.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_twd'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_trng.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_trng'
+INFO: [VRFC 10-3107] analyzing entity 'neoTRNG'
+INFO: [VRFC 10-3107] analyzing entity 'neoTRNG_cell'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_tracebuf.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_tracebuf'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_top.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_top'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/system_integration/xbus2axi4_bridge.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'xbus2axi4_bridge'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/system_integration/neorv32_vivado_ip.vhd" into library neorv32
+INFO: [VRFC 10-3107] analyzing entity 'neorv32_vivado_ip'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_vww_requant.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'xlr8ml_vww_requant'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'xlr8ml_axi_conv1d_target'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/board/neorv32_bringup/xlr8ml_axi_conv_target.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'xlr8ml_axi_conv_target'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/board/neorv32_bringup/xlr8ml_axi_echo_target.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'xlr8ml_axi_echo_target'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/board/neorv32_bringup/xlr8ml_axi_gemm_target.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'xlr8ml_axi_gemm_target'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_nexys_top.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'xlr8ml_nexys_top'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_board_tb.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'xlr8ml_board_tb'
+run_program: Time (s): cpu = 00:00:00 ; elapsed = 00:00:11 . Memory (MB): peak = 322.504 ; gain = 0.000
+INFO: [USF-XSim-69] 'compile' step finished in '11' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in 'C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/vivado/afib_mc_at.sim/sim_1/behav/xsim'
+"xelab --incr --debug typical --relax --mt 4 -generic_top "K_DEPTH=8" -generic_top "PACKED_INT8=true" -generic_top "CONV_PACKED=false" -generic_top "AFIB_1D=true" -generic_top "AFIB_LANES=16" -generic_top "AFIB_OUT_CH=4" -generic_top "AFIB_PIPE_DSP=1" -generic_top "AFIB_VEC_EN=true" -generic_top "AFIB_SCRATCHPAD=true" -generic_top "CFU_EN=true" -generic_top "REPORT_MS=6" -L xil_defaultlib -L neorv32 -L uvm -L unisims_ver -L unimacro_ver -L secureip -L xpm --snapshot xlr8ml_board_tb_behav xil_defaultlib.xlr8ml_board_tb xil_defaultlib.glbl -log elaborate.log"
+Vivado Simulator v2024.2.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/Vivado/2024.2/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 4 -generic_top K_DEPTH=8 -generic_top PACKED_INT8=true -generic_top CONV_PACKED=false -generic_top AFIB_1D=true -generic_top AFIB_LANES=16 -generic_top AFIB_OUT_CH=4 -generic_top AFIB_PIPE_DSP=1 -generic_top AFIB_VEC_EN=true -generic_top AFIB_SCRATCHPAD=true -generic_top CFU_EN=true -generic_top REPORT_MS=6 -L xil_defaultlib -L neorv32 -L uvm -L unisims_ver -L unimacro_ver -L secureip -L xpm --snapshot xlr8ml_board_tb_behav xil_defaultlib.xlr8ml_board_tb xil_defaultlib.glbl -log elaborate.log 
+Using 4 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-3532] module 'glbl' does not have a parameter named 'k_depth' to override [C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/vivado/afib_mc_at.sim/sim_1/behav/xsim/glbl.v:6]
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4099] "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/conv1d_sliding_tile_v2.sv" Line 5. Module conv1d_sliding_tile(LANES=16,OUT_CH=4,RING_WORDS=512,WEIGHT_WORDS=1024,PIPE_DSP=1) doesn't have a timescale but at least one module in design has a timescale.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package neorv32.neorv32_package
+Compiling package std.env
+Compiling package neorv32.neorv32_imem_image
+Compiling package xpm.vcomponents
+Compiling package vl.vl_types
+Compiling module xil_defaultlib.glbl
+Compiling module xil_defaultlib.conv1d_sliding_tile(LANES=16,OUT...
+Compiling architecture rtl of entity xil_defaultlib.xlr8ml_vww_requant [\xlr8ml_vww_requant(index_width=...]
+Compiling architecture rtl of entity xil_defaultlib.xlr8ml_vww_requant [xlr8ml_vww_requant_default]
+Compiling architecture model of entity xil_defaultlib.xlr8ml_axi_conv1d_target [\xlr8ml_axi_conv1d_target(afib_o...]
+Compiling architecture neorv32_prim_fifo_rtl of entity neorv32.neorv32_prim_fifo [\neorv32_prim_fifo(awidth=0,dwid...]
+Compiling architecture xbus2axi4_bridge_rtl of entity neorv32.xbus2axi4_bridge [\xbus2axi4_bridge(burst_en=false...]
+Compiling architecture neorv32_sys_reset_rtl of entity neorv32.neorv32_sys_reset [neorv32_sys_reset_default]
+Compiling architecture neorv32_sys_clock_rtl of entity neorv32.neorv32_sys_clock [neorv32_sys_clock_default]
+Compiling architecture neorv32_prim_cnt_rtl of entity neorv32.neorv32_prim_cnt [\neorv32_prim_cnt(cwidth=64)\]
+Compiling architecture neorv32_cpu_counters_rtl of entity neorv32.neorv32_cpu_counters [\neorv32_cpu_counters(zicntr_en=...]
+Compiling architecture neorv32_prim_fifo_rtl of entity neorv32.neorv32_prim_fifo [\neorv32_prim_fifo(awidth=1,dwid...]
+Compiling architecture neorv32_cpu_frontend_rtl of entity neorv32.neorv32_cpu_frontend [\neorv32_cpu_frontend(hart_id=0,...]
+Compiling architecture neorv32_cpu_control_rtl of entity neorv32.neorv32_cpu_control [\neorv32_cpu_control(hart_id=0,v...]
+Compiling architecture neorv32_cpu_regfile_rtl of entity neorv32.neorv32_cpu_regfile [\neorv32_cpu_regfile(awidth=5,ar...]
+Compiling architecture neorv32_prim_mul_rtl of entity neorv32.neorv32_prim_mul [\neorv32_prim_mul(dwidth=32)\]
+Compiling architecture neorv32_cpu_alu_muldiv_rtl of entity neorv32.neorv32_cpu_alu_muldiv [\neorv32_cpu_alu_muldiv(fast_mul...]
+Compiling architecture rtl of entity neorv32.neorv32_cpu_alu_cfu [neorv32_cpu_alu_cfu_default]
+Compiling architecture neorv32_cpu_alu_shifter_rtl of entity neorv32.neorv32_cpu_alu_shifter [\neorv32_cpu_alu_shifter(fast_sh...]
+Compiling architecture neorv32_cpu_alu_rtl of entity neorv32.neorv32_cpu_alu [\neorv32_cpu_alu(riscv_isa_m=tru...]
+Compiling architecture neorv32_cpu_lsu_rtl of entity neorv32.neorv32_cpu_lsu [\neorv32_cpu_lsu(hart_id=0,amo_e...]
+Compiling architecture neorv32_cpu_rtl of entity neorv32.neorv32_cpu [\neorv32_cpu(debug_park_addr="11...]
+Compiling architecture neorv32_bus_switch_rtl of entity neorv32.neorv32_bus_switch [\neorv32_bus_switch(b_read_only=...]
+Compiling architecture neorv32_core_complex_rtl of entity neorv32.neorv32_core_complex [\neorv32_core_complex(debug_park...]
+Compiling architecture neorv32_imem_rom_rtl of entity neorv32.neorv32_imem_rom [\neorv32_imem_rom(awidth=16,outr...]
+Compiling architecture neorv32_imem_rtl of entity neorv32.neorv32_imem [\neorv32_imem(awidth=16,initrom=...]
+Compiling module xpm.xpm_memory_base(MEMORY_SIZE=5242...
+Compiling module xpm.xpm_memory_tdpram(MEMORY_SIZE=52...
+Compiling architecture rtl of entity neorv32.xlr8ml_shared_dmem [\xlr8ml_shared_dmem(awidth=16,ou...]
+Compiling architecture neorv32_bus_reg_rtl of entity neorv32.neorv32_bus_reg [neorv32_bus_reg_default]
+Compiling architecture neorv32_xbus_rtl of entity neorv32.neorv32_xbus [\neorv32_xbus(regstage_en=true)\]
+Compiling architecture neorv32_prim_fifo_rtl of entity neorv32.neorv32_prim_fifo [\neorv32_prim_fifo(awidth=0,dwid...]
+Compiling architecture neorv32_uart_rtl of entity neorv32.neorv32_uart [\neorv32_uart(uart_rx_fifo=1,uar...]
+Compiling architecture neorv32_bus_io_switch_rtl of entity neorv32.neorv32_bus_io_switch [\neorv32_bus_io_switch(dev_size=...]
+Compiling architecture neorv32_sysinfo_rtl of entity neorv32.neorv32_sysinfo [\neorv32_sysinfo(bus_tmo_int=16,...]
+Compiling architecture neorv32_bus_gateway_rtl of entity neorv32.neorv32_bus_gateway [\neorv32_bus_gateway(a_en=true,a...]
+Compiling architecture neorv32_top_rtl of entity neorv32.neorv32_top [\neorv32_top(clock_frequency=100...]
+Compiling architecture neorv32_vivado_ip_rtl of entity neorv32.neorv32_vivado_ip [\neorv32_vivado_ip(boot_mode_sel...]
+Compiling architecture rtl of entity xil_defaultlib.xlr8ml_axi_echo_target [xlr8ml_axi_echo_target_default]
+Compiling architecture rtl of entity xil_defaultlib.xlr8ml_nexys_top [\xlr8ml_nexys_top(packed_int8=tr...]
+Compiling architecture sim of entity xil_defaultlib.xlr8ml_board_tb
+Built simulation snapshot xlr8ml_board_tb_behav
+run_program: Time (s): cpu = 00:00:00 ; elapsed = 00:00:06 . Memory (MB): peak = 322.504 ; gain = 0.000
+INFO: [USF-XSim-69] 'elaborate' step finished in '6' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in 'C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/vivado/afib_mc_at.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "xlr8ml_board_tb_behav -key {Behavioral:sim_1:Functional:xlr8ml_board_tb} -tclbatch {xlr8ml_board_tb.tcl} -log {simulate.log}"
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 ps
+source xlr8ml_board_tb.tcl
+## set curr_wave [current_wave_config]
+## if { [string length $curr_wave] == 0 } {
+##   if { [llength [get_objects]] > 0} {
+##     add_wave /
+##     set_property needs_save false [current_wave_config]
+##   } else {
+##      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+##   }
+## }
+## run 7ms
+Note: [NEORV32] CPU tuning options: fast_mul fast_mul_regs=1 fast_shift rf_arch=sram_async 
+Time: 0 ps  Iteration: 0  Process: /xlr8ml_board_tb/dut/soc/neorv32_top_inst/\core_complex_gen(0)\/core_complex_inst/cpu_inst/hello_neorv32/line__208  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_cpu.vhd
+Note: [NEORV32] CPU ISA: rv32imx_zicntr_zicsr_zifencei_zkt_xcfu
+Time: 0 ps  Iteration: 0  Process: /xlr8ml_board_tb/dut/soc/neorv32_top_inst/\core_complex_gen(0)\/core_complex_inst/cpu_inst/hello_neorv32/line__159  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_cpu.vhd
+Note: [NEORV32] BOOT_MODE_SELECT 2 - booting IMEM image
+Time: 0 ps  Iteration: 0  Process: /xlr8ml_board_tb/dut/soc/neorv32_top_inst/config_checks/line__466  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_top.vhd
+Warning: [NEORV32] Assuming this is a simulation.
+Time: 0 ps  Iteration: 0  Process: /xlr8ml_board_tb/dut/soc/neorv32_top_inst/config_checks/line__454  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_top.vhd
+Note: [NEORV32] Processor Configuration: CPU (single-core) IMEM-ROM DMEM XBUS UART0 SYSINFO 
+Time: 0 ps  Iteration: 0  Process: /xlr8ml_board_tb/dut/soc/neorv32_top_inst/config_checks/line__417  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_top.vhd
+Note: [NEORV32] The NEORV32 RISC-V Processor (v01.13.07.03), github.com/stnolting/neorv32
+Time: 0 ps  Iteration: 0  Process: /xlr8ml_board_tb/dut/soc/neorv32_top_inst/config_checks/line__408  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/neorv32/rtl/core/neorv32_top.vhd
+GEOMETRY_TILE,0,0,0,46,56,3
+GOLDEN_INT32_TILE,0,0,0,64
+GEOMETRY_TILE,0,0,1,46,56,3
+GOLDEN_INT32_TILE,0,0,1,128
+GEOMETRY_TILE,0,0,2,46,56,3
+GOLDEN_INT32_TILE,0,0,2,192
+GEOMETRY_TILE,0,0,3,46,56,3
+GOLDEN_INT32_TILE,0,0,3,256
+GEOMETRY_TILE,0,16,0,46,56,3
+GOLDEN_INT32_TILE,0,16,0,320
+GEOMETRY_TILE,0,16,1,46,56,3
+GOLDEN_INT32_TILE,0,16,1,384
+GEOMETRY_TILE,0,16,2,46,56,3
+GOLDEN_INT32_TILE,0,16,2,448
+GEOMETRY_TILE,0,16,3,46,56,3
+GOLDEN_INT32_TILE,0,16,3,512
+GEOMETRY_TILE,0,32,0,46,56,3
+GOLDEN_INT32_TILE,0,32,0,576
+GEOMETRY_TILE,0,32,1,46,56,3
+GOLDEN_INT32_TILE,0,32,1,640
+GEOMETRY_TILE,0,32,2,46,56,3
+GOLDEN_INT32_TILE,0,32,2,704
+GEOMETRY_TILE,0,32,3,46,56,3
+GOLDEN_INT32_TILE,0,32,3,768
+GEOMETRY_TILE,0,48,0,46,56,3
+GOLDEN_INT32_TILE,0,48,0,832
+GEOMETRY_TILE,0,48,1,46,56,3
+GOLDEN_INT32_TILE,0,48,1,896
+GEOMETRY_TILE,0,48,2,46,56,3
+GOLDEN_INT32_TILE,0,48,2,960
+GEOMETRY_TILE,0,48,3,46,56,3
+GOLDEN_INT32_TILE,0,48,3,1024
+GEOMETRY_TILE,0,64,0,46,56,3
+GOLDEN_INT32_TILE,0,64,0,1088
+GEOMETRY_TILE,0,64,1,46,56,3
+GOLDEN_INT32_TILE,0,64,1,1152
+GEOMETRY_TILE,0,64,2,46,56,3
+GOLDEN_INT32_TILE,0,64,2,1216
+GEOMETRY_TILE,0,64,3,46,56,3
+GOLDEN_INT32_TILE,0,64,3,1280
+GEOMETRY_TILE,0,80,0,46,56,3
+GOLDEN_INT32_TILE,0,80,0,1344
+GEOMETRY_TILE,0,80,1,46,56,3
+GOLDEN_INT32_TILE,0,80,1,1408
+GEOMETRY_TILE,0,80,2,46,56,3
+GOLDEN_INT32_TILE,0,80,2,1472
+GEOMETRY_TILE,0,80,3,46,56,3
+GOLDEN_INT32_TILE,0,80,3,1536
+GEOMETRY_TILE,0,96,0,46,56,3
+GOLDEN_INT32_TILE,0,96,0,1600
+GEOMETRY_TILE,0,96,1,46,56,3
+GOLDEN_INT32_TILE,0,96,1,1664
+GEOMETRY_TILE,0,96,2,46,56,3
+GOLDEN_INT32_TILE,0,96,2,1728
+GEOMETRY_TILE,0,96,3,46,56,3
+GOLDEN_INT32_TILE,0,96,3,1792
+GEOMETRY_TILE,0,112,0,46,56,3
+GOLDEN_INT32_TILE,0,112,0,1856
+GEOMETRY_TILE,0,112,1,46,56,3
+GOLDEN_INT32_TILE,0,112,1,1920
+GEOMETRY_TILE,0,112,2,46,56,3
+GOLDEN_INT32_TILE,0,112,2,1984
+GEOMETRY_TILE,0,112,3,46,56,3
+GOLDEN_INT32_TILE,0,112,3,2048
+Note: LAYER_PROFILE,0,27776,28511,32933,53,210,480,512,2048,3360,896,489,0
+Time: 329325 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/layer_profile  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+Note: GOLDEN_OUTPUT_LAYER,2048
+Time: 329325 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/output_reference  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+GEOMETRY_TILE,1,0,0,84,80,3
+GOLDEN_INT32_TILE,1,0,0,2112
+GEOMETRY_TILE,1,0,1,84,80,3
+GOLDEN_INT32_TILE,1,0,1,2176
+GEOMETRY_TILE,1,0,2,84,80,3
+GOLDEN_INT32_TILE,1,0,2,2240
+GEOMETRY_TILE,1,0,3,84,80,3
+GOLDEN_INT32_TILE,1,0,3,2304
+GEOMETRY_TILE,1,16,0,84,80,3
+GOLDEN_INT32_TILE,1,16,0,2368
+GEOMETRY_TILE,1,16,1,84,80,3
+GOLDEN_INT32_TILE,1,16,1,2432
+GEOMETRY_TILE,1,16,2,84,80,3
+GOLDEN_INT32_TILE,1,16,2,2496
+GEOMETRY_TILE,1,16,3,84,80,3
+GOLDEN_INT32_TILE,1,16,3,2560
+GEOMETRY_TILE,1,32,0,84,80,3
+GOLDEN_INT32_TILE,1,32,0,2624
+GEOMETRY_TILE,1,32,1,84,80,3
+GOLDEN_INT32_TILE,1,32,1,2688
+GEOMETRY_TILE,1,32,2,84,80,3
+GOLDEN_INT32_TILE,1,32,2,2752
+GEOMETRY_TILE,1,32,3,84,80,3
+GOLDEN_INT32_TILE,1,32,3,2816
+GEOMETRY_TILE,1,48,0,84,80,3
+GOLDEN_INT32_TILE,1,48,0,2880
+GEOMETRY_TILE,1,48,1,84,80,3
+GOLDEN_INT32_TILE,1,48,1,2944
+GEOMETRY_TILE,1,48,2,84,80,3
+GOLDEN_INT32_TILE,1,48,2,3008
+GEOMETRY_TILE,1,48,3,84,80,3
+GOLDEN_INT32_TILE,1,48,3,3072
+Note: LAYER_PROFILE,1,38157,38910,42472,53,169,576,256,1024,2672,448,237,0
+Time: 424715 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/layer_profile  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+Note: GOLDEN_OUTPUT_LAYER,1024
+Time: 424715 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/output_reference  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+GEOMETRY_TILE,2,0,0,84,80,3
+GOLDEN_INT32_TILE,2,0,0,3136
+GEOMETRY_TILE,2,0,1,84,80,3
+GOLDEN_INT32_TILE,2,0,1,3200
+GEOMETRY_TILE,2,0,2,84,80,3
+GOLDEN_INT32_TILE,2,0,2,3264
+GEOMETRY_TILE,2,0,3,84,80,3
+GOLDEN_INT32_TILE,2,0,3,3328
+GEOMETRY_TILE,2,16,0,84,80,3
+GOLDEN_INT32_TILE,2,16,0,3392
+GEOMETRY_TILE,2,16,1,84,80,3
+GOLDEN_INT32_TILE,2,16,1,3456
+GEOMETRY_TILE,2,16,2,84,80,3
+GOLDEN_INT32_TILE,2,16,2,3520
+GEOMETRY_TILE,2,16,3,84,80,3
+GOLDEN_INT32_TILE,2,16,3,3584
+Note: LAYER_PROFILE,2,47190,47953,49917,53,93,448,128,512,1336,224,111,0
+Time: 499165 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/layer_profile  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+Note: GOLDEN_OUTPUT_LAYER,512
+Time: 499165 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/output_reference  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+HAR_AT_SAMPLE,0,Caminar,8342,8441,6857,23640,1986,43824,69450,0,0,0
+GEOMETRY_TILE,3,0,0,46,56,3
+GOLDEN_INT32_TILE,3,0,0,3648
+GEOMETRY_TILE,3,0,1,46,56,3
+GOLDEN_INT32_TILE,3,0,1,3712
+GEOMETRY_TILE,3,0,2,46,56,3
+GOLDEN_INT32_TILE,3,0,2,3776
+GEOMETRY_TILE,3,0,3,46,56,3
+GOLDEN_INT32_TILE,3,0,3,3840
+GEOMETRY_TILE,3,16,0,46,56,3
+GOLDEN_INT32_TILE,3,16,0,3904
+GEOMETRY_TILE,3,16,1,46,56,3
+GOLDEN_INT32_TILE,3,16,1,3968
+GEOMETRY_TILE,3,16,2,46,56,3
+GOLDEN_INT32_TILE,3,16,2,4032
+GEOMETRY_TILE,3,16,3,46,56,3
+GOLDEN_INT32_TILE,3,16,3,4096
+Note: GOLDEN_INT8_CHECKS,1024
+Time: 1202285 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/requantizer/reference_check  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_vww_requant.vhd
+Note: GOLDEN_INT8_CHECKS,1024
+Time: 1202285 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/requantizer_1/reference_check  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_vww_requant.vhd
+Note: GOLDEN_INT8_CHECKS,1024
+Time: 1202285 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/requantizer_2/reference_check  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_vww_requant.vhd
+Note: GOLDEN_INT8_CHECKS,1024
+Time: 1202285 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/requantizer_3/reference_check  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_vww_requant.vhd
+GEOMETRY_TILE,3,32,0,46,56,3
+GOLDEN_INT32_TILE,3,32,0,4160
+GEOMETRY_TILE,3,32,1,46,56,3
+GOLDEN_INT32_TILE,3,32,1,4224
+GEOMETRY_TILE,3,32,2,46,56,3
+GOLDEN_INT32_TILE,3,32,2,4288
+GEOMETRY_TILE,3,32,3,46,56,3
+GOLDEN_INT32_TILE,3,32,3,4352
+GEOMETRY_TILE,3,48,0,46,56,3
+GOLDEN_INT32_TILE,3,48,0,4416
+GEOMETRY_TILE,3,48,1,46,56,3
+GOLDEN_INT32_TILE,3,48,1,4480
+GEOMETRY_TILE,3,48,2,46,56,3
+GOLDEN_INT32_TILE,3,48,2,4544
+GEOMETRY_TILE,3,48,3,46,56,3
+GOLDEN_INT32_TILE,3,48,3,4608
+GEOMETRY_TILE,3,64,0,46,56,3
+GOLDEN_INT32_TILE,3,64,0,4672
+GEOMETRY_TILE,3,64,1,46,56,3
+GOLDEN_INT32_TILE,3,64,1,4736
+GEOMETRY_TILE,3,64,2,46,56,3
+GOLDEN_INT32_TILE,3,64,2,4800
+GEOMETRY_TILE,3,64,3,46,56,3
+GOLDEN_INT32_TILE,3,64,3,4864
+GEOMETRY_TILE,3,80,0,46,56,3
+GOLDEN_INT32_TILE,3,80,0,4928
+GEOMETRY_TILE,3,80,1,46,56,3
+GOLDEN_INT32_TILE,3,80,1,4992
+GEOMETRY_TILE,3,80,2,46,56,3
+GOLDEN_INT32_TILE,3,80,2,5056
+GEOMETRY_TILE,3,80,3,46,56,3
+GOLDEN_INT32_TILE,3,80,3,5120
+GEOMETRY_TILE,3,96,0,46,56,3
+GOLDEN_INT32_TILE,3,96,0,5184
+GEOMETRY_TILE,3,96,1,46,56,3
+GOLDEN_INT32_TILE,3,96,1,5248
+GEOMETRY_TILE,3,96,2,46,56,3
+GOLDEN_INT32_TILE,3,96,2,5312
+GEOMETRY_TILE,3,96,3,46,56,3
+GOLDEN_INT32_TILE,3,96,3,5376
+GEOMETRY_TILE,3,112,0,46,56,3
+GOLDEN_INT32_TILE,3,112,0,5440
+GEOMETRY_TILE,3,112,1,46,56,3
+GOLDEN_INT32_TILE,3,112,1,5504
+GEOMETRY_TILE,3,112,2,46,56,3
+GOLDEN_INT32_TILE,3,112,2,5568
+GEOMETRY_TILE,3,112,3,46,56,3
+GOLDEN_INT32_TILE,3,112,3,5632
+Note: LAYER_PROFILE,3,118198,118933,123355,53,210,480,512,2048,3360,896,489,0
+Time: 1233545 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/layer_profile  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+Note: GOLDEN_OUTPUT_LAYER,2048
+Time: 1233545 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/output_reference  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+GEOMETRY_TILE,4,0,0,84,80,3
+GOLDEN_INT32_TILE,4,0,0,5696
+GEOMETRY_TILE,4,0,1,84,80,3
+GOLDEN_INT32_TILE,4,0,1,5760
+GEOMETRY_TILE,4,0,2,84,80,3
+GOLDEN_INT32_TILE,4,0,2,5824
+GEOMETRY_TILE,4,0,3,84,80,3
+GOLDEN_INT32_TILE,4,0,3,5888
+GEOMETRY_TILE,4,16,0,84,80,3
+GOLDEN_INT32_TILE,4,16,0,5952
+GEOMETRY_TILE,4,16,1,84,80,3
+GOLDEN_INT32_TILE,4,16,1,6016
+GEOMETRY_TILE,4,16,2,84,80,3
+GOLDEN_INT32_TILE,4,16,2,6080
+GEOMETRY_TILE,4,16,3,84,80,3
+GOLDEN_INT32_TILE,4,16,3,6144
+GEOMETRY_TILE,4,32,0,84,80,3
+GOLDEN_INT32_TILE,4,32,0,6208
+GEOMETRY_TILE,4,32,1,84,80,3
+GOLDEN_INT32_TILE,4,32,1,6272
+GEOMETRY_TILE,4,32,2,84,80,3
+GOLDEN_INT32_TILE,4,32,2,6336
+GEOMETRY_TILE,4,32,3,84,80,3
+GOLDEN_INT32_TILE,4,32,3,6400
+GEOMETRY_TILE,4,48,0,84,80,3
+GOLDEN_INT32_TILE,4,48,0,6464
+GEOMETRY_TILE,4,48,1,84,80,3
+GOLDEN_INT32_TILE,4,48,1,6528
+GEOMETRY_TILE,4,48,2,84,80,3
+GOLDEN_INT32_TILE,4,48,2,6592
+GEOMETRY_TILE,4,48,3,84,80,3
+GOLDEN_INT32_TILE,4,48,3,6656
+Note: LAYER_PROFILE,4,128579,129332,132894,53,169,576,256,1024,2672,448,237,0
+Time: 1328935 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/layer_profile  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+Note: GOLDEN_OUTPUT_LAYER,1024
+Time: 1328935 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/output_reference  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+GEOMETRY_TILE,5,0,0,84,80,3
+GOLDEN_INT32_TILE,5,0,0,6720
+GEOMETRY_TILE,5,0,1,84,80,3
+GOLDEN_INT32_TILE,5,0,1,6784
+GEOMETRY_TILE,5,0,2,84,80,3
+GOLDEN_INT32_TILE,5,0,2,6848
+GEOMETRY_TILE,5,0,3,84,80,3
+GOLDEN_INT32_TILE,5,0,3,6912
+GEOMETRY_TILE,5,16,0,84,80,3
+GOLDEN_INT32_TILE,5,16,0,6976
+GEOMETRY_TILE,5,16,1,84,80,3
+GOLDEN_INT32_TILE,5,16,1,7040
+GEOMETRY_TILE,5,16,2,84,80,3
+GOLDEN_INT32_TILE,5,16,2,7104
+GEOMETRY_TILE,5,16,3,84,80,3
+GOLDEN_INT32_TILE,5,16,3,7168
+Note: LAYER_PROFILE,5,137612,138375,140339,53,93,448,128,512,1336,224,111,0
+Time: 1403385 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/layer_profile  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+Note: GOLDEN_OUTPUT_LAYER,512
+Time: 1403385 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/output_reference  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+HAR_AT_SAMPLE,1,Subir_esc,8342,8441,6857,23640,1986,43836,69462,1,1,0
+GEOMETRY_TILE,6,0,0,46,56,3
+GOLDEN_INT32_TILE,6,0,0,7232
+GEOMETRY_TILE,6,0,1,46,56,3
+GOLDEN_INT32_TILE,6,0,1,7296
+GEOMETRY_TILE,6,0,2,46,56,3
+GOLDEN_INT32_TILE,6,0,2,7360
+GEOMETRY_TILE,6,0,3,46,56,3
+GOLDEN_INT32_TILE,6,0,3,7424
+GEOMETRY_TILE,6,16,0,46,56,3
+GOLDEN_INT32_TILE,6,16,0,7488
+GEOMETRY_TILE,6,16,1,46,56,3
+GOLDEN_INT32_TILE,6,16,1,7552
+GEOMETRY_TILE,6,16,2,46,56,3
+GOLDEN_INT32_TILE,6,16,2,7616
+GEOMETRY_TILE,6,16,3,46,56,3
+GOLDEN_INT32_TILE,6,16,3,7680
+GEOMETRY_TILE,6,32,0,46,56,3
+GOLDEN_INT32_TILE,6,32,0,7744
+GEOMETRY_TILE,6,32,1,46,56,3
+GOLDEN_INT32_TILE,6,32,1,7808
+GEOMETRY_TILE,6,32,2,46,56,3
+GOLDEN_INT32_TILE,6,32,2,7872
+GEOMETRY_TILE,6,32,3,46,56,3
+GOLDEN_INT32_TILE,6,32,3,7936
+GEOMETRY_TILE,6,48,0,46,56,3
+GOLDEN_INT32_TILE,6,48,0,8000
+GEOMETRY_TILE,6,48,1,46,56,3
+GOLDEN_INT32_TILE,6,48,1,8064
+GEOMETRY_TILE,6,48,2,46,56,3
+GOLDEN_INT32_TILE,6,48,2,8128
+GEOMETRY_TILE,6,48,3,46,56,3
+GOLDEN_INT32_TILE,6,48,3,8192
+Note: GOLDEN_INT8_CHECKS,2048
+Time: 2117725 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/requantizer/reference_check  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_vww_requant.vhd
+Note: GOLDEN_INT8_CHECKS,2048
+Time: 2117725 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/requantizer_1/reference_check  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_vww_requant.vhd
+Note: GOLDEN_INT8_CHECKS,2048
+Time: 2117725 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/requantizer_2/reference_check  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_vww_requant.vhd
+Note: GOLDEN_INT8_CHECKS,2048
+Time: 2117725 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/requantizer_3/reference_check  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_vww_requant.vhd
+GEOMETRY_TILE,6,64,0,46,56,3
+GOLDEN_INT32_TILE,6,64,0,8256
+GEOMETRY_TILE,6,64,1,46,56,3
+GOLDEN_INT32_TILE,6,64,1,8320
+GEOMETRY_TILE,6,64,2,46,56,3
+GOLDEN_INT32_TILE,6,64,2,8384
+GEOMETRY_TILE,6,64,3,46,56,3
+GOLDEN_INT32_TILE,6,64,3,8448
+GEOMETRY_TILE,6,80,0,46,56,3
+GOLDEN_INT32_TILE,6,80,0,8512
+GEOMETRY_TILE,6,80,1,46,56,3
+GOLDEN_INT32_TILE,6,80,1,8576
+GEOMETRY_TILE,6,80,2,46,56,3
+GOLDEN_INT32_TILE,6,80,2,8640
+GEOMETRY_TILE,6,80,3,46,56,3
+GOLDEN_INT32_TILE,6,80,3,8704
+GEOMETRY_TILE,6,96,0,46,56,3
+GOLDEN_INT32_TILE,6,96,0,8768
+GEOMETRY_TILE,6,96,1,46,56,3
+GOLDEN_INT32_TILE,6,96,1,8832
+GEOMETRY_TILE,6,96,2,46,56,3
+GOLDEN_INT32_TILE,6,96,2,8896
+GEOMETRY_TILE,6,96,3,46,56,3
+GOLDEN_INT32_TILE,6,96,3,8960
+GEOMETRY_TILE,6,112,0,46,56,3
+GOLDEN_INT32_TILE,6,112,0,9024
+GEOMETRY_TILE,6,112,1,46,56,3
+GOLDEN_INT32_TILE,6,112,1,9088
+GEOMETRY_TILE,6,112,2,46,56,3
+GOLDEN_INT32_TILE,6,112,2,9152
+GEOMETRY_TILE,6,112,3,46,56,3
+GOLDEN_INT32_TILE,6,112,3,9216
+Note: LAYER_PROFILE,6,208704,209439,213861,53,210,480,512,2048,3360,896,489,0
+Time: 2138605 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/layer_profile  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+Note: GOLDEN_OUTPUT_LAYER,2048
+Time: 2138605 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/output_reference  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+GEOMETRY_TILE,7,0,0,84,80,3
+GOLDEN_INT32_TILE,7,0,0,9280
+GEOMETRY_TILE,7,0,1,84,80,3
+GOLDEN_INT32_TILE,7,0,1,9344
+GEOMETRY_TILE,7,0,2,84,80,3
+GOLDEN_INT32_TILE,7,0,2,9408
+GEOMETRY_TILE,7,0,3,84,80,3
+GOLDEN_INT32_TILE,7,0,3,9472
+GEOMETRY_TILE,7,16,0,84,80,3
+GOLDEN_INT32_TILE,7,16,0,9536
+GEOMETRY_TILE,7,16,1,84,80,3
+GOLDEN_INT32_TILE,7,16,1,9600
+GEOMETRY_TILE,7,16,2,84,80,3
+GOLDEN_INT32_TILE,7,16,2,9664
+GEOMETRY_TILE,7,16,3,84,80,3
+GOLDEN_INT32_TILE,7,16,3,9728
+GEOMETRY_TILE,7,32,0,84,80,3
+GOLDEN_INT32_TILE,7,32,0,9792
+GEOMETRY_TILE,7,32,1,84,80,3
+GOLDEN_INT32_TILE,7,32,1,9856
+GEOMETRY_TILE,7,32,2,84,80,3
+GOLDEN_INT32_TILE,7,32,2,9920
+GEOMETRY_TILE,7,32,3,84,80,3
+GOLDEN_INT32_TILE,7,32,3,9984
+GEOMETRY_TILE,7,48,0,84,80,3
+GOLDEN_INT32_TILE,7,48,0,10048
+GEOMETRY_TILE,7,48,1,84,80,3
+GOLDEN_INT32_TILE,7,48,1,10112
+GEOMETRY_TILE,7,48,2,84,80,3
+GOLDEN_INT32_TILE,7,48,2,10176
+GEOMETRY_TILE,7,48,3,84,80,3
+GOLDEN_INT32_TILE,7,48,3,10240
+Note: LAYER_PROFILE,7,219085,219838,223400,53,169,576,256,1024,2672,448,237,0
+Time: 2233995 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/layer_profile  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+Note: GOLDEN_OUTPUT_LAYER,1024
+Time: 2233995 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/output_reference  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+GEOMETRY_TILE,8,0,0,84,80,3
+GOLDEN_INT32_TILE,8,0,0,10304
+GEOMETRY_TILE,8,0,1,84,80,3
+GOLDEN_INT32_TILE,8,0,1,10368
+GEOMETRY_TILE,8,0,2,84,80,3
+GOLDEN_INT32_TILE,8,0,2,10432
+GEOMETRY_TILE,8,0,3,84,80,3
+GOLDEN_INT32_TILE,8,0,3,10496
+GEOMETRY_TILE,8,16,0,84,80,3
+GOLDEN_INT32_TILE,8,16,0,10560
+GEOMETRY_TILE,8,16,1,84,80,3
+GOLDEN_INT32_TILE,8,16,1,10624
+GEOMETRY_TILE,8,16,2,84,80,3
+GOLDEN_INT32_TILE,8,16,2,10688
+GEOMETRY_TILE,8,16,3,84,80,3
+GOLDEN_INT32_TILE,8,16,3,10752
+Note: LAYER_PROFILE,8,228118,228881,230845,53,93,448,128,512,1336,224,111,0
+Time: 2308445 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/layer_profile  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+Note: GOLDEN_OUTPUT_LAYER,512
+Time: 2308445 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/output_reference  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+HAR_AT_SAMPLE,2,Bajar_esc,8342,8441,6857,23640,1986,43860,69486,2,2,0
+GEOMETRY_TILE,9,0,0,46,56,3
+GOLDEN_INT32_TILE,9,0,0,10816
+GEOMETRY_TILE,9,0,1,46,56,3
+GOLDEN_INT32_TILE,9,0,1,10880
+GEOMETRY_TILE,9,0,2,46,56,3
+GOLDEN_INT32_TILE,9,0,2,10944
+GEOMETRY_TILE,9,0,3,46,56,3
+GOLDEN_INT32_TILE,9,0,3,11008
+GEOMETRY_TILE,9,16,0,46,56,3
+GOLDEN_INT32_TILE,9,16,0,11072
+GEOMETRY_TILE,9,16,1,46,56,3
+GOLDEN_INT32_TILE,9,16,1,11136
+GEOMETRY_TILE,9,16,2,46,56,3
+GOLDEN_INT32_TILE,9,16,2,11200
+GEOMETRY_TILE,9,16,3,46,56,3
+GOLDEN_INT32_TILE,9,16,3,11264
+GEOMETRY_TILE,9,32,0,46,56,3
+GOLDEN_INT32_TILE,9,32,0,11328
+GEOMETRY_TILE,9,32,1,46,56,3
+GOLDEN_INT32_TILE,9,32,1,11392
+GEOMETRY_TILE,9,32,2,46,56,3
+GOLDEN_INT32_TILE,9,32,2,11456
+GEOMETRY_TILE,9,32,3,46,56,3
+GOLDEN_INT32_TILE,9,32,3,11520
+GEOMETRY_TILE,9,48,0,46,56,3
+GOLDEN_INT32_TILE,9,48,0,11584
+GEOMETRY_TILE,9,48,1,46,56,3
+GOLDEN_INT32_TILE,9,48,1,11648
+GEOMETRY_TILE,9,48,2,46,56,3
+GOLDEN_INT32_TILE,9,48,2,11712
+GEOMETRY_TILE,9,48,3,46,56,3
+GOLDEN_INT32_TILE,9,48,3,11776
+GEOMETRY_TILE,9,64,0,46,56,3
+GOLDEN_INT32_TILE,9,64,0,11840
+GEOMETRY_TILE,9,64,1,46,56,3
+GOLDEN_INT32_TILE,9,64,1,11904
+GEOMETRY_TILE,9,64,2,46,56,3
+GOLDEN_INT32_TILE,9,64,2,11968
+GEOMETRY_TILE,9,64,3,46,56,3
+GOLDEN_INT32_TILE,9,64,3,12032
+GEOMETRY_TILE,9,80,0,46,56,3
+GOLDEN_INT32_TILE,9,80,0,12096
+GEOMETRY_TILE,9,80,1,46,56,3
+GOLDEN_INT32_TILE,9,80,1,12160
+GEOMETRY_TILE,9,80,2,46,56,3
+GOLDEN_INT32_TILE,9,80,2,12224
+GEOMETRY_TILE,9,80,3,46,56,3
+GOLDEN_INT32_TILE,9,80,3,12288
+Note: GOLDEN_INT8_CHECKS,3072
+Time: 3033405 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/requantizer/reference_check  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_vww_requant.vhd
+Note: GOLDEN_INT8_CHECKS,3072
+Time: 3033405 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/requantizer_1/reference_check  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_vww_requant.vhd
+Note: GOLDEN_INT8_CHECKS,3072
+Time: 3033405 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/requantizer_2/reference_check  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_vww_requant.vhd
+Note: GOLDEN_INT8_CHECKS,3072
+Time: 3033405 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/requantizer_3/reference_check  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_vww_requant.vhd
+GEOMETRY_TILE,9,96,0,46,56,3
+GOLDEN_INT32_TILE,9,96,0,12352
+GEOMETRY_TILE,9,96,1,46,56,3
+GOLDEN_INT32_TILE,9,96,1,12416
+GEOMETRY_TILE,9,96,2,46,56,3
+GOLDEN_INT32_TILE,9,96,2,12480
+GEOMETRY_TILE,9,96,3,46,56,3
+GOLDEN_INT32_TILE,9,96,3,12544
+GEOMETRY_TILE,9,112,0,46,56,3
+GOLDEN_INT32_TILE,9,112,0,12608
+GEOMETRY_TILE,9,112,1,46,56,3
+GOLDEN_INT32_TILE,9,112,1,12672
+GEOMETRY_TILE,9,112,2,46,56,3
+GOLDEN_INT32_TILE,9,112,2,12736
+GEOMETRY_TILE,9,112,3,46,56,3
+GOLDEN_INT32_TILE,9,112,3,12800
+Note: LAYER_PROFILE,9,299234,299969,304391,53,210,480,512,2048,3360,896,489,0
+Time: 3043905 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/layer_profile  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+Note: GOLDEN_OUTPUT_LAYER,2048
+Time: 3043905 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/output_reference  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+GEOMETRY_TILE,10,0,0,84,80,3
+GOLDEN_INT32_TILE,10,0,0,12864
+GEOMETRY_TILE,10,0,1,84,80,3
+GOLDEN_INT32_TILE,10,0,1,12928
+GEOMETRY_TILE,10,0,2,84,80,3
+GOLDEN_INT32_TILE,10,0,2,12992
+GEOMETRY_TILE,10,0,3,84,80,3
+GOLDEN_INT32_TILE,10,0,3,13056
+GEOMETRY_TILE,10,16,0,84,80,3
+GOLDEN_INT32_TILE,10,16,0,13120
+GEOMETRY_TILE,10,16,1,84,80,3
+GOLDEN_INT32_TILE,10,16,1,13184
+GEOMETRY_TILE,10,16,2,84,80,3
+GOLDEN_INT32_TILE,10,16,2,13248
+GEOMETRY_TILE,10,16,3,84,80,3
+GOLDEN_INT32_TILE,10,16,3,13312
+GEOMETRY_TILE,10,32,0,84,80,3
+GOLDEN_INT32_TILE,10,32,0,13376
+GEOMETRY_TILE,10,32,1,84,80,3
+GOLDEN_INT32_TILE,10,32,1,13440
+GEOMETRY_TILE,10,32,2,84,80,3
+GOLDEN_INT32_TILE,10,32,2,13504
+GEOMETRY_TILE,10,32,3,84,80,3
+GOLDEN_INT32_TILE,10,32,3,13568
+GEOMETRY_TILE,10,48,0,84,80,3
+GOLDEN_INT32_TILE,10,48,0,13632
+GEOMETRY_TILE,10,48,1,84,80,3
+GOLDEN_INT32_TILE,10,48,1,13696
+GEOMETRY_TILE,10,48,2,84,80,3
+GOLDEN_INT32_TILE,10,48,2,13760
+GEOMETRY_TILE,10,48,3,84,80,3
+GOLDEN_INT32_TILE,10,48,3,13824
+Note: LAYER_PROFILE,10,309615,310368,313930,53,169,576,256,1024,2672,448,237,0
+Time: 3139295 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/layer_profile  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+Note: GOLDEN_OUTPUT_LAYER,1024
+Time: 3139295 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/output_reference  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+GEOMETRY_TILE,11,0,0,84,80,3
+GOLDEN_INT32_TILE,11,0,0,13888
+GEOMETRY_TILE,11,0,1,84,80,3
+GOLDEN_INT32_TILE,11,0,1,13952
+GEOMETRY_TILE,11,0,2,84,80,3
+GOLDEN_INT32_TILE,11,0,2,14016
+GEOMETRY_TILE,11,0,3,84,80,3
+GOLDEN_INT32_TILE,11,0,3,14080
+GEOMETRY_TILE,11,16,0,84,80,3
+GOLDEN_INT32_TILE,11,16,0,14144
+GEOMETRY_TILE,11,16,1,84,80,3
+GOLDEN_INT32_TILE,11,16,1,14208
+GEOMETRY_TILE,11,16,2,84,80,3
+GOLDEN_INT32_TILE,11,16,2,14272
+GEOMETRY_TILE,11,16,3,84,80,3
+GOLDEN_INT32_TILE,11,16,3,14336
+Note: LAYER_PROFILE,11,318648,319411,321375,53,93,448,128,512,1336,224,111,0
+Time: 3213745 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/layer_profile  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+Note: GOLDEN_OUTPUT_LAYER,512
+Time: 3213745 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/output_reference  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+HAR_AT_SAMPLE,3,Sentado,8342,8441,6857,23640,1986,43830,69456,3,3,0
+GEOMETRY_TILE,12,0,0,46,56,3
+GOLDEN_INT32_TILE,12,0,0,14400
+GEOMETRY_TILE,12,0,1,46,56,3
+GOLDEN_INT32_TILE,12,0,1,14464
+GEOMETRY_TILE,12,0,2,46,56,3
+GOLDEN_INT32_TILE,12,0,2,14528
+GEOMETRY_TILE,12,0,3,46,56,3
+GOLDEN_INT32_TILE,12,0,3,14592
+GEOMETRY_TILE,12,16,0,46,56,3
+GOLDEN_INT32_TILE,12,16,0,14656
+GEOMETRY_TILE,12,16,1,46,56,3
+GOLDEN_INT32_TILE,12,16,1,14720
+GEOMETRY_TILE,12,16,2,46,56,3
+GOLDEN_INT32_TILE,12,16,2,14784
+GEOMETRY_TILE,12,16,3,46,56,3
+GOLDEN_INT32_TILE,12,16,3,14848
+GEOMETRY_TILE,12,32,0,46,56,3
+GOLDEN_INT32_TILE,12,32,0,14912
+GEOMETRY_TILE,12,32,1,46,56,3
+GOLDEN_INT32_TILE,12,32,1,14976
+GEOMETRY_TILE,12,32,2,46,56,3
+GOLDEN_INT32_TILE,12,32,2,15040
+GEOMETRY_TILE,12,32,3,46,56,3
+GOLDEN_INT32_TILE,12,32,3,15104
+GEOMETRY_TILE,12,48,0,46,56,3
+GOLDEN_INT32_TILE,12,48,0,15168
+GEOMETRY_TILE,12,48,1,46,56,3
+GOLDEN_INT32_TILE,12,48,1,15232
+GEOMETRY_TILE,12,48,2,46,56,3
+GOLDEN_INT32_TILE,12,48,2,15296
+GEOMETRY_TILE,12,48,3,46,56,3
+GOLDEN_INT32_TILE,12,48,3,15360
+GEOMETRY_TILE,12,64,0,46,56,3
+GOLDEN_INT32_TILE,12,64,0,15424
+GEOMETRY_TILE,12,64,1,46,56,3
+GOLDEN_INT32_TILE,12,64,1,15488
+GEOMETRY_TILE,12,64,2,46,56,3
+GOLDEN_INT32_TILE,12,64,2,15552
+GEOMETRY_TILE,12,64,3,46,56,3
+GOLDEN_INT32_TILE,12,64,3,15616
+GEOMETRY_TILE,12,80,0,46,56,3
+GOLDEN_INT32_TILE,12,80,0,15680
+GEOMETRY_TILE,12,80,1,46,56,3
+GOLDEN_INT32_TILE,12,80,1,15744
+GEOMETRY_TILE,12,80,2,46,56,3
+GOLDEN_INT32_TILE,12,80,2,15808
+GEOMETRY_TILE,12,80,3,46,56,3
+GOLDEN_INT32_TILE,12,80,3,15872
+GEOMETRY_TILE,12,96,0,46,56,3
+GOLDEN_INT32_TILE,12,96,0,15936
+GEOMETRY_TILE,12,96,1,46,56,3
+GOLDEN_INT32_TILE,12,96,1,16000
+GEOMETRY_TILE,12,96,2,46,56,3
+GOLDEN_INT32_TILE,12,96,2,16064
+GEOMETRY_TILE,12,96,3,46,56,3
+GOLDEN_INT32_TILE,12,96,3,16128
+GEOMETRY_TILE,12,112,0,46,56,3
+GOLDEN_INT32_TILE,12,112,0,16192
+GEOMETRY_TILE,12,112,1,46,56,3
+GOLDEN_INT32_TILE,12,112,1,16256
+GEOMETRY_TILE,12,112,2,46,56,3
+GOLDEN_INT32_TILE,12,112,2,16320
+GEOMETRY_TILE,12,112,3,46,56,3
+GOLDEN_INT32_TILE,12,112,3,16384
+Note: GOLDEN_INT8_CHECKS,4096
+Time: 3947995 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/requantizer/reference_check  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_vww_requant.vhd
+Note: GOLDEN_INT8_CHECKS,4096
+Time: 3947995 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/requantizer_1/reference_check  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_vww_requant.vhd
+Note: GOLDEN_INT8_CHECKS,4096
+Time: 3947995 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/requantizer_2/reference_check  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_vww_requant.vhd
+Note: GOLDEN_INT8_CHECKS,4096
+Time: 3947995 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/requantizer_3/reference_check  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_vww_requant.vhd
+Note: LAYER_PROFILE,12,389661,390396,394818,53,210,480,512,2048,3360,896,489,0
+Time: 3948175 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/layer_profile  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+Note: GOLDEN_OUTPUT_LAYER,2048
+Time: 3948175 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/output_reference  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+GEOMETRY_TILE,13,0,0,84,80,3
+GOLDEN_INT32_TILE,13,0,0,16448
+GEOMETRY_TILE,13,0,1,84,80,3
+GOLDEN_INT32_TILE,13,0,1,16512
+GEOMETRY_TILE,13,0,2,84,80,3
+GOLDEN_INT32_TILE,13,0,2,16576
+GEOMETRY_TILE,13,0,3,84,80,3
+GOLDEN_INT32_TILE,13,0,3,16640
+GEOMETRY_TILE,13,16,0,84,80,3
+GOLDEN_INT32_TILE,13,16,0,16704
+GEOMETRY_TILE,13,16,1,84,80,3
+GOLDEN_INT32_TILE,13,16,1,16768
+GEOMETRY_TILE,13,16,2,84,80,3
+GOLDEN_INT32_TILE,13,16,2,16832
+GEOMETRY_TILE,13,16,3,84,80,3
+GOLDEN_INT32_TILE,13,16,3,16896
+GEOMETRY_TILE,13,32,0,84,80,3
+GOLDEN_INT32_TILE,13,32,0,16960
+GEOMETRY_TILE,13,32,1,84,80,3
+GOLDEN_INT32_TILE,13,32,1,17024
+GEOMETRY_TILE,13,32,2,84,80,3
+GOLDEN_INT32_TILE,13,32,2,17088
+GEOMETRY_TILE,13,32,3,84,80,3
+GOLDEN_INT32_TILE,13,32,3,17152
+GEOMETRY_TILE,13,48,0,84,80,3
+GOLDEN_INT32_TILE,13,48,0,17216
+GEOMETRY_TILE,13,48,1,84,80,3
+GOLDEN_INT32_TILE,13,48,1,17280
+GEOMETRY_TILE,13,48,2,84,80,3
+GOLDEN_INT32_TILE,13,48,2,17344
+GEOMETRY_TILE,13,48,3,84,80,3
+GOLDEN_INT32_TILE,13,48,3,17408
+Note: LAYER_PROFILE,13,400042,400795,404357,53,169,576,256,1024,2672,448,237,0
+Time: 4043565 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/layer_profile  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+Note: GOLDEN_OUTPUT_LAYER,1024
+Time: 4043565 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/output_reference  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+GEOMETRY_TILE,14,0,0,84,80,3
+GOLDEN_INT32_TILE,14,0,0,17472
+GEOMETRY_TILE,14,0,1,84,80,3
+GOLDEN_INT32_TILE,14,0,1,17536
+GEOMETRY_TILE,14,0,2,84,80,3
+GOLDEN_INT32_TILE,14,0,2,17600
+GEOMETRY_TILE,14,0,3,84,80,3
+GOLDEN_INT32_TILE,14,0,3,17664
+GEOMETRY_TILE,14,16,0,84,80,3
+GOLDEN_INT32_TILE,14,16,0,17728
+GEOMETRY_TILE,14,16,1,84,80,3
+GOLDEN_INT32_TILE,14,16,1,17792
+GEOMETRY_TILE,14,16,2,84,80,3
+GOLDEN_INT32_TILE,14,16,2,17856
+GEOMETRY_TILE,14,16,3,84,80,3
+GOLDEN_INT32_TILE,14,16,3,17920
+Note: LAYER_PROFILE,14,409075,409838,411802,53,93,448,128,512,1336,224,111,0
+Time: 4118015 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/layer_profile  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+Note: GOLDEN_OUTPUT_LAYER,512
+Time: 4118015 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/output_reference  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+HAR_AT_SAMPLE,4,De_pie,8342,8441,6857,23640,1986,43812,69438,4,4,0
+GEOMETRY_TILE,15,0,0,46,56,3
+GOLDEN_INT32_TILE,15,0,0,17984
+GEOMETRY_TILE,15,0,1,46,56,3
+GOLDEN_INT32_TILE,15,0,1,18048
+GEOMETRY_TILE,15,0,2,46,56,3
+GOLDEN_INT32_TILE,15,0,2,18112
+GEOMETRY_TILE,15,0,3,46,56,3
+GOLDEN_INT32_TILE,15,0,3,18176
+GEOMETRY_TILE,15,16,0,46,56,3
+GOLDEN_INT32_TILE,15,16,0,18240
+GEOMETRY_TILE,15,16,1,46,56,3
+GOLDEN_INT32_TILE,15,16,1,18304
+GEOMETRY_TILE,15,16,2,46,56,3
+GOLDEN_INT32_TILE,15,16,2,18368
+GEOMETRY_TILE,15,16,3,46,56,3
+GOLDEN_INT32_TILE,15,16,3,18432
+GEOMETRY_TILE,15,32,0,46,56,3
+GOLDEN_INT32_TILE,15,32,0,18496
+GEOMETRY_TILE,15,32,1,46,56,3
+GOLDEN_INT32_TILE,15,32,1,18560
+GEOMETRY_TILE,15,32,2,46,56,3
+GOLDEN_INT32_TILE,15,32,2,18624
+GEOMETRY_TILE,15,32,3,46,56,3
+GOLDEN_INT32_TILE,15,32,3,18688
+GEOMETRY_TILE,15,48,0,46,56,3
+GOLDEN_INT32_TILE,15,48,0,18752
+GEOMETRY_TILE,15,48,1,46,56,3
+GOLDEN_INT32_TILE,15,48,1,18816
+GEOMETRY_TILE,15,48,2,46,56,3
+GOLDEN_INT32_TILE,15,48,2,18880
+GEOMETRY_TILE,15,48,3,46,56,3
+GOLDEN_INT32_TILE,15,48,3,18944
+GEOMETRY_TILE,15,64,0,46,56,3
+GOLDEN_INT32_TILE,15,64,0,19008
+GEOMETRY_TILE,15,64,1,46,56,3
+GOLDEN_INT32_TILE,15,64,1,19072
+GEOMETRY_TILE,15,64,2,46,56,3
+GOLDEN_INT32_TILE,15,64,2,19136
+GEOMETRY_TILE,15,64,3,46,56,3
+GOLDEN_INT32_TILE,15,64,3,19200
+GEOMETRY_TILE,15,80,0,46,56,3
+GOLDEN_INT32_TILE,15,80,0,19264
+GEOMETRY_TILE,15,80,1,46,56,3
+GOLDEN_INT32_TILE,15,80,1,19328
+GEOMETRY_TILE,15,80,2,46,56,3
+GOLDEN_INT32_TILE,15,80,2,19392
+GEOMETRY_TILE,15,80,3,46,56,3
+GOLDEN_INT32_TILE,15,80,3,19456
+GEOMETRY_TILE,15,96,0,46,56,3
+GOLDEN_INT32_TILE,15,96,0,19520
+GEOMETRY_TILE,15,96,1,46,56,3
+GOLDEN_INT32_TILE,15,96,1,19584
+GEOMETRY_TILE,15,96,2,46,56,3
+GOLDEN_INT32_TILE,15,96,2,19648
+GEOMETRY_TILE,15,96,3,46,56,3
+GOLDEN_INT32_TILE,15,96,3,19712
+GEOMETRY_TILE,15,112,0,46,56,3
+GOLDEN_INT32_TILE,15,112,0,19776
+GEOMETRY_TILE,15,112,1,46,56,3
+GOLDEN_INT32_TILE,15,112,1,19840
+GEOMETRY_TILE,15,112,2,46,56,3
+GOLDEN_INT32_TILE,15,112,2,19904
+GEOMETRY_TILE,15,112,3,46,56,3
+GOLDEN_INT32_TILE,15,112,3,19968
+Note: LAYER_PROFILE,15,480034,480769,485191,53,210,480,512,2048,3360,896,489,0
+Time: 4851905 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/layer_profile  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+Note: GOLDEN_OUTPUT_LAYER,2048
+Time: 4851905 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/output_reference  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+GEOMETRY_TILE,16,0,0,84,80,3
+GOLDEN_INT32_TILE,16,0,0,20032
+GEOMETRY_TILE,16,0,1,84,80,3
+GOLDEN_INT32_TILE,16,0,1,20096
+GEOMETRY_TILE,16,0,2,84,80,3
+GOLDEN_INT32_TILE,16,0,2,20160
+GEOMETRY_TILE,16,0,3,84,80,3
+GOLDEN_INT32_TILE,16,0,3,20224
+GEOMETRY_TILE,16,16,0,84,80,3
+GOLDEN_INT32_TILE,16,16,0,20288
+GEOMETRY_TILE,16,16,1,84,80,3
+GOLDEN_INT32_TILE,16,16,1,20352
+GEOMETRY_TILE,16,16,2,84,80,3
+GOLDEN_INT32_TILE,16,16,2,20416
+GEOMETRY_TILE,16,16,3,84,80,3
+GOLDEN_INT32_TILE,16,16,3,20480
+Note: GOLDEN_INT8_CHECKS,5120
+Time: 4931215 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/requantizer/reference_check  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_vww_requant.vhd
+Note: GOLDEN_INT8_CHECKS,5120
+Time: 4931215 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/requantizer_1/reference_check  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_vww_requant.vhd
+Note: GOLDEN_INT8_CHECKS,5120
+Time: 4931215 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/requantizer_2/reference_check  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_vww_requant.vhd
+Note: GOLDEN_INT8_CHECKS,5120
+Time: 4931215 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/requantizer_3/reference_check  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_vww_requant.vhd
+GEOMETRY_TILE,16,32,0,84,80,3
+GOLDEN_INT32_TILE,16,32,0,20544
+GEOMETRY_TILE,16,32,1,84,80,3
+GOLDEN_INT32_TILE,16,32,1,20608
+GEOMETRY_TILE,16,32,2,84,80,3
+GOLDEN_INT32_TILE,16,32,2,20672
+GEOMETRY_TILE,16,32,3,84,80,3
+GOLDEN_INT32_TILE,16,32,3,20736
+GEOMETRY_TILE,16,48,0,84,80,3
+GOLDEN_INT32_TILE,16,48,0,20800
+GEOMETRY_TILE,16,48,1,84,80,3
+GOLDEN_INT32_TILE,16,48,1,20864
+GEOMETRY_TILE,16,48,2,84,80,3
+GOLDEN_INT32_TILE,16,48,2,20928
+GEOMETRY_TILE,16,48,3,84,80,3
+GOLDEN_INT32_TILE,16,48,3,20992
+Note: LAYER_PROFILE,16,490415,491168,494730,53,169,576,256,1024,2672,448,237,0
+Time: 4947295 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/layer_profile  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+Note: GOLDEN_OUTPUT_LAYER,1024
+Time: 4947295 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/output_reference  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+GEOMETRY_TILE,17,0,0,84,80,3
+GOLDEN_INT32_TILE,17,0,0,21056
+GEOMETRY_TILE,17,0,1,84,80,3
+GOLDEN_INT32_TILE,17,0,1,21120
+GEOMETRY_TILE,17,0,2,84,80,3
+GOLDEN_INT32_TILE,17,0,2,21184
+GEOMETRY_TILE,17,0,3,84,80,3
+GOLDEN_INT32_TILE,17,0,3,21248
+GEOMETRY_TILE,17,16,0,84,80,3
+GOLDEN_INT32_TILE,17,16,0,21312
+GEOMETRY_TILE,17,16,1,84,80,3
+GOLDEN_INT32_TILE,17,16,1,21376
+GEOMETRY_TILE,17,16,2,84,80,3
+GOLDEN_INT32_TILE,17,16,2,21440
+GEOMETRY_TILE,17,16,3,84,80,3
+GOLDEN_INT32_TILE,17,16,3,21504
+Note: LAYER_PROFILE,17,499448,500211,502175,53,93,448,128,512,1336,224,111,0
+Time: 5021745 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/layer_profile  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+Note: GOLDEN_OUTPUT_LAYER,512
+Time: 5021745 ns  Iteration: 0  Process: /xlr8ml_board_tb/dut/afib_target/conv1d/output_reference  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_axi_conv1d_target_v2.vhd
+HAR_AT_SAMPLE,5,Acostado,8342,8441,6857,23640,1986,43836,69462,5,5,0
+HAR_AT_SUMMARY,samples=6,logit_errors=0,pred_correct=6
+END_HAR_AT
+Note: AFIB_RTL_COUNTS,1026,3372
+Time: 6 ms  Iteration: 0  Process: /xlr8ml_board_tb/report_counters  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_board_tb.vhd
+Note: AFIB_RTL_DIAG,18,336,59688,44208,9408,3924,5376,5202,10752,3078,3372
+Time: 6 ms  Iteration: 0  Process: /xlr8ml_board_tb/report_counters  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_board_tb.vhd
+Note: GEOMETRY_MEMORY,14400,8064,32256
+Time: 6000005 ns  Iteration: 0  Process: /xlr8ml_board_tb/memory_monitor  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_board_tb.vhd
+$stop called at time : 6000020 ns : File "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/7d2b73f5/xlr8ml_board_tb.vhd" Line 109
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:00:36 . Memory (MB): peak = 338.027 ; gain = 0.000
+xsim: Time (s): cpu = 00:00:01 ; elapsed = 00:00:37 . Memory (MB): peak = 338.027 ; gain = 15.523
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'xlr8ml_board_tb_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for 7ms
+launch_simulation: Time (s): cpu = 00:00:01 ; elapsed = 00:00:55 . Memory (MB): peak = 338.027 ; gain = 24.863
+INFO: xsimkernel Simulation Memory Usage: 42900 KB (Peak: 42900 KB), Simulation CPU Usage: 36234 ms
+INFO: [Simtcl 6-16] Simulation closed
+INFO: [Common 17-206] Exiting Vivado at Tue Dec 29 17:03:13 2026...

@@ -1,0 +1,13 @@
+{
+  "checks": 1571903,
+  "channels": [
+    2,
+    4,
+    8,
+    16
+  ],
+  "positions": 4096,
+  "steps": 32,
+  "result": "PASS",
+  "comparison": "Exclusive bound versus independently enumerated output word addresses"
+}

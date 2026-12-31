@@ -1,0 +1,20 @@
+  finish_monitor : process(clk)
+    alias request is <<signal dut.soc.neorv32_top_inst.io_system.uart0_enabled.uart0_inst.bus_req_i : bus_req_t>>;
+    variable line_buffer : string(1 to 100);
+    variable length_v : natural := 0;
+    variable ch : natural;
+  begin
+    if rising_edge(clk) then
+      if request.stb='1' and request.rw='1' and request.addr(2)='1' then
+        ch:=to_integer(unsigned(request.data(7 downto 0)));
+        if ch=10 then
+          if length_v=END_TAG'length and line_buffer(1 to length_v)=END_TAG then
+            simulation_done<=true;
+          end if;
+          length_v:=0;
+        elsif ch/=13 then
+          if length_v<100 then length_v:=length_v+1;line_buffer(length_v):=character'val(ch);end if;
+        end if;
+      end if;
+    end if;
+  end process;

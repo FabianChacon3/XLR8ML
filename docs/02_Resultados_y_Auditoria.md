@@ -1,9 +1,11 @@
 # Resultados verificados y auditoría técnica — XLR8ML
 
-> Consolidado de **todas las cifras comprobadas** del proyecto al **21 de diciembre de 2026** (`xc7a100tcsg324-1`, `100 MHz`, Vivado/Vitis 2024.2). Los tiempos y huellas de salida provienen de simulación (`XSim` / `GHDL`); área, `WNS/WHS` y potencia (`SAIF`) provienen de reportes de Vivado. La validación física en la Digilent Nexys A7-100T sigue pendiente (`0` destinos JTAG en las verificaciones del 30 de nov. y 5 de dic. de 2026).
+> Consolidado de **todas las cifras comprobadas** del proyecto al **30 de diciembre de 2026** (`xc7a100tcsg324-1`, `100 MHz`, Vivado/Vitis 2024.2). Los tiempos y huellas de salida provienen de simulación (`XSim` / `GHDL`); área, `WNS/WHS` y potencia estimada (`SAIF`) —tanto del cierre de despliegue unificado final como de las variantes históricas— provienen de reportes de Vivado. La validación física en la Digilent Nexys A7-100T sigue pendiente. La consulta JTAG archivada del 29 de diciembre encontró cero destinos.
 
-> [!WARNING]
-> **PENDIENTE (`design_matrix`):** [`experiments/design_matrix/`](../experiments/design_matrix/README.md) se movió intacto desde `results/` y **todavía mezcla versiones intermedias anteriores**. Queda pendiente regenerar `design_matrix.csv`, `plot_design_matrix.py` y las 4 gráficas PNG para reportar **únicamente la versión más optimizada** (`v2 + VDMEM C≥4 + Z2_xcfu`: `14.735 LUT`, `11.635 FF`, `26,5 BRAM`, `88 DSP`, `WNS = +0,183 ns`, `WHS = +0,088 ns`).
+La [matriz de diseño](../experiments/design_matrix/README.md) está sincronizada con la referencia canónica `v2 + VDMEM C≥4 + Z2_xcfu` y el estudio A/B/C/D. Sus CSV y cuatro PNG se regeneran exclusivamente desde evidencia validada.
+
+[Geometría Conv1D consolidada](../experiments/afib_array_geometry/README.md) verifica A/B/C/D con las tres redes. C usa 13.689 LUT (−7,1 %) y D alcanza 103.686/272.445/69.459 ciclos en CNN1/CNN4/HAR, con 15.775 LUT y WNS +0,149 ns. A se mantiene canónica y D permanece experimental.
+T05 mide copias CPU IMEM → DMEM de 51.700 ciclos en CNN4 y 11.331 en HAR, motivando la ruta DMA DDR2 para pesos que excedan DMEM. Es un coste de preparación/transporte. Dense sigue siendo el mayor componente de HAR, unos 43.833 ciclos. Las latencias son XSim y los recursos del SoC enrutado con CNN1/Z2_xcfu, según las condiciones declaradas en la matriz.
 
 ---
 
@@ -12,6 +14,7 @@
 | Evaluación / módulo | Evidencia comprobada | Alcance y enlace |
 | --- | --- | --- |
 | **Auto-Tile multicanal + `PRELOAD_FAST v2` + `VDMEM C≥4`** | `CNN1`: `103.688/103.688/103.682` (`0` err). **`HAR-1D-CNN` 6/6**: **`72.168` cyc (`0,72 ms`, `MaxPool HW = 1.986`, `28,9×`)**. **`CNN4` 3/3**: **`292.458` cyc (`2,92 ms`, `VDMEM = 76.607`, `26,8×`, `7,75×` E2E, `0` *fallback* SW)**. P&R `impl_unified` (`v2 + VDMEM C≥4 + Z2_xcfu`): **`14.735 LUT` (`23,24 %`)**, `11.635 FF`, `26,5 BRAM`, `88 DSP`, **`WNS = +0,183 ns`**, **`WHS = +0,088 ns`**. | XSim bit-exacto + P&R Vivado 2024.2 @ `100 MHz`. [afib_multichannel_autotile](../experiments/afib_multichannel_autotile/README.md) |
+| **Cierre de despliegue + potencia `SAIF` (`afib_unified_signoff`)** | Bitstream oficial `xlr8ml-unified-a-nexys.bit` (`A: v2 + VDMEM C≥4 + Z2_xcfu + xpm_cdc_async_rst`, `SimUart=0`, `SHA-256: 03113d7f...`): **`14.754 LUT`**, `11.634 FF`, `26,5 BRAM`, `88 DSP`, **`WNS = +0,150 ns`**, **`WHS = +0,082 ns`**, `0` errores ruta/DRC/`CFGBVS-1`, CDC **`All paths are Safely Timed.`**. `SAIF` (`CNN1` real, `103.686` cyc, `1.037,16 µs`, `52 %` nets, **`Confidence: High`**): **`166 mW`** (`80 mW` din. + `85 mW` est.), **`0,172 mJ/inf`** (`0,083 mJ` din.), **`9,86 GOP/s/W`**, **`5.810 inf/s/W`**. | Vivado/XSim 2024.2 posruteo @ `100 MHz` (sin placa física). [afib_unified_signoff](../experiments/afib_unified_signoff/README.md) |
 | **Optimización `z-score Q12 → INT8`** | `Z1_sw_opt` (`+0 LUT/DSP`): `230.194` cyc (`1,34×`). `Z2_xcfu` (`+303 LUT`, `+4 DSP`, `WNS = +0,052 ns`): **`68.458 / 68.439` cyc** alineado (**`4,50×`**, **`172,1k` E2E = `1,72 ms`**, `2,39×` E2E). | XSim bit-exacto + P&R @ `100 MHz` (`0/0` errores). [afib_zscore_opt](../experiments/afib_zscore_opt/README.md) |
 | **`DDR2` dual-clock integrado + doble búfer *ping-pong*** | `xlr8ml_ddr2_soc_top` (`100 MHz ↔ 81,25 MHz`): **`20.034 LUT` (`31,60 %`)**, `17.356 FF`, `28,5 BRAM`, `84 DSP`, **`WNS = +0,177 ns`**, **`WHS = +0,032 ns`**, **`0` CDC críticos entre relojes**. *Ping-pong* `3×4 KiB`: **`35.115 → 30.362` cyc (`−13,54 %`, `2.272` cyc solapados)**. | P&R + `report_cdc` + XSim dual-clock Micron (`DDR2_DBL_PASS=1`). [ddr2_integrated_soc](../experiments/ddr2_integrated_soc/README.md) |
 | **Evaluación `RISCV_ISA_C` (`RV32IMC`)** | `.text+.rodata`: `29.752 → 27.636 B` (`−7,1 %`), pero **mismos `26,5 BRAM` (`8 RAMB36`)**, `+211 LUT`, `+3,16 %` ciclos `z-score` → **mantener `RISCV_ISA_C = false`**. | XSim + P&R en `afib_real_e2e`. [afib_rvc_eval](../experiments/afib_rvc_eval/README.md) |
@@ -61,7 +64,7 @@ Referencia en software `NEORV32 -O3`: **`20.639.810` ciclos**. Todas las variant
 | 1 | Scratchpad compartido / TCDM | `experiments/afib_scratchpad` (`−21,65 %` E2E, `100 MHz`) | **Hecho** |
 | 2 | Maestro de bus / DMA autónomo | `experiments/ddr2_integrated_soc` (`20.034 LUT`, `WNS +0,177 ns`, `0` CDC críticos) | **Hecho** |
 | 3 | Interleaving / multi-banco | `VWW-1x1` 4 bancos duplicó LUTs por `−13,9 %` ciclos | **Descartado** |
-| 4 | Fusión de capas / retención | `Conv1D + Requant + ReLU` fusionados; frontera `Conv1D → Pool/Add` pendiente | **Parcial** |
+| 4 | Fusión de capas / retención | `Conv1D + Requant + ReLU` fusionados; extensión `Conv1D → Pool/Add` fuera del alcance de este cierre | **Parcial, alcance histórico** |
 | 5 | Empaquetado `4×INT8` y ráfagas | `32 bits` empaquetado hecho; ráfagas `AXI4` solo en ruta `DMA DDR2` | **Hecho (32 bits)** |
 | 6 | DMA selectivo y doble búfer | `ddr2_integrated_soc`: `35.115 → 30.362` cyc (`−13,54 %`, `2.272` cyc solapados) | **Hecho** |
 | 7 | Reducir sondeo / setup | Pesos 1 vez por capa; IRQ/`done` opcional si hay DMA largo | **Suficiente en MMIO** |
@@ -73,6 +76,6 @@ Referencia en software `NEORV32 -O3`: **`20.639.810` ciclos**. Todas las variant
 
 ## 5. Backlog real pendiente
 
-1. **Validación física en Digilent Nexys A7-100T** — conectar por USB-JTAG, programar los bitstreams archivados (`AFib-MinArea`, `Bal`, `MaxEff16`, `MaxEff32`, `VWW576`) y capturar `UART` (`19200 8N1`). Ver [03_Guia_Reproduccion_y_Placa.md](03_Guia_Reproduccion_y_Placa.md).
-2. **Regenerar `experiments/design_matrix/`** — actualizar CSV, script y 4 PNGs para reportar **solo la versión más optimizada** (`v2 + VDMEM C≥4 + Z2_xcfu`).
-3. **Opcional (extensión futura):** capas *depthwise* `3×3` para `VWW` completo (28 capas), DMA *scatter-gather* con descriptores encadenados, o `AXI-Echo` en `PULPissimo-Ref` si se depura el bloqueo en `0 ps`.
+1. **Validación física en Digilent Nexys A7-100T** — el bitstream oficial de producción [`xlr8ml-unified-a-nexys.bit`](../experiments/afib_unified_signoff/results/xlr8ml-unified-a-nexys.bit) (`0` DRC/`CFGBVS-1`, CDC `All paths are Safely Timed.`, `SHA-256: 03113d7f...`) ya está generado y listo para programar por USB-JTAG y capturar UART (`19200 8N1`). Quedan pendientes la medición física de latencia/energía con instrumentación adecuada y la verificación DDR2 en placa. Ver [03_Guia_Reproduccion_y_Placa.md](03_Guia_Reproduccion_y_Placa.md).
+
+Las extensiones de investigación de la auditoría histórica quedan fuera del backlog activo de este cierre. No se promueve D al SoC principal ni se implementa 8×8.

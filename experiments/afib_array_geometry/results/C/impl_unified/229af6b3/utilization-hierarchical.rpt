@@ -1,0 +1,53 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.2 (win64) Build 5239630 Fri Nov 08 22:35:27 MST 2024
+| Date         : Tue Dec 29 16:30:14 2026
+| Host         : FabianCh running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 3 -file utilization-hierarchical.rpt
+| Design       : xlr8ml_nexys_top
+| Device       : xc7a100tcsg324-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++---------------------------------------------+--------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+|                   Instance                  |                Module                | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | DSP Blocks |
++---------------------------------------------+--------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+| xlr8ml_nexys_top                            |                                (top) |      13689 |      13641 |      24 |   24 | 10754 |     26 |      1 |         88 |
+|   (xlr8ml_nexys_top)                        |                                (top) |          1 |          1 |       0 |    0 |     7 |      0 |      0 |          0 |
+|   afib_target.conv1d                        |             xlr8ml_axi_conv1d_target |      11130 |      11106 |       0 |   24 |  9170 |      1 |      1 |         80 |
+|     (afib_target.conv1d)                    |             xlr8ml_axi_conv1d_target |       3748 |       3748 |       0 |    0 |  2929 |      0 |      0 |          0 |
+|     array_inst                              |                  conv1d_sliding_tile |       4663 |       4663 |       0 |    0 |  4142 |      1 |      1 |         64 |
+|     requantizer                             |                   xlr8ml_vww_requant |       1070 |       1061 |       0 |    9 |   537 |      0 |      0 |          4 |
+|     requantizer_1                           |   xlr8ml_vww_requant__parameterized0 |        424 |        419 |       0 |    5 |   528 |      0 |      0 |          4 |
+|     requantizer_2                           | xlr8ml_vww_requant__parameterized0_4 |        565 |        560 |       0 |    5 |   517 |      0 |      0 |          4 |
+|     requantizer_3                           | xlr8ml_vww_requant__parameterized0_5 |        670 |        665 |       0 |    5 |   517 |      0 |      0 |          4 |
+|   soc                                       |                    neorv32_vivado_ip |       2585 |       2561 |      24 |    0 |  1577 |     25 |      0 |          8 |
+|     axi4_bridge.axi4_bridge_inst            |                     xbus2axi4_bridge |        148 |        148 |       0 |    0 |    87 |      0 |      0 |          0 |
+|       (axi4_bridge.axi4_bridge_inst)        |                     xbus2axi4_bridge |        147 |        147 |       0 |    0 |    53 |      0 |      0 |          0 |
+|       data_buffer_inst                      |    neorv32_prim_fifo__parameterized1 |          2 |          2 |       0 |    0 |    34 |      0 |      0 |          0 |
+|     neorv32_top_inst                        |                          neorv32_top |       2437 |       2413 |      24 |    0 |  1490 |     25 |      0 |          8 |
+|       (neorv32_top_inst)                    |                          neorv32_top |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|       bus_gateway_inst                      |                  neorv32_bus_gateway |         21 |         21 |       0 |    0 |    19 |      0 |      0 |          0 |
+|       core_complex_gen[0].core_complex_inst |                 neorv32_core_complex |       2130 |       2106 |      24 |    0 |  1130 |      1 |      0 |          8 |
+|       io_system.bus_io_switch_inst          |                neorv32_bus_io_switch |         13 |         13 |       0 |    0 |    75 |      0 |      0 |          0 |
+|       io_system.sysinfo_inst                |                      neorv32_sysinfo |          5 |          5 |       0 |    0 |    34 |      0 |      0 |          0 |
+|       io_system.uart0_enabled.uart0_inst    |                         neorv32_uart |         79 |         79 |       0 |    0 |    99 |      0 |      0 |          0 |
+|       memory_system.dmem_enabled.dmem_inst  |                   xlr8ml_shared_dmem |        135 |        135 |       0 |    0 |     2 |     16 |      0 |          0 |
+|       memory_system.imem_enabled.imem_inst  |                         neorv32_imem |         41 |         41 |       0 |    0 |     1 |      8 |      0 |          0 |
+|       memory_system.xbus_enabled.xbus_inst  |                         neorv32_xbus |          6 |          6 |       0 |    0 |   105 |      0 |      0 |          0 |
+|       soc_generators.sys_clock_inst         |                    neorv32_sys_clock |          6 |          6 |       0 |    0 |    20 |      0 |      0 |          0 |
+|       soc_generators.sys_reset_inst         |                    neorv32_sys_reset |          1 |          1 |       0 |    0 |     5 |      0 |      0 |          0 |
++---------------------------------------------+--------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

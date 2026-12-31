@@ -1,0 +1,18 @@
+{
+  "controller_A": 129586,
+  "controller_C": 127836,
+  "controller_selected": 109518,
+  "inference_scenario": 272390.0,
+  "scenario_gain_vs_C_percent": 6.33048944459919,
+  "fixed_C_lut": 13689.0,
+  "representative_32x2_lut": 14847.0,
+  "area_delay_break_even_lut": 14614.14703550057,
+  "area_delay_ratio_using_32x2_envelope": 1.0159333941237751,
+  "assumptions": [
+    "Free geometry change",
+    "Same elapsed intervals as fixed geometries",
+    "Outside-controller time remains equal to A",
+    "32x2 corrected implementation is a representative area envelope, not a proven lower bound",
+    "LUT multiplied by inference cycles is a provisional selection criterion"
+  ]
+}

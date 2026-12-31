@@ -1,0 +1,79 @@
+[
+  {
+    "variant": "C",
+    "target": "impl_unified",
+    "no_group_writes": false,
+    "folder": "results\\C\\impl_unified\\229af6b3",
+    "validation": "independent_routed_reports",
+    "limitation": "Vivado exited -1 during optional checkpoint export after all routed reports",
+    "wns": 0.237,
+    "whs": 0.084,
+    "lut": 13689.0,
+    "ff": 10754.0,
+    "bram": 26.5,
+    "dsp": 88.0,
+    "evidence_sha256": {
+      "timing-routed.rpt": "0cdb0ffae3a1b01a4be949c19d17281ced980b6668d104d492c68d655fe48540",
+      "route-status.rpt": "63a28c329e1805414521fe51a3bbc5618fc4505865b286e82cfbfddc6db92835",
+      "utilization-routed.rpt": "95178859d27562a1f559aeba2185cb84038285d7cf9890d90425840ddc1fdf2c",
+      "manifest.json": "ac55011d09fc0ddb3510b8a802208139433bf782c78925565c8d114bef6bbf16"
+    }
+  },
+  {
+    "variant": "B",
+    "target": "impl_unified",
+    "no_group_writes": false,
+    "folder": "results\\B\\impl_unified\\3ec5ee90",
+    "validation": "clean_exit_and_routed_reports",
+    "wns": 0.151,
+    "whs": 0.093,
+    "lut": 15048.0,
+    "ff": 12131.0,
+    "bram": 26.5,
+    "dsp": 88.0,
+    "evidence_sha256": {
+      "timing-routed.rpt": "79087c576937b08ba756d0c179a1aba5f78819226352a481de09899b6dfa86af",
+      "route-status.rpt": "2170b2f805eaaded38a8555e683bbd15a5c98cf256059348cbf23b1e4daceacf",
+      "utilization-routed.rpt": "c257770747b2cdba8eae0ef95377b721739c539c84e7573778ba87d67c8fab2e",
+      "manifest.json": "3f7bd7545032b247981afa07c0a0b2c6198b662f6481c27a56de1f57d436a907"
+    }
+  },
+  {
+    "variant": "A",
+    "target": "impl_unified",
+    "no_group_writes": false,
+    "folder": "results\\A\\impl_unified\\2b7bd19f",
+    "validation": "clean_exit_and_routed_reports",
+    "wns": 0.183,
+    "whs": 0.088,
+    "lut": 14735.0,
+    "ff": 11635.0,
+    "bram": 26.5,
+    "dsp": 88.0,
+    "evidence_sha256": {
+      "timing-routed.rpt": "db8742185656817e4c826e950b9b4a334b5facc25c184bc1bb23c9919cbb3077",
+      "route-status.rpt": "35e3ef011c61579be4f9fcaa07b13d903c11d7d2ec64a47df6e1a1247cab170e",
+      "utilization-routed.rpt": "7f3cefbe6c50526c9837af4140bb1ed51a9fb5df6be46d1c46281ed15418d6f1",
+      "manifest.json": "aef6d528618622645e3cd680d88c33223e241a52d6d348105a560d0b57eedf75"
+    }
+  },
+  {
+    "variant": "B",
+    "target": "impl_unified",
+    "no_group_writes": true,
+    "folder": "results\\B\\impl_unified\\6bb40aec",
+    "validation": "clean_exit_and_routed_reports",
+    "wns": 0.235,
+    "whs": 0.091,
+    "lut": 14847.0,
+    "ff": 11625.0,
+    "bram": 26.5,
+    "dsp": 88.0,
+    "evidence_sha256": {
+      "timing-routed.rpt": "063dcd96bbbad2fb7e98fe6ded5b8c30922d5fc3b6e7577b0c8c43e760b180bf",
+      "route-status.rpt": "30b0a019b5fa0eb09074ad908d651efec7c5f3a0255786c8d7647cad79fabdb9",
+      "utilization-routed.rpt": "1ff419c30c7a28acf9577a20deaad9443573c062179930fe776762cd3ec5d5a4",
+      "manifest.json": "8b834fc0bf90f47e7a32a4dfe219bd68cf9ea09204afa4b890460736d93f0dbc"
+    }
+  }
+]

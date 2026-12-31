@@ -1,0 +1,20 @@
+{
+  "variant": "B",
+  "target": "cnn4_at",
+  "run": "ca5d7bc8",
+  "cycles": 292458.0,
+  "layers": 29.0,
+  "tiles": 779.0,
+  "autotile": 129586.0,
+  "motor": 103975.0,
+  "requant": 21812.0,
+  "spad_in": 10984.0,
+  "spad_out": 11307.0,
+  "weights": 4133.0,
+  "vector": 65045.0,
+  "axi_write_service": 3159.0,
+  "axi_read_service": 9321.0,
+  "memory_reads": 38293.0,
+  "memory_writes": 26238.0,
+  "memory_bytes": 104892.0
+}

@@ -1,0 +1,33 @@
+#-----------------------------------------------------------
+# xsim v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Tue Dec 29 16:49:51 2026
+# Process ID         : 21816
+# Current directory  : C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/m89023586/project/geometry_edges.sim/sim_1/behav/xsim
+# Command line       : xsim.exe -log C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/results/manual/after/C/89023586/standalone.log -mode tcl -source {xsim.dir/tb_vec_dmem_edges_behav/xsim_script.tcl}
+# Log file           : C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/results/manual/after/C/89023586/standalone.log
+# Journal file       : C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/m89023586/project/geometry_edges.sim/sim_1/behav/xsim\xsim.jou
+# Running On         : FabianCh
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen AI 7 350 w/ Radeon 860M              
+# CPU Frequency      : 1996 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16233 MB
+# Swap memory        : 24580 MB
+# Total Virtual      : 40814 MB
+# Available Virtual  : 12718 MB
+#-----------------------------------------------------------
+source xsim.dir/tb_vec_dmem_edges_behav/xsim_script.tcl
+# xsim {tb_vec_dmem_edges_behav} -autoloadwcfg -tclbatch {C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/m89023586/project/geometry_edges.sim/sim_1/behav/xsim/manual_standalone.tcl}
+Time resolution is 1 ps
+source C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/m89023586/project/geometry_edges.sim/sim_1/behav/xsim/manual_standalone.tcl
+## run 2ms
+Note: MANUAL_PASS,120
+Time: 439015 ns  Iteration: 0  Process: /tb_vec_dmem_edges/stim  File: C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/m89023586/tb_transport_edges.vhd
+$stop called at time : 439015 ns : File "C:/Users/Fabia/Desktop/XLR8ML_Impl/experiments/afib_array_geometry/w/m89023586/tb_transport_edges.vhd" Line 12119
+## quit
+INFO: [Common 17-206] Exiting xsim at Tue Dec 29 16:49:54 2026...

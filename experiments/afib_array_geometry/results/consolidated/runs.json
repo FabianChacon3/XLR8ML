@@ -1,0 +1,22 @@
+[
+  {
+    "variant": "D",
+    "target": "cnn1_reg",
+    "folder": "results\\D\\cnn1_reg\\f5c1c7a4"
+  },
+  {
+    "variant": "D",
+    "target": "cnn4_at",
+    "folder": "results\\D\\cnn4_at\\ac74e9bf"
+  },
+  {
+    "variant": "D",
+    "target": "har_at",
+    "folder": "results\\D\\har_at\\5c775f16"
+  },
+  {
+    "variant": "D",
+    "target": "impl_unified",
+    "folder": "results\\D\\impl_unified\\78ecb9e3"
+  }
+]

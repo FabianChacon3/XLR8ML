@@ -1,0 +1,21 @@
+{
+  "rows": 12,
+  "layer_checks": 648,
+  "methods": [
+    "Existing evidence only",
+    "CPU/CFU/firmware/XDC identity per network",
+    "Unique spatial/channel tiles",
+    "INT32 references",
+    "Every output byte",
+    "Positive routed setup/hold"
+  ],
+  "inputs_sha256": {
+    "results\\campaigns\\f680af4a\\summary.csv": "56d456a2c59335e392fcb8a6f830ba99b2a7b8bc80bee0485d5dec323fc8ad1c",
+    "results\\campaigns\\f680af4a\\phase_comparison.csv": "55579ecd917a78a4355937735cfa1ea00a9b6632844184e719ad25fd1e0246ab",
+    "results\\implementation_campaigns\\f7a4054f\\runs.json": "0a799fd4a1bc4421ad73b02050b280fae03af241fc791829f0992e33ea7d2958",
+    "results\\D\\cnn1_reg\\f5c1c7a4\\validated.json": "939973379d4ac5419882d94b374d7439e1956b47fa3dbb8bbab6b5a2c1d304c5",
+    "results\\D\\cnn4_at\\ac74e9bf\\validated.json": "bf2095c532ace5ed0e8e6d11b6c5e593f23a00a8726954b675dd892f89459c32",
+    "results\\D\\har_at\\5c775f16\\validated.json": "580b3039f35a624a46abc14234925e96f81b7c1b69f55087d8bc5f6c2e1ad423",
+    "results\\D\\impl_unified\\78ecb9e3\\validated.json": "e3b8880eba6bcd6da8342ccc4695b6666a77f6a72b678e5395da0d03cee21187"
+  }
+}

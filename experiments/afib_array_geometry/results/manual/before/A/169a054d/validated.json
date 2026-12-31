@@ -1,0 +1,25 @@
+{
+  "variant": "A",
+  "before": true,
+  "command": [
+    "C:/Xilinx/Vivado/2024.2/bin/vivado.bat",
+    "-mode",
+    "batch",
+    "-nojournal",
+    "-log",
+    "simulation.log",
+    "-source",
+    "edges.tcl",
+    "-tclargs",
+    ".",
+    "32",
+    "2"
+  ],
+  "workdir": "C:\\Users\\Fabia\\AppData\\Local\\Temp\\geometry-manual-pjyd9sx8",
+  "sha256": {
+    "conv1d_sliding_tile_v2.sv": "bf9c08776f3fd20d22cf0ca50ac6c738043bfc6b23ac7375e2706630a8aa9f8f",
+    "xlr8ml_axi_conv1d_target_v2.vhd": "7ec6e31818419cd686a08df39bffdf886b064902c7989f7dc4c4f572d721563c",
+    "tb_transport_edges.vhd": "ca31bb3c63e98d79c1726e15442cd1bef35fd718c3e4130b76a44cf05bd072ba",
+    "edges.tcl": "364931b514cca1eebaf6848f8aae7ad6d0b510350c76f912ba6fcf105f91a4f3"
+  }
+}
